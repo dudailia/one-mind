@@ -85,7 +85,7 @@ def main() -> None:
     ap.add_argument("--e1-subsets", default="e1-subsets-fix")
     ap.add_argument("--replay-run", default="e2-replay-fix")
     ap.add_argument("--e2-run")
-    ap.add_argument("--mixer", default="mixer", help="exploratory market-mixer run (scripts/mixer.py)")
+    ap.add_argument("--mixer", default="mixer-twin", help="exploratory market-mixer run (scripts/mixer.py)")
     ap.add_argument("--prev-e1", default="e1-main", help="pre-fix primary E1 run, reported next to the re-run")
     ap.add_argument("--prev-e2", default="e2-main", help="pre-fix primary E2 run, reported next to the re-run")
     ap.add_argument("--repo-url", default="", help="public repo URL, if any (left empty until the owner sets one)")
@@ -275,8 +275,13 @@ def main() -> None:
     mf = ROOT / "results" / a.mixer / "mixer.json" if a.mixer else None
     if mf and mf.exists():
         m = json.loads(mf.read_text())
+        for c in m["cells"]:  # runs that pass the runaway test but still exceed 0.5 after the shock
+            rs = [r for r in m["runs"] if r["ai_pool"] == c["ai_pool"] and abs(r["share"] - c["share"]) < 1e-9]
+            if rs and "runaway" in rs[0]:
+                c["shock_runaway"] = sum((not r["runaway"]) and r["max"] > 0.5 for r in rs)
+                c["shock_runaway_with_P40"] = sum((not r["runaway"]) and r["max"] > 0.5 and r["has_P40"] for r in rs)
         mixer = {"run_id": m["run_id"], "generated_at": gen_at, "exploratory": True, "seeds": m["seeds"],
-                 "n_bots": m["meta"]["config"]["n_bots"], "cells": m["cells"]}
+                 "n_bots": m["meta"]["config"]["n_bots"], "runaway_threshold": 0.5, "cells": m["cells"]}
         write("mixer.json", rnd(mixer, 4))
 
     tables(meta, e1, e2, e3, mixer)
@@ -453,13 +458,27 @@ def tables(meta, e1, e2, e3, mixer=None) -> None:
     if mixer:
         L += ["", f"## Market mixer — exploratory (run `{mixer['run_id']}`; {mixer['n_bots']} bots, AI share of them, "
               f"rest classic; {len(mixer['seeds'])} seeds; E2 shock)", "",
-              "| AI pool | share | mean max dev [95% CI] | max of 5-step median | recovery steps [95% CI] | censored | runs with P40 |",
-              "|---|---|---|---|---|---|---|"]
+              "Runaway: |mid − F|/F above 0.5 before the shock or in the same seed's no-shock twin, i.e. not caused by "
+              "the shock (see scripts/mixer.py). Shock-only runaway: max above 0.5 after the shock in a run that passed "
+              "that test. Means without the first kind; medians over all runs.", "",
+              "| AI pool | share | runaway runs (with P40) | shock-only runaway (with P40) | mean max dev, no runaway [95% CI] | median max dev | "
+              "mean excess over no-shock twin, no runaway [95% CI] | recovery steps, no runaway [95% CI] | censored | runs with P40 |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+
+        def cell_ci(d, f=".4f"):
+            if not d:
+                return "—"
+            return f"{d['mean']:{f}} [{d['ci95'][0]:{f}}, {d['ci95'][1]:{f}}]"
+
         for c in mixer["cells"]:
-            L.append(f"| {c['ai_pool']} | {c['share']:.0%} | {c['max']['mean']:.4f} {fmt_ci(c['max']['ci95'])} | "
-                     f"{c['max_median5']['mean']:.4f} | {c['recovery']['mean']:.0f} "
-                     f"[{c['recovery']['ci95'][0]:.0f}, {c['recovery']['ci95'][1]:.0f}] | {c['censored']} | "
-                     f"{c['runs_with_P40']} |")
+            if "runaway" not in c:  # first grid (run `mixer`) had no twins
+                L.append(f"| {c['ai_pool']} | {c['share']:.0%} | n/a | n/a | {cell_ci(c['max'])} | | | | {c['censored']} | "
+                         f"{c['runs_with_P40']} |")
+                continue
+            L.append(f"| {c['ai_pool']} | {c['share']:.0%} | {c['runaway']} ({c['runaway_with_P40']}) | "
+                     f"{c['shock_runaway']} ({c['shock_runaway_with_P40']}) | "
+                     f"{cell_ci(c['max_no_runaway'])} | {c['max']['median']:.4f} | {cell_ci(c['excess_max_no_runaway'])} | "
+                     f"{cell_ci(c['recovery_no_runaway'], '.0f')} | {c['censored']} | {c['runs_with_P40']} |")
     (AGG / "tables.md").write_text("\n".join(L) + "\n")
 
 

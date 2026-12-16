@@ -1,6 +1,6 @@
 """Paper figures (Phase 11), drawn only from saved results files. Each figure's caption in the paper names its run ids.
 
-uv run python scripts/figures.py [--e1 e1-fix] [--e2 e2-fix] [--loo e2-loo] [--sens sensitivity] [--mixer mixer]
+uv run python scripts/figures.py [--e1 e1-fix] [--e2 e2-fix] [--loo e2-loo-fix] [--sens sensitivity-fix] [--mixer mixer-twin]
                                  [--stretch stretch]
 Writes docs/figures/*.svg. A figure whose input is missing is skipped with a message.
 """
@@ -114,22 +114,26 @@ def fig_mixer(mixer: str) -> None:
     d = load(mixer, "mixer.json")
     if not d:
         return
-    fig, axes = plt.subplots(1, 2, figsize=(6.2, 2.4))
+    fig, axes = plt.subplots(1, 2, figsize=(6.2, 2.5))
     for ai in ("P", "N"):
         cells = [c for c in d["cells"] if c["ai_pool"] == ai]
         x = [c["share"] * 100 for c in cells]
-        for ax, m in zip(axes, ("max", "recovery"), strict=True):
-            y = [c[m]["mean"] for c in cells]
-            ax.fill_between(x, [c[m]["ci95"][0] for c in cells], [c[m]["ci95"][1] for c in cells], color=COL[ai],
-                            alpha=0.2, lw=0)
-            ax.plot(x, y, color=COL[ai], marker="o", ms=3, lw=1, label=f"AI pool {ai}")
-    axes[0].set_ylabel("mean max |mid − F| / F")
-    axes[1].set_ylabel("mean recovery time (steps)")
+        axes[0].plot(x, [c["max"]["median"] for c in cells], color=COL[ai], marker="o", ms=3, lw=1, label=f"AI pool {ai}")
+        for xi, c in zip(x, cells, strict=True):
+            n_run = c.get("runaway", 0) + c.get("shock_runaway", 0)
+            if n_run:
+                axes[0].annotate(str(n_run), (xi, c["max"]["median"]), textcoords="offset points", xytext=(0, 5),
+                                 ha="center", fontsize=6, color=COL[ai])
+        rec = [c["recovery_no_runaway"] for c in cells]
+        axes[1].fill_between(x, [r["ci95"][0] for r in rec], [r["ci95"][1] for r in rec], color=COL[ai], alpha=0.2, lw=0)
+        axes[1].plot(x, [r["mean"] for r in rec], color=COL[ai], marker="o", ms=3, lw=1)
+    axes[0].set_ylabel("median max |mid − F| / F")
+    axes[1].set_ylabel("mean recovery (steps), no runaway")
     for ax in axes:
         ax.set_xlabel("share of AI-written bots (%)")
     axes[0].legend(fontsize=7, frameon=False)
-    fig.suptitle(f"Market mixer: 40 bots, AI share 0–100%, rest classic; 20 seeds (run {mixer})", fontsize=8, x=0.02,
-                 ha="left")
+    fig.suptitle(f"Market mixer (exploratory): 40 bots, AI share 0–100%, rest classic; 20 seeds (run {mixer}). "
+                 "Numbers: runaway runs (|mid − F|/F > 0.5), all with P40", fontsize=7, x=0.02, ha="left")
     save(fig, "fig4_mixer.svg")
 
 
@@ -168,7 +172,7 @@ def main() -> None:
     ap.add_argument("--e2", default="e2-fix")
     ap.add_argument("--loo", default="e2-loo-fix")
     ap.add_argument("--sens", default="sensitivity-fix")
-    ap.add_argument("--mixer", default="mixer")
+    ap.add_argument("--mixer", default="mixer-twin")
     ap.add_argument("--stretch", default="stretch")
     a = ap.parse_args()
     fig_neff(a.e1)

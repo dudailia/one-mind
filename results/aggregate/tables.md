@@ -1,6 +1,6 @@
 # ONE MIND — results tables
 
-Generated 2026-12-16T10:27:52+00:00 by scripts/aggregate.py. Run ids: E1 `e1-main`, E2 `e2-main`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
+Generated 2026-12-16T13:52:42+00:00 by scripts/aggregate.py. Run ids: E1 `e1-fix`, E2 `e2-fix`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
 
 ## Pools
 
@@ -10,113 +10,130 @@ Generated 2026-12-16T10:27:52+00:00 by scripts/aggregate.py. Run ids: E1 `e1-mai
 | N | 40 | 40 | 0 |
 | C | 40 | 40 | 0 |
 
+## Before and after the post-lock sandbox fix (DEVIATIONS.md): `e1-main`/`e2-main` → `e1-fix`/`e2-fix`
+
+| quantity | before fix | after fix (primary) |
+|---|---|---|
+| E1 N_eff/n P | 0.750 | 0.753 |
+| E1 N_eff/n N | 0.091 | 0.091 |
+| E1 N_eff/n C | 0.365 | 0.365 |
+| E2 mean max dev P | 0.165 | 0.113 |
+| E2 mean max dev C | 0.023 | 0.023 |
+| E2 mean max dev N | 0.029 | 0.029 |
+| E2 mean max dev none | 0.015 | 0.015 |
+| E2 P − C mean max dev | +0.142 [0.097, 0.190] | +0.090 [0.055, 0.128] |
+| H1 | opposite | opposite |
+| H2 | contradicted | contradicted |
+| H3 | supported | supported |
+| H3b | supported | supported |
+
 ## E1 — effective number of minds (bin 10 steps, 30 tapes x 5000 steps, 10000 paired bootstrap resamples over tapes)
 
 | pool | bots included | N_eff | 95% CI | N_eff / n | 95% CI | mean pairwise corr | shuffled-null N_eff/n |
 |---|---|---|---|---|---|---|---|
-| P | 36 | 26.99 | [25.979, 27.074] | 0.750 | [0.741, 0.752] | 0.013 | 0.998 |
+| P | 37 | 27.85 | [26.679, 27.943] | 0.753 | [0.741, 0.755] | 0.012 | 0.998 |
 | N | 40 | 3.63 | [3.537, 3.727] | 0.091 | [0.088, 0.093] | 0.490 | 0.996 |
 | C | 40 | 14.59 | [14.302, 14.849] | 0.365 | [0.358, 0.371] | 0.018 | 0.997 |
 
 | difference in N_eff/n | point | 95% CI |
 |---|---|---|
-| C-P | -0.385 | [-0.389, -0.375] |
-| P-N | 0.659 | [0.650, 0.662] |
+| C-P | -0.388 | [-0.392, -0.376] |
+| P-N | 0.662 | [0.650, 0.665] |
 | C-N | 0.274 | [0.266, 0.281] |
 
 Pre-registered verdicts:
 
-- **H1**: opposite — supported if the 95% CI of (C - P) in N_eff/n lies entirely above 0; 'opposite' if entirely below 0; else 'no difference detected'; 95% CI [-0.389, -0.375]; Bonferroni (4 tests) CI [-0.391, -0.373]
-- **H2**: contradicted (direction: P more diverse than N) — equivalence form: supported if the 95% CI upper bound of (P - N) in N_eff/n is below the margin 0.05; contradicted if the lower bound is at or above 0.05; else inconclusive; 95% CI [0.650, 0.662]; Bonferroni (4 tests) CI [0.647, 0.663]
+- **H1**: opposite — supported if the 95% CI of (C - P) in N_eff/n lies entirely above 0; 'opposite' if entirely below 0; else 'no difference detected'; 95% CI [-0.392, -0.376]; Bonferroni (4 tests) CI [-0.394, -0.373]
+- **H2**: contradicted (direction: P more diverse than N) — equivalence form: supported if the 95% CI upper bound of (P - N) in N_eff/n is below the margin 0.05; contradicted if the lower bound is at or above 0.05; else inconclusive; 95% CI [0.650, 0.665]; Bonferroni (4 tests) CI [0.648, 0.666]
 
-Pre-registered sensitivity (bin1; does not change the verdicts): P N_eff/n 0.914 [0.911, 0.916]; N N_eff/n 0.062 [0.061, 0.062]; C N_eff/n 0.503 [0.498, 0.508]; C-P -0.412 [-0.416, -0.406]; P-N 0.853 [0.849, 0.854]; C-N 0.441 [0.436, 0.446]
+Pre-registered sensitivity (bin1; does not change the verdicts): P N_eff/n 0.914 [0.910, 0.916]; N N_eff/n 0.062 [0.061, 0.062]; C N_eff/n 0.503 [0.498, 0.508]; C-P -0.411 [-0.415, -0.405]; P-N 0.852 [0.848, 0.854]; C-N 0.441 [0.436, 0.446]
 
-Pre-registered sensitivity (bin50; does not change the verdicts): P N_eff/n 0.547 [0.524, 0.556]; N N_eff/n 0.102 [0.098, 0.107]; C N_eff/n 0.213 [0.206, 0.220]; C-P -0.333 [-0.345, -0.310]; P-N 0.445 [0.420, 0.455]; C-N 0.111 [0.103, 0.119]
+Pre-registered sensitivity (bin50; does not change the verdicts): P N_eff/n 0.551 [0.525, 0.558]; N N_eff/n 0.102 [0.098, 0.107]; C N_eff/n 0.213 [0.206, 0.220]; C-P -0.337 [-0.346, -0.310]; P-N 0.448 [0.421, 0.458]; C-N 0.111 [0.103, 0.119]
 
-Pre-registered sensitivity (active_only; does not change the verdicts): P N_eff/n 0.710 [0.702, 0.716]; N N_eff/n 0.091 [0.088, 0.093]; C N_eff/n 0.340 [0.333, 0.347]; C-P -0.370 [-0.376, -0.362]; P-N 0.619 [0.611, 0.626]; C-N 0.249 [0.242, 0.257]
+Pre-registered sensitivity (active_only; does not change the verdicts): P N_eff/n 0.708 [0.699, 0.714]; N N_eff/n 0.091 [0.088, 0.093]; C N_eff/n 0.340 [0.333, 0.347]; C-P -0.367 [-0.374, -0.360]; P-N 0.617 [0.609, 0.624]; C-N 0.249 [0.242, 0.257]
 
-Pre-registered sensitivity (drop_mostly_disabled; does not change the verdicts): P N_eff/n 0.750 [0.741, 0.752]; N N_eff/n 0.091 [0.088, 0.093]; C N_eff/n 0.365 [0.358, 0.371]; C-P -0.385 [-0.389, -0.375]; P-N 0.659 [0.650, 0.662]; C-N 0.274 [0.266, 0.281]
+Pre-registered sensitivity (drop_mostly_disabled; does not change the verdicts): P N_eff/n 0.753 [0.741, 0.755]; N N_eff/n 0.091 [0.088, 0.093]; C N_eff/n 0.365 [0.358, 0.371]; C-P -0.388 [-0.392, -0.376]; P-N 0.662 [0.651, 0.665]; C-N 0.274 [0.266, 0.281]
 
 ## E2 — crash amplification (50 paired seeds; shock {'step': 1500, 'total_qty': 2000, 'duration': 100})
 
 | market | mean max abs(mid-F)/F | median | median recovery (steps) | censored | mean excess over no-shock twin |
 |---|---|---|---|---|---|
-| P | 0.1646 | 0.1145 | 182 | 0 | 0.1481 |
+| P | 0.1130 | 0.0399 | 186 | 1 | 0.0992 |
 | C | 0.0230 | 0.0224 | 153 | 1 | 0.0055 |
 | N | 0.0294 | 0.0309 | 139 | 16 | 0.0068 |
 | none | 0.0148 | 0.0140 | 184 | 3 | 0.0070 |
 
 | comparison | metric | mean difference | 95% CI |
 |---|---|---|---|
-| P-C | max_dev | 0.1416 | [0.0973, 0.1905] |
-| P-C | recovery_steps | -5.1200 | [-51.8610, 31.4400] |
-| P-C | excess_max_dev | 0.1426 | [0.1002, 0.1888] |
+| P-C | max_dev | 0.0899 | [0.0551, 0.1284] |
+| P-C | recovery_steps | 15.5200 | [-37.7405, 66.3815] |
+| P-C | excess_max_dev | 0.0938 | [0.0583, 0.1329] |
 | N-C | max_dev | 0.0063 | [0.0047, 0.0079] |
 | N-C | recovery_steps | 250.3000 | [128.7100, 369.4460] |
 | N-C | excess_max_dev | 0.0013 | [-0.0004, 0.0031] |
-| P-N | max_dev | 0.1352 | [0.0915, 0.1835] |
-| P-N | recovery_steps | -255.4200 | [-367.2810, -147.6990] |
-| P-N | excess_max_dev | 0.1413 | [0.0987, 0.1876] |
-| P-none | max_dev | 0.1498 | [0.1057, 0.1986] |
-| P-none | recovery_steps | -75.6800 | [-143.6430, -19.8400] |
-| P-none | excess_max_dev | 0.1411 | [0.0989, 0.1871] |
+| P-N | max_dev | 0.0836 | [0.0486, 0.1221] |
+| P-N | recovery_steps | -234.7800 | [-344.3405, -128.8390] |
+| P-N | excess_max_dev | 0.0924 | [0.0569, 0.1316] |
+| P-none | max_dev | 0.0982 | [0.0632, 0.1368] |
+| P-none | recovery_steps | -55.0400 | [-110.3400, -9.4200] |
+| P-none | excess_max_dev | 0.0922 | [0.0569, 0.1315] |
 | C-none | max_dev | 0.0082 | [0.0070, 0.0094] |
 | C-none | recovery_steps | -70.5600 | [-145.2415, 1.6410] |
 | C-none | excess_max_dev | -0.0015 | [-0.0031, -0.0001] |
 
-- **H3**: supported — supported if the 95% CI of mean (P - C) in max |mid - F|/F after the shock lies entirely above 0; 'opposite' if entirely below 0; else 'no difference detected'; 95% CI [0.0973, 0.1905]; Bonferroni (4 tests) CI [0.0861, 0.2050]
+- **H3**: supported — supported if the 95% CI of mean (P - C) in max |mid - F|/F after the shock lies entirely above 0; 'opposite' if entirely below 0; else 'no difference detected'; 95% CI [0.0551, 0.1284]; Bonferroni (4 tests) CI [0.0473, 0.1395]
 
-- **H3b**: supported — co-primary: same rule on the excess max deviation (shock run minus the same seed without the shock); 95% CI [0.1002, 0.1888]; Bonferroni (4 tests) CI [0.0897, 0.2031]
+- **H3b**: supported — co-primary: same rule on the excess max deviation (shock run minus the same seed without the shock); 95% CI [0.0583, 0.1329]; Bonferroni (4 tests) CI [0.0504, 0.1441]
 
 - **H3 + H3b**: supported on both
 
-## E1 — exploratory, post-hoc: activity subsets (run `e1-subsets`)
+## E1 — exploratory, post-hoc: activity subsets (run `e1-subsets-fix`)
 
 Median share of nonzero 10-step bins: P 0.052, N 0.966, C 0.453
 
 | activity threshold | P bots | P N_eff/n | C size-matched median [95%] | share of C subsets >= P |
 |---|---|---|---|---|
-| 0 | 36 | 0.750 | 0.389 [0.354, 0.440] | 0.000 |
-| 0.05 | 20 | 0.710 | 0.485 [0.378, 0.597] | 0.000 |
-| 0.2 | 11 | 0.625 | 0.548 [0.389, 0.687] | 0.162 |
-| 0.5 | 6 | 0.589 | 0.640 [0.435, 0.820] | 0.685 |
+| 0 | 37 | 0.753 | 0.382 [0.353, 0.428] | 0.000 |
+| 0.05 | 20 | 0.708 | 0.486 [0.371, 0.615] | 0.000 |
+| 0.2 | 11 | 0.621 | 0.543 [0.385, 0.678] | 0.137 |
+| 0.5 | 6 | 0.584 | 0.636 [0.410, 0.811] | 0.691 |
 
 Buy-and-hold-like bots (median nonzero bins per tape <= 3): P: P18, P25, P27, P33; N: none; C: none
 
 C within-family mean correlation: BRK 0.09, MAX 0.09, MMK 0.29, MOM 0.03, MRV 0.26, OFI 0.17, RSI 0.13, VAL 0.91
 
-## E2 — exploratory, post-hoc: price-measure diagnostics (run `e2-diag`)
+## E2 — exploratory, post-hoc: price-measure diagnostics (run `e2-diag-fix`)
 
 | market | max dev (mid) | two-sided steps only | last trade | per-step VWAP | one-sided steps | no-bid steps | shock filled |
 |---|---|---|---|---|---|---|---|
-| P | 0.1646 | 0.1646 | 0.4363 | 0.0830 | 12.4 | 11.8 | 1856 |
+| P | 0.1130 | 0.1128 | 0.3294 | 0.0605 | 9.1 | 8.8 | 1895 |
 | C | 0.0230 | 0.0230 | 0.0237 | 0.0232 | 104.8 | 75.4 | 1572 |
 | N | 0.0294 | 0.0294 | 0.0295 | 0.0294 | 0.0 | 0.0 | 2000 |
 | none | 0.0148 | 0.0146 | 0.0159 | 0.0151 | 30.9 | 30.9 | 1873 |
 
-P − C by measure: max_dev_mid +0.1416 [0.0973, 0.1905]; max_dev_two_sided +0.1416 [0.0973, 0.1905]; max_dev_last_trade +0.4125 [0.3211, 0.5103]; max_dev_vwap +0.0598 [0.0366, 0.0863]
+P − C by measure: max_dev_mid +0.0899 [0.0551, 0.1284]; max_dev_two_sided +0.0898 [0.0548, 0.1284]; max_dev_last_trade +0.3057 [0.2184, 0.3978]; max_dev_vwap +0.0373 [0.0194, 0.0584]
 
-## E2 — exploratory, post-hoc: spike-robust measures and leave-one-out (run `e2-loo`)
+## E2 — exploratory, post-hoc: spike-robust measures and leave-one-out (run `e2-loo-fix`)
 
 | measure | P | C | N | none | P − C [95% CI] | N − C [95% CI] |
 |---|---|---|---|---|---|---|
-| max | 0.1646 | 0.0230 | 0.0294 | 0.0148 | +0.1416 [0.0973, 0.1905] | +0.0063 [0.0047, 0.0079] |
-| max_median5 | 0.0617 | 0.0223 | 0.0289 | 0.0138 | +0.0394 [0.0182, 0.0648] | +0.0066 [0.0049, 0.0082] |
-| max_mean10 | 0.0647 | 0.0219 | 0.0285 | 0.0133 | +0.0429 [0.0226, 0.0669] | +0.0067 [0.0050, 0.0083] |
-| p99 | 0.0464 | 0.0215 | 0.0282 | 0.0129 | +0.0249 [0.0086, 0.0443] | +0.0067 [0.0050, 0.0083] |
-| p95 | 0.0271 | 0.0173 | 0.0252 | 0.0103 | +0.0098 [0.0010, 0.0206] | +0.0079 [0.0064, 0.0093] |
-| mean | 0.0051 | 0.0062 | 0.0116 | 0.0026 | -0.0011 [-0.0021, 0.0001] | +0.0054 [0.0048, 0.0060] |
-| steps_above_5pct | 14.6600 | 0.0000 | 0.0000 | 0.0000 | +14.6600 [6.4400, 24.3410] | +0.0000 [0.0000, 0.0000] |
+| max | 0.1130 | 0.0230 | 0.0294 | 0.0148 | +0.0899 [0.0551, 0.1284] | +0.0063 [0.0047, 0.0079] |
+| max_median5 | 0.0437 | 0.0223 | 0.0289 | 0.0138 | +0.0214 [0.0041, 0.0424] | +0.0066 [0.0049, 0.0082] |
+| max_mean10 | 0.0443 | 0.0219 | 0.0285 | 0.0133 | +0.0224 [0.0074, 0.0406] | +0.0067 [0.0050, 0.0083] |
+| p99 | 0.0333 | 0.0215 | 0.0282 | 0.0129 | +0.0118 [-0.0010, 0.0280] | +0.0067 [0.0050, 0.0083] |
+| p95 | 0.0214 | 0.0173 | 0.0252 | 0.0103 | +0.0041 [-0.0026, 0.0126] | +0.0079 [0.0064, 0.0093] |
+| mean | 0.0041 | 0.0062 | 0.0116 | 0.0026 | -0.0021 [-0.0028, -0.0011] | +0.0054 [0.0048, 0.0060] |
+| steps_above_5pct | 7.8200 | 0.0000 | 0.0000 | 0.0000 | +7.8200 [2.3400, 14.8200] | +0.0000 [0.0000, 0.0000] |
 
-Peak inside the shock period (steps 1500–1599), seeds out of 50: {'P': 49, 'C': 23, 'N': 29, 'none': 26}
+Peak inside the shock period (steps 1500–1599), seeds out of 50: {'P': 44, 'C': 23, 'N': 29, 'none': 26}
 Leave-one-out sanity (drop nothing reproduces the primary run): {'P': True}
-Leave-one-out over all 40 P bots, pool mean max dev without the bot: median 0.1353, min 0.0264, max 0.1959; over the removals other than P40: median 0.1357, range 0.0513–0.1959
+Leave-one-out over all 40 P bots, pool mean max dev without the bot: median 0.1153, min 0.0229, max 0.1529; over the removals other than P40: median 0.1160, range 0.0660–0.1529
 
 | pool | bot removed | pool mean max dev without it | change | P − C without it [95% CI] |
 |---|---|---|---|---|
-| P | P40 | 0.0264 | -0.1382 | +0.0034 [0.0001, 0.0067] |
-| P | P28 | 0.0513 | -0.1133 | +0.0282 [0.0106, 0.0492] |
-| P | P37 | 0.0842 | -0.0805 | +0.0611 [0.0328, 0.0936] |
+| P | P40 | 0.0229 | -0.0901 | -0.0001 [-0.0029, 0.0027] |
+| P | P28 | 0.0660 | -0.0470 | +0.0430 [0.0161, 0.0747] |
+| P | P14 | 0.0676 | -0.0454 | +0.0445 [0.0159, 0.0810] |
 | C | C02 | 0.0218 | -0.0012 |  |
 | C | C32 | 0.0218 | -0.0012 |  |
 | C | C04 | 0.0220 | -0.0010 |  |
@@ -128,14 +145,43 @@ Leave-one-out over all 40 P bots, pool mean max dev without the bot: median 0.13
 
 Hidden twins (P pairs, behavior corr > 0.9): 1.
 - P25 × P33: corr 0.983, token Jaccard 0.13
-- Code vs behavior (P, 630 pairs): Spearman token 0.092, AST 0.125; mean token Jaccard 0.089
+- Code vs behavior (P, 666 pairs): Spearman token 0.083, AST 0.119; mean token Jaccard 0.088
 - Code vs behavior (N, 780 pairs): Spearman token 0.163, AST 0.121; mean token Jaccard 0.121
 - Code vs behavior (C, 780 pairs): Spearman token 0.136, AST 0.161; mean token Jaccard 0.507
-- Trait horizon vs activity: Spearman -0.537 (n=40)
-- Trait horizon vs mean_abs_position: Spearman 0.174 (n=40)
-- Trait horizon vs turnover_per_1000: Spearman -0.594 (n=40)
-- Trait horizon vs trend_score: Spearman -0.022 (n=35)
+- Trait horizon vs activity: Spearman -0.549 (n=40)
+- Trait horizon vs mean_abs_position: Spearman 0.160 (n=40)
+- Trait horizon vs turnover_per_1000: Spearman -0.620 (n=40)
+- Trait horizon vs trend_score: Spearman 0.004 (n=36)
 - Trait risk vs activity: Spearman -0.045 (n=38)
-- Trait risk vs mean_abs_position: Spearman 0.147 (n=38)
-- Trait risk vs turnover_per_1000: Spearman 0.229 (n=38)
-- Trait risk vs trend_score: Spearman 0.181 (n=35)
+- Trait risk vs mean_abs_position: Spearman 0.146 (n=38)
+- Trait risk vs turnover_per_1000: Spearman 0.224 (n=38)
+- Trait risk vs trend_score: Spearman 0.189 (n=36)
+
+## Market mixer — exploratory (run `mixer-twin`; 40 bots, AI share of them, rest classic; 20 seeds; E2 shock)
+
+Runaway: |mid − F|/F above 0.5 before the shock or in the same seed's no-shock twin, i.e. not caused by the shock (see scripts/mixer.py). Shock-only runaway: max above 0.5 after the shock in a run that passed that test. Means without the first kind; medians over all runs.
+
+| AI pool | share | runaway runs (with P40) | shock-only runaway (with P40) | mean max dev, no runaway [95% CI] | median max dev | mean excess over no-shock twin, no runaway [95% CI] | recovery steps, no runaway [95% CI] | censored | runs with P40 |
+|---|---|---|---|---|---|---|---|---|---|
+| P | 0% | 0 (0) | 0 (0) | 0.0227 [0.0209, 0.0247] | 0.0219 | 0.0056 [0.0034, 0.0079] | 145 [134, 156] | 0 | 0 |
+| P | 10% | 0 (0) | 0 (0) | 0.0215 [0.0197, 0.0235] | 0.0213 | 0.0045 [0.0024, 0.0068] | 144 [126, 165] | 0 | 0 |
+| P | 20% | 4 (4) | 0 (0) | 0.0265 [0.0193, 0.0361] | 0.0234 | 0.0120 [0.0057, 0.0205] | 151 [132, 175] | 0 | 4 |
+| P | 30% | 4 (4) | 0 (0) | 0.0253 [0.0192, 0.0333] | 0.0247 | 0.0092 [0.0032, 0.0168] | 156 [139, 173] | 0 | 8 |
+| P | 40% | 4 (4) | 0 (0) | 0.0321 [0.0219, 0.0475] | 0.0286 | 0.0181 [0.0087, 0.0334] | 157 [148, 166] | 0 | 7 |
+| P | 50% | 4 (4) | 1 (1) | 3165.0441 [0.0348, 9495.0260] | 0.0395 | 3165.0190 [0.0212, 9494.9866] | 173 [145, 211] | 0 | 11 |
+| P | 60% | 2 (2) | 2 (2) | 12.9352 [0.0395, 38.6625] | 0.0250 | 12.9129 [0.0174, 38.6399] | 159 [143, 176] | 0 | 12 |
+| P | 70% | 0 (0) | 1 (1) | 0.0636 [0.0232, 0.1312] | 0.0211 | 0.0276 [-0.0361, 0.0999] | 157 [137, 182] | 0 | 9 |
+| P | 80% | 2 (2) | 0 (0) | 0.0743 [0.0330, 0.1252] | 0.0265 | 0.0484 [0.0126, 0.0973] | 175 [160, 190] | 0 | 15 |
+| P | 90% | 2 (2) | 4 (4) | 0.2332 [0.1291, 0.3446] | 0.1472 | 0.2082 [0.1125, 0.3113] | 209 [178, 252] | 0 | 20 |
+| P | 100% | 0 (0) | 0 (0) | 0.0933 [0.0495, 0.1437] | 0.0421 | 0.0797 [0.0353, 0.1311] | 182 [168, 196] | 0 | 20 |
+| N | 0% | 0 (0) | 0 (0) | 0.0227 [0.0209, 0.0247] | 0.0219 | 0.0056 [0.0034, 0.0079] | 145 [134, 156] | 0 | 0 |
+| N | 10% | 0 (0) | 0 (0) | 0.0225 [0.0198, 0.0253] | 0.0214 | 0.0087 [0.0059, 0.0114] | 157 [142, 174] | 0 | 0 |
+| N | 20% | 0 (0) | 0 (0) | 0.0224 [0.0193, 0.0253] | 0.0234 | 0.0106 [0.0077, 0.0135] | 155 [143, 167] | 0 | 0 |
+| N | 30% | 0 (0) | 0 (0) | 0.0227 [0.0200, 0.0252] | 0.0232 | 0.0100 [0.0074, 0.0127] | 164 [150, 179] | 0 | 0 |
+| N | 40% | 0 (0) | 0 (0) | 0.0243 [0.0217, 0.0268] | 0.0242 | 0.0104 [0.0078, 0.0131] | 168 [154, 182] | 0 | 0 |
+| N | 50% | 0 (0) | 0 (0) | 0.0267 [0.0245, 0.0289] | 0.0290 | 0.0107 [0.0088, 0.0126] | 173 [149, 200] | 0 | 0 |
+| N | 60% | 0 (0) | 0 (0) | 0.0284 [0.0261, 0.0304] | 0.0302 | 0.0095 [0.0069, 0.0121] | 286 [161, 429] | 3 | 0 |
+| N | 70% | 0 (0) | 0 (0) | 0.0274 [0.0239, 0.0304] | 0.0305 | 0.0076 [0.0048, 0.0103] | 174 [135, 242] | 0 | 0 |
+| N | 80% | 0 (0) | 0 (0) | 0.0280 [0.0251, 0.0302] | 0.0302 | 0.0075 [0.0046, 0.0105] | 243 [146, 370] | 2 | 0 |
+| N | 90% | 0 (0) | 0 (0) | 0.0298 [0.0277, 0.0317] | 0.0312 | 0.0051 [0.0034, 0.0069] | 262 [133, 399] | 3 | 0 |
+| N | 100% | 0 (0) | 0 (0) | 0.0295 [0.0266, 0.0315] | 0.0310 | 0.0057 [0.0038, 0.0075] | 315 [179, 483] | 4 | 0 |
