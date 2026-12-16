@@ -3,7 +3,7 @@
 ## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
 **v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
 (no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
-for v2 (D12). Current v2 phase: 14 (pre-registration). Details in the "v2" section below.
+for v2 (D12). Current v2 phase: 15 (v1 E2 re-run on the fixed engine); Phase 14 locked. Details in the "v2" section below.
 
 **Latest (pre-posting robustness check, owner request; exploratory, run `e1-activity`, commit ff2fe77):** does the
 persona-vs-plain gap survive removing or down-weighting rarely trading bots? **Per bot, yes; weighted by trading, it
@@ -230,4 +230,11 @@ uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
 ## Phase 0 detail
 
 ## v2 (the diversity engine)
-- Phase 14 (pre-registration): in progress.
+- **Phase 14 DONE.** `v2/PREREGISTRATION_v2.md` LOCKED at commit 3fdb76a3ce98c945d30d3b098e53a57cd2689e9e, sha256 0277e209120a561f8aacaee7540c2c8cf461a98d9b4f4cc76b0403f9e8dd52b4. Skeptic pre-lock review
+  `reviews/phase-14.md` (verdict "block" on the draft; blocker B1 and majors M1–M5 plus minors addressed before the lock).
+  The lock also freezes the v2 engine (price band, trade-clamped market-maker anchor, clamped midpoint; Phase 15 code),
+  `v2/sandbox2.py` (explicit seeds salted per replay), metrics, replay code, generator, recipe builder, shared lists and
+  recipes R01–R10. Binding paths: `v2/binding.py`. Seeds: search 7000–7019, critic 7900–7902, held-out 9000–9029,
+  held-out closed loop 9500–9549. Decision: the engine fix was implemented and tested before the lock (skeptic M1) rather
+  than after it, so that no v1 pool runs on the v2 engine before its parameters are frozen.
+- Phase 15: engine and tests done (in the lock). Next: exploratory re-run of v1's E2 on the v2 engine.
