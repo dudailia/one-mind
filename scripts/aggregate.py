@@ -85,6 +85,7 @@ def main() -> None:
     ap.add_argument("--e1-subsets", default="e1-subsets-fix")
     ap.add_argument("--replay-run", default="e2-replay-fix")
     ap.add_argument("--e2-run")
+    ap.add_argument("--mixer", default="mixer", help="exploratory market-mixer run (scripts/mixer.py)")
     ap.add_argument("--prev-e1", default="e1-main", help="pre-fix primary E1 run, reported next to the re-run")
     ap.add_argument("--prev-e2", default="e2-main", help="pre-fix primary E2 run, reported next to the re-run")
     ap.add_argument("--repo-url", default="", help="public repo URL, if any (left empty until the owner sets one)")
@@ -269,7 +270,16 @@ def main() -> None:
               "traits": s["traits"], "trait_coding": s["trait_coding"]}
         write("e3.json", rnd(e3, 4))
 
-    tables(meta, e1, e2, e3)
+    # ---- Mixer (exploratory, stretch Phase 9)
+    mixer = None
+    mf = ROOT / "results" / a.mixer / "mixer.json" if a.mixer else None
+    if mf and mf.exists():
+        m = json.loads(mf.read_text())
+        mixer = {"run_id": m["run_id"], "generated_at": gen_at, "exploratory": True, "seeds": m["seeds"],
+                 "n_bots": m["meta"]["config"]["n_bots"], "cells": m["cells"]}
+        write("mixer.json", rnd(mixer, 4))
+
+    tables(meta, e1, e2, e3, mixer)
     print("wrote", sorted(p.name for p in SITE.glob("*.json")))
 
 
@@ -301,7 +311,7 @@ def fmt_ci(c) -> str:
     return f"[{c[0]:.3f}, {c[1]:.3f}]"
 
 
-def tables(meta, e1, e2, e3) -> None:
+def tables(meta, e1, e2, e3, mixer=None) -> None:
     AGG.mkdir(parents=True, exist_ok=True)
     L = ["# ONE MIND — results tables", "", f"Generated {meta['generated_at']} by scripts/aggregate.py. "
          f"Run ids: E1 `{meta['e1_run_id']}`, E2 `{meta['e2_run_id']}`. Model: `{meta['model']}`. "
@@ -431,6 +441,16 @@ def tables(meta, e1, e2, e3) -> None:
                      f"AST {v['spearman_ast_vs_behavior']:.3f}; mean token Jaccard {v['mean_token_jaccard']:.3f}")
         for t in e3["traits"]:
             L.append(f"- Trait {t['trait']} vs {t['feature']}: Spearman {t['spearman']:.3f} (n={t['n']})")
+    if mixer:
+        L += ["", f"## Market mixer — exploratory (run `{mixer['run_id']}`; {mixer['n_bots']} bots, AI share of them, "
+              f"rest classic; {len(mixer['seeds'])} seeds; E2 shock)", "",
+              "| AI pool | share | mean max dev [95% CI] | max of 5-step median | recovery steps [95% CI] | censored | runs with P40 |",
+              "|---|---|---|---|---|---|---|"]
+        for c in mixer["cells"]:
+            L.append(f"| {c['ai_pool']} | {c['share']:.0%} | {c['max']['mean']:.4f} {fmt_ci(c['max']['ci95'])} | "
+                     f"{c['max_median5']['mean']:.4f} | {c['recovery']['mean']:.0f} "
+                     f"[{c['recovery']['ci95'][0]:.0f}, {c['recovery']['ci95'][1]:.0f}] | {c['censored']} | "
+                     f"{c['runs_with_P40']} |")
     (AGG / "tables.md").write_text("\n".join(L) + "\n")
 
 
