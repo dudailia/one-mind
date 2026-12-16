@@ -1,0 +1,6 @@
+You are writing the trading strategy for one trader, described below. Write the strategy this trader would actually run in the market described after the card, true to how they think and trade, translated to this market.
+
+Trader:
+{persona}
+
+{interface}
