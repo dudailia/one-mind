@@ -49,8 +49,8 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   per-step VWAP +0.060, last trade +0.413). These diagnostics do not change H3/H3b; they qualify their magnitude.
 - **Skeptic phase-4 review → more post-hoc exploratory analyses** (none changes a verdict; all labelled exploratory):
   - `scripts/e2_robustness.py` (run e2-loo): leave-one-out over every bot of P, C, N (capacity kept at the full-pool
-    rule; a drop-nothing job reproduces e2-main exactly) and spike-robust dislocation measures. Removing **P40** ("1970s
-    NYSE specialist") alone brings P's mean max deviation from 0.165 to 0.026 (C: 0.023); P − C becomes +0.003
+    rule; a drop-nothing job reproduces e2-main exactly) and spike-robust dislocation measures. Removing **P40** (1970s exchange floor
+    specialist) alone brings P's mean max deviation from 0.165 to 0.026 (C: 0.023); P − C becomes +0.003
     [0.0001, 0.0067]. No other single removal comes close (median over the other 39: 0.135; range 0.051–0.196, the
     max measure is path-sensitive). Spike-robust measures shrink P − C: max of the 5-step rolling median +0.039
     [0.018, 0.065]; mean deviation over the window −0.001 [−0.002, 0.000]. Median steps above 5% per P seed: 1. The P
@@ -63,5 +63,5 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   - The mid-fallback rule also hides distress in C: C markets have no bid on 75 of 1000 window steps per seed on
     average and fill 1572 of 2000 shock shares; those steps score as calm.
   - `scripts/e1_subsets.py` (run e1-subsets): P's diversity advantage over size-matched C subsets holds at activity
-    thresholds of 0–5% of bins, weakens at 20% (16% of C subsets reach P), and disappears at 50% (6 P bots; 69% reach P).
+    thresholds of 0–5% of bins, weakens at 20% (16% of C subsets reach P), and is no longer detected at 50% (6 P bots; 69% reach P).
 

@@ -1,6 +1,6 @@
 # ONE MIND — results tables
 
-Generated 2026-12-16T10:03:40+00:00 by scripts/aggregate.py. Run ids: E1 `e1-main`, E2 `e2-main`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
+Generated 2026-12-16T10:14:32+00:00 by scripts/aggregate.py. Run ids: E1 `e1-main`, E2 `e2-main`. Model: `['claude-haiku-5-5', 'claude-opus-5-5']`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
 
 ## Pools
 
@@ -110,6 +110,7 @@ P − C by measure: max_dev_mid +0.1416 [0.0973, 0.1905]; max_dev_two_sided +0.1
 
 Peak inside the shock period (steps 1500–1599), seeds out of 50: {'P': 49, 'C': 23, 'N': 29, 'none': 26}
 Leave-one-out sanity (drop nothing reproduces the primary run): {'P': True}
+Leave-one-out over all 40 P bots, pool mean max dev without the bot: median 0.1353, min 0.0264, max 0.1959; over the removals other than P40: median 0.1357, range 0.0513–0.1959
 
 | pool | bot removed | pool mean max dev without it | change | P − C without it [95% CI] |
 |---|---|---|---|---|

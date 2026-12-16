@@ -345,6 +345,15 @@ def tables(meta, e1, e2, e3) -> None:
     if e2 and e2.get("robustness"):
         rb = e2["robustness"]
         rm = rb["robust_measures"]
+        lp = rb.get("leave_one_out_P") or {}
+        if lp:
+            allv = [v["mean_max"] for v in lp.values()]
+            other = [v["mean_max"] for b, v in lp.items() if b != "P40"]
+            loo_line = (f"Leave-one-out over all {len(lp)} P bots, pool mean max dev without the bot: median "
+                        f"{np.median(allv):.4f}, min {min(allv):.4f}, max {max(allv):.4f}; over the removals other than "
+                        f"P40: median {np.median(other):.4f}, range {min(other):.4f}–{max(other):.4f}")
+        else:
+            loo_line = "Leave-one-out over P: n/a"
         L += ["", f"## E2 — exploratory, post-hoc: spike-robust measures and leave-one-out (run `{rb['run_id']}`)", "",
               "| measure | P | C | N | none | P − C [95% CI] | N − C [95% CI] |", "|---|---|---|---|---|---|---|"]
         for m, v in rm["comparisons"]["P-C"].items():
@@ -355,6 +364,7 @@ def tables(meta, e1, e2, e3) -> None:
                      f"{n['point']:+.4f} [{n['ci95'][0]:.4f}, {n['ci95'][1]:.4f}] |")
         L += ["", f"Peak inside the shock period (steps 1500–1599), seeds out of 50: {rm['peak_in_shock_period']}",
               f"Leave-one-out sanity (drop nothing reproduces the primary run): {rb['loo_sanity_drop_nothing_identical']}",
+              loo_line,
               "", "| pool | bot removed | pool mean max dev without it | change | P − C without it [95% CI] |",
               "|---|---|---|---|---|"]
         for p, d in rb["leave_one_out_top"].items():

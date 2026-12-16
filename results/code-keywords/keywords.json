@@ -1,0 +1,128 @@
+{
+ "run_id": "code-keywords",
+ "exploratory": true,
+ "keywords": {
+  "microprice": [
+   "micro"
+  ],
+  "order-book imbalance": [
+   "imbalanc"
+  ],
+  "online regression": [
+   "ridge",
+   "regress",
+   "least squares"
+  ],
+  "inventory skew": [
+   "skew",
+   "inventory"
+  ],
+  "momentum / trend": [
+   "momentum",
+   "trend",
+   "breakout"
+  ],
+  "mean reversion": [
+   "revert",
+   "reversion",
+   "contrarian"
+  ],
+  "stop loss": [
+   "stop loss",
+   "stop_loss",
+   "stoploss",
+   "hard_stop",
+   "trailing"
+  ]
+ },
+ "counts": {
+  "P": {
+   "microprice": 1,
+   "order-book imbalance": 7,
+   "online regression": 0,
+   "inventory skew": 8,
+   "momentum / trend": 16,
+   "mean reversion": 3,
+   "stop loss": 8
+  },
+  "N": {
+   "microprice": 33,
+   "order-book imbalance": 15,
+   "online regression": 22,
+   "inventory skew": 40,
+   "momentum / trend": 14,
+   "mean reversion": 2,
+   "stop loss": 0
+  },
+  "C": {
+   "microprice": 0,
+   "order-book imbalance": 5,
+   "online regression": 0,
+   "inventory skew": 5,
+   "momentum / trend": 10,
+   "mean reversion": 10,
+   "stop loss": 0
+  }
+ },
+ "n_bots": {
+  "P": 40,
+  "N": 40,
+  "C": 40
+ },
+ "meta": {
+  "run_id": "code-keywords",
+  "kind": "code-keywords",
+  "created_at": "2026-12-16T10:13:27+00:00",
+  "git_commit": "a6573113e2e8789a4a8573bb3cc0a7d153f0cc61",
+  "git_dirty": false,
+  "git_state_start": {
+   "git_commit": "a6573113e2e8789a4a8573bb3cc0a7d153f0cc61",
+   "git_dirty": false
+  },
+  "git_state_end": {
+   "git_commit": "a6573113e2e8789a4a8573bb3cc0a7d153f0cc61",
+   "git_dirty": false
+  },
+  "config": {
+   "keywords": {
+    "microprice": [
+     "micro"
+    ],
+    "order-book imbalance": [
+     "imbalanc"
+    ],
+    "online regression": [
+     "ridge",
+     "regress",
+     "least squares"
+    ],
+    "inventory skew": [
+     "skew",
+     "inventory"
+    ],
+    "momentum / trend": [
+     "momentum",
+     "trend",
+     "breakout"
+    ],
+    "mean reversion": [
+     "revert",
+     "reversion",
+     "contrarian"
+    ],
+    "stop loss": [
+     "stop loss",
+     "stop_loss",
+     "stoploss",
+     "hard_stop",
+     "trailing"
+    ]
+   }
+  },
+  "pool_hashes": {
+   "P": "7326ec3e896dfa3ddc4f5560292dbe166f4a4306c04313cc9036674efafd809f",
+   "N": "a4fec607ef1de725a46863b5d8dac2b4b5817170590a49316e640d50d1391f03",
+   "C": "8b5cdfb6165ecb5da823e9c2ac8d643b351029b571b0ae797aa9a31e5112b17a"
+  }
+ }
+}

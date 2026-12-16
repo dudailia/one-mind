@@ -15,10 +15,10 @@ real markets.
   and more so at longer horizons,
   because prices lag the diffusing fundamental. Real equity returns are close to uncorrelated. Trend-following is
   therefore easier to profit from here than in most real markets, which can shape what bots do in the closed loop.
-- **Large shocks empty the book.** At 2000 shares over 100 steps, about 5% of the shock goes unfilled with background
-  liquidity alone; larger shocks saturate (the dislocation stops growing because the bid side is empty).
-- **Bots dominate the closed-loop market by design.** 40 bots with 100-share limits are large relative to the ZI flow
-  (~64 shares per step). E2 asks what happens when the active traders are mostly one kind of bot; it is not a realistic
+- **Large shocks empty the book.** At 2000 shares over 100 steps, about 6% of the shock goes unfilled with background
+  liquidity alone (e2-main, background-only market: 1873 of 2000 filled); larger shocks saturate (the dislocation stops growing because the bid side is empty).
+- **Bots dominate the closed-loop market by design.** 40 bots with 100-share limits are large relative to the background flow
+  (8 zero-intelligence orders per step plus one market maker quoting 20 shares a side). E2 asks what happens when the active traders are mostly one kind of bot; it is not a realistic
   market-share scenario.
 
 ## The open-loop measurement (E1)
@@ -35,7 +35,7 @@ real markets.
 - **The participation ratio is biased** in small samples and treats anti-correlated bots as redundant (a momentum bot and
   its exact contrarian count as one dimension). We use 15,000 bins per bot and report a shuffled null to show the bias
   floor. Our N_eff is not the N_eff = N/[1+(N−1)ρ] of Tabasi et al. (2026), and the numbers must not be compared.
-- **Zero-variance bots** (bots that never trade on any tape) are excluded from N_eff (pre-registered); their count is
+- **Zero-variance bots** (bots whose position never changes across a 10-step bin edge on any tape; three never traded at all) are excluded from N_eff (pre-registered); their count is
   reported, because a pool with many idle bots is less diverse in a way N_eff does not see.
 
 ## The pools
@@ -64,8 +64,13 @@ real markets.
   pool at generation and at final validation; failures they caused are counted.
 
 ## What the results depend on (found after the analysis; see DEVIATIONS.md)
-- **One bot drives the crash result.** H3/H3b are supported as pre-registered, but removing a single persona bot (P40)
-  removes the effect (exploratory leave-one-out). Market-level metrics over 40 bots can be dominated by one quoting rule.
+- **One bot drives most of the crash result.** H3/H3b are supported as pre-registered, but removing a single persona bot
+  (P40) shrinks P − C from 0.142 to 0.003 [0.0001, 0.0067] (exploratory leave-one-out). Single-removal attributions are
+  noisy: removing a near-silent bot (P28) also cuts it to 0.028, because a removal re-draws the call order and the max is
+  path-sensitive. Market-level metrics over 40 bots can be dominated by one quoting rule.
+- **Homogeneity did not mean a bigger shock here.** The most homogeneous pool (N) showed no detectable shock-attributable
+  excess dislocation over C (+0.001 [−0.000, 0.003]); this simulator does not show that behavioral monoculture amplifies
+  shocks.
 - **The mid-price rule.** The pre-registered dislocation uses the mid; with an empty bid side the mid falls back to the
   best ask (calm-looking), and with a thin, deep bid it falls halfway to that bid (spiky). Both happen in our data, in
   different pools. A spike-robust measure (5-step rolling median) shrinks the P − C gap from 0.142 to 0.039; the time

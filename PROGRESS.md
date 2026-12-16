@@ -1,29 +1,29 @@
 # ONE MIND — progress log
 
-## READ THIS FIRST (updated 2026-12-16 ~08:55 UTC; keep current)
+## READ THIS FIRST (updated 2026-12-16 ~10:20 UTC; keep current)
 **What works:** simulator (order book, market, sandbox, open-loop tapes, metrics; 273 tests pass), generator with full raw
-log, three validated pools (P 40/40, N 40/40, C 40/40; bots byte-identical to raw output), locked pre-registration
-(commit 0a1b797), primary runs e1-main / e2-main with guards, identical determinism re-runs, E3 + exploratory E2
-diagnostics, aggregated site data (`site/data/`), tables (`results/aggregate/tables.md`). Site iteration 2 in progress.
+log, three validated pools (P 40/40, N 40/40, C 40/40; generated bots byte-identical to raw output), locked
+pre-registration (commit 0a1b797), primary runs e1-main / e2-main with guards, identical determinism re-runs, E3 and
+exploratory analyses (e2-diag, e2-loo, e2-replay, e1-subsets, code-keywords), tables (`results/aggregate/tables.md`),
+site data, README/paper/limitations/pitch/LinkedIn/video (skeptic phase-6 fixes applied).
 
 **Headline numbers (bots written by claude-opus-5-5 in December 2026, in this simulator):**
-- E1 effective number of minds, N_eff (N_eff/n): persona pool P 27.0 of 36 trading bots (0.750); neutral pool N 3.6 of
-  40 (0.091); classic pool C 14.6 of 40 (0.365).
-  H1 "one mind" (P less diverse than C): **opposite**. H2 "personas don't buy diversity": **contradicted**.
-  The "one mind" shows up in the NEUTRAL pool: almost every neutral bot is the same passive market maker.
-- E2 crash test: mean max |mid−F|/F after the identical shock: P 0.165, C 0.023, N 0.029, background only 0.015.
-  H3 and H3b: **supported on both** (P − C +0.142 [0.097, 0.191]) — but (exploratory) almost all of it is one persona bot,
-  P40, whose deep bids become the best bid for ~1 step when the shock empties the book; without P40, P − C = +0.003.
-  E1 caveats: P's diversity rests on rarely-trading bots; N's collapse is 6.4 of 40 in the closed loop.
+- E1 effective number of minds: P 27.0 [26.0, 27.1] of 36; N 3.6 [3.5, 3.7] of 40 (6.4 closed loop); C 14.6 of 40.
+  H1 **opposite**, H2 **contradicted**. The one mind is the neutral prompt's default answer. P's diversity rests largely
+  on rarely-trading bots (no difference from C among bots active ≥50% of bins; exploratory).
+- E2: mean max |mid−F|/F P 0.165, C 0.023, N 0.029. H3/H3b **supported on both** (P − C +0.142 [0.097, 0.191]); mostly
+  one bot (P40, 1970s exchange floor specialist): without it +0.003 [0.0001, 0.0067]; time-averaged deviation no
+  difference. N (homogeneous) shows no shock-attributable excess over C.
 
-**Calls used:** 82 of 120 (core). Stretch cap 250 authorized (D3), not yet used.
+**Calls used:** 82 of 120 for the core. Stretch generation (cap 250, D3/D9) running: `generation/raw/run_stretch.log`.
 
-**Open issues:** skeptic phase-4 review pending (`reviews/phase-4.md`); README/paper results sections not written yet;
-design-critic rounds not yet run; large result arrays not committed (D8, regenerate with `make reproduce`).
+**Open issues:** site iteration 3 in progress (designer) → design-critic round 2; README hero image
+(`site/screenshots/readme-hero.png`) to capture from the final site; large arrays not committed (D8).
 
-**Next five steps:** (1) address skeptic phase-4 findings; (2) write results into README, paper, abstract, limitations,
-pitch, LinkedIn post, video script (Phase 6) + skeptic; (3) designer iteration 2 → design-critic ×2 → fixes; (4) stretch
-Phase 7 (P2 replication, model pools, ablations) within the 250-call cap; (5) Phases 8–13 in order.
+**Next five steps:** (1) finish site iteration 3 + critic round 2 + fixes; README hero image; (2) when stretch generation
+finishes: verify_bots for stretch pools, run E1 on P2/PS/PH/PF/A1–A3 (exploratory runs), report next to P; (3) Phase 7
+sensitivity (tape regimes, shock sizes, market sizes); (4) Phases 8–12 (bot explorer, mixer, polish, PDF/coverage,
+launch kit); (5) Phase 13 final skeptic pass.
 
 ## Where to pick up
 Phase 2 generation DONE (P 40/40, N 40/40 valid; 82/120 calls). Phase 1 skeptic review passed with fixes (`reviews/phase-1.md`).
@@ -150,8 +150,8 @@ interleaved generation → C written from literature (7bac260) → validation + 
   (1572 vs P 1856, N 2000). Exploratory check done (`scripts/e2_diagnostics.py`, run e2-diag; paths identical to e2-main):
   peak always on a two-sided step; P − C positive under every price measure (mid +0.142, VWAP +0.060 [0.037, 0.086], last
   trade +0.413).
-- Skeptic phase-4 (`reviews/phase-4.md`): pass with fixes. M1: the E2 effect is almost entirely one bot, P40 (1970s NYSE
-  specialist): without it P − C = +0.003 [0.0001, 0.0067] (`scripts/e2_robustness.py`, run e2-loo); the spike lasts ~1
+- Skeptic phase-4 (`reviews/phase-4.md`): pass with fixes. M1: the E2 effect is almost entirely one bot, P40 (1970s exchange
+  floor specialist): without it P − C = +0.003 [0.0001, 0.0067] (`scripts/e2_robustness.py`, run e2-loo); the spike lasts ~1
   step (median steps >5%: 1); spike-robust P − C +0.039 (5-step median), time-average −0.001. Mechanism: P40's deep
   volatility-spaced bids become the best bid when the shock empties the book (`scripts/e2_replay.py`, run e2-replay,
   typical seed 5012). The stop-loss reading is withdrawn. M2: H1 gap rests on rarely-trading P bots (e1-subsets). M3: N's

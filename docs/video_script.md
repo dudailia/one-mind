@@ -1,14 +1,14 @@
-# Video script (~90 seconds, screen recording of the site + voice-over)
+# Video script (60 seconds, vertical 9:16, screen recording of the site at 390 px + voice-over)
 
-Every number below comes from `results/aggregate/tables.md` (run ids e1-main, e2-main; exploratory runs e1-subsets,
-e2-loo, e2-replay). Say "in this simulator" on screen at least once; keep the disclaimer card at the end.
+Every number comes from `results/aggregate/tables.md` (primary runs e1-main, e2-main; exploratory runs e1-subsets,
+e2-loo, e2-replay). On-screen captions carry the run id of each number in small type. The badge piles come from
+`e1_embedding.json` (average-linkage clusters of the bots' behavior, cut at correlation 0.5).
 
-| time | on screen | voice-over |
+| time | on screen (vertical) | voice-over |
 |---|---|---|
-| 0:00–0:08 | Hero: 40 coloured persona badges, 40 grey badges | "Everyone is asking AI to write their trading bots. If thousands of traders get their code from the same model, are they still thousands of traders?" |
-| 0:08–0:20 | Generation log scrolling: fresh `claude -p` sessions | "I asked one model, claude-opus-5-5, to write 120 bots in fresh, independent sessions. Forty for very different trader personas. Forty from one plain request. And forty classic strategies as a benchmark. I locked the hypotheses before looking at any behavior." |
-| 0:20–0:35 | Grey badges collapse into piles (24, 10, 4) | "Here's the plain-request pool. Forty sessions, and the model wrote nearly the same bot each time: a passive market maker. Measured by the effective number of minds, forty bots behave like 3.6 independent traders. About six when they trade against each other." |
-| 0:35–0:50 | Persona badges barely move; activity strip | "Persona prompts spread them out: 27 minds out of 36. That's the opposite of what I predicted. But look closer: many persona bots barely trade, and a bot that never trades looks independent. Among bots that trade most of the time, the personas are not more diverse than the classic designs." |
-| 0:50–1:10 | Crash replay, seed 5012, peak step; bid labelled SPQ | "Then the crash test. Same shock, fifty markets each. Persona markets showed a gap of 16 percent on average, versus 2 for classic bots. My pre-registered test says: supported. But it's one bot. A 1970s exchange specialist, written to keep the market orderly. Its deep backup bids become the best bid when the shock empties the book, and the price gaps for about one step." |
-| 1:10–1:20 | Leave-one-out chart: P40 vs the other 39 | "Remove that one bot and the gap disappears. Averaged over the whole window, persona markets were no further from fair value than classic ones." |
-| 1:20–1:30 | Disclaimer card + repo path | "So the one mind is real: it's the model's default answer. Personas help, partly by making bots trade less. And one odd bot can dominate a market-level number. Simulation only, no real money. Everything, including the raw model outputs, is in the repo." |
+| 0:00–0:06 | Hero: 40 coloured persona badges above 40 grey badges | "If everyone asks the same AI to write their trading bot, is the market turning into one mind?" |
+| 0:06–0:15 | Generation log scrolling; caption "in this simulator" | "I asked one model, claude-opus-5-5, to write 80 bots in fresh sessions: forty for different trader personas, forty from one plain request. As a benchmark, I coded forty classic strategies myself." |
+| 0:15–0:27 | Grey badges collapse into piles (24, 10, 4) | "The plain-request bots mostly behave alike: forty of them act like 3.6 independent traders, about six when they trade against each other." |
+| 0:27–0:38 | Persona badges barely move; caption "27 of 36 vs classic 15 of 40" | "Personas spread them out: 27 minds out of 36, more than the classic designs, which is the opposite of what I predicted. But many persona bots barely trade, and a bot that rarely trades looks independent." |
+| 0:38–0:52 | Crash replay, seed 5012, peak step; best bid labelled SPQ; then leave-one-out bar | "After the same shock, persona markets showed a much bigger price gap, as I predicted. But it was mostly one bot: a 1970s exchange specialist whose deep backup bids briefly set the price. Remove it, and the gap shrinks from fourteen points to a fraction of one." |
+| 0:52–1:00 | Disclaimer card: "Simulation only. No real money. Bots written by claude-opus-5-5, December 2026." | "So in this simulator, the one mind showed up in the model's default answer. Everything, including the raw model outputs, is in the repo." |
