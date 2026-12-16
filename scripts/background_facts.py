@@ -47,6 +47,8 @@ def main() -> None:
     keys = ["excess_kurtosis", "ac1_returns", "ac1_abs_returns", "ac10_abs_returns", "frac_zero_returns"]
     out["mean"] = {f"every{k}": {kk: float(np.mean([v[f"facts_every{k}"][kk] for v in out["per_seed"].values()]))
                                  for kk in keys} for k in (1, 10, 50)}
+    out["median"] = {f"every{k}": {kk: float(np.median([v[f"facts_every{k}"][kk] for v in out["per_seed"].values()]))
+                                   for kk in keys} for k in (1, 10, 50)}
     out["mean"]["mean_abs_dev_from_fundamental"] = float(np.mean([v["mean_abs_dev_from_fundamental"]
                                                                   for v in out["per_seed"].values()]))
     # speed with 40 bots (pool C, which exists before any generation): 10k steps closed loop
@@ -61,7 +63,7 @@ def main() -> None:
     d = ROOT / "results" / a.run_id
     d.mkdir(parents=True, exist_ok=True)
     (d / "facts.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps({"mean": out["mean"], "timing": out["timing"]}, indent=1))
+    print(json.dumps({"mean": out["mean"], "median": out["median"], "timing": out["timing"]}, indent=1))
 
 
 if __name__ == "__main__":

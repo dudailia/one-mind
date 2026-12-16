@@ -83,6 +83,8 @@ class BotStats:
     timeouts: int = 0
     disabled_at: int = -1  # step, or -1 if never disabled
     error: str = ""
+    maker_qty: int = 0  # shares filled as the resting (passive) side
+    taker_qty: int = 0  # shares filled as the incoming (aggressive) side
 
 
 @dataclass
@@ -210,6 +212,7 @@ class Market:
         self.fills_this_step: list[Fill] = []
         self.trades: list[tuple[int, int, int, int, int, int]] = []  # step, price, qty, buyer, seller, aggr
         self.slots: list[BotSlot] = []
+        self._slot_by_owner: dict[int, BotSlot] = {}
         self.record_tape = record_tape
         self.tape_arrivals: list[list[tuple[int, int, int]]] = []  # per step: (side, price or 0, qty)
         self._seed_book()
@@ -230,11 +233,19 @@ class Market:
         owner = BOT_ID0 + len(self.slots)
         self.cash[owner] = int(round(self.cfg.bot_cash0 / self.cfg.tick))
         self.shares[owner] = 0
-        self.slots.append(BotSlot(name, strategy, owner))
+        slot = BotSlot(name, strategy, owner)
+        self.slots.append(slot)
+        self._slot_by_owner[owner] = slot
 
     # ------------------------------------------------------------------ ledger
     def _settle(self, fills: list[Fill]) -> None:
         for f in fills:
+            taker = f.buyer if f.aggressor_side == BUY else f.seller
+            maker = f.seller if f.aggressor_side == BUY else f.buyer
+            if taker in self._slot_by_owner:
+                self._slot_by_owner[taker].stats.taker_qty += f.qty
+            if maker in self._slot_by_owner:
+                self._slot_by_owner[maker].stats.maker_qty += f.qty
             v = f.price * f.qty
             self.cash[f.buyer] -= v
             self.cash[f.seller] += v
@@ -420,11 +431,12 @@ class Market:
             off = rng.exponential(c.zi_offset_ticks)
             p = int(round(belief - off)) if side == BUY else int(round(belief + off))
             p = max(p, 1)
+            life = int(rng.geometric(1 / c.zi_lifetime_mean))  # drawn unconditionally: the ZI random stream
+            # must not depend on book state, so every pool's market sees the same background draws per seed
             oid, fills = self.book.submit(ZI_ID, side, qty, p)
             self._settle(fills)
             arrivals.append((side, p, qty))
             if self.book.order(oid) is not None:
-                life = int(rng.geometric(1 / c.zi_lifetime_mean))
                 heapq.heappush(self.zi_expiry, (self.step_no + life, oid))
         return arrivals
 

@@ -112,10 +112,11 @@ def main() -> None:
             fund=np.stack([r["shock"]["fund"] for _, r in rows]),
             pos=np.stack([r["shock"]["pos"] for _, r in rows]),
             mids_noshock=np.stack([r["noshock"]["mids"] for _, r in rows]),
+            pos_noshock=np.stack([r["noshock"]["pos"] for _, r in rows]),
             fund_noshock=np.stack([r["noshock"]["fund"] for _, r in rows]),
         )
-        stats[p] = {str(s): {k: r["shock"][k] for k in ("stats", "init_failed", "bot_names", "shock_filled",
-                                                       "max_position", "max_order_qty")} for s, r in rows}
+        stats[p] = {str(s): {"noshock_stats": r["noshock"]["stats"], **{k: r["shock"][k] for k in ("stats", "init_failed", "bot_names", "shock_filled",
+                                                       "max_position", "max_order_qty")}} for s, r in rows}
         rep = rows[0][1]["shock"].get("replay")
         if rep is not None:
             (out_dir / f"e2_replay_{p}.json").write_text(json.dumps({"seed": rows[0][0], "steps": rep}))

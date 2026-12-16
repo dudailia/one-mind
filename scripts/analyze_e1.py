@@ -26,6 +26,8 @@ from onemind.metrics import (  # noqa: E402
     shuffled_null,
 )
 
+ACTIVITY_THRESHOLD = 0.05  # pre-registered sensitivity: bots with nonzero behavior in >= 5% of bins
+
 
 def load(run_dir: Path, pools: list[str]) -> tuple[dict, dict]:
     ids = json.loads((run_dir / "e1_bots.json").read_text())
@@ -100,6 +102,18 @@ def main() -> None:
         bb = {p: per_tape_behavior(pos[p], b) for p in pools}
         sens[f"bin{b}"] = summarize(bb, min(n_boot, 2000), cfg["boot_seed"] + b, pairs)
 
+    # Sensitivity (pre-registered, skeptic M2): only bots active in >= 5% of bins (all tapes)
+    act_beh = {}
+    act_kept = {}
+    for p in pools:
+        X = np.vstack(beh[p])
+        keep = (X != 0).mean(axis=0) >= ACTIVITY_THRESHOLD
+        act_kept[p] = [ids[p][j] for j in range(X.shape[1]) if keep[j]]
+        act_beh[p] = [x[:, keep] for x in beh[p]]
+    sens["active_only"] = summarize(act_beh, min(n_boot, 2000), cfg["boot_seed"] + 101, pairs)
+    sens["active_only"]["threshold_frac_bins"] = ACTIVITY_THRESHOLD
+    sens["active_only"]["kept"] = act_kept
+
     # Activity and disablement counts
     stats = json.loads((run_dir / "e1_stats.json").read_text())
     activity = {}
@@ -114,7 +128,11 @@ def main() -> None:
             "bots_disabled_on_any_tape": sorted(b for b, c in disabled.items() if c > 0),
             "disabled_tape_counts": {b: c for b, c in disabled.items() if c > 0},
             "frac_active_bins": {ids[p][j]: float((X[:, j] != 0).mean()) for j in range(n)},
+            "maker_qty": int(sum(t[p].get(b, {}).get("maker_qty", 0) for t in stats.values() for b in ids[p])),
+            "taker_qty": int(sum(t[p].get(b, {}).get("taker_qty", 0) for t in stats.values() for b in ids[p])),
         }
+        tot = activity[p]["maker_qty"] + activity[p]["taker_qty"]
+        activity[p]["passive_share"] = activity[p]["maker_qty"] / tot if tot else None
 
     # Clustering / embedding over all bots (exploratory; for the site)
     allX = np.hstack([np.vstack(beh[p]) for p in pools])

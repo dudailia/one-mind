@@ -17,7 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from onemind.metrics import ci, crash_metrics  # noqa: E402
+from onemind.metrics import behavior_from_positions, bootstrap_neff, ci, crash_metrics  # noqa: E402
 
 
 def paired_boot(a: np.ndarray, b: np.ndarray, n_boot: int, seed: int) -> dict:
@@ -84,9 +84,43 @@ def main() -> None:
         lo, hi = comps["P-C"]["max_dev"]["ci95"]
         verdict["H3"] = {"rule": "support if 95% CI of mean (P - C) in max |mid - F|/F after the shock lies entirely above 0",
                          "ci95": [lo, hi], "supported": bool(lo > 0)}
-    out = {"run_id": a.run_id, "per_seed": per, "aggregate": agg, "comparisons": comps, "verdicts": verdict}
+        lo, hi = comps["P-C"]["excess_max_dev"]["ci95"]
+        verdict["H3b"] = {"rule": "co-primary: support if 95% CI of mean (P - C) in excess max deviation (shock run minus "
+                                  "the same seed without the shock) lies entirely above 0",
+                          "ci95": [lo, hi], "supported": bool(lo > 0)}
+
+    # Closed-loop N_eff (pre-registered sensitivity, skeptic M3): behavior from the no-shock runs, where bots
+    # interact (a fill taken by one bot is not available to another). Bootstrap over seeds, paired.
+    closed = {}
+    beh = {}
+    for p in pools:
+        if p == "none":
+            continue
+        z = np.load(run_dir / f"e2_{p}.npz")
+        if "pos_noshock" not in z:
+            continue
+        beh[p] = [behavior_from_positions(z["pos_noshock"][i].astype(np.int32), cfg.get("bin_size", 10))
+                  for i in range(z["pos_noshock"].shape[0])]
+    if beh:
+        bs = bootstrap_neff(beh, min(cfg["n_boot"], 2000), cfg["boot_seed"] + 1)
+        closed["pools"] = {p: {**v, "neff_norm_ci95": ci(bs["boot_norm"][p])} for p, v in bs["point"].items()}
+        closed["diffs"] = {}
+        for x, y in (("C", "P"), ("P", "N"), ("C", "N")):
+            if x in beh and y in beh:
+                d = bs["boot_norm"][x] - bs["boot_norm"][y]
+                closed["diffs"][f"{x}-{y}"] = {"point": bs["point"][x]["neff_norm"] - bs["point"][y]["neff_norm"],
+                                               "ci95": ci(d)}
+        mix = {}
+        for p in beh:
+            mk = sum(v.get("maker_qty", 0) for sd in stats[p].values() for v in sd["noshock_stats"].values())
+            tk = sum(v.get("taker_qty", 0) for sd in stats[p].values() for v in sd["noshock_stats"].values())
+            mix[p] = {"maker_qty": mk, "taker_qty": tk, "passive_share": mk / (mk + tk) if mk + tk else None}
+        closed["passive_mix"] = mix
+    out = {"run_id": a.run_id, "per_seed": per, "aggregate": agg, "comparisons": comps, "verdicts": verdict,
+           "closed_loop_neff": closed}
     (run_dir / "e2_summary.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps({"aggregate": agg, "P-C": comps.get("P-C"), "verdicts": verdict}, indent=1))
+    print(json.dumps({"aggregate": agg, "P-C": comps.get("P-C"), "verdicts": verdict,
+                      "closed_loop_neff": {k: v for k, v in closed.items() if k != "pools"}}, indent=1))
 
 
 if __name__ == "__main__":

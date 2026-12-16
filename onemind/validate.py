@@ -22,8 +22,8 @@ _BLOCK = re.compile(r"```(?:python|py|Python)?[ \t]*\n(.*?)```", re.DOTALL)
 
 
 def extract_code(text: str) -> str | None:
-    """The first fenced code block (```python ... ```) in the model's reply, verbatim. If there are
-    several, the longest is taken (models sometimes add a short usage example)."""
+    """A fenced code block (```python ... ```) from the model's reply, verbatim. If there is one, it is
+    returned; if there are several, the longest is taken (models sometimes add a short usage example)."""
     blocks = _BLOCK.findall(text or "")
     if not blocks:
         return None

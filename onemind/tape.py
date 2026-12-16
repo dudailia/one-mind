@@ -137,6 +137,7 @@ def replay(strategy, tape: Tape, cfg: MarketConfig) -> tuple[np.ndarray, dict]:
                     f = min(q, lq)
                     lvl[1] -= f
                     q -= f
+                    stats.taker_qty += f
                     pos += side * f
                     cash -= side * f * lp
                 if q > 0 and price is not None:
@@ -163,6 +164,7 @@ def replay(strategy, tape: Tape, cfg: MarketConfig) -> tuple[np.ndarray, dict]:
                     f = min(rem, r[2])
                     r[2] -= f
                     rem -= f
+                    stats.maker_qty += f
                     pos += r[0] * f
                     cash -= r[0] * f * r[1]
         pos_out[t] = pos
