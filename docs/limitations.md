@@ -1,0 +1,57 @@
+# Limitations
+
+ONE MIND is a simulation study. Everything below limits what its numbers can mean. Findings are about bots written by one
+Claude model (`claude-opus-5-5`, via `claude -p`) in December 2026, trading one synthetic stock (FLSH) in this simulator.
+Nothing here was traded live, with real money, or on real exchange data, and nothing here shows that findings transfer to
+real markets.
+
+## The market
+- **Not a real market.** One synthetic asset, a jump-diffusion fundamental, zero-intelligence background flow anchored
+  partly to the fundamental, and one Avellaneda–Stoikov market maker with a known volatility parameter. Parameters were
+  calibrated on the background-only market so that it is stable and roughly two-sided; they were not fitted to data.
+- **Stylized facts are partial** (`results/bg-facts/facts.json`): fat tails yes (mostly from the fundamental's jumps);
+  volatility clustering only at short lags; returns are *positively* autocorrelated and more so at longer horizons,
+  because prices lag the diffusing fundamental. Real equity returns are close to uncorrelated. Trend-following is
+  therefore easier to profit from here than in most real markets, which can shape what bots do in the closed loop.
+- **Large shocks empty the book.** At 2000 shares over 100 steps, about 7% of the shock goes unfilled with background
+  liquidity alone; larger shocks saturate (the dislocation stops growing because the bid side is empty).
+- **Bots dominate the closed-loop market by design.** 40 bots with 100-share limits are large relative to the ZI flow
+  (~64 shares per step). E2 asks what happens when the active traders are mostly one kind of bot; it is not a realistic
+  market-share scenario.
+
+## The open-loop measurement (E1)
+- **Shadow fills.** Bots are replayed alone against a recorded tape, and their orders do not move the market. Fills come
+  from a queue-position-aware model against recorded depth and arrivals; it is an approximation (it ignores, for example,
+  that a bot's resting order changes who trades with whom). Every pool sees the same tapes and the same fill model.
+- **What "behavior" means.** Signed position changes in 10-step bins. Two bots that trade the same direction at different
+  moments within a bin look alike; two bots that do the same thing a few bins apart look different. Bins of 1 and 50 steps
+  are reported as sensitivity analyses.
+- **The participation ratio is biased** in small samples and treats anti-correlated bots as redundant (a momentum bot and
+  its exact contrarian count as one dimension). We use 15,000 bins per bot and report a shuffled null to show the bias
+  floor. Our N_eff is not the N_eff = N/[1+(N−1)ρ] of Tabasi et al. (2026), and the numbers must not be compared.
+- **Zero-variance bots** (bots that never trade on any tape) are excluded from N_eff (pre-registered); their count is
+  reported, because a pool with many idle bots is less diverse in a way N_eff does not see.
+
+## The pools
+- **Pool C is a benchmark we built, not ground truth about human diversity.** Its diversity depends on our choice of eight
+  families with five parameter settings each. A different choice (more families, wider parameter ranges) would change
+  C's N_eff. The comparison P vs C asks whether persona-prompted LLM bots are more or less diverse than *this* reasonably
+  spread set of classic designs.
+- **One model, one month, one prompt template.** Results may differ for other models, other prompts, temperature or
+  effort settings, and later model versions. `claude -p` was run with its default sampling settings; we did not control
+  temperature.
+- **Personas are archetypes we wrote** (with a subagent). Different persona sets could produce different diversity.
+- **Validation selects.** Failed bots are excluded from behavior (and reported). If failures are not random, the valid
+  pool is a selected sample.
+
+## The sandbox
+- The sandbox (AST allow-list, a numpy namespace without module objects, restricted builtins, a wall-clock budget) is a
+  defence against accidental misuse by generated code, not a security boundary against a determined adversary. Bots ran
+  on the author's machine.
+- Timeouts are the one wall-clock-dependent path; every timeout is counted and reported per run.
+
+## Statistics
+- Bootstrap CIs are percentile intervals over tapes (E1) or seeds (E2). Tapes and seeds are the resampling units; bots are
+  not resampled, so CIs describe uncertainty about market conditions for *these* bots, not about what a different draw of
+  40 bots from the same model would give. (The stretch phase includes a replication pool for that question.)
+- Three primary hypotheses, no multiplicity correction (pre-registered as three separate questions).

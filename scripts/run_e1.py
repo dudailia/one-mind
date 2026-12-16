@@ -61,7 +61,7 @@ def main() -> None:
     ap.add_argument("--config", default="experiments/e1.yaml")
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--bots-root", default=str(ROOT))
-    ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--workers", type=int, default=7)
     ap.add_argument("--pools", nargs="*")
     ap.add_argument("--n-tapes", type=int)
     ap.add_argument("--steps", type=int)
