@@ -1,0 +1,225 @@
+You are writing the trading strategy for one trader, described below. Write the strategy this trader would actually run in the market described after the card, true to how they think and trade, translated to this market.
+
+Trader:
+  archetype: Retail momentum day trader working from a phone between shifts
+  era: 2021
+  venue: Seoul retail mobile brokerage app
+  horizon: minutes
+  risk appetite: high, sizes up fast when a stock is running
+  beliefs: Stocks that are already moving keep moving because everyone else is watching the same top-gainers list. Get in on the surge and get out before the crowd turns.
+  voice: If it's on the leaderboard by ten, I'm already in it.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. Do not use any tools.
+
+A previous attempt at this task produced the code below, which failed automated validation with this error:
+
+Sandbox rule violated: line 72: global/nonlocal not allowed
+
+Previous code:
+```python
+import math
+import numpy as np
+
+
+class Strategy:
+    def __init__(self, params: dict):
+        self.tick = params.get("tick_size", 0.01)
+        self.max_pos = params.get("max_position", 100)
+        self.max_qty = params.get("max_order_qty", 10)
+        self.max_orders = params.get("max_orders_per_tick", 10)
+        self.mids = []
+        self.entry_price = None
+        self.entry_step = None
+        self.peak = None  # best favorable price since entry
+        self.direction = 0
+        self.cooldown_until = -1
+
+    def _r(self, p):
+        return round(round(p / self.tick) * self.tick, 2)
+
+    def on_tick(self, obs: dict) -> list:
+        orders = []
+        step = obs["step"]
+        mid = obs["mid"]
+        pos = obs["position"]
+        bb = obs["best_bid"]
+        ba = obs["best_ask"]
+        spread = obs["spread"]
+
+        if mid is None or (isinstance(mid, float) and math.isnan(mid)):
+            return orders
+        self.mids.append(mid)
+        if len(self.mids) > 200:
+            self.mids = self.mids[-200:]
+
+        m = self.mids
+        n = len(m)
+        if n < 12:
+            return orders
+
+        arr = np.array(m)
+        # momentum measures
+        fast = mid - m[-4]
+        slow = mid - m[-11]
+        rets = np.diff(arr[-21:]) if n >= 21 else np.diff(arr)
+        vol = float(np.std(rets)) if len(rets) > 2 else self.tick
+        vol = max(vol, self.tick * 0.5)
+
+        # trade flow
+        tv = obs.get("trade_volumes") or []
+        flow = 0.0
+        if tv:
+            recent = tv[-15:]
+            tot = sum(abs(x) for x in recent)
+            flow = (sum(recent) / tot) if tot > 0 else 0.0
+
+        # book imbalance
+        bq = sum(q for _, q in obs["bids"][:3])
+        aq = sum(q for _, q in obs["asks"][:3])
+        imb = (bq - aq) / (bq + aq) if (bq + aq) > 0 else 0.0
+
+        # score: momentum normalized by vol, confirmed by flow
+        z = slow / (vol * math.sqrt(10))
+        score = 0.0
+        if fast * slow > 0:
+            score = z
+        score += 0.8 * flow + 0.4 * imb
+
+        remaining_budget = self.max_orders
+
+        def send(side, qty, typ="market", price=None):
+            nonlocal remaining_budget
+            qty = int(min(qty, self.max_qty))
+            if qty <= 0 or remaining_budget <= 0:
+                return
+            o = {"side": side, "type": typ, "qty": qty}
+            if typ == "limit":
+                o["price"] = self._r(price)
+            orders.append(o)
+            remaining_budget -= 1
+
+        # ---- exits first: get out before the crowd turns ----
+        if pos != 0:
+            sgn = 1 if pos > 0 else -1
+            if self.entry_price is None:
+                self.entry_price = mid
+                self.entry_step = step
+                self.peak = mid
+                self.direction = sgn
+            if sgn > 0:
+                self.peak = max(self.peak, mid)
+                giveback = self.peak - mid
+                pnl = mid - self.entry_price
+            else:
+                self.peak = min(self.peak, mid)
+                giveback = mid - self.peak
+                pnl = self.entry_price - mid
+
+            held = step - (self.entry_step if self.entry_step is not None else step)
+            stop = max(3 * vol, 3 * self.tick)
+            trail = max(2 * vol, 2 * self.tick)
+            exit_now = False
+            if pnl < -stop:
+                exit_now = True
+            elif giveback > trail and (self.peak - self.entry_price) * sgn > trail:
+                exit_now = True
+            elif flow * sgn < -0.4 and fast * sgn < 0:
+                exit_now = True
+            elif held > 40 and pnl <= 0:
+                exit_now = True
+
+            if exit_now:
+                side = "sell" if pos > 0 else "buy"
+                left = abs(pos)
+                while left > 0 and remaining_budget > 0:
+                    q = min(left, self.max_qty)
+                    send(side, q)
+                    left -= q
+                self.cooldown_until = step + 5
+                self.entry_price = None
+                self.peak = None
+                return orders
+
+        if step < self.cooldown_until:
+            return orders
+
+        # ---- entries: chase the surge, size up as it runs ----
+        threshold = 1.2
+        if abs(score) > threshold and spread <= max(4 * self.tick, 3 * vol):
+            sgn = 1 if score > 0 else -1
+            # don't enter against existing position
+            if pos * sgn >= 0:
+                strength = abs(score)
+                if strength > 3:
+                    per = 10
+                    k = 4
+                elif strength > 2:
+                    per = 10
+                    k = 2
+                else:
+                    per = 5
+                    k = 1
+                room = self.max_pos - abs(pos)
+                side = "buy" if sgn > 0 else "sell"
+                total = min(room, per * k)
+                while total > 0 and remaining_budget > 0:
+                    q = min(total, self.max_qty, per)
+                    send(side, q)
+                    total -= q
+                if pos == 0 and orders:
+                    self.entry_price = ba if sgn > 0 else bb
+                    self.entry_step = step
+                    self.peak = mid
+                    self.direction = sgn
+                elif orders and self.entry_price is not None:
+                    # blend entry price roughly
+                    self.entry_price = 0.5 * self.entry_price + 0.5 * mid
+        else:
+            # momentum faded and flat-ish: reduce residual position gradually
+            if pos != 0 and abs(score) < 0.3:
+                side = "sell" if pos > 0 else "buy"
+                send(side, min(abs(pos), self.max_qty))
+                if abs(pos) <= self.max_qty:
+                    self.entry_price = None
+                    self.peak = None
+
+        return orders
+
+```
+
+Reply with one Python code block that contains the complete corrected code, and nothing else. Do not use any tools.

@@ -1,0 +1,12 @@
+[2026-12-16T10:30:17+00:00] 125 bots to generate; calls used 100/250
+  [2026-12-16T10:30:39+00:00] PS/P19 attempt 1: VALID (14.25s, ['claude-sonnet-5-5'])
+  [2026-12-16T10:31:06+00:00] PH/P17 attempt 1: VALID (18.35s, ['claude-haiku-5-5'])
+  [2026-12-16T10:31:38+00:00] PH/P11 attempt 1: VALID (24.11s, ['claude-haiku-5-5'])
+  [2026-12-16T10:32:31+00:00] A2/P18 attempt 1: VALID (45.21s, ['claude-opus-5-5'])
+  [2026-12-16T10:33:17+00:00] A1/P02 attempt 1: VALID (37.64s, ['claude-opus-5-5'])
+  [2026-12-16T10:33:53+00:00] P2/P27 attempt 1: VALID (27.67s, ['claude-opus-5-5'])
+  [2026-12-16T10:34:21+00:00] PH/P02 attempt 1: VALID (19.85s, ['claude-haiku-5-5'])
+  [2026-12-16T10:35:53+00:00] A2/P04 attempt 1: invalid: Sandbox rule violated: line 215: global/nonlocal not allowed (84.07s, ['claude-opus-5-5'])
+  [2026-12-16T10:36:34+00:00] A2/P04 attempt 2: VALID (33.57s, ['claude-opus-5-5'])
+  [2026-12-16T10:37:08+00:00] P2/P02 attempt 1: VALID (25.34s, ['claude-opus-5-5'])
+  [2026-12-16T10:38:30+00:00] A1/P14 attempt 1: VALID (74.29s, ['claude-opus-5-5'])
