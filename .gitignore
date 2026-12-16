@@ -19,3 +19,8 @@ results/*-rerun/
 results/*-repro/
 .coverage
 docs/build/
+# v2 large replay arrays: regenerate deterministically (score_search.py score / final_eval.py); hashes in MANIFEST.sha256
+v2/results/search/*/positions.npz
+v2/results/search/reference_*.npz
+v2/results/*/positions_*.npz
+v2/results/*/cl_*.npz
