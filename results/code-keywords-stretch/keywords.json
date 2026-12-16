@@ -1,0 +1,183 @@
+{
+ "run_id": "code-keywords-stretch",
+ "exploratory": true,
+ "keywords": {
+  "microprice": [
+   "micro"
+  ],
+  "order-book imbalance": [
+   "imbalanc"
+  ],
+  "online regression": [
+   "ridge",
+   "regress",
+   "least squares"
+  ],
+  "inventory skew": [
+   "skew",
+   "inventory"
+  ],
+  "momentum / trend": [
+   "momentum",
+   "trend",
+   "breakout"
+  ],
+  "mean reversion": [
+   "revert",
+   "reversion",
+   "contrarian"
+  ],
+  "stop loss": [
+   "stop loss",
+   "stop_loss",
+   "stoploss",
+   "hard_stop",
+   "trailing"
+  ]
+ },
+ "counts": {
+  "N": {
+   "microprice": 33,
+   "order-book imbalance": 15,
+   "online regression": 22,
+   "inventory skew": 40,
+   "momentum / trend": 14,
+   "mean reversion": 2,
+   "stop loss": 0
+  },
+  "A3": {
+   "microprice": 16,
+   "order-book imbalance": 16,
+   "online regression": 7,
+   "inventory skew": 20,
+   "momentum / trend": 5,
+   "mean reversion": 3,
+   "stop loss": 0
+  },
+  "P": {
+   "microprice": 1,
+   "order-book imbalance": 7,
+   "online regression": 0,
+   "inventory skew": 8,
+   "momentum / trend": 16,
+   "mean reversion": 3,
+   "stop loss": 8
+  },
+  "P2": {
+   "microprice": 1,
+   "order-book imbalance": 10,
+   "online regression": 0,
+   "inventory skew": 9,
+   "momentum / trend": 16,
+   "mean reversion": 1,
+   "stop loss": 6
+  },
+  "PS": {
+   "microprice": 1,
+   "order-book imbalance": 7,
+   "online regression": 0,
+   "inventory skew": 8,
+   "momentum / trend": 8,
+   "mean reversion": 3,
+   "stop loss": 5
+  },
+  "PH": {
+   "microprice": 0,
+   "order-book imbalance": 7,
+   "online regression": 0,
+   "inventory skew": 5,
+   "momentum / trend": 6,
+   "mean reversion": 0,
+   "stop loss": 0
+  },
+  "A1": {
+   "microprice": 3,
+   "order-book imbalance": 6,
+   "online regression": 0,
+   "inventory skew": 6,
+   "momentum / trend": 8,
+   "mean reversion": 0,
+   "stop loss": 4
+  },
+  "A2": {
+   "microprice": 1,
+   "order-book imbalance": 4,
+   "online regression": 1,
+   "inventory skew": 3,
+   "momentum / trend": 3,
+   "mean reversion": 0,
+   "stop loss": 4
+  }
+ },
+ "n_bots": {
+  "N": 40,
+  "A3": 20,
+  "P": 40,
+  "P2": 40,
+  "PS": 20,
+  "PH": 20,
+  "A1": 20,
+  "A2": 20
+ },
+ "meta": {
+  "run_id": "code-keywords-stretch",
+  "kind": "code-keywords",
+  "created_at": "2026-12-16T13:54:11+00:00",
+  "git_commit": "f5278b463de72941000a95c00304a2017b42aa0d",
+  "git_dirty": false,
+  "git_state_start": {
+   "git_commit": "f5278b463de72941000a95c00304a2017b42aa0d",
+   "git_dirty": false
+  },
+  "git_state_end": {
+   "git_commit": "f5278b463de72941000a95c00304a2017b42aa0d",
+   "git_dirty": false
+  },
+  "config": {
+   "keywords": {
+    "microprice": [
+     "micro"
+    ],
+    "order-book imbalance": [
+     "imbalanc"
+    ],
+    "online regression": [
+     "ridge",
+     "regress",
+     "least squares"
+    ],
+    "inventory skew": [
+     "skew",
+     "inventory"
+    ],
+    "momentum / trend": [
+     "momentum",
+     "trend",
+     "breakout"
+    ],
+    "mean reversion": [
+     "revert",
+     "reversion",
+     "contrarian"
+    ],
+    "stop loss": [
+     "stop loss",
+     "stop_loss",
+     "stoploss",
+     "hard_stop",
+     "trailing"
+    ]
+   }
+  },
+  "pool_hashes": {
+   "N": "a4fec607ef1de725a46863b5d8dac2b4b5817170590a49316e640d50d1391f03",
+   "A3": "167c9687ccf8d9b6ce0c8a1cd47d0ad0bfb46e99d1677bdeea4d91495c615718",
+   "P": "7326ec3e896dfa3ddc4f5560292dbe166f4a4306c04313cc9036674efafd809f",
+   "P2": "2e92e838dc0c534f984dfd2bb9c09675e52bc82c0f4e31a7f9956077f80ab33e",
+   "PS": "7eb322708c229fbb27fe44d39dd1822d3e15e01a7e3c02437170338c4e155394",
+   "PH": "6a370198185de19073215aa9a6bac6d976eacad099b275f9a803adefba7f0cde",
+   "A1": "ee29598a688f7da57b3234e13489df09e87bd51c6a4bc3723c8e5dcdfb7a39da",
+   "A2": "1d4006df70b834c404cf018d25f1aa3fb12aa0c429f061f576e86fbaabd5a5be"
+  }
+ }
+}

@@ -197,51 +197,58 @@ P > C > N and the direction of H2 hold in both.
 
 | market | mean max abs(mid−F)/F | median | mean excess over no-shock twin | median recovery (steps; censored) |
 |---|---|---|---|---|
-| P | 0.165 | 0.115 | 0.148 | 182 (0 of 50) |
+| P | 0.113 | 0.040 | 0.099 | 186 (1 of 50) |
 | C | 0.023 | 0.022 | 0.006 | 153 (1) |
 | N | 0.029 | 0.031 | 0.007 | 139 (16) |
 | background only | 0.015 | 0.014 | 0.007 | 184 (3) |
 
-- **H3: supported.** P − C = +0.142 [0.097, 0.191].
-- **H3b: supported.** Excess over the no-shock twin, P − C = +0.143 [0.100, 0.189]. Summary: "supported on both".
-- Recovery time does not differ between P and C (−5 steps [−52, 31]). 16 of 50 N markets are censored at 1000 steps
+- **H3: supported.** P − C = +0.090 [0.055, 0.128].
+- **H3b: supported.** Excess over the no-shock twin, P − C = +0.094 [0.058, 0.133]. Summary: "supported on both".
+- Recovery time does not differ between P and C (+16 steps [−38, 66]). 16 of 50 N markets are censored at 1000 steps
   (C: 1); median recovery is similar (139 vs 153 steps).
 - Reported alongside, not a pre-registered test: markets traded by the homogeneous N pool show no detectable
   shock-attributable excess dislocation over C (N − C excess +0.001 [−0.000, 0.003]); their raw max is slightly higher
   (+0.006 [0.005, 0.008]).
+- No P, C, N or background-only market moved more than 50% from the fundamental before the shock or in its no-shock
+  twin. The deviations measured here need the shock.
 
 **What the H3 result rests on (exploratory, post-hoc).** The effect is mostly one bot and one measurement rule:
-- **Leave-one-out** (`scripts/e2_robustness.py`, run `e2-loo`). We rebuilt every shock market with one bot removed and
-  capacity unchanged; a drop-nothing job reproduces `e2-main` exactly.
-  - Removing **P40**, the 1970s exchange floor specialist, brings P's mean max deviation from 0.165 to 0.026 (C: 0.023), and
-    P − C becomes +0.003 [0.0001, 0.0067].
-  - Removing any other single P bot leaves P's mean max deviation at a median of 0.136 (range 0.051–0.196). Single
-    removals re-draw the call order and the max is path-sensitive. The second-largest drop comes from removing P28, a
-    retiree persona that almost never trades (0.051; P − C +0.028 [0.011, 0.049]). So single-removal numbers are noisy
-    attributions. P40 is the only removal that brings P to C's level, and the replay below shows its mechanism.
+- **Leave-one-out** (`scripts/e2_robustness.py`, run `e2-loo-fix`). We rebuilt every shock market with one bot removed and
+  capacity unchanged; a drop-nothing job reproduces `e2-fix` exactly.
+  - Removing **P40**, the 1970s exchange floor specialist, brings P's mean max deviation from 0.113 to 0.023 (C: 0.023),
+    and P − C becomes −0.000 [−0.003, 0.003].
+  - Removing any other single P bot leaves P's mean max deviation at a median of 0.116 (range 0.066–0.153). Single
+    removals re-draw the call order, and the max is path-sensitive. The second-largest drop comes from removing P28, a
+    retiree persona that almost never trades (0.066; P − C +0.043 [0.016, 0.075]). So single-removal numbers are noisy
+    attributions. P40 is the only removal that brings P to C's level.
   - No single C or N bot moves its pool's value by more than 0.002.
-- **Mechanism** (`scripts/e2_replay.py`, run `e2-replay`, which records who owns each resting order). P40 does what its
-  persona says, keeping two-sided quotes and laddering "stabilizing" bids behind them, but it spaces that ladder by its
-  own estimate of recent volatility. When the shock clears the bid side, P40's deep bids become the best bid, and the
-  mid falls halfway to them for about one step. In the typical seed (5012, the median P max deviation), the only bids
-  at the peak step are P40's 1-share bids at 78.05 and 67.25 against an ask of 98.12. In 49 of 50 P seeds the peak falls
-  inside the 100-step shock period.
-- **Spike-robust measures** shrink the gap but leave it positive:
-  - the max of the 5-step rolling median, P − C = +0.039 [0.018, 0.065];
-  - the 99th percentile over the window, +0.025 [0.009, 0.044].
-  
-  The time-averaged deviation over the window shows no difference: −0.001 [−0.002, 0.000]. P markets spend a median of
-  1 and a mean of 14.7 steps above 5% deviation per seed; C and N markets never reach 5%.
-- **Price-measure diagnostics** (`scripts/e2_diagnostics.py`, run `e2-diag`). In P, C and N markets the peak always falls on a
-  step with a two-sided book. P − C is positive under the per-step VWAP (+0.060 [0.037, 0.086]) and the last trade price (+0.41).
-  The last-trade number comes from a few 1-share prints against P40's deep bids, and we do not lean on it.
+- **Who sets the peak** (`scripts/e2_peak_owners.py`, run `e2-peaks-fix`, which re-runs every P market recording who
+  owns each resting order and reproduces the saved prices exactly). P40 owns the best bid at the peak step in 35 of 50
+  seeds, and those seeds carry 89% of P's summed max deviation. The market maker owns it in 3 seeds, P28 in 3, and other
+  bots in the rest.
+- **Mechanism** (`scripts/e2_replay.py`, run `e2-replay-fix`). P40 does what its persona says, keeping two-sided quotes
+  and laddering "stabilizing" bids behind them, but it spaces that ladder by its own estimate of recent volatility. When
+  the shock clears the bid side, P40's deep bids become the best bid, and the mid falls halfway to them. The median seed
+  (5022) is one of the exceptions: at its peak step the only bid is P28's 2-share bid at 94.04, against an ask of 99.10
+  (P40 and the market maker), with F at 100.64. In 44 of 50 P seeds the peak falls inside the 100-step shock period.
+- **Spike-robust measures** shrink the gap:
+  - the max of the 5-step rolling median, P − C = +0.021 [0.004, 0.042];
+  - the 99th percentile over the window, +0.012 [−0.001, 0.028] (no difference detected).
+
+  Over the whole window, persona markets were slightly *closer* to the fundamental than classic ones: mean deviation
+  −0.002 [−0.003, −0.001]. P markets spend a median of 0 and a mean of 7.8 steps above 5% deviation per seed; C and N
+  markets never reach 5%.
+- **Price-measure diagnostics** (`scripts/e2_diagnostics.py`, run `e2-diag-fix`). Counting only steps with a two-sided
+  book changes P's mean max deviation by less than 0.001. P − C stays positive under the per-step VWAP (+0.037
+  [0.019, 0.058]) and the last trade price (+0.31). The last-trade number comes from a few small prints against deep
+  bids, and we do not lean on it.
 - **The pre-registered metric also understates distress in C.** C markets have no bid on 75 of the 1000 window steps per
   seed on average and fill only 1572 of the 2000 shock shares. On those steps the mid falls back to the best ask, so they
   count as calm.
 
 So H3 is supported as pre-registered, but what it measured is not herding. A single persona bot, through its quoting
-rule and the way we defined the price, produced a brief gap in the quoted mid. Across the window, persona markets were no
-further from the fundamental than classic ones.
+rule and the way we defined the price, produced brief gaps in the quoted mid. Across the window, persona markets were
+not further from the fundamental than classic ones.
 
 ### 5.4 E3: exploratory
 - **Hidden twins.** One pair of persona bots has behavior correlation above 0.9: P25 × P33 (0.98), described above.
@@ -250,36 +257,93 @@ further from the fundamental than classic ones.
 
   | pool | token 4-gram | AST 4-gram |
   |---|---|---|
-  | P | 0.09 | 0.12 |
+  | P | 0.08 | 0.12 |
   | N | 0.16 | 0.12 |
   | C | 0.14 | 0.16 |
 
   The N bots share more code with one another (mean token Jaccard 0.12 vs 0.09 in P) and far more behavior.
-- **Persona traits.** A persona's stated horizon predicts how often its bot trades. Spearman with activity is −0.54 and
-  with turnover −0.59 (horizons coded from short to long). Risk appetite predicts little (|ρ| ≤ 0.23).
+- **Persona traits.** A persona's stated horizon predicts how often its bot trades. Spearman with activity is −0.55 and
+  with turnover −0.62 (horizons coded from short to long). Risk appetite predicts little (|ρ| ≤ 0.22).
 
-### 5.5 Sensitivity (exploratory, post-hoc; run `sensitivity`)
-Not pre-registered. Full tables: `results/sensitivity/tables.md` (from `scripts/sensitivity.py` and
+### 5.5 Sensitivity (exploratory, post-hoc; run `sensitivity-fix`)
+Not pre-registered. Full tables: `results/sensitivity-fix/tables.md` (from `scripts/sensitivity.py` and
 `scripts/sensitivity_tables.py`).
 
 - **E1 ordering holds in every regime tried.** On 10 tapes each in five regimes (base, calm, high volatility, trending,
   jumpy), N_eff/n ranks P (0.70–0.80) > C (0.33–0.44) > N (0.09–0.10). C − P stays negative (−0.34 to −0.47) and P − N
-  positive (+0.61 to +0.70), all 95% CIs away from 0. The two E1 readings do not depend on the base tape.
+  positive (+0.60 to +0.70), all 95% CIs away from 0. The two E1 readings do not depend on the base tape.
 - **E2 depends on market depth and shock size.** With 20 seeds per cell, P − C in mean max deviation:
 
   | market | shock 1000 | shock 2000 | shock 4000 |
   |---|---|---|---|
-  | small (half the background liquidity) | +0.330 [+0.158, +0.582] | +0.456 [+0.420, +0.489] | +0.606 [+0.417, +0.924] |
-  | base | +0.001 [−0.004, +0.006] | +0.167 [+0.092, +0.253] | +0.437 [+0.386, +0.481] |
-  | large (double the background liquidity) | −0.002 [−0.003, −0.001] | −0.003 [−0.004, −0.001] | +0.024 [+0.010, +0.042] |
+  | small (half the background liquidity) | +0.619 [+0.096, +1.581] | +0.471 [+0.418, +0.521] | +0.424 [+0.374, +0.476] |
+  | base | +0.026 [−0.006, +0.073] | +0.071 [+0.027, +0.121] | +0.484 [+0.451, +0.513] |
+  | large (double the background liquidity) | −0.002 [−0.003, −0.001] | −0.002 [−0.004, −0.001] | +0.005 [−0.001, +0.011] |
 
-  The pre-registered setting (base, 2000) is near the edge. A smaller shock or a deeper market makes the gap disappear, while
-  a thinner market or a larger shock makes it much bigger.
-- **Without P40, a smaller excess appears in thin markets.** P without P40 minus C is no difference detected in the base
-  market at shocks of 1000 and 2000 (+0.002 [−0.003, +0.007] at 2000). It is small but positive in the small market
-  (+0.012 to +0.036) and at the 4000 shock (base +0.011, large +0.008). So the "one bot" reading of §5.3 holds in the
-  pre-registered setting. In thinner markets the other persona bots add a small excess of their own, an order of magnitude
-  below P40's.
+  The pre-registered setting (base, 2000) is near the edge. With a smaller shock no difference is detected, and in a
+  deeper market the gap disappears or reverses slightly. A thinner market or a larger shock makes it much bigger.
+- **Without P40, a small excess appears in thin markets and at the largest shock.** P without P40 minus C: no difference
+  detected in the base market at the 2000 shock (+0.000 [−0.005, +0.005]); slightly negative at 1000 (−0.006); small but
+  positive in the small market at 2000 and 4000 (+0.016, +0.027) and in the base market at 4000 (+0.010). So the "one
+  bot" reading of §5.3 holds in the pre-registered setting. In thinner markets the other persona bots add a small
+  excess of their own, an order of magnitude below P40's.
+
+### 5.6 Replication, other models and prompt ablations (exploratory)
+Made after the primary analysis with the same template, runners and settings (`scripts/analyze_stretch.py`, runs
+`e1-stretch`, `e2-stretch`, `stretch`; 146 more generation calls, all 140 kept bots valid on the first or second attempt).
+None of this changes a pre-registered verdict.
+
+| pool (bots) | what changed | N_eff/n open loop [95% CI] | median activity | E2 mean max dev (median) |
+|---|---|---|---|---|
+| P (40) | primary persona pool, `claude-opus-5-5` | 0.753 [0.741, 0.755] | 0.05 | 0.113 (0.040) |
+| P2 (40) | same personas and prompt, 40 new sessions | 0.686 [0.674, 0.694] | 0.09 | 0.026 (0.024) |
+| P, personas 1–20 | reference for the 20-bot pools | 0.950 [0.944, 0.952] | | |
+| PS (20) | `claude-sonnet-5-5` | 0.754 [0.746, 0.760] | 0.42 | 0.022 (0.022) |
+| PH (20; 15 non-flat) | `claude-haiku-5-5` | 0.937 [0.925, 0.946] | 0.09 | 0.014 (0.014) |
+| A1 (20) | persona as one line instead of the card | 0.716 [0.702, 0.721] | 0.46 | 0.232 (0.022) |
+| A2 (20) | card + "be original, avoid common strategies" | 0.983 [0.978, 0.984] | 0.03 | 0.021 (0.021) |
+| N, bots 1–20 | reference for A3 | 0.177 [0.173, 0.182] | | |
+| A3 (20) | neutral + "be original, avoid common strategies" | 0.269 [0.262, 0.276] | 0.96 | 0.030 (0.031) |
+| C (40) / N (40) | primary benchmarks | 0.365 / 0.091 | 0.45 / 0.97 | 0.023 / 0.029 |
+
+N_eff/n is not comparable across pool sizes (20-bot pools score higher), so each 20-bot pool is compared with the first
+20 bots of its reference pool.
+- **The E1 reading replicates.** A second persona pool from the same model is a little less diverse than the first
+  (P2 − P −0.067 [−0.076, −0.053]) but stays far above the classic designs (C − P2 −0.321) and the neutral pool. The same
+  persona's two bots correlate at 0.31 on average (median 0.18), against 0.01 for bots of different personas. The persona
+  steers the bot, but two sessions with the same card often write different strategies.
+- **The E2 reading does not replicate.** P2's markets are barely further from the fundamental than classic ones
+  (P2 − C +0.003 [0.001, 0.006]); its P40, from the same persona card, did not reproduce the crash. The pre-registered
+  crash result is a property of one generated bot, not of persona prompting.
+- **Other models.** Sonnet's persona bots trade far more often and are less diverse than Opus's (PS − P[1–20] −0.196).
+  Haiku's are about as diverse (−0.014), but 5 of 20 never change position in a 10-step bin.
+- **Instructing originality.** Adding "be original, avoid common strategies" to the persona card raised N_eff/n a little
+  (A2 − P[1–20] +0.033 [0.029, 0.037]), and its bots trade even less. Added to the neutral prompt, it raised diversity
+  from 0.177 to 0.269 (+0.091 [0.086, 0.097]). All 20 of those bots still mention inventory or skew in their code
+  (run `code-keywords-stretch`), and the pool stays far below every persona pool. A one-line persona bought much less diversity than the full card (A1 − P[1–20] −0.235).
+- **Activity again.** Across these pools, the ones that trade less score as more diverse (A2, PH, P) and the ones that
+  trade more score lower (PS, A1). The activity confound of §5.2 applies to every comparison in this table.
+- **A1's E2 mean is one seed.** In seed 5003 the A1 market's mid ran to 11 times F after the shock (it stayed within
+  2% of F before the shock, and within 4% in the no-shock twin). Without that seed A1's mean is 0.028.
+
+### 5.7 Market mixer (exploratory; runs `mixer`, `mixer-twin`)
+Forty-bot markets in which a share of the bots (0–100% in steps of 10%) is drawn from P or N and the rest from C, 20
+seeds per cell, the E2 shock (`scripts/mixer.py`). The first grid (run `mixer`) produced mids up to 50,000 times F in
+P cells. We traced them before using the grid. In the run we traced, P40 had sell orders resting at about 60 and 90 times F. When every other
+order on one side of the book is gone, one of those orders becomes the best quote. The market maker quotes around the
+mid, so it follows, and the price runs away. In most of those runs this happened before the shock, and it also happened
+in the same seed without any shock, so it is not a crash response. The second grid (run `mixer-twin`) adds a no-shock
+twin per run and flags a run as a runaway if |mid − F|/F exceeds 0.5 before the shock or in the twin. All 22 flagged runs
+contain P40. Eight more runs, all with P40, exceeded 0.5 only after the shock. No P, C, N or background-only market of the
+primary E2 runs ran away.
+
+- With N bots, the median crash depth rises slowly from 0.022 (all classic) to 0.031 (all N), with no runaways; the mean
+  recovery time grows and more runs are censored at high N shares (4 of 20 at 100%).
+- With P bots, the median is flat (0.021–0.029) up to 40% AI share and then irregular (0.040 at 50%, 0.147 at 90%,
+  0.042 at 100%). The means are dominated by the runs with P40, which is drawn in more runs as the share grows.
+
+The mixer shows what a single unusual bot can do to a market built on a mid-anchored market maker. It does not show a
+smooth dose-response from AI share to crash depth.
 
 ## 6. Discussion
 **The one mind is the default answer.** Forty independent sessions given the same neutral request wrote forty variations
