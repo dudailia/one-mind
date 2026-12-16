@@ -1,32 +1,38 @@
 # ONE MIND — progress log
 
-## READ THIS FIRST (updated 2026-12-16 ~10:50 UTC; keep current)
-**IMPORTANT, in progress:** the test engineer found a post-lock **sandbox bug** (numpy's lazy C-level imports were blocked
-in cold processes, which silently disabled persona bots P04 and P35). Fixed in 201fa62. Per the pre-registered
-exclusions rule, the primary experiments were re-run as **e1-fix / e2-fix**, which are now the primary results
-(DEVIATIONS.md, D11). e1-main / e2-main are kept and shown next to them. Every exploratory run is being re-run on the fixed
-engine with a `-fix` suffix (chain log `results/fix-chain.log`). Docs, site and README still quote the pre-fix numbers
-until the doc pass that follows the chain.
+## READ THIS FIRST (updated 2026-12-16 ~14:00 UTC; keep current)
+**State:** core Phases 0–6 done and skeptic-reviewed; stretch Phases 7, 9, 11, 12 done; Phase 8/10 site work in designer
+iteration 5 (running); Phase 13 skeptic review running (`reviews/phase-13.md`). A post-lock **sandbox bug** (numpy lazy
+imports refused in cold processes; silenced P04 and P35) was fixed in 201fa62; **e1-fix / e2-fix are the primary
+results** under the pre-registered exclusions rule (DEVIATIONS.md, D11). e1-main / e2-main are kept and compared.
 
-**Headline numbers after the fix (bots written by claude-opus-5-5 in December 2026, in this simulator):**
+**What works:** simulator + sandbox (365 tests pass, 3 slow reproduction tests with `--runslow`; ruff clean; CI config
+passes in a clean clone), 120 primary bots + 140 stretch bots (byte-identical to raw output), locked pre-registration,
+E1–E3 primary + exploratory runs, aggregate tables (`results/aggregate/tables.md`), site data, paper PDF
+(`docs/paper.pdf`, `make paper`), figures (`docs/figures/`), launch kit (3 LinkedIn variants, video script + shot list,
+pitch, customer discovery, `writeup/`).
+
+**Headline numbers (bots written by claude-opus-5-5 in December 2026, in this simulator):**
 - E1 (e1-fix): N_eff P 27.85 of 37 (N_eff/n 0.753), N 3.63 of 40 (0.091), C 14.59 of 40 (0.365). H1 **opposite**
-  (C − P −0.388 [−0.392, −0.376]), H2 **contradicted** (P − N +0.662 [0.651, 0.665]). Unchanged verdicts; N and C
-  identical to e1-main.
-- E2 (e2-fix): mean max |mid−F|/F P 0.113 (pre-fix 0.165), C 0.023, N 0.029, none 0.015. H3/H3b **supported on both**,
-  P − C +0.090 [0.055, 0.128] (pre-fix +0.142). P40 leave-one-out and the robust measures are being recomputed (e2-loo-fix).
+  (C − P −0.388 [−0.392, −0.376]); H2 **contradicted** (P − N +0.662 [0.650, 0.665]).
+- E2 (e2-fix): mean max |mid−F|/F P 0.113, C 0.023, N 0.029, none 0.015. H3/H3b **supported on both**
+  (P − C +0.090 [0.055, 0.128]). Without P40 −0.000 [−0.003, 0.003] (e2-loo-fix); P40 owns the best bid at the peak in
+  35/50 seeds, 88.7% of summed max dev (e2-peaks-fix). Window mean: P slightly closer to F (−0.002 [−0.003, −0.001]).
+- Stretch (exploratory, run `stretch`): P2 replication N_eff/n 0.686 (E1 ordering replicates), E2 does **not**
+  replicate (P2 − C +0.003 [0.001, 0.006]); PS (Sonnet) 0.754 vs P[1–20] 0.950; PH (Haiku) 0.937; A1 one-line persona
+  0.716; A2 card + "be original" 0.983; A3 neutral + "be original" 0.269 vs N[1–20] 0.177.
+- Mixer (exploratory, `mixer-twin`): N share raises median crash depth slowly (0.022 → 0.031); P cells irregular, driven
+  by P40; 22 runaway runs (price runs away before the shock or without it) + 8 shock-only, all with P40.
 
-**Calls used:** 82 of 120 for the core. Stretch (cap 250, D3/D9/D10): 111 logged by 10:38 UTC; generator running
-(`generation/raw/run_stretch3.log`), PF retired (Fable requests served by Opus).
+**Calls used:** 228 of 250 (82 core + 146 stretch). PF retired (Fable requests served by Opus, D10).
 
-**Open issues:** doc/site number pass after the fix chain; design-critic round 2 running; designer to build the bot explorer
-(`site/data/explorer.json`) and the mixer (`results/mixer/mixer.json`); README hero image; stretch E1/E2 runs and
-`analyze_stretch.py` once generation finishes.
+**Open issues:** designer iteration 5 + design-critic rounds (Phase 10 needs 3 rounds, 1 done); skeptic Phase 13
+findings to address; `SITE_ORIGIN` / `meta.repo_url` need the deploy URL (push and deploy are blocked for the agent by
+the permission rules, so the owner must do them); the A–S market maker follows the mid (simulator weakness, disclosed).
 
-**Next five steps:** (1) when `results/fix-chain.log` says CHAIN DONE: commit the -fix runs, `make aggregate`,
-`scripts/explorer_data.py`, `scripts/figures.py`; update every number in README/paper/limitations/pitch/LinkedIn/video from
-`results/aggregate/tables.md`; (2) designer: critique fixes + bot explorer + mixer; (3) stretch generation → stretch runs
-→ analyze_stretch → report; (4) paper PDF (`scripts/build_paper.py`), launch kit; (5) Phase 13 final skeptic pass
-(include the sandbox fix).
+**Next five steps:** (1) review and commit designer iteration 5 (`site/`), run design-critic round 3; (2) address
+`reviews/phase-13.md`; (3) designer → critic round 4 (Phase 10 total 3 rounds); (4) re-check video shot list anchors
+against the final site; (5) owner: push, deploy, set SITE_ORIGIN and repo_url, re-run `npm run og`.
 
 ## Where to pick up
 Phase 2 generation DONE (P 40/40, N 40/40 valid; 82/120 calls). Phase 1 skeptic review passed with fixes (`reviews/phase-1.md`).
