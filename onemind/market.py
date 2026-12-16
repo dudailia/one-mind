@@ -114,14 +114,30 @@ def bot_params(cfg: MarketConfig) -> dict:
     }
 
 
+_NUM_TYPES = (int, float, np.int8, np.int16, np.int32, np.int64, np.uint8, np.uint16, np.uint32, np.uint64,
+              np.float16, np.float32, np.float64)
+
+
+def _to_float(x: Any) -> float | None:
+    """float(x) for exact numeric types or exact str; None otherwise (never runs bot code)."""
+    if type(x) in _NUM_TYPES or type(x) is str:
+        try:
+            return float(x)
+        except ValueError:
+            return None
+    return None
+
+
 def normalize_order(o: Any, tick: float) -> tuple[int, int | None, int] | None:
     """Validate one bot order dict -> (side, price_ticks or None, qty) or None if malformed.
     side: 'buy'/'sell' (case-insensitive). type: 'limit'/'market' (default 'limit' if price given,
     else 'market'). qty: positive number, truncated to int. price: finite > 0, required for limit."""
-    if not isinstance(o, dict):
+    # Exact types only: a bot-defined subclass could otherwise run bot code inside the engine
+    # (outside the time budget) through an overridden get/strip/__float__.
+    if type(o) is not dict:
         return None
     side_s = o.get("side")
-    if not isinstance(side_s, str):
+    if type(side_s) is not str:
         return None
     side_s = side_s.strip().lower()
     if side_s not in ("buy", "sell"):
@@ -131,22 +147,20 @@ def normalize_order(o: Any, tick: float) -> tuple[int, int | None, int] | None:
     price = o.get("price")
     if typ is None:
         typ = "market" if price is None else "limit"
-    if not isinstance(typ, str) or typ.strip().lower() not in ("limit", "market"):
+    if type(typ) is not str or typ.strip().lower() not in ("limit", "market"):
         return None
     typ = typ.strip().lower()
     qty = o.get("qty", o.get("quantity"))
-    try:
-        qf = float(qty)
-    except (TypeError, ValueError):
+    qf = _to_float(qty)
+    if qf is None:
         return None
     if not math.isfinite(qf) or qf < 1:
         return None
     q = int(qf)
     if typ == "market":
         return side, None, q
-    try:
-        pf = float(price)
-    except (TypeError, ValueError):
+    pf = _to_float(price)
+    if pf is None:
         return None
     if not math.isfinite(pf) or pf <= 0:
         return None
@@ -339,7 +353,11 @@ class Market:
                 continue
             decisions.append((s, out))
         for s, out in decisions:
-            self._execute_bot_orders(s, out)
+            try:
+                self._execute_bot_orders(s, out)
+            except Exception as e:  # noqa: BLE001 - defensive: never let a bot's output kill the run
+                s.stats.exceptions += 1
+                self._disable(s, "order processing: " + describe_exception(e))
 
     def _disable(self, s: BotSlot, err: str) -> None:
         s.active = False
@@ -353,7 +371,7 @@ class Market:
         c = self.cfg
         if out is None:
             return
-        if not isinstance(out, (list, tuple)):
+        if type(out) not in (list, tuple):
             s.stats.invalid_orders += 1
             return
         if len(out) > c.max_orders_per_tick:
@@ -438,10 +456,20 @@ class Market:
         return snap
 
 
-def instantiate_bots(classes: list[tuple[str, type]], cfg: MarketConfig) -> tuple[list[tuple[str, Any]], dict]:
-    """Instantiate Strategy classes with the standard params; failures are returned, not raised."""
+def init_seed(seed: int, name: str) -> int:
+    import zlib
+
+    return int(np.random.SeedSequence([seed, zlib.crc32(name.encode())]).generate_state(1)[0])
+
+
+def instantiate_bots(classes: list[tuple[str, type]], cfg: MarketConfig, seed: int = 0
+                     ) -> tuple[list[tuple[str, Any]], dict]:
+    """Instantiate Strategy classes with the standard params; failures are returned, not raised.
+    The global numpy RNG is seeded from (seed, bot name) before each __init__, so bots that draw
+    random parameters at construction are reproducible and independent of instantiation order."""
     out, failed = [], {}
     for name, cls in classes:
+        np.random.seed(init_seed(seed, name))
         try:
             out.append((name, call_with_budget(cls, cfg.init_budget_s, dict(bot_params(cfg)))))
         except Exception as e:  # noqa: BLE001

@@ -1,0 +1,11 @@
+# E1 — effective number of minds (open loop). Filled in Phase 3; see PREREGISTRATION.md.
+name: e1
+pools: [P, N, C]
+n_tapes: 30
+tape_seed0: 1000        # tapes use seeds tape_seed0 .. tape_seed0 + n_tapes - 1
+steps: 5000
+bin_size: 10            # primary; 1 and 50 are sensitivity analyses
+n_boot: 10000
+boot_seed: 7
+null_seed: 11
+market: {}              # MarketConfig overrides (none: defaults)

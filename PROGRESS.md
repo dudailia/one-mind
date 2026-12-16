@@ -22,6 +22,22 @@ Subagents never run `claude -p` and never touch `generation/raw/` or `bots/`.
   general-purpose subagent told to read and follow its definition file (write scope restated in the prompt; tool restriction
   is therefore by instruction, not enforced). A resumed or new session loads them natively.
 
+- D5. Engine calibration (background only, no pool bots): ZI rate 8/step, fundamental weight 0.3, ZI order lifetime 40
+  steps; Avellaneda–Stoikov MM with a *known* sigma (3 ticks/step) because an estimated sigma made the MM's inventory
+  skew explode into crash spirals. Bot limits: max_position 100, max_order_qty 10, 10 orders/step (fixed before generation;
+  they are stated in the prompt). Shock calibration: 2000 shares over 100 steps (~93% filled, ~-1.4% dislocation with
+  background only); larger shocks empty the bid side and go partly unfilled.
+- D6. Bot interface leniency: orders may omit `type` (inferred from presence of price), qty/price may be numeric strings;
+  malformed orders are dropped and counted, not fatal. Unfilled limit orders live one step (no cancel API).
+- D7. Sandbox hardening after test-engineer found 5 bugs (2026-12-16, during P/N generation): bots now get a numpy
+  *namespace* (public non-module attributes + random/linalg/fft) instead of the real module (escape via
+  np.ma.core.builtins); BotTimeout is a BaseException and re-fires; order dicts/strings must be exact builtin types;
+  global RNG seeded per bot before __init__; unseeded default_rng/RandomState/seed draw from the engine-seeded global RNG.
+  The generator process that was already running validates with the pre-fix sandbox. **Rule fixed before seeing
+  outcomes:** after generation, every bot is re-validated under the final sandbox; a bot that fails is treated as failing
+  validation at its last attempt (attempt 1 -> the automated retry runs with the new error; attempt 2 -> failed).
+  At the time of the fix, all 8 finished P/N bots and all 40 C bots pass the final sandbox.
+
 ## Phase 0 — Setup and related work
 Plan: uv project (py3.12), ruff, pytest+hypothesis, GH Actions CI (lint + tests), .gitignore. Related work by `researcher`
 subagent in parallel with Phase 1.

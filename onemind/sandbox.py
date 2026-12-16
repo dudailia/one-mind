@@ -15,14 +15,13 @@ import builtins as _builtins
 import math
 import re
 import signal
+import types
 from collections.abc import Callable
 from typing import Any
 
 import numpy as np
 
 DUNDER = re.compile(r"^__.*__$")
-
-ALLOWED_MODULES = {"math": math, "numpy": np}
 
 BANNED_NAMES = {
     "eval", "exec", "compile", "open", "__import__", "globals", "locals", "vars", "setattr", "delattr",
@@ -36,6 +35,10 @@ BANNED_ATTRS = {
     "DataSource", "os", "sys", "dump", "dumps", "gi_frame", "gi_code", "f_globals", "f_locals", "f_back",
     "f_builtins", "tb_frame", "tb_next", "cr_frame", "cr_code", "ag_frame", "co_code", "func_globals",
     "format_map", "show_config", "info", "source", "who", "get_include", "from_dlpack",
+    # stdlib modules that numpy internals bind as plain attributes (defence in depth; the safe `np`
+    # namespace already exposes no module objects)
+    "builtins", "pickle", "inspect", "importlib", "subprocess", "shutil", "io", "socket", "core", "ma",
+    "mtrand", "operator", "functools", "warnings", "types", "contextlib", "weakref", "gc", "platform",
 }
 
 SAFE_BUILTIN_NAMES = [
@@ -49,12 +52,90 @@ SAFE_BUILTIN_NAMES = [
 ]
 
 
+class _GlobalBackedGenerator:
+    """Stand-in for an unseeded `np.random.default_rng()`: every draw comes from the global numpy
+    RandomState, which the engine seeds per run (and per bot before __init__). Supports the common
+    Generator methods; `integers` maps to randint."""
+
+    def integers(self, low, high=None, size=None, dtype=np.int64, endpoint=False):
+        if high is None:
+            low, high = 0, low
+        if endpoint:
+            high = high + 1
+        return np.random.randint(low, high, size=size).astype(dtype) if size is not None else int(
+            np.random.randint(low, high))
+
+    def random(self, size=None, dtype=np.float64, out=None):
+        return np.random.random_sample(size)
+
+    def __getattr__(self, name):
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return getattr(np.random.mtrand._rand, name)
+
+
+def _seed_from_global() -> int:
+    return int(np.random.randint(0, 2**31 - 1))
+
+
+def _wrap_unseeded(cls):
+    def make(seed=None, *args, **kwargs):
+        if seed is None:
+            seed = _seed_from_global()
+        return cls(seed, *args, **kwargs)
+
+    return make
+
+
+def _default_rng(seed=None):
+    if seed is None:
+        return _GlobalBackedGenerator()
+    return np.random.default_rng(seed)
+
+
+def _seed(seed=None):
+    np.random.seed(_seed_from_global() if seed is None else seed)
+
+
+def _public_namespace(mod: types.ModuleType, overrides: dict | None = None) -> types.SimpleNamespace:
+    ns = {}
+    for name in dir(mod):
+        if name.startswith("_") or name in BANNED_ATTRS:
+            continue
+        v = getattr(mod, name)
+        if isinstance(v, types.ModuleType):
+            continue
+        ns[name] = v
+    ns.update(overrides or {})
+    return types.SimpleNamespace(**ns)
+
+
+def _make_safe_numpy() -> types.SimpleNamespace:
+    """The `np` bots receive: numpy's public, non-module attributes (minus file/OS access), plus
+    vetted sub-namespaces random, linalg, fft. No path from it reaches a module object, so
+    `np.ma.core.builtins`, `np.lib`, `np._core` etc. do not exist for bots."""
+    rnd = _public_namespace(np.random, {
+        "default_rng": _default_rng,
+        "seed": _seed,
+        "RandomState": _wrap_unseeded(np.random.RandomState),
+        **{bg: _wrap_unseeded(getattr(np.random, bg)) for bg in ("PCG64", "PCG64DXSM", "MT19937", "Philox", "SFC64")},
+    })
+    return _public_namespace(np, {"random": rnd, "linalg": _public_namespace(np.linalg),
+                                  "fft": _public_namespace(np.fft)})
+
+
 class SandboxViolation(Exception):
     """Static check failed."""
 
 
-class BotTimeout(Exception):
-    """A bot call exceeded its time budget."""
+class BotTimeout(BaseException):
+    """A bot call exceeded its time budget. Subclasses BaseException so `except Exception` in bot
+    code cannot swallow it; the timer also re-fires until the call returns, and a call during which
+    the timer fired counts as a timeout even if the bot caught it and returned."""
+
+
+SAFE_NP = None  # set below, after BANNED_ATTRS exists
+ALLOWED_MODULES: dict[str, Any] = {}
 
 
 def _check_import(node: ast.AST) -> None:
@@ -115,6 +196,7 @@ def _safe_getattr(obj: Any, name: str, *default: Any) -> Any:
 
 
 def _safe_import(name: str, globals_: Any = None, locals_: Any = None, fromlist: Any = (), level: int = 0):
+    """Return the sandbox's math / safe numpy namespace for the two allowed imports."""
     if name in ALLOWED_MODULES and level == 0:
         return ALLOWED_MODULES[name]
     raise SandboxViolation(f"import of '{name}' not allowed")
@@ -137,7 +219,7 @@ def load_strategy_class(src: str) -> type:
     """Statically check, then execute bot source in a restricted namespace; return its Strategy class."""
     tree = check_source(src)
     code = compile(tree, "<bot>", "exec")
-    ns: dict[str, Any] = {"__builtins__": make_builtins(), "__name__": "bot", "math": math, "np": np}
+    ns: dict[str, Any] = {"__builtins__": make_builtins(), "__name__": "bot", "math": math, "np": SAFE_NP}
     exec(code, ns)  # noqa: S102 - restricted namespace, statically checked
     cls = ns.get("Strategy")
     if not isinstance(cls, type):
@@ -145,21 +227,34 @@ def load_strategy_class(src: str) -> type:
     return cls
 
 
+_fired = [False]
+
+
 def _alarm_handler(signum, frame):  # pragma: no cover - exercised via timeouts
+    _fired[0] = True
     raise BotTimeout("time budget exceeded")
 
 
 def call_with_budget(fn: Callable[..., Any], budget_s: float, *args: Any) -> Any:
     """Call fn(*args) with a wall-clock budget (SIGALRM via setitimer; main thread only).
 
-    Timeouts are the single wall-clock-dependent path in the simulator. Budgets are set far above
-    normal bot cost (see onemind.market defaults), and every timeout is counted and reported, so a
-    run can be checked for whether this path fired.
+    The timer fires after budget_s and then every 20 ms until the call returns, raising BotTimeout
+    (a BaseException) each time. If it fired at all, the call counts as a timeout even when the bot
+    swallowed the exception and returned. Timeouts are the single wall-clock-dependent path in the
+    simulator; budgets are far above normal bot cost and every timeout is counted and reported.
     """
     old = signal.signal(signal.SIGALRM, _alarm_handler)
-    signal.setitimer(signal.ITIMER_REAL, budget_s)
+    _fired[0] = False
+    signal.setitimer(signal.ITIMER_REAL, budget_s, 0.02)
     try:
-        return fn(*args)
+        result = fn(*args)
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, old)
+    if _fired[0]:
+        raise BotTimeout("time budget exceeded (exception was caught by the bot)")
+    return result
+
+
+SAFE_NP = _make_safe_numpy()
+ALLOWED_MODULES.update({"math": math, "numpy": SAFE_NP})

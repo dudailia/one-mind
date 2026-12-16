@@ -24,7 +24,15 @@ from dataclasses import asdict, dataclass
 import numpy as np
 
 from onemind.book import BUY, SELL
-from onemind.market import BotStats, Market, MarketConfig, Shock, clip_to_limits, describe_exception, normalize_order
+from onemind.market import (
+    BotStats,
+    Market,
+    MarketConfig,
+    Shock,
+    clip_to_limits,
+    describe_exception,
+    normalize_order,
+)
 from onemind.sandbox import BotTimeout, call_with_budget
 
 
@@ -53,8 +61,16 @@ def make_tape(cfg: MarketConfig, seed: int, steps: int, shock: Shock | None = No
     return Tape(seed, snaps, bids, asks, m.tape_arrivals, np.array(mids), np.array(fund))
 
 
+def bot_seed(tape_seed: int, bot_id: str) -> int:
+    """Seed for the global numpy RNG during one bot's replay on one tape (bots may use np.random)."""
+    import zlib
+
+    return int(np.random.SeedSequence([tape_seed, zlib.crc32(bot_id.encode())]).generate_state(1)[0])
+
+
 def replay(strategy, tape: Tape, cfg: MarketConfig) -> tuple[np.ndarray, dict]:
-    """Replay one bot against a tape. Returns (position at end of each step, stats dict)."""
+    """Replay one bot against a tape. Returns (position at end of each step, stats dict).
+    The caller seeds np.random (see bot_seed) before instantiating the strategy."""
     T = len(tape.snaps)
     pos_out = np.zeros(T, dtype=np.int32)
     stats = BotStats()
@@ -89,7 +105,7 @@ def replay(strategy, tape: Tape, cfg: MarketConfig) -> tuple[np.ndarray, dict]:
         bid_depth = [list(x) for x in tape.bids_t[t]]
         ask_depth = [list(x) for x in tape.asks_t[t]]
         resting: list[list[int]] = []  # [side, price, qty, queue_ahead]
-        if out is not None and not isinstance(out, (list, tuple)):
+        if out is not None and type(out) not in (list, tuple):
             stats.invalid_orders += 1
             out = None
         if out:

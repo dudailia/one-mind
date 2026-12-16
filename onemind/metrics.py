@@ -45,29 +45,56 @@ def mean_offdiag_corr(x: np.ndarray) -> float:
     return float((c.sum() - k) / (k * (k - 1)))
 
 
+def tape_moments(per_tape: list[np.ndarray]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Per-tape sufficient statistics: counts (n_tapes,), sums (n_tapes, n), cross products (n_tapes, n, n)."""
+    cnt = np.array([x.shape[0] for x in per_tape], dtype=float)
+    s1 = np.stack([x.sum(axis=0) for x in per_tape])
+    s2 = np.stack([x.T @ x for x in per_tape])
+    return cnt, s1, s2
+
+
+def neff_from_moments(cnt: float, s1: np.ndarray, s2: np.ndarray) -> tuple[float, int]:
+    """N_eff of the correlation matrix of the concatenated rows whose moments are given; identical to
+    neff_of_behavior on the stacked array. Zero-variance columns excluded."""
+    mean = s1 / cnt
+    cov = s2 / cnt - np.outer(mean, mean)
+    var = np.diag(cov).copy()
+    keep = var > 1e-12 * max(1.0, float(np.max(np.abs(var))) if var.size else 1.0)
+    k = int(keep.sum())
+    if k < 2:
+        return float("nan"), k
+    c = cov[np.ix_(keep, keep)]
+    sd = np.sqrt(np.diag(c))
+    corr = c / np.outer(sd, sd)
+    return participation_ratio(corr), k
+
+
 def stack_tapes(per_tape: list[np.ndarray], idx: np.ndarray) -> np.ndarray:
     return np.vstack([per_tape[i] for i in idx])
 
 
 def bootstrap_neff(pools: dict[str, list[np.ndarray]], n_boot: int, seed: int) -> dict:
     """Paired bootstrap over tapes. pools[name] = list over tapes of (bins, n_bots) behavior arrays.
-    Each resample draws tape indices with replacement once and applies them to every pool.
-    Returns point estimates (all tapes) and resampled arrays of N_eff and N_eff/n_included."""
+    Each resample draws tape indices with replacement once and applies them to every pool (paired).
+    Returns point estimates (all tapes) and resampled N_eff and N_eff/n_included per pool."""
     names = list(pools)
     n_tapes = len(next(iter(pools.values())))
     rng = np.random.default_rng(seed)
     full = np.arange(n_tapes)
-    point = {}
+    point, mom = {}, {}
     for nm in names:
-        ne, k = neff_of_behavior(stack_tapes(pools[nm], full))
+        stacked = stack_tapes(pools[nm], full)
+        ne, k = neff_of_behavior(stacked)
         point[nm] = {"neff": ne, "n_included": k, "neff_norm": ne / k if k else float("nan"),
-                     "mean_corr": mean_offdiag_corr(stack_tapes(pools[nm], full))}
+                     "mean_corr": mean_offdiag_corr(stacked), "n_bots": int(stacked.shape[1])}
+        mom[nm] = tape_moments(pools[nm])
     boot = {nm: np.empty(n_boot) for nm in names}
     boot_raw = {nm: np.empty(n_boot) for nm in names}
     for b in range(n_boot):
-        idx = rng.integers(0, n_tapes, n_tapes)
+        w = np.bincount(rng.integers(0, n_tapes, n_tapes), minlength=n_tapes).astype(float)
         for nm in names:
-            ne, k = neff_of_behavior(stack_tapes(pools[nm], idx))
+            cnt, s1, s2 = mom[nm]
+            ne, k = neff_from_moments(float(w @ cnt), np.tensordot(w, s1, 1), np.tensordot(w, s2, 1))
             boot[nm][b] = ne / k if k else np.nan
             boot_raw[nm][b] = ne
     return {"point": point, "boot_norm": boot, "boot_raw": boot_raw}
