@@ -1,10 +1,13 @@
 # ONE MIND — progress log
 
-## READ THIS FIRST (updated 2026-12-16 ~14:00 UTC; keep current)
-**State:** core Phases 0–6 done and skeptic-reviewed; stretch Phases 7, 9, 11, 12 done; Phase 8/10 site work in designer
-iteration 5 (running); Phase 13 skeptic review running (`reviews/phase-13.md`). A post-lock **sandbox bug** (numpy lazy
-imports refused in cold processes; silenced P04 and P35) was fixed in 201fa62; **e1-fix / e2-fix are the primary
-results** under the pre-registered exclusions rule (DEVIATIONS.md, D11). e1-main / e2-main are kept and compared.
+## READ THIS FIRST (updated 2026-12-16 ~16:30 UTC; keep current)
+**State:** core Phases 0–6 done and skeptic-reviewed. Stretch Phases 7, 8, 9, 11 (partly: see PLAN), 12 done. Phase 13
+skeptic review done (`reviews/phase-13.md`: pass with fixes; all 3 MUST-FIX and the SHOULD/NIT items addressed except
+N1, which would touch binding sandbox code). Phase 10: designer iterations 5, 5b, 6 + critiques 3 and 4 committed;
+iteration 7 (final round-4 fixes) running. A post-lock **sandbox bug** (numpy lazy imports refused in cold processes;
+silenced P04 and P35) was fixed in 201fa62. **e1-fix / e2-fix are the primary results**, re-run by *extending* the
+pre-registered exclusions rule (which covers engine errors; this bug raised none), a recorded deviation (DEVIATIONS.md,
+D11). e1-main / e2-main are kept and compared.
 
 **What works:** simulator + sandbox (365 tests pass, 3 slow reproduction tests with `--runslow`; ruff clean; CI config
 passes in a clean clone), 120 primary bots + 140 stretch bots (byte-identical to raw output), locked pre-registration,
@@ -27,13 +30,14 @@ pitch, customer discovery, `writeup/`).
 
 **Calls used:** 228 of 250 (82 core + 146 stretch). PF retired (Fable requests served by Opus, D10).
 
-**Open issues:** designer iteration 5 + design-critic rounds (Phase 10 needs 3 rounds, 1 done); skeptic Phase 13
-findings to address; `SITE_ORIGIN` / `meta.repo_url` need the deploy URL (push and deploy are blocked for the agent by
-the permission rules, so the owner must do them); the A–S market maker follows the mid (simulator weakness, disclosed).
+**Open issues:** `SITE_ORIGIN` / `meta.repo_url` need the deploy URL (push and deploy are blocked for the agent by the
+permission rules, so the owner must do them); the A–S market maker follows the mid, so far-away resting orders can
+make prices run away in thin books (simulator weakness, disclosed: mixer, A1, thin-market sensitivity); `make reproduce`
+does not chain the exploratory reruns (PLAN Phase 11, marked partial).
 
-**Next five steps:** (1) review and commit designer iteration 5 (`site/`), run design-critic round 3; (2) address
-`reviews/phase-13.md`; (3) designer → critic round 4 (Phase 10 total 3 rounds); (4) re-check video shot list anchors
-against the final site; (5) owner: push, deploy, set SITE_ORIGIN and repo_url, re-run `npm run og`.
+**Next five steps:** (1) review and commit designer iteration 7; (2) final skeptic glance at site copy vs
+`results/aggregate/tables.md`; (3) owner: push, deploy, set SITE_ORIGIN and repo_url, `npm run og`; (4) run CI on the
+remote; (5) optional: chain exploratory reruns into a `make exploratory` target with -repro ids and compare.
 
 **Before posting anything (owner):** push the repo and deploy the site first (the posts point readers to them; the
 agent cannot push or deploy under the permission rules); re-read `docs/linkedin_post.md` against
