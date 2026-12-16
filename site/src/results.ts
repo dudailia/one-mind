@@ -13,8 +13,14 @@ export interface Row {
   ci?: CI;
   nullTick?: number;
   value?: string;
-  /** Second, hollow estimate on the same row (e.g. closed loop, or the size-matched classic subsets). */
-  alt?: { point?: number; ci?: CI };
+  /** Second estimate on the same row. Site rule (iteration 7): filled = pre-registered, hollow = exploratory.
+   *  mark 'pre' = small filled --ink-2 dot (a pre-registered sensitivity, e.g. inside the shock markets);
+   *  mark 'square' = small filled --ink-2 square (a comparison distribution, e.g. size-matched classic subsets). */
+  alt?: { point?: number; ci?: CI; mark?: 'pre' | 'square' };
+  /** Exploratory estimate that is the subject of its chart: hollow dot, --ink-2 bar, value stays --ink. */
+  explo?: boolean;
+  /** Reference value drawn as a short --ink tick (no dot, no bar): a pre-registered pool re-plotted for reference. */
+  ref?: number;
   /** A group heading inside the chart (no data). */
   header?: boolean;
   /** A pit badge drawn before the label, linked to the bot's page (leave-one-out rows). */
@@ -105,16 +111,21 @@ export function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void 
     const tagT = r.tag ? `<tspan class="row-tag" dx="6">${esc(r.tag)}</tspan>` : '';
     if (stacked) s += `<text class="row-label" x="${x.range()[0] + lx}" y="${y0 + (o.compact ? 14 : 16)}">${esc(r.label)}${tagT}${r.value ? `<tspan class="val${sec}" dx="8">${esc(r.value)}</tspan>` : ''}</text>`;
     else s += `<text class="row-label" x="${lx}" y="${mid}" dominant-baseline="middle">${esc(r.label)}${tagT}</text>`;
-    if (isCI(r.ci)) s += ciMarks(r.ci, cy, `ci${sec}`);
+    if (isCI(r.ci)) s += ciMarks(r.ci, cy, `ci${sec || (r.explo ? ' sec' : '')}`);
     if (r.alt && isCI(r.alt.ci)) s += ciMarks(r.alt.ci, cyAlt, 'ci alt');
+    if (isNum(r.ref)) s += `<line class="reftick" x1="${x(r.ref)}" x2="${x(r.ref)}" y1="${cy - 7}" y2="${cy + 7}"/>`;
     if (isNum(r.nullTick)) {
       s += `<line class="nulltick" x1="${x(r.nullTick)}" x2="${x(r.nullTick)}" y1="${mid - 12}" y2="${mid + 12}"/>`;
       if (firstNull && o.nullLabel) s += `<text class="null-label" x="${x(r.nullTick) - 6}" y="${mid - 4}" text-anchor="end">${esc(o.nullLabel)}</text>`;
       firstNull = false;
     }
-    if (isNum(r.point)) s += r.secondary ? `<circle class="pt open sec" cx="${x(r.point)}" cy="${cy}" r="4.5"/>` : `<circle class="pt" cx="${x(r.point)}" cy="${cy}" r="5.5"/>`;
-    if (r.alt && isNum(r.alt.point)) s += `<circle class="pt open" cx="${x(r.alt.point)}" cy="${cyAlt}" r="4.5"/>`;
-    if (!isNum(r.point) && !isCI(r.ci)) s += `<text x="${x.range()[0]}" y="${mid}" dominant-baseline="middle">not available yet</text>`;
+    if (isNum(r.point))
+      s += r.secondary ? `<circle class="pt open sec" cx="${x(r.point)}" cy="${cy}" r="4.5"/>` : r.explo ? `<circle class="pt open" cx="${x(r.point)}" cy="${cy}" r="4.5"/>` : `<circle class="pt" cx="${x(r.point)}" cy="${cy}" r="5.5"/>`;
+    if (r.alt && isNum(r.alt.point)) {
+      const ax = x(r.alt.point);
+      s += r.alt.mark === 'pre' ? `<circle class="pt pre" cx="${ax}" cy="${cyAlt}" r="3.5"/>` : r.alt.mark === 'square' ? `<rect class="pt pre" x="${ax - 4}" y="${cyAlt - 4}" width="8" height="8"/>` : `<circle class="pt open" cx="${ax}" cy="${cyAlt}" r="4.5"/>`;
+    }
+    if (!isNum(r.point) && !isCI(r.ci) && !isNum(r.ref)) s += `<text x="${x.range()[0]}" y="${mid}" dominant-baseline="middle">not available yet</text>`;
     if (!stacked && r.value) s += `<text class="val${sec}" x="${x.range()[1] + 16}" y="${mid}" dominant-baseline="middle">${esc(r.value)}</text>`;
     y0 += h;
   });
@@ -160,12 +171,12 @@ export function initResults(e1: E1 | null, e2: E2 | null, e3: E3 | null, persona
   const nPer = e1?.pools?.P?.n_bots;
   const perPool = isNum(nPer) ? `these ${nPer} bots per pool` : 'these bots';
   const tests = bonf().tests;
-  intro.innerHTML = `<p>${tests.charAt(0).toUpperCase() + tests.slice(1)} were committed before the analysis (H1, H2, H3 and its co-primary H3b); each shows its label word for word, with 95% intervals conditional on ${perPool}. Where no bar is visible, the interval is narrower than the dot.</p>`;
+  intro.innerHTML = `<p>${tests.charAt(0).toUpperCase() + tests.slice(1)} were committed before the analysis (H1, H2, H3 and its co-primary H3b); each shows its label word for word, with 95% intervals conditional on ${perPool}. Where no bar is visible, the interval is narrower than the dot. In every chart a filled dot is a pre-registered result, a hollow dot an exploratory one, and a short tick a reference value.</p>`;
   const cond = `Conditional on ${perPool}.`;
 
   const renders: (() => void)[] = [];
 
-  // ---- H1: per-pool chart, test tapes (filled) and inside the shock markets (hollow)
+  // ---- H1: per-pool chart, test tapes (filled) and inside the shock markets (small filled grey dot: pre-registered)
   const c1 = h1Copy(e1);
   const cl = e2?.closed_loop_neff?.pools;
   // Denominator (critique round 2, SHOULD-9): persona minds are divided by the bots that traded.
@@ -177,7 +188,7 @@ export function initResults(e1: E1 | null, e2: E2 | null, e3: E3 | null, persona
   const ch1 = block(
     body,
     c1,
-    `${cond}${denom}${bonfCap(e1?.verdicts?.H1?.ci_bonferroni)} ${source('e1.json', e1)}${cl ? ` Hollow dots: ${source('e2.json', e2).replace(/^From /, '')}` : ''}`,
+    `${cond}${denom}${bonfCap(e1?.verdicts?.H1?.ci_bonferroni)} ${source('e1.json', e1)}${cl ? ` Small grey dots: ${source('e2.json', e2).replace(/^From /, '')}` : ''}`,
     missing('The H1 result', 'e1.json', 'experiment E1'),
   );
   if (ch1)
@@ -190,7 +201,7 @@ export function initResults(e1: E1 | null, e2: E2 | null, e3: E3 | null, persona
           point: p?.neff_norm,
           ci: p?.neff_norm_ci95,
           nullTick: p?.null_neff_norm,
-          alt: c ? { point: c.neff_norm, ci: c.neff_norm_ci95 } : undefined,
+          alt: c ? { point: c.neff_norm, ci: c.neff_norm_ci95, mark: 'pre' as const } : undefined,
           value: isNum(p?.neff) ? `${fmt(p!.neff!, 1)} of ${p!.n_included ?? p!.n_bots ?? '?'}` : 'n/a',
         };
       });
@@ -198,7 +209,7 @@ export function initResults(e1: E1 | null, e2: E2 | null, e3: E3 | null, persona
         domain: [0, 1],
         tick: (v) => fmt(v, 1),
         nullLabel: 'shuffled',
-        axis: `Minds per bot (minds ÷ bots included), 95% CI. Filled: fixed test tapes (primary).${cl ? ' Hollow: inside the shock markets (pre-registered sensitivity).' : ''} Tick: the pool shuffled in time, about what independent bots score.`,
+        axis: `Minds per bot (minds ÷ bots included), 95% CI. Large dot: fixed test tapes (primary).${cl ? ' Small grey dot: inside the shock markets (pre-registered sensitivity).' : ''} Tick: the pool shuffled in time, about what independent bots score.`,
         aria: `Minds per bot by pool. ${pools.map((p) => `${p.label} ${fmt(p.point)}`).join(', ')}.`,
       });
     });
@@ -272,14 +283,15 @@ function subsetsBlock(body: HTMLElement, e1: E1 | null, renders: (() => void)[])
       return {
         label: Number(k) === 0 ? `All that traded (${t.n_P})` : `Active ≥ ${pct(Number(k), 0)} (${t.n_P})`,
         point: t.P_neff_norm,
-        alt: { point: t.C_sizematched_median, ci: t.C_sizematched_95 },
+        explo: true,
+        alt: { point: t.C_sizematched_median, ci: t.C_sizematched_95, mark: 'square' },
         value: isNum(t.C_frac_subsets_at_or_above_P) ? `${pct(t.C_frac_subsets_at_or_above_P, 0)} as high` : 'n/a',
       };
     });
     intervalChart(ch, rows, {
       domain: [0, 1],
       tick: (v) => fmt(v, 1),
-      axis: 'Minds per bot. Filled: the persona bots above the activity threshold. Hollow with bar: classic subsets of the same size, median and middle 95%.',
+      axis: 'Minds per bot. Hollow (exploratory): the persona bots above the activity threshold. Grey square with bar: classic subsets of the same size, median and middle 95%.',
       aria: `Persona subsets against size-matched classic subsets. ${rows.map((r) => `${r.label}: persona ${fmt(r.point)}, classic median ${fmt(r.alt?.point)}`).join('; ')}.`,
     });
   };
@@ -386,6 +398,14 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
       `Classic markets had distress this measure does not register: no bids at all on ${fmt(dg!.C!.no_bid_steps_mean, 0)} steps per seed, and only ${Math.round(dg!.C!.shock_filled_mean!).toLocaleString('en-US')}${isNum(total) ? ` of ${total.toLocaleString('en-US')}` : ''} shock shares filled; with no bid the midpoint falls back to the ask, which the measure scores as calm.`,
     );
   // The replication pointer (critique round 3, SHOULD-8) is appended to .h3-explo by main.ts once stretch.json loads.
+  // The spike-robust measures, as one caption clause (critique round 4, removal 1; they were two chart rows).
+  const pv = (d: unknown): number | null => (d && typeof d === 'object' && isNum((d as { point?: number }).point) ? (d as { point: number }).point : null);
+  const m5v = pv(rc?.max_median5);
+  const mnv = pv(rc?.mean);
+  if (m5v !== null || mnv !== null)
+    capParts.push(
+      `On spike-robust measures the difference is smaller: ${[m5v !== null ? `${signed(m5v * 100, 2)} points on the largest 5-step median gap` : '', mnv !== null ? `${signed(mnv * 100, 2)} averaged over the window` : ''].filter(Boolean).join(' and ')} (exploratory; e2.json robustness${r?.run_id ? `, run ${esc(r.run_id)}` : ''}).`,
+    );
   const explo = parts.length ? `<p class="lede h3-explo">${tag()}. ${parts.join(' ')}</p>` : '';
   wrap.innerHTML = `<div class="col"><h3>${esc(pair.sentence)}</h3><p class="lede">${pair.lede}</p>${explo}</div>`;
   // Iteration 5 removal: the per-seed strip (the scariest picture on the page, and its spread is explained by
@@ -397,7 +417,7 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
   const nPer = e2!.closed_loop_neff?.pools?.P?.n_bots;
   wrap.insertAdjacentHTML(
     'beforeend',
-    `<p class="cap">Hollow rows are exploratory and post-hoc. ${capParts.length ? `${capParts.join(' ')} ` : ''}Conditional on ${isNum(nPer) ? `these ${nPer} bots per pool` : 'these bots'}.${isNum(e2!.n_seeds) ? ` ${e2!.n_seeds} seeds per market.` : ''} ${source('e2.json', e2)}${runs ? ` Exploratory rows: runs ${runs}.` : ''}</p>`,
+    `<p class="cap">Hollow rows are exploratory and post-hoc. ${capParts.length ? `${capParts.join(' ')} ` : ''}Conditional on ${isNum(nPer) ? `these ${nPer} bots per pool` : 'these bots'}.${isNum(e2!.n_seeds) ? ` ${e2!.n_seeds} seeds per market.` : ''} ${source('e2.json', e2)}${runs ? ` Exploratory rows and sentences: runs ${runs}.` : ''}</p>`,
   );
   renders.push(() => {
     const pc = e2!.comparisons?.['P-C'];
@@ -412,8 +432,7 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
       const p = personas.find((q) => q.id === m.bot);
       ex.push({ ...pts(m.without), secondary: true, label: 'removed, largest gap', badge: { letters: badgeOf(m.bot), jacket: p?.jacket, href: botHref(`P/${m.bot}`) } });
     }
-    if (rc?.max_median5) ex.push({ ...pts(rc.max_median5), secondary: true, label: 'Largest 5-step median gap' });
-    if (rc?.mean) ex.push({ ...pts(rc.mean), secondary: true, label: 'Average gap over the window' });
+    // Iteration 7 removal: the two diagnostic rows are one caption clause (capParts, above).
     if (ex.length) rows.push({ label: 'Exploratory, post-hoc', header: true }, ...ex);
     const vals = rows.flatMap((q) => [...(isCI(q.ci) ? q.ci : []), ...(isNum(q.point) ? [q.point] : [])]);
     intervalChart(diff, rows, {

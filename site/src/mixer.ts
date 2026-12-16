@@ -113,17 +113,28 @@ export async function renderMixerPage(el: HTMLElement, ctx: MixerContext): Promi
         mixed.every((c) => num(c, `runaway_with_${id}`) === (num(c, 'runaway') ?? 0) && num(c, `shock_runaway_with_${id}`) === (num(c, 'shock_runaway') ?? 0)),
       );
       const bot = all.length === 1 ? `<a href="${botHref(`P/${all[0]}`)}">${esc(badgeOf(all[0]))}</a> (${esc(all[0])})` : '';
-      const a1 = (st?.e2 as { pools?: Record<string, { runaway?: { seeds_pre_or_twin_above?: number[] } }> } | undefined)?.pools?.A1?.runaway?.seeds_pre_or_twin_above;
-      const nA1 = Array.isArray(a1) ? a1.length : 0;
+      // Iteration 7 (critique round 4, MUST-4): the two kinds of runaway are counted separately and compared
+      // like with like. "Before or without" = runaway (before the shock, or in the same seed with no shock);
+      // "only after" = shock_runaway. For the prompt-variant pool A1 the same split comes from stretch.json:
+      // seeds_pre_or_twin_above, and seeds_max_above minus those.
+      const pre = mixed.reduce((a, c) => a + (num(c, 'runaway') ?? 0), 0);
+      const post = mixed.reduce((a, c) => a + (num(c, 'shock_runaway') ?? 0), 0);
+      const rw = (st?.e2 as { pools?: Record<string, { runaway?: { seeds_pre_or_twin_above?: number[]; seeds_max_above?: number[] } }> } | undefined)?.pools?.A1?.runaway;
+      const aPre = Array.isArray(rw?.seeds_pre_or_twin_above) ? rw!.seeds_pre_or_twin_above! : null;
+      const aPost = Array.isArray(rw?.seeds_max_above) ? rw!.seeds_max_above!.filter((x) => !(aPre ?? []).includes(x)) : null;
+      const nA1 = (aPre?.length ?? 0) + (aPost?.length ?? 0);
       const a1Label = st?.pool_labels?.A1;
       const of = isNum(ctx.e2?.n_seeds) ? ` of ${ctx.e2!.n_seeds}` : '';
-      const away = thr !== null ? `more than ${fmt(thr * 100, 0)}% from value` : 'far from value';
-      if (bot && nA1 > 0) {
-        s3 = `In ${ran} of the ${runs} mixed persona runs the price ran ${away}; all ${words(ran)} contained ${bot}, but the same runaway also happened in ${nA1}${of} markets of a prompt-variant pool with no ${esc(badgeOf(all[0]))}${a1Label ? ` (“${esc(a1Label)}”)` : ''}, so it comes from the simulated market maker following orders that rest far from the price (paper, section 5.7).`;
-        a1Src = ` The prompt-variant count is from ${dataLink('stretch.json')} (e2.pools.A1.runaway).`;
-      } else {
-        s3 = `In ${ran} of the ${runs} mixed persona runs the price ran ${away}${bot ? `; all ${words(ran)} contained ${bot}` : ''} (paper, section 5.7).`;
+      const left = thr !== null ? `left ${fmt(thr * 100, 0)}% of value` : 'ran far from value';
+      const split = [pre ? `${pre} before the shock or in the same seed without it` : '', post ? `${post} only after the shock` : ''].filter(Boolean).join(', ');
+      const sents3: string[] = [`In ${ran} of the ${runs} mixed persona runs the price ${left}${split ? `: ${split}` : ''}.`];
+      if (bot) sents3.push(`All ${ran} contained ${bot}.`);
+      if (bot && nA1 > 0 && aPre && aPost) {
+        sents3.push(`A prompt-variant pool without ${esc(badgeOf(all[0]))}${a1Label ? ` (“${esc(a1Label)}”)` : ''} did the same in ${nA1}${of} markets (${aPre.length} and ${aPost.length}).`);
+        a1Src = ` The prompt-variant counts are from ${dataLink('stretch.json')} (e2.pools.A1.runaway: seeds_pre_or_twin_above and seeds_max_above).`;
       }
+      if (pre) sents3.push(`The runs that left before the shock or without it come from the simulated market maker following orders that rest far from the price (paper, section 5.7).`);
+      s3 = sents3.join(' ');
     }
   }
 
@@ -131,7 +142,7 @@ export async function renderMixerPage(el: HTMLElement, ctx: MixerContext): Promi
   el.innerHTML = `${nav()}<div class="ex-body mixer-page">${head}
     <p class="ex-lede">${[s1, s2, s3].filter(Boolean).join(' ')}</p>
     <figure class="mixer-fig"><div class="mixer-charts" data-c="max"></div>
-    <figcaption class="cap">Filled dots: persona bots in the mix; hollow: plain-prompt bots. Median over all runs, runaway runs included${thr !== null ? `; a run ran away when the price left ${fmt(thr * 100, 0)}% of value` : ''}. A number above a mix counts its runaway runs with persona bots${nRunN === 0 ? '; no plain-prompt run ran away' : isNum(nRunN) ? `; plain-prompt runs that ran away: ${nRunN}` : ''}. Exploratory, not pre-registered; it does not replace the pre-registered results. From ${dataLink('mixer.json')}${mx.run_id ? `, run ${esc(mx.run_id)}` : ''}.${a1Src}</figcaption></figure>
+    <figcaption class="cap">Everything on this page is exploratory. Ink dots: persona bots in the mix; blue dots: plain-prompt bots. Median over all runs, runaway runs included${thr !== null ? `; a run ran away when the price left ${fmt(thr * 100, 0)}% of value` : ''}. A number above a mix counts its runaway runs with persona bots${nRunN === 0 ? '; no plain-prompt run ran away' : isNum(nRunN) ? `; plain-prompt runs that ran away: ${nRunN}` : ''}. None of it was pre-registered, and it does not replace the pre-registered results. From ${dataLink('mixer.json')}${mx.run_id ? `, run ${esc(mx.run_id)}` : ''}.${a1Src}</figcaption></figure>
   </div>`;
 
   if (!s2) {
@@ -176,7 +187,7 @@ export async function renderMixerPage(el: HTMLElement, ctx: MixerContext): Promi
         if (!isNum(v)) continue;
         const f = runaways(c);
         const n = isNum(c.n_seeds) ? ` of ${c.n_seeds}` : '';
-        s += `<circle class="${filled ? 'pt' : 'pt open'}" cx="${x(c.share) + dx}" cy="${y(v)}" r="${filled ? 4.5 : 3.5}"><title>${esc(`${POOL_WORD[p]}, ${pctS(c.share)}: median ${pct(v, 1)}${f ? `; ${f}${n} runs ran away` : ''}`)}</title></circle>`;
+        s += `<circle class="${filled ? 'pt' : 'pt plain'}" cx="${x(c.share) + dx}" cy="${y(v)}" r="4"><title>${esc(`${POOL_WORD[p]}, ${pctS(c.share)}: median ${pct(v, 1)}${f ? `; ${f}${n} runs ran away` : ''}`)}</title></circle>`;
       }
     }
     host.innerHTML = `${s}</svg>`;

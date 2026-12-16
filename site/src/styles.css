@@ -1814,3 +1814,33 @@ a.one:focus-visible .badge .focus-ring {
 .mixer-page .ex-lede {
   max-width: var(--measure);
 }
+
+/* ---------- iteration 7 (critique round 4): one mark rule ----------
+   Filled ink dot = pre-registered primary; hollow = exploratory; tick = reference value;
+   small filled grey dot or square = a pre-registered sensitivity or a comparison distribution. */
+.chart .pt.pre {
+  fill: var(--ink-2);
+  stroke: none;
+}
+.chart .reftick {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.mixer-charts .pt.plain {
+  fill: var(--line-b);
+}
+/* The run-in "Exploratory, post-hoc." inside paragraphs reads as a qualifier, not an eyebrow (critique round 4,
+   NICE): body face, body size, italic, body ink-2. Headings keep the sans parenthetical tag. */
+p .tag:first-child,
+.lede .tag:first-child {
+  font-family: var(--serif);
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 400;
+}
+.g20-d {
+  margin: 10px 0 6px;
+}
+.g20-d .chart {
+  margin-top: 8px;
+}

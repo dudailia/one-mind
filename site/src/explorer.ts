@@ -7,7 +7,7 @@
 import { scaleLinear } from 'd3-scale';
 import { badgeSvg, botHref, compareHref } from './badge';
 import { dataLink, esc, fmt, pct, signed, words } from './copy';
-import { isNum, load, type Bots, type E1, type E2, type E3, type Explorer, type ExplorerBot, type Meta, type Persona } from './data';
+import { isCI, isNum, load, type Bots, type E1, type E2, type E3, type Explorer, type ExplorerBot, type Meta, type Persona } from './data';
 
 export type Route = { kind: 'bots' } | { kind: 'bot'; key: string } | { kind: 'compare'; a: string; b: string };
 export interface ExplorerContext {
@@ -120,7 +120,7 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
 
     const activity = eb ? behaviorSentence(eb, w) : '';
     const twinsHtml = eb ? twinLines(eb, w) : '';
-    const crash = eb?.crash ? crashSentence(eb) : '';
+    const crash = eb?.crash ? `${crashSentence(eb)}${h3Role(key)}` : '';
     const code = bot?.code;
     const lines = code ? code.split('\n').length : 0;
 
@@ -134,7 +134,7 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
           <h2>Nearest twin</h2>
           ${eb ? twinsHtml : missingBit('Its nearest twin', 'explorer.json')}
           <h2>In the sell shock</h2>
-          ${eb?.crash ? `<div class="fp" data-crash></div><p class="cap">${crashCaption()}</p>${crash ? `<p>${crash}</p>` : ''}` : missingBit('What it did in the sell shock', 'explorer.json')}
+          ${eb?.crash ? `${crash ? `<p>${crash}</p>` : ''}<div class="fp" data-crash></div><p class="cap">${crashCaption()}</p>` : missingBit('What it did in the sell shock', 'explorer.json')}
         </div>
       </div>
       <h2>The code it wrote, unedited</h2>
@@ -251,10 +251,10 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
     if (!eb.nearest) return `<p>None: ${esc(w.badge)} never changed position at the ${bin} bin edges, so its behavior correlation with other bots is undefined.</p>`;
     const line = (t: NonNullable<ExplorerBot['nearest']>, label: string): string => {
       const o = who(t.id);
-      return `<li><a class="twin-a" href="${botHref(t.id)}">${badge(o, 34)}</a><span>${label}: <a href="${botHref(t.id)}"><b>${esc(o.badge)}</b></a> (${esc(o.title)}). Behavior correlation ${fmt(t.corr)}${isNum(t.token_jaccard) ? `; their code shares ${pct(t.token_jaccard, 0)} of its token 4-grams` : ''}. <a href="${compareHref(w.key, t.id)}">Compare ${esc(w.badge)} and ${esc(o.badge)}</a></span></li>`;
+      return `<li><a class="twin-a" href="${botHref(t.id)}">${badge(o, 34)}</a><span>${label ? `${label}: ` : ''}<a href="${botHref(t.id)}"><b>${esc(o.badge)}</b></a> (${esc(o.title)}). Behavior correlation ${fmt(t.corr)}${isNum(t.token_jaccard) ? `; their code shares ${pct(t.token_jaccard, 0)} of their token 4-grams (Jaccard: shared ÷ either)` : ''}. <a href="${compareHref(w.key, t.id)}">Compare ${esc(w.badge)} and ${esc(o.badge)}</a></span></li>`;
     };
     const sameIsOverall = eb.nearest_same_pool && eb.nearest_same_pool.id === eb.nearest.id;
-    return `<ul class="twins-list">${line(eb.nearest, sameIsOverall ? 'Overall and in its own pool' : 'Overall, among all bots')}${eb.nearest_same_pool && !sameIsOverall ? line(eb.nearest_same_pool, 'In its own pool') : ''}</ul>`;
+    return `<ul class="twins-list">${line(eb.nearest, sameIsOverall ? '' : 'Overall, among all bots')}${eb.nearest_same_pool && !sameIsOverall ? line(eb.nearest_same_pool, 'In its own pool') : ''}</ul>`;
   }
 
   function crashSentence(eb: ExplorerBot): string {
@@ -267,6 +267,33 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
     const share = isNum(c.share_seeds_bought_into_shock) ? `it bought into the shock in ${pct(c.share_seeds_bought_into_shock, 0)} of seeds` : '';
     const both = [moved, share].filter(Boolean).join(', and ');
     return both ? `Over ${nSeeds}, during ${win} ${both}.` : '';
+  }
+
+  /** Why this bot matters for H3 (critique round 4, SHOULD-2), for persona bots that held the best bid at
+   *  the largest gap or appear in the leave-one-out top list. From e2.json peak_owners_P and
+   *  robustness.leave_one_out_top / leave_one_out_P (exploratory, post-hoc). */
+  function h3Role(key: string): string {
+    const [pool, id] = key.split('/');
+    if (pool !== 'P') return '';
+    const po = ctx.e2?.peak_owners_P;
+    const own = po?.main_best_bid_owner_at_peak?.[id];
+    const rb = ctx.e2?.robustness;
+    const loo = rb?.leave_one_out_top?.P?.[id] ?? rb?.leave_one_out_P?.[id];
+    const inTop = !!rb?.leave_one_out_top?.P?.[id];
+    const bits: string[] = [];
+    const runs: string[] = [];
+    if (own && isNum(own.seeds) && own.seeds >= 3) {
+      bits.push(`its bid was the best bid at the largest gap in ${own.seeds}${isNum(po?.n_seeds) ? ` of ${po!.n_seeds}` : ''} persona seeds`);
+      if (po?.run_id) runs.push(po.run_id);
+    }
+    if (inTop && loo && isNum(loo.P_minus_C_max?.point)) {
+      const c = loo.P_minus_C_max!.ci95;
+      bits.push(`without it, persona minus classic on the largest gap was ${signed(loo.P_minus_C_max!.point! * 100, 2)} points${isCI(c) ? ` (95% CI ${fmt(c[0] * 100, 2)} to ${fmt(c[1] * 100, 2)})` : ''}, against ${isNum(ctx.e2?.comparisons?.['P-C']?.max_dev?.point) ? signed(ctx.e2!.comparisons!['P-C']!.max_dev!.point! * 100, 2) : 'n/a'} with it`);
+      if (rb?.run_id) runs.push(rb.run_id);
+    }
+    if (!bits.length) return '';
+    const s = bits.join('; ');
+    return ` In the sell-shock test, ${s} (exploratory, post-hoc${runs.length ? `; ${runs.length > 1 ? 'runs' : 'run'} ${runs.map(esc).join(' and ')}` : ''}).`;
   }
 
   function crashCaption(): string {
@@ -293,7 +320,7 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
     const fromNearest = (x?: ExplorerBot, other?: string) => [x?.nearest, x?.nearest_same_pool].find((t) => t && t.id === other) ?? null;
     const t = fromNearest(ea, b) ?? fromNearest(eb, a);
     if (t && isNum(t.corr))
-      return `Behavior correlation on the E1 test tapes: <b>${fmt(t.corr)}</b>${isNum(t.token_jaccard) ? `; their code shares ${pct(t.token_jaccard, 0)} of its token 4-grams` : ''}. ${esc(t.id === b ? B.badge : A.badge)} is ${esc(t.id === b ? A.badge : B.badge)}’s nearest twin (run ${esc(ex?.e1_run_id ?? 'n/a')}).`;
+      return `Behavior correlation on the E1 test tapes: <b>${fmt(t.corr)}</b>${isNum(t.token_jaccard) ? `; their code shares ${pct(t.token_jaccard, 0)} of their token 4-grams (Jaccard: shared ÷ either)` : ''}. ${esc(t.id === b ? B.badge : A.badge)} is ${esc(t.id === b ? A.badge : B.badge)}’s nearest twin (run ${esc(ex?.e1_run_id ?? 'n/a')}).`;
     const m = ctx.e1?.corr_P as { ids?: string[]; matrix?: number[][] } | undefined;
     if (A.pool === 'P' && B.pool === 'P' && m?.ids && m.matrix) {
       const i = m.ids.indexOf(A.id);

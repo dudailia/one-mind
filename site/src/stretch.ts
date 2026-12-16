@@ -31,6 +31,8 @@ export interface Stretch {
   ablations?: { pools?: Record<string, SPool>; diffs?: Record<string, SDiff> };
   e2?: { minus_C?: Record<string, { max?: SDiff }> };
   source_runs?: Record<string, string>;
+  /** Bots left out of a pool's minds count because their position never changed. */
+  zero_variance_excluded?: Record<string, { n_bots?: number; excluded_zero_variance?: number }>;
 }
 
 export function renderStretch(host: HTMLElement, st: Stretch | null): void {
@@ -113,16 +115,40 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
     isNum(pr?.same_persona_corr_mean) && isNum(pr?.different_persona_corr_mean)
       ? ` The same card in two sessions gave bots whose trading correlated ${fmt(pr!.same_persona_corr_mean)} on average${isNum(pr!.same_persona_corr_median) ? ` (median ${fmt(pr!.same_persona_corr_median)})` : ''}, two different cards ${fmt(pr!.different_persona_corr_mean)}.`
       : '';
+  // Bots that never changed position are left out of each pool's count (critique round 4, MUST-3), from
+  // stretch.json zero_variance_excluded; every pool with exclusions is named.
+  const zv = st.zero_variance_excluded ?? {};
+  const zName: Record<string, string> = {
+    PH: mn.PH ? `${esc(mn.PH)} bots` : 'bots in the third-model pool',
+    PS: mn.PS ? `${esc(mn.PS)} bots` : 'bots in the second-model pool',
+    P: 'pre-registered persona bots',
+    P2: 'new-session persona bots',
+    'P[1-20]': 'pre-registered persona bots on cards 1 to 20',
+    A1: 'one-line persona bots',
+    A2: 'persona + “be original” bots',
+    A3: 'plain prompt + “be original” bots',
+    N: 'plain-prompt bots',
+    'N[1-20]': 'plain-prompt bots N01 to N20',
+    C: 'classic designs',
+  };
+  const shown = ['P', 'P2', 'C', 'N', 'P[1-20]', 'PS', 'PH', 'A1', 'A2', 'N[1-20]', 'A3'];
+  const zParts = shown
+    .filter((k) => isNum(zv[k]?.excluded_zero_variance) && zv[k]!.excluded_zero_variance! > 0)
+    .sort((a, b) => zv[b]!.excluded_zero_variance! / (zv[b]!.n_bots ?? 1) - zv[a]!.excluded_zero_variance! / (zv[a]!.n_bots ?? 1))
+    .map((k) => `${zv[k]!.excluded_zero_variance}${isNum(zv[k]!.n_bots) ? ` of ${zv[k]!.n_bots}` : ''} ${zName[k] ?? esc(k)}`);
+  const zNone = shown.filter((k) => zv[k] && zv[k]!.excluded_zero_variance === 0).length;
+  const zeroNote = zParts.length ? ` Bots that never changed position are left out of each pool, as in the main persona pool: ${zParts.join(', ')}${zNone ? '; none in the other pools' : ''}.` : '';
   const runs = st.source_runs ? Object.values(st.source_runs).filter(Boolean).map(esc).join(' and ') : '';
   wrap.innerHTML = `<div class="col"><h3 class="minor">Does it replicate?${tagEnd(false).replace('exploratory', 'exploratory, not pre-registered')}</h3><p class="lede">${sents.join(' ')}</p></div>
-    <div class="chart"></div>
-    <p class="cap">${introText} Hollow grey rows are the pre-registered bots, for reference. Twenty-bot pools use persona cards 1 to 20 and compare only with the twenty-bot rows: minds per bot rise as a pool shrinks.${labels.N ? ' “Neutral prompt” is the request with no persona (the plain-prompt bots).' : ''}${quoted ? ` “Be original” rows add the sentence “${esc(quoted)}” to the prompt.` : ''}${repro} These pools do not replace the pre-registered results above. From ${dataLink('stretch.json')}${st.run_id ? `, run ${esc(st.run_id)}` : ''}${runs ? ` (source runs ${runs})` : ''}.</p>`;
+    <div class="chart"></div><details class="g20-d" hidden><summary>Show the twenty-bot pools</summary><div class="chart g20-chart"></div></details>
+    <p class="cap">${introText} Hollow: new pools (exploratory). Tick: the pre-registered bots, for reference. Twenty-bot pools use persona cards 1 to 20 and compare only with the twenty-bot rows: minds per bot rise as a pool shrinks.${zeroNote}${quoted ? ` “Be original” rows add the sentence “${esc(quoted)}” to the prompt.` : ''}${repro} These pools do not replace the pre-registered results above. From ${dataLink('stretch.json')}${st.run_id ? `, run ${esc(st.run_id)}` : ''}${runs ? ` (source runs ${runs})` : ''}.</p>`;
   host.appendChild(wrap);
 
   const row = (label: string, p?: SPool): Row => ({
     label,
     point: p?.neff_norm,
     ci: p?.neff_norm_ci95,
+    explo: true,
     value: isNum(p?.neff) ? `${fmt(p!.neff!, 1)} of ${p!.n_included ?? '?'}` : 'n/a',
   });
   const rows: Row[] = [];
@@ -132,18 +158,21 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
   const lab = (k: string, fallback: string): string => {
     const t = labels[k];
     if (!t) return fallback;
-    const short = t.replace(/["“][^"”]+["”]/, '“be original”');
+    // The page's own words (critique round 4, SHOULD-6): "neutral prompt" is the plain prompt everywhere else.
+    const short = t.replace(/["“][^"”]+["”]/, '“be original”').replace(/neutral prompt/gi, 'plain prompt');
     return cap(short.length > 32 ? short.replace(/\s*\([^)]*\)\s*$/, '') : short);
   };
   // Pre-registered rows re-plotted here are references (iteration 6, SHOULD-8): reference weight (hollow,
   // grey) and a "pre-registered" tag, so the new pools are the visible data. Their label is cut before the
   // first comma or parenthesis (the tag and the group heading carry the rest).
-  const ref = (r: Row): Row => ({ ...r, label: r.label.replace(/\s*[,(].*$/, ''), secondary: true, tag: 'pre-registered' });
+  // Iteration 7 (critique round 4, MUST-1): one mark rule for the whole page. Pre-registered reference rows are a
+  // short ink tick (no dot, no bar); the new, exploratory pools are hollow dots with grey bars.
+  const ref = (r: Row): Row => ({ label: r.label.replace(/\s*[,(].*$/, ''), ref: r.point, value: r.value, secondary: true, tag: 'pre-registered' });
   const g40 = [
     rp.P && ref(row(lab('P', 'Persona card'), rp.P)),
     rp.P2 && row(lab('P2', 'Persona card, new sessions'), rp.P2),
     rp.C && ref(row(lab('C', 'Classic designs'), rp.C)),
-    rp.N && ref(row(lab('N', 'Neutral prompt'), rp.N)),
+    rp.N && ref(row(lab('N', 'Plain prompt'), rp.N)),
   ].filter(Boolean) as Row[];
   if (g40.length) rows.push({ label: `${isNum(pc.P) ? cap(words(pc.P)) : 'Forty'} bots per pool`, header: true }, ...g40);
   const g20 = [
@@ -152,22 +181,33 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
     mp.PH && row(lab('PH', `Persona card, ${mn.PH ?? 'third model'}`), mp.PH),
     ap.A1 && row(lab('A1', 'Persona as one line'), ap.A1),
     ap.A2 && row(lab('A2', 'Persona card + “be original”'), ap.A2),
-    ap['N[1-20]'] && ref(row(lab('N[1-20]', 'Neutral prompt'), ap['N[1-20]'])),
-    ap.A3 && row(lab('A3', 'Neutral prompt + “be original”'), ap.A3),
+    ap['N[1-20]'] && ref(row(lab('N[1-20]', 'Plain prompt'), ap['N[1-20]'])),
+    ap.A3 && row(lab('A3', 'Plain prompt + “be original”'), ap.A3),
   ].filter(Boolean) as Row[];
   const n20 = pc.PS ?? pc.A1;
   if (g20.length) rows.push({ label: `${isNum(n20) ? cap(words(n20)) : 'Twenty'} bots per pool, cards 1 to ${isNum(n20) ? n20 : 20}`, header: true }, ...g20);
 
   const el = wrap.querySelector<HTMLElement>('.chart')!;
-  const render = (): void =>
-    intervalChart(el, rows, {
-      domain: [0, 1],
-      tick: (v) => fmt(v, 1),
-      compact: 22,
-      labelWidth: 250,
-      axis: 'Minds per bot (minds ÷ bots included), 95% CI.',
-      aria: `Minds per bot in the replication pools: ${rows.filter((r) => !r.header).map((r) => `${r.label} ${fmt(r.point)}`).join(', ')}.`,
-    });
+  const det = wrap.querySelector<HTMLDetailsElement>('.g20-d')!;
+  const el20 = wrap.querySelector<HTMLElement>('.g20-chart')!;
+  // Phones (under 700 px): the twenty-bot group sits behind a details element (critique round 4, SHOULD-10).
+  const split = rows.findIndex((r, i) => i > 0 && r.header);
+  const opts = (rs: Row[]) => ({
+    domain: [0, 1] as [number, number],
+    tick: (v: number) => fmt(v, 1),
+    compact: 22,
+    labelWidth: 250,
+    axis: 'Minds per bot (minds ÷ bots included), 95% CI.',
+    aria: `Minds per bot in the replication pools: ${rs.filter((r) => !r.header).map((r) => `${r.label} ${fmt(r.point ?? r.ref)}`).join(', ')}.`,
+  });
+  const render = (): void => {
+    const narrow = window.innerWidth < 700 && split > 0;
+    det.hidden = !narrow;
+    if (!narrow) return intervalChart(el, rows, opts(rows));
+    intervalChart(el, rows.slice(0, split), opts(rows.slice(0, split)));
+    if (det.open) intervalChart(el20, rows.slice(split), opts(rows.slice(split)));
+  };
+  det.addEventListener('toggle', () => det.open && render());
   render();
   let lastW = el.clientWidth;
   new ResizeObserver(() => {

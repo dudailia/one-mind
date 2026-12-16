@@ -438,8 +438,15 @@ export function h3PairCopy(e2: E2 | null, badgeOf: (id: string) => string): { se
   if (s === null) return { sentence: 'After the same sell shock, is the price gap larger in persona-bot markets?', lede: '', status: 'missing' };
   // Qualifier from the leave-one-out data (iteration 5b, skeptic phase 13 M2): two tiers. "Erases" only for a
   // bot whose without-CI includes 0; the others "halve" it (40-60% removed) or "cut it by about X%".
+  // Iteration 7 (critique round 4, SHOULD-7): the heading names only the bots whose removal erases the
+  // difference (CI without them includes 0); the halving tier stays in the paragraph and the badge rows.
+  const erasers = looBots(e2).filter((m) => isCI(m.without.ci95) && m.without.ci95[0] <= 0 && m.without.ci95[1] >= 0);
   const tiers = looTiers(e2, badgeOf);
-  const qual = tiers ? `; in an exploratory re-run, ${tiers.replace(/; /g, ' and ')}` : ''; // iteration 6 (MUST-3): say the second half is exploratory
+  const qual = erasers.length
+    ? `; in an exploratory re-run without ${orList(erasers.map((m) => badgeOf(m.bot)))} the difference disappears`
+    : tiers
+      ? `; in an exploratory re-run, ${tiers.replace(/; /g, ' and ')}`
+      : '';
   const sentence = {
     'supported on both': `After the same sell shock, persona-bot markets showed a larger price gap on both pre-registered measures${qual}.`,
     'supported on one (H3)': `After the same sell shock, persona-bot markets showed a larger largest gap, but not a larger gap attributable to the shock${qual}.`,

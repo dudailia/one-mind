@@ -620,7 +620,7 @@ function buildCrash(
       const sellers = shown.filter((i) => i !== holder).length;
       const more = shown.length > perRow ? `, ${shown.length - perRow} more not shown` : '';
       c.fillText(
-        `${holder >= 0 ? 'Ringed: holds the best bid. ' : ''}${sellers ? `${inShockNow ? 'Red outline' : 'Outline'}: selling now${more}` : 'No bot selling at this step'}`,
+        `${holder >= 0 ? 'Ringed: holds the best bid. ' : ''}${sellers ? `${inShockNow ? 'Underlined in red' : 'Underlined'}: selling now${more}` : 'No bot selling at this step'}`,
         box.x,
         box.y + 8,
       );
@@ -654,10 +654,10 @@ function buildCrash(
       hits.push({ x: bx, y: by, w: bw, h: bh, id: lab.id });
       if (glow[i] > 0) {
         c.globalAlpha = glow[i];
-        // Signal only for selling inside the shock window; ordinary selling gets an ink outline.
-        c.strokeStyle = inShockNow ? C.signal : C.ink;
-        c.lineWidth = 2.5;
-        c.strokeRect(bx + 1.25, by + 1.25, bw - 2.5, bh - 2.5);
+        // Selling: a 3 px bar under the chip, Signal inside the shock window and ink outside it. It was a frame
+        // recolour, which read as the oxblood jacket at 33 px (critique round 4, SHOULD-4).
+        c.fillStyle = inShockNow ? C.signal : C.ink;
+        c.fillRect(bx, by + bh + 2, bw, 3);
         c.globalAlpha = 1;
       }
     });
@@ -737,7 +737,7 @@ function buildCrash(
     out('event').innerHTML = eventText();
     const strip = cur.labels.length
       ? wide
-        ? 'Badges are the active bots, each a link to its page: ringed, holding the best bid; outlined, selling (red inside the shock window).'
+        ? 'Badges are the active bots, each a link to its page: ringed, holding the best bid; underlined, selling (red inside the shock window).'
         : 'Under the order book: the bot holding the best bid (ringed) and the bots selling now; tap one to open its page.'
       : 'This market has no active bots, only the background liquidity.';
     const run = r.replay_run_id ? `From replay_${esc(cur.pool)}.json, run ${esc(r.replay_run_id)} (exploratory replay of ${esc(r.run_id ?? 'the primary run')}).` : source(`replay_${esc(cur.pool)}.json`, r);

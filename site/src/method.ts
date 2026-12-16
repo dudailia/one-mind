@@ -29,7 +29,7 @@ export function initMethod(meta: Meta | null, nPersonas: number | null, e1: E1 |
   const scu = meta?.stretch_calls_used;
   const calls = isNum(cu) && isNum(meta?.call_cap)
     ? isNum(scu)
-      ? ` Generation used ${cu} model calls for the pre-registered pools (cap ${meta!.call_cap}), then ${scu} exploratory calls, ${cu + scu} in all${isNum(meta?.stretch_call_cap) ? ` (raised cap ${meta!.stretch_call_cap})` : ''}.`
+      ? ` Generation used ${cu} model calls for the pre-registered pools (cap ${meta!.call_cap}), then ${scu} exploratory calls, ${cu + scu} in all${isNum(meta?.stretch_call_cap) ? `, after the owner raised the cap to ${meta!.stretch_call_cap} for the exploratory pools (${L('DEVIATIONS.md', 'DEVIATIONS.md')}, D3)` : ''}.`
       : ` Generation used ${cu} model calls for the pre-registered pools (cap ${meta!.call_cap}).`
     : ' The number of model calls used is not available yet.';
   // Models from models_by_pool: the pre-registered generated pools are P and N; any other model is exploratory.

@@ -708,6 +708,60 @@ the round)); `screenshots/readme-hero.png` (1440 light hero, for the README).
   6,726). JS is 59.2 KB gzipped in total (initial about 51 KB; mixer chunk 3.3 KB); CSS is 5.8 KB. The console is clean
   at 1440 and 390, on the story page and on `#mixer`. No horizontal overflow at 390. Screenshots are in
   `screenshots/iter6/`.
-- **NEEDS-LEAD (still open):** `SITE_ORIGIN` and `meta.repo_url` are empty. The critique also asks why the Haiku pool
-  has n = 15 of 20 (failed validation, or never traded?). That needs a field, for example
-  `stretch.pools_present_reason` or per-pool `n_excluded_reason`; until then the caption does not explain it.
+- **NEEDS-LEAD (still open):** `SITE_ORIGIN` and `meta.repo_url` are empty. (The Haiku n = 15 question was resolved in
+  iteration 7 by `stretch.json zero_variance_excluded`.)
+
+## Iteration 7 (16 Dec 2026): critique round 4, the last Phase 10 round
+- **One mark rule across the site (MUST-1, SHOULD-1).** A filled ink dot is a pre-registered primary estimate, a hollow
+  dot is exploratory, and a short ink tick is a reference value. The Results intro says this once.
+  - Replication chart: the new pools (P2, PS, PH, A1–A3) are hollow with grey bars, and their values stay in ink. The
+    pre-registered references (P, C, N, P[1-20], N[1-20]) are a 14 px ink tick (`Row.ref`) with no dot and no bar, a
+    grey "pre-registered" tag and a grey value. Caption: "Hollow: new pools (exploratory). Tick: the pre-registered bots,
+    for reference."
+  - H1: the inside-the-shock sensitivity (pre-registered) is a small filled `--ink-2` dot (`alt.mark = 'pre'`).
+  - The H1 activity-threshold chart (exploratory): the persona subsets are hollow and the classic subsets are grey
+    squares with bars (`alt.mark = 'square'`).
+  - Mixer page: persona dots are filled ink, plain-prompt dots filled `--line-b`. The caption opens "Everything on this
+    page is exploratory."
+- **Twins wording (MUST-2).**
+  - Story page: "Of the four-token sequences in either file, 13% appear in both".
+  - Bot and compare pages: "their code shares 10% of their token 4-grams (Jaccard: shared ÷ either)".
+- **Bots that never changed position (MUST-3).** Generated from `stretch.json zero_variance_excluded` for every pool
+  with exclusions, sorted by share: "5 of 20 claude-haiku-5-5 bots, 3 of 40 pre-registered persona bots, 1 of 20 … ;
+  none in the other pools."
+- **Mixer runaways split by kind (MUST-4).** "22 before the shock or in the same seed without it, 8 only after the
+  shock. All 30 contained SPQ (P40). A prompt-variant pool without SPQ … did the same in 3 of 50 markets (2 and 1)."
+  The A1 counts are `seeds_pre_or_twin_above`, and `seeds_max_above` minus those. The market-maker mechanism is
+  attributed only to the before-shock and no-shock kind.
+- **Removal: the H3 diagnostic rows.** "Largest 5-step median gap" and "Average gap over the window" are now one
+  caption clause: "On spike-robust measures the difference is smaller: +2.14 points … and −0.21 averaged over the
+  window (exploratory; e2.json robustness, run e2-loo-fix)". The clause cites the robustness block, which is where
+  `robust_measures` lives in e2.json; the critique named e2-diag-fix.
+- **Explorer seed.** Bot and compare pages read `explorer.json crash.seed` (now 5022); no seed is hardcoded.
+- **SPQ's page (SHOULD-2).** New `h3Role()`. It runs for persona bots that held the best bid at the peak in at least 3
+  seeds, or that appear in `leave_one_out_top`: "In the sell-shock test, its bid was the best bid at the largest gap in
+  35 of 50 persona seeds; without it, persona minus classic on the largest gap was −0.01 points (95% CI −0.29 to 0.27),
+  against +8.99 with it (exploratory, post-hoc; runs e2-peaks-fix and e2-loo-fix)." RTQ and PGX get the same line. The
+  body sentence now comes before the position chart's caption.
+- **Plain prompt (SHOULD-6).** `pool_labels` "neutral prompt" is mapped to "plain prompt". The translation sentence is
+  gone.
+- **H3 heading (SHOULD-7).** "…on both pre-registered measures; in an exploratory re-run without SPQ the difference
+  disappears." It names only the bots whose without-bot interval includes 0.
+- **Skip link on sub-pages (SHOULD-8).** On sub-pages it reads "Skip to the content" and focuses the page's h1, without
+  navigating.
+- **Strip (SHOULD-4, half).** "Selling" is a 3 px bar under the chip (Signal inside the shock window, ink outside), not
+  a frame recolour. Keys: "Underlined in red: selling now" and "underlined, selling". The quieter desktop strip (active
+  bots only) was not done.
+- **Method (SHOULD-9).** "…228 in all, after the owner raised the cap to 250 for the exploratory pools (DEVIATIONS.md,
+  D3)."
+- **Phones (SHOULD-10).** Under 700 px, the replication chart's twenty-bot group sits behind "Show the twenty-bot
+  pools".
+- **NICE.**
+  - The "Exploratory, post-hoc." run-in inside paragraphs is set in body italic.
+  - Bot pages print "PNZ (…)" with no label when the overall twin and the same-pool twin are the same bot.
+- **Not done:** replay key under the strip at 1440 (SHOULD-5), quieter desktop strip, twins bracket, Speed and Market
+  labels, the annotation precision nit, and the E3 "about how often it traded" nit.
+- **Heights:** 7,225 px at 1440 (+28, from longer captions) and 12,063 px at 390. Results start at about 5,409 at 390.
+  `#mixer` is 1,223 px at 1440 and 1,459 at 390; `#bot/P/P40` is 2,224 and 2,945. JS is 60.6 KB gzipped in total
+  (initial about 52 KB); CSS is 5.9 KB. The console shows 0 errors and 0 warnings on the story page, `#mixer`,
+  `#bot/P/P40` and `#compare`, in both modes. No horizontal overflow at 390. Screenshots are in `screenshots/iter7/`.

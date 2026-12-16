@@ -165,7 +165,7 @@ export function initMade(
         const ctx = [p.era, p.archetype ? p.archetype.charAt(0).toLowerCase() + p.archetype.slice(1) : ''].filter(Boolean).map((x) => esc(x)).join(', ');
         return `<a href="${botHref(`P/${p.id}`)}">${esc(p.badge)}</a>${ctx ? ` (${ctx})` : ''}`;
       };
-      const code = isNum(t.token_jaccard) ? `Of the distinct tokens in their code, ${pct(t.token_jaccard, 0)} appear in both` : isNum(t.code_similarity) ? `Their code similarity is ${fmt(t.code_similarity)}` : '';
+      const code = isNum(t.token_jaccard) ? `Of the four-token sequences in either file, ${pct(t.token_jaccard, 0)} appear in both` : isNum(t.code_similarity) ? `Their code similarity is ${fmt(t.code_similarity)}` : '';
       const hold = both ? 'both bots buy their position limit at the start of every tape and then hold' : '';
       const tail = code && hold ? `${code}; ${hold}` : code || (hold ? cap1(hold) : '');
       const rank = twins.length === 1 ? 'The closest pair' : k === 0 ? `The closest of ${words(twins.length)} pairs above ${thr ?? 'the threshold'}` : `Pair ${k + 1} of ${twins.length}`;

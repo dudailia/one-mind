@@ -118,8 +118,19 @@ function initRouter(ctx: ExplorerContext): void {
     window.scrollTo(0, 0);
     ex.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
   };
-  window.addEventListener('hashchange', () => void go());
-  void go();
+  // The skip link (critique round 4, SHOULD-8): on sub-pages it moves focus to the page's heading instead of
+  // navigating back to the story page's results.
+  const skip = document.querySelector<HTMLAnchorElement>('a.skip');
+  skip?.addEventListener('click', (e) => {
+    if (!inExplorer) return;
+    e.preventDefault();
+    ex.querySelector<HTMLElement>('h1')?.focus();
+  });
+  const syncSkip = (): void => {
+    if (skip) skip.textContent = inExplorer ? 'Skip to the content' : 'Skip to the results';
+  };
+  window.addEventListener('hashchange', () => void go().then(syncSkip));
+  void go().then(syncSkip);
 }
 
 main();
