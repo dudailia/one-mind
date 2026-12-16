@@ -76,7 +76,72 @@ analysis.
   pairs with behavior correlation > 0.9); persona horizon and risk appetite vs behavior features.
 
 ## 5. Results
-<!-- RESULTS: written after the analysis, from results/aggregate/tables.md -->
+All numbers come from `results/aggregate/tables.md` (run ids `e1-main`, `e2-main`) or from the exploratory runs named
+next to them. 95% CIs are paired percentile bootstraps over tapes (E1) or seeds (E2). Every verdict also holds under the
+Bonferroni-adjusted 98.75% CIs. Re-runs of both experiments are identical to the primary runs file for file
+(`results/determinism/`).
+
+### 5.1 Pools
+All 120 bots passed validation: P 40/40, N 40/40 (one on the automated retry), and C 40/40. Generation used 82 calls,
+and every call reported `claude-opus-5-5`. No bot timed out, raised an exception or failed `__init__` in any primary
+run. Four P bots never traded on any tape (zero variance, excluded under the pre-registered rule). No N or C bot did.
+
+### 5.2 E1: effective number of minds (pre-registered)
+
+| pool | bots in matrix | N_eff [95% CI] | N_eff / n [95% CI] | mean pairwise corr. | passive share of fills |
+|---|---|---|---|---|---|
+| P (persona) | 36 | 27.0 [26.0, 27.1] | 0.750 [0.741, 0.752] | 0.013 | 0.70 |
+| N (neutral) | 40 | 3.6 [3.5, 3.7] | 0.091 [0.088, 0.093] | 0.490 | 0.995 |
+| C (classic designs) | 40 | 14.6 [14.3, 14.8] | 0.365 [0.358, 0.371] | 0.018 | 0.22 |
+
+The shuffled null gives N_eff/n ≈ 0.997 for every pool. Almost all of each pool's shortfall from n is therefore
+synchrony, not finite-sample bias.
+
+- **H1 ("one mind": P less diverse than C): opposite.** C − P = −0.385 [−0.389, −0.375]. The persona bots are *more*
+  diverse than our classic-design benchmark.
+- **H2 ("personas don't buy diversity"): contradicted.** P − N = +0.659 [0.650, 0.662], far above the 0.05 margin.
+  The pool that collapses is the neutral one: 40 independent sessions given the same plain request wrote 40 versions of
+  nearly the same bot. Most N bots are inventory-skewed passive market makers that quote around a microprice and
+  order-book-imbalance signal, and 99.5% of their open-loop fills are passive.
+- **Pre-registered sensitivity analyses** all keep the signs and verdicts (`tables.md`): 1-step bins (P 0.914, N 0.062,
+  C 0.503), 50-step bins (0.547, 0.102, 0.213), active bots only (0.710 with 20 P bots, 0.091, 0.340), and dropping
+  mostly-disabled bots (none were). Closed-loop N_eff/n from the E2 runs without the shock gives P 0.612, C 0.278,
+  N 0.160 (N_eff 22.7, 11.1, 6.4).
+
+**What the H1 result rests on (exploratory, post-hoc; `scripts/e1_subsets.py`, run `e1-subsets`).** P's diversity
+comes largely from bots that rarely trade. The median P bot changes position in 5% of 10-step bins, against 45% for C
+and 97% for N. Four P bots behave like buy-once-and-hold strategies. The "hidden twin" pair P25 × P33 (correlation
+0.98, token overlap 13%) consists of two such bots: both buy (nearly) their full 100-share limit within the first 20 steps of every tape and then hold. These personas are a retail investor fleeing a collapsing currency and a speculator during hyperinflation; their code shares 13% of its tokens. When P is
+restricted to bots above an activity threshold and compared with random size-matched subsets of C above the same
+threshold, the outcome depends on the threshold:
+- **5% activity:** P is clearly more diverse (0.710 vs a C median of 0.485; no C subset reaches P).
+- **20%:** the gap narrows (0.625 vs 0.548; 16% of C subsets reach P).
+- **50%:** the gap disappears (6 P bots, 0.589 vs 0.640; 69% of C subsets reach P).
+
+Among bots that trade most of the time, the persona bots are not more diverse than the classic designs. N stays far
+below both at every threshold. On the C side, its diversity is partly an artefact of how we built it: the five VAL bots
+correlate at 0.91 with one another, so that family is nearly one bot.
+
+**The size of N's collapse depends on the fill model.** In the open loop, every passive quote at a price is filled by
+the same incoming order, which inflates the correlation among market makers. In the closed loop, where bots compete for
+fills, N's mean pairwise correlation falls from 0.49 to 0.08, and N_eff rises from 3.6 to 6.4 of 40. The ordering
+P > C > N and the direction of H2 hold in both.
+
+### 5.3 E2: crash amplification (pre-registered)
+
+| market | mean max abs(mid−F)/F | median | mean excess over no-shock twin | median recovery (steps; censored) |
+|---|---|---|---|---|
+| P | 0.165 | 0.115 | 0.148 | 182 (0 of 50) |
+| C | 0.023 | 0.022 | 0.006 | 153 (1) |
+| N | 0.029 | 0.031 | 0.007 | 139 (16) |
+| background only | 0.015 | 0.014 | 0.007 | 184 (3) |
+
+- **H3: supported.** P − C = +0.142 [0.097, 0.191].
+- **H3b: supported.** Excess over the no-shock twin, P − C = +0.143 [0.100, 0.189]. Summary: "supported on both".
+- Recovery time does not differ between P and C (−5 steps [−52, 31]). N markets recover more slowly (16 of 50 runs are
+  censored at 1000 steps).
+
+<!-- E2-ROBUSTNESS: filled from results/e2-loo/e2_robustness.json -->
 
 ## 6. Discussion
 <!-- written after the analysis -->

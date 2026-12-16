@@ -1,6 +1,6 @@
 # ONE MIND — results tables
 
-Generated 2026-12-16T08:04:02+00:00 by scripts/aggregate.py. Run ids: E1 `e1-main`, E2 `e2-main`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
+Generated 2026-12-16T09:12:36+00:00 by scripts/aggregate.py. Run ids: E1 `e1-main`, E2 `e2-main`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
 
 ## Pools
 
@@ -69,6 +69,32 @@ Pre-registered sensitivity (drop_mostly_disabled; does not change the verdicts):
 - **H3b**: supported — co-primary: same rule on the excess max deviation (shock run minus the same seed without the shock); 95% CI [0.1002, 0.1888]; Bonferroni (4 tests) CI [0.0897, 0.2031]
 
 - **H3 + H3b**: supported on both
+
+## E1 — exploratory, post-hoc: activity subsets (run `e1-subsets`)
+
+Median share of nonzero 10-step bins: P 0.052, N 0.966, C 0.453
+
+| activity threshold | P bots | P N_eff/n | C size-matched median [95%] | share of C subsets >= P |
+|---|---|---|---|---|
+| 0 | 36 | 0.750 | 0.389 [0.354, 0.440] | 0.000 |
+| 0.05 | 20 | 0.710 | 0.485 [0.378, 0.597] | 0.000 |
+| 0.2 | 11 | 0.625 | 0.548 [0.389, 0.687] | 0.162 |
+| 0.5 | 6 | 0.589 | 0.640 [0.435, 0.820] | 0.685 |
+
+Buy-and-hold-like bots (median nonzero bins per tape <= 3): P: P18, P25, P27, P33; N: none; C: none
+
+C within-family mean correlation: BRK 0.09, MAX 0.09, MMK 0.29, MOM 0.03, MRV 0.26, OFI 0.17, RSI 0.13, VAL 0.91
+
+## E2 — exploratory, post-hoc: price-measure diagnostics (run `e2-diag`)
+
+| market | max dev (mid) | two-sided steps only | last trade | per-step VWAP | one-sided steps | no-bid steps | shock filled |
+|---|---|---|---|---|---|---|---|
+| P | 0.1646 | 0.1646 | 0.4363 | 0.0830 | 12.4 | 11.8 | 1856 |
+| C | 0.0230 | 0.0230 | 0.0237 | 0.0232 | 104.8 | 75.4 | 1572 |
+| N | 0.0294 | 0.0294 | 0.0295 | 0.0294 | 0.0 | 0.0 | 2000 |
+| none | 0.0148 | 0.0146 | 0.0159 | 0.0151 | 30.9 | 30.9 | 1873 |
+
+P − C by measure: max_dev_mid +0.1416 [0.0973, 0.1905]; max_dev_two_sided +0.1416 [0.0973, 0.1905]; max_dev_last_trade +0.4125 [0.3211, 0.5103]; max_dev_vwap +0.0598 [0.0366, 0.0863]
 
 ## E3 — exploratory
 

@@ -81,6 +81,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--e1-run")
     ap.add_argument("--e2-diag", default="e2-diag")
+    ap.add_argument("--e2-loo", default="e2-loo")
+    ap.add_argument("--e1-subsets", default="e1-subsets")
+    ap.add_argument("--replay-run", default="e2-replay")
     ap.add_argument("--e2-run")
     ap.add_argument("--repo-url", default="", help="public repo URL, if any (left empty until the owner sets one)")
     ap.add_argument("--site-dir", default=None, help="where to write site data (tests use a temp dir)")
@@ -132,6 +135,13 @@ def main() -> None:
               "corr_P": {"ids": [s["labels"][i].split("/")[1] for i in pl],
                          "matrix": [[None if not np.isfinite(corr[i, j]) else round(float(corr[i, j]), 3) for j in pl]
                                     for i in pl]}}
+        sub_f = ROOT / "results" / a.e1_subsets / "e1_subsets.json" if a.e1_subsets else None
+        if sub_f and sub_f.exists():
+            sb = json.loads(sub_f.read_text())
+            e1["subsets"] = {"run_id": sb["run_id"], "exploratory": True, "post_hoc": True,
+                             "median_activity": sb["median_activity"], "thresholds": sb["thresholds"],
+                             "buy_and_hold_like": sb["single_position_change_per_tape_bots"],
+                             "C_within_family_mean_corr": sb["C_within_family_mean_corr"]}
         write("e1.json", rnd(e1, 5))
 
     # ---- personas + bots
@@ -186,24 +196,57 @@ def main() -> None:
                                  "per_pool": dg["per_pool"],
                                  "comparisons_P_C": dg["comparisons"]["P-C"],
                                  "price_paths_identical_to_source": dg["price_paths_identical_to_source"]}
+        rob_f = ROOT / "results" / a.e2_loo / "e2_robustness.json" if a.e2_loo else None
+        if rob_f and rob_f.exists():
+            rb = json.loads(rob_f.read_text())
+            e2["robustness"] = {"run_id": rb["run_id"], "exploratory": True, "post_hoc": True,
+                                "robust_measures": rb["robust_measures"],
+                                "loo_sanity_drop_nothing_identical": rb["loo_sanity_drop_nothing_identical"],
+                                "leave_one_out_P": rb["leave_one_out"].get("P"),
+                                "largest_drop_when_removed": rb["largest_drop_when_removed"],
+                                "leave_one_out_top": {p: {b: rb["leave_one_out"][p][b] for b in bs[:3]}
+                                                      for p, bs in rb["largest_drop_when_removed"].items()}}
         write("e2.json", rnd(e2, 5))
+        rep_dir = ROOT / "results" / a.replay_run if a.replay_run else None
         for pool in ("P", "C", "N", "none"):
-            f = d / f"e2_replay_{pool}.json"
-            if not f.exists():
+            cand = sorted(rep_dir.glob(f"replay_{pool}_*.json")) if rep_dir and rep_dir.exists() else []
+            cand = [c for c in cand if json.loads(c.read_text()).get("selection") == "median P max deviation"]
+            src_f = cand[0] if cand else d / f"e2_replay_{pool}.json"
+            if not src_f.exists():
                 continue
-            r = json.loads(f.read_text())
+            r = json.loads(src_f.read_text())
             steps = r["steps"]
             names = sorted({n for x in steps for n in x["bot_dq"]})
             idx = {n: i for i, n in enumerate(names)}
-            write(f"replay_{pool}.json", {
-                "run_id": a.e2_run, "generated_at": gen_at, "seed": r["seed"], "pool": pool,
+
+            def lv(levels):  # [price, qty] (+ owners dict in exploratory replays)
+                return [[x[0], x[1]] for x in levels]
+
+            def own(levels):  # owner with the largest quantity at each level
+                return [max(x[2].items(), key=lambda kv: kv[1])[0] if len(x) > 2 and x[2] else None for x in levels]
+            rep = {
+                "run_id": r.get("source_run", a.e2_run) if cand else a.e2_run,
+                "replay_run_id": a.replay_run if cand else None, "exploratory_replay": bool(cand),
+                "selection": r.get("selection", "first seed of the primary run"),
+                "generated_at": gen_at, "seed": r["seed"], "pool": pool,
                 "shock_step": cfg["shock"]["step"], "shock_end": cfg["shock"]["step"] + cfg["shock"]["duration"],
                 "tick": 0.01, "t": [x["t"] for x in steps], "mid": [x["mid"] for x in steps], "f": [x["f"] for x in steps],
-                "bids": [x["bids"] for x in steps], "asks": [x["asks"] for x in steps], "bot_ids": names,
+                "bids": [lv(x["bids"]) for x in steps], "asks": [lv(x["asks"]) for x in steps], "bot_ids": names,
                 "price_units": "price (not ticks)",
                 "bot_badges": [badge[n] if pool == "P" else (n if pool == "N" else c_family(n)) for n in names],
                 "bot_jackets": [jacket.get(n) if pool == "P" else None for n in names],
-                "bot_dq": [[[idx[n], q] for n, q in x["bot_dq"].items()] for x in steps]})
+                "bot_dq": [[[idx[n], q] for n, q in x["bot_dq"].items()] for x in steps]}
+            if cand:
+                rep["bid_owners"] = [own(x["bids"]) for x in steps]
+                rep["ask_owners"] = [own(x["asks"]) for x in steps]
+                rep["trade_min"] = [x.get("trade_min") for x in steps]
+                rep["trade_max"] = [x.get("trade_max") for x in steps]
+                rep["trade_qty"] = [x.get("trade_qty") for x in steps]
+                rep["owner_badges"] = {n: badge[n] for n in names if pool == "P" and n in badge}
+                if pool == "P":
+                    rep["owner_badges"].update({n: badge[n] for x in steps for lvls in (x["bids"], x["asks"])
+                                                for lev in lvls for n in (lev[2] if len(lev) > 2 else {}) if n in badge})
+            write(f"replay_{pool}.json", rep)
 
     # ---- E3
     e3 = None
@@ -274,6 +317,51 @@ def tables(meta, e1, e2, e3) -> None:
                 continue
             L += ["", f"- **{h}**: {v['outcome']} — {v['rule']}; 95% CI [{v['ci95'][0]:.4f}, {v['ci95'][1]:.4f}]; "
                   f"Bonferroni (4 tests) CI [{v['ci_bonferroni'][0]:.4f}, {v['ci_bonferroni'][1]:.4f}]"]
+    if e1 and e1.get("subsets"):
+        sb = e1["subsets"]
+        L += ["", f"## E1 — exploratory, post-hoc: activity subsets (run `{sb['run_id']}`)", "",
+              "Median share of nonzero 10-step bins: " + ", ".join(f"{p} {v:.3f}" for p, v in sb["median_activity"].items()),
+              "", "| activity threshold | P bots | P N_eff/n | C size-matched median [95%] | share of C subsets >= P |",
+              "|---|---|---|---|---|"]
+        for th, r in sb["thresholds"].items():
+            if "P_neff_norm" in r and "C_sizematched_median" in r:
+                L.append(f"| {th} | {r['n_P']} | {r['P_neff_norm']:.3f} | {r['C_sizematched_median']:.3f} "
+                         f"{fmt_ci(r['C_sizematched_95'])} | {r['C_frac_subsets_at_or_above_P']:.3f} |")
+        L += ["", "Buy-and-hold-like bots (median nonzero bins per tape <= 3): " +
+              "; ".join(f"{p}: {', '.join(v) or 'none'}" for p, v in sb["buy_and_hold_like"].items()),
+              "", "C within-family mean correlation: " +
+              ", ".join(f"{k} {v:.2f}" for k, v in sb["C_within_family_mean_corr"].items())]
+    if e2 and e2.get("diagnostics"):
+        dg = e2["diagnostics"]
+        L += ["", f"## E2 — exploratory, post-hoc: price-measure diagnostics (run `{dg['run_id']}`)", "",
+              "| market | max dev (mid) | two-sided steps only | last trade | per-step VWAP | one-sided steps | no-bid steps | shock filled |",
+              "|---|---|---|---|---|---|---|---|"]
+        for p, v in dg["per_pool"].items():
+            L.append(f"| {p} | {v['max_dev_mid']:.4f} | {v['max_dev_two_sided']:.4f} | {v['max_dev_last_trade']:.4f} | "
+                     f"{v['max_dev_vwap']:.4f} | {v['one_sided_steps_mean']:.1f} | {v['no_bid_steps_mean']:.1f} | "
+                     f"{v['shock_filled_mean']:.0f} |")
+        L += ["", "P − C by measure: " + "; ".join(f"{m} {v['point']:+.4f} [{v['ci95'][0]:.4f}, {v['ci95'][1]:.4f}]"
+                                                   for m, v in dg["comparisons_P_C"].items())]
+    if e2 and e2.get("robustness"):
+        rb = e2["robustness"]
+        rm = rb["robust_measures"]
+        L += ["", f"## E2 — exploratory, post-hoc: spike-robust measures and leave-one-out (run `{rb['run_id']}`)", "",
+              "| measure | P | C | N | none | P − C [95% CI] | N − C [95% CI] |", "|---|---|---|---|---|---|---|"]
+        for m, v in rm["comparisons"]["P-C"].items():
+            n = rm["comparisons"]["N-C"][m]
+            L.append(f"| {m} | {rm['per_pool_mean']['P'][m]:.4f} | {rm['per_pool_mean']['C'][m]:.4f} | "
+                     f"{rm['per_pool_mean']['N'][m]:.4f} | {rm['per_pool_mean']['none'][m]:.4f} | "
+                     f"{v['point']:+.4f} [{v['ci95'][0]:.4f}, {v['ci95'][1]:.4f}] | "
+                     f"{n['point']:+.4f} [{n['ci95'][0]:.4f}, {n['ci95'][1]:.4f}] |")
+        L += ["", f"Peak inside the shock period (steps 1500–1599), seeds out of 50: {rm['peak_in_shock_period']}",
+              f"Leave-one-out sanity (drop nothing reproduces the primary run): {rb['loo_sanity_drop_nothing_identical']}",
+              "", "| pool | bot removed | pool mean max dev without it | change | P − C without it [95% CI] |",
+              "|---|---|---|---|---|"]
+        for p, d in rb["leave_one_out_top"].items():
+            for b, v in d.items():
+                pc = v.get("P_minus_C_max")
+                L.append(f"| {p} | {b} | {v['mean_max']:.4f} | {v['delta_mean_max']:+.4f} | "
+                         + (f"{pc['point']:+.4f} [{pc['ci95'][0]:.4f}, {pc['ci95'][1]:.4f}]" if pc else "") + " |")
     if e3:
         L += ["", "## E3 — exploratory", "", f"Hidden twins (P pairs, behavior corr > {e3['twin_threshold']}): "
               f"{len(e3['twins'])}."]
