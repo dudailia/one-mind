@@ -96,6 +96,7 @@ POOLS = {
     "P2": ("persona.txt", None, 40),
     # D9: model pools use the same 20 personas as the ablations (P01-P20) to fit the 250-call stretch cap.
     "PS": ("persona.txt", "claude-sonnet-5-5", 20), "PH": ("persona.txt", "claude-haiku-5-5", 20),
+    # D10: PF requested claude-fable-5-2 but every call (86, 87, 94) was served by claude-opus-5-5; retired after 3 bots.
     "PF": ("persona.txt", "claude-fable-5-2", 20),
     "A1": ("persona_oneline.txt", None, 20), "A2": ("persona_original.txt", None, 20), "A3": ("neutral_original.txt", None, 20),
 }
@@ -211,6 +212,12 @@ def generate_one(pool: str, bot_id: str, persona: dict | None, st: dict, sleep_s
             print(f"  giving up on {key} for now (limits); resume later", flush=True)
             save_status(st)
             raise SystemExit(3)
+        want = POOLS.get(pool, (None, None))[1]
+        if want and rec["models_reported"] and want not in rec["models_reported"]:
+            # D10: the CLI can silently serve a different model. Stop rather than mislabel a model pool.
+            print(f"  MODEL MISMATCH on {key}: requested {want}, served {rec['models_reported']}; stopping", flush=True)
+            save_status(st)
+            raise SystemExit(4)
         code = extract_code(rec["_result_text"])
         code_file = None
         if code is not None:
@@ -272,6 +279,8 @@ def main() -> None:
         print("validation:", v)
         return
     st = load_status()
+    if "PF" in a.pools:
+        raise SystemExit("PF is retired (D10): claude-fable-5-2 was served by claude-opus-5-5")
     todo = [j for j in jobs(a.pools) if not st.get(f"{j[0]}/{j[1]}", {}).get("final")]
     print(f"[{now()}] {len(todo)} bots to generate; calls used {calls_used()}/{max_calls()}", flush=True)
     for pool, bot_id, persona in todo:

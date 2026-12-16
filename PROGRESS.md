@@ -55,6 +55,11 @@ Subagents never run `claude -p` and never touch `generation/raw/` or `bots/`.
   20 the ablations use), compared with P and P2 restricted to P01–P20; ablations A1–A3 20 each. Planned 160 calls + up to
   8 retries; if the cap is reached, the remaining jobs are reported as not generated. Full model names, not aliases.
   Stretch generation validates with the final sandbox (fresh process). Everything stretch is exploratory/replication.
+- D10. **PF is not a Fable pool.** Calls 86, 87 and 94 requested `--model claude-fable-5-2`; the JSON `modelUsage` of all three
+  reports `claude-opus-5-5`. The CLI fell back without an error. PF was retired after these 3 bots (they stay in the raw log
+  and in `bots/PF/`, labelled "requested Fable, served Opus" and excluded from the model comparison). The generator now stops
+  any model pool whose served model differs from the requested one (exit 4) and refuses `--pools PF`. The model comparison
+  is Opus (P) vs Sonnet (PS) vs Haiku (PH). Restarted 10:30 UTC: `generation/raw/run_stretch2.log` (P2 PS PH A1 A2 A3).
 - D5. Engine calibration (background only, no pool bots): ZI rate 8/step, fundamental weight 0.3, ZI order lifetime 40
   steps; Avellaneda–Stoikov MM with a *known* sigma (3 ticks/step) because an estimated sigma made the MM's inventory
   skew explode into crash spirals. Bot limits: max_position 100, max_order_qty 10, 10 orders/step (fixed before generation;

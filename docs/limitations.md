@@ -68,6 +68,10 @@ real markets.
   (P40) shrinks P − C from 0.142 to 0.003 [0.0001, 0.0067] (exploratory leave-one-out). Single-removal attributions are
   noisy: removing a near-silent bot (P28) also cuts it to 0.028, because a removal re-draws the call order and the max is
   path-sensitive. Market-level metrics over 40 bots can be dominated by one quoting rule.
+- **The crash gap depends on market depth and shock size** (exploratory sensitivity, run `sensitivity`). At the pre-registered
+  setting it is near an edge. With a 1000-share shock or double the background liquidity, no P − C gap is detected (or it
+  is slightly negative). With half the liquidity or a 4000-share shock it is several times larger. The E1 ordering
+  (P > C > N in N_eff/n) held in all five tape regimes tried.
 - **Homogeneity did not mean a bigger shock here.** The most homogeneous pool (N) showed no detectable shock-attributable
   excess dislocation over C (+0.001 [−0.000, 0.003]); this simulator does not show that behavioral monoculture amplifies
   shocks.

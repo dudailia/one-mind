@@ -226,6 +226,29 @@ further from the fundamental than classic ones.
 - **Persona traits.** A persona's stated horizon predicts how often its bot trades. Spearman with activity is −0.54 and
   with turnover −0.59 (horizons coded from short to long). Risk appetite predicts little (|ρ| ≤ 0.23).
 
+### 5.5 Sensitivity (exploratory, post-hoc; run `sensitivity`)
+Not pre-registered. Full tables: `results/sensitivity/tables.md` (from `scripts/sensitivity.py` and
+`scripts/sensitivity_tables.py`).
+
+- **E1 ordering holds in every regime tried.** On 10 tapes each in five regimes (base, calm, high volatility, trending,
+  jumpy), N_eff/n ranks P (0.70–0.80) > C (0.33–0.44) > N (0.09–0.10). C − P stays negative (−0.34 to −0.47) and P − N
+  positive (+0.61 to +0.70), all 95% CIs away from 0. The two E1 readings do not depend on the base tape.
+- **E2 depends on market depth and shock size.** With 20 seeds per cell, P − C in mean max deviation:
+
+  | market | shock 1000 | shock 2000 | shock 4000 |
+  |---|---|---|---|
+  | small (half the background liquidity) | +0.330 [+0.158, +0.582] | +0.456 [+0.420, +0.489] | +0.606 [+0.417, +0.924] |
+  | base | +0.001 [−0.004, +0.006] | +0.167 [+0.092, +0.253] | +0.437 [+0.386, +0.481] |
+  | large (double the background liquidity) | −0.002 [−0.003, −0.001] | −0.003 [−0.004, −0.001] | +0.024 [+0.010, +0.042] |
+
+  The pre-registered setting (base, 2000) is near the edge. A smaller shock or a deeper market makes the gap disappear, while
+  a thinner market or a larger shock makes it much bigger.
+- **Without P40, a smaller excess appears in thin markets.** P without P40 minus C is no difference detected in the base
+  market at shocks of 1000 and 2000 (+0.002 [−0.003, +0.007] at 2000). It is small but positive in the small market
+  (+0.012 to +0.036) and at the 4000 shock (base +0.011, large +0.008). So the "one bot" reading of §5.3 holds in the
+  pre-registered setting. In thinner markets the other persona bots add a small excess of their own, an order of magnitude
+  below P40's.
+
 ## 6. Discussion
 **The one mind is the default answer.** Forty independent sessions given the same neutral request wrote forty variations
 of one strategy. Most of them are passive market makers with inventory skew, and most quote around a microprice

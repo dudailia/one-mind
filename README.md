@@ -40,6 +40,9 @@ pool.
    Single-bot removals are noisy attributions: removing a near-silent bot, P28, also cuts it to +0.028. Over the whole
    post-shock window, persona markets were no further from the fundamental than classic ones (mean deviation P − C
    −0.001 [−0.002, 0.000]).
+   The gap also depends on the setting (exploratory sensitivity, run `sensitivity`, 20 seeds per cell). It disappears with a
+   smaller shock or a deeper market, and grows in a thinner market (P − C +0.456 [0.420, 0.489] at half the background
+   liquidity), where the persona bots other than P40 also add a small excess (+0.031 [0.020, 0.041]).
 
 What this does and does not show: see `docs/paper.md` (results and discussion) and `docs/limitations.md`. A different
 draw of bots from the same model could differ. A replication pool from the same model and pools from other models are

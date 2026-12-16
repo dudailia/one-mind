@@ -64,4 +64,10 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
     average and fill 1572 of 2000 shock shares; those steps score as calm.
   - `scripts/e1_subsets.py` (run e1-subsets): P's diversity advantage over size-matched C subsets holds at activity
     thresholds of 0–5% of bins, weakens at 20% (16% of C subsets reach P), and is no longer detected at 50% (6 P bots; 69% reach P).
-
+- **Stretch (exploratory) — PF model pool retired (D10).** The planned Fable model pool (D9) requested
+  `claude-fable-5-2`, but all three calls made (86, 87, 94) were served by `claude-opus-5-5` according to the CLI's own
+  `modelUsage` field. PF was stopped after 3 bots; those bots are kept in the log and excluded from the model comparison.
+  The 17 unused calls are not reallocated. No primary result is affected.
+- **Stretch (exploratory) — sensitivity (run `sensitivity`, `scripts/sensitivity.py`).** E1 across five tape regimes
+  (10 tapes each) and E2 across 3 market sizes × 3 shock sizes (20 seeds each), plus P without P40. Post-hoc, not
+  pre-registered; reported in `results/sensitivity/` and `docs/paper.md` §6.
