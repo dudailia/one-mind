@@ -8,6 +8,8 @@ seed for the excess deviation. Added: pool "P-noP40" (P without P40, the bot tha
 rescaled by the same rule). Paired bootstrap over seeds of mean differences vs C, 10,000 resamples, seed 13.
 
 uv run python v2/scripts/e2_fixed_engine.py --run-id e2-v1fixed
+uv run python v2/scripts/e2_fixed_engine.py --run-id e2-v1band --variant band_only   # exploratory variant: band only,
+    market-maker anchor clamp switched off (mm_anchor_max_dev_ticks = 1e9); not the locked v2 engine
 Writes v2/results/<run_id>/summary.json, per-seed arrays (npz) and meta.json.
 """
 
@@ -60,10 +62,12 @@ def instantiate(srcs: list[tuple[str, str]], cfg: V2MarketConfig, seed: int):
 
 
 def _work(args):
-    pool, seed, e2 = args
+    pool, seed, e2, variant = args
     srcs = pool_sources(pool)
     n = len(srcs)
     base = dict(e2.get("market") or {})
+    if variant == "band_only":
+        base["mm_anchor_max_dev_ticks"] = 1e9
     if n:
         base["max_position"] = int(round(e2["total_position_capacity"] / n))
         base["max_order_qty"] = max(1, int(round(e2["total_order_capacity"] / n)))
@@ -95,6 +99,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", default="e2-v1fixed")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--variant", choices=["locked", "band_only"], default="locked")
     a = ap.parse_args()
     out_dir = ROOT / "v2" / "results" / a.run_id
     if out_dir.exists():
@@ -103,7 +108,7 @@ def main() -> None:
     seeds = [e2["seed0"] + i for i in range(e2["n_seeds"])]
     start = {"git_commit": git_commit(ROOT), "binding_v2_dirty": git_dirty(ROOT, BINDING_V2)}
     t0 = time.time()
-    jobs = [(p, s, e2) for p in POOLS for s in seeds]
+    jobs = [(p, s, e2, a.variant) for p in POOLS for s in seeds]
     with get_context("spawn").Pool(a.workers) as pool:
         res = pool.map(_work, jobs, chunksize=1)
     out_dir.mkdir(parents=True)
@@ -138,14 +143,16 @@ def main() -> None:
     comps = {f"{p}-C": {"max_dev": paired(md[p], md["C"], 10000, 13), "excess_max_dev": paired(ex[p], ex["C"], 10000, 13)}
              for p in POOLS if p != "C"}
     v1 = json.loads((ROOT / "results" / "e2-fix" / "e2_summary.json").read_text())["aggregate"]
-    summary = {"run_id": a.run_id, "exploratory": True, "aggregate": agg, "comparisons_vs_C": comps,
+    summary = {"run_id": a.run_id, "exploratory": True, "variant": a.variant, "aggregate": agg, "comparisons_vs_C": comps,
                "v1_e2_fix_aggregate": {p: {k: v1[p][k] for k in ("max_dev_mean", "excess_max_dev_mean")} for p in v1},
                "per_seed": rows}
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=1))
     meta = {"run_id": a.run_id, "kind": "v2-e2-fixed-engine", "exploratory": True, "seeds": seeds, "design": e2,
             "pools": {p: pool_sources(p) and [n for n, _ in pool_sources(p)] for p in POOLS},
             "start": start, "end": {"git_commit": git_commit(ROOT), "binding_v2_dirty": git_dirty(ROOT, BINDING_V2)},
-            "elapsed_s": round(time.time() - t0, 1), "engine": "v2.engine.V2Market (defaults)"}
+            "elapsed_s": round(time.time() - t0, 1), "variant": a.variant,
+            "engine": "v2.engine.V2Market (defaults)" if a.variant == "locked"
+            else "v2.engine.V2Market with mm_anchor_max_dev_ticks=1e9 (band only; exploratory variant)"}
     (out_dir / "meta.json").write_text(json.dumps(meta, indent=1))
     for p in POOLS:
         print(p, {k: round(v, 4) if isinstance(v, float) else v for k, v in agg[p].items()})
