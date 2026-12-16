@@ -85,6 +85,7 @@ def main() -> None:
     ap.add_argument("--stretch", default="stretch", help="exploratory replication/models/ablations (analyze_stretch.py)")
     ap.add_argument("--e2-peaks", default="e2-peaks-fix", help="exploratory owner of the best bid at each P peak")
     ap.add_argument("--e1-subsets", default="e1-subsets-fix")
+    ap.add_argument("--e1-activity", default="e1-activity", help="exploratory activity filters / weighting (e1_activity.py)")
     ap.add_argument("--replay-run", default="e2-replay-fix")
     ap.add_argument("--e2-run")
     ap.add_argument("--mixer", default="mixer-twin", help="exploratory market-mixer run (scripts/mixer.py)")
@@ -155,6 +156,19 @@ def main() -> None:
                              "median_activity": sb["median_activity"], "thresholds": sb["thresholds"],
                              "buy_and_hold_like": sb["single_position_change_per_tape_bots"],
                              "C_within_family_mean_corr": sb["C_within_family_mean_corr"]}
+        act_f = ROOT / "results" / a.e1_activity / "e1_activity.json" if a.e1_activity else None
+        if act_f and act_f.exists():
+            ar = json.loads(act_f.read_text())
+            e1["activity_robustness"] = {
+                "run_id": ar["meta"]["run_id"], "exploratory": True, "post_hoc": True,
+                "sources": ar["meta"]["config"]["sources"],
+                "median_trade_steps_per_tape": {p: v["median_trade_steps_per_tape"] for p, v in ar["activity"].items()},
+                "filters": {fn: {"pools": {p: {k: r.get(k) for k in ("removed_by_filter", "kept", "neff", "n_included",
+                                                                      "neff_norm", "neff_ci95", "neff_norm_ci95")}
+                                           for p, r in fv["pools"].items()},
+                                 "diffs_neff_norm": fv["diffs_neff_norm"]} for fn, fv in ar["filters"].items()},
+                "weighted": ar["weighted"], "weighted_diffs": ar["weighted_diffs"],
+                "weighted_volume": ar["weighted_volume"], "weighted_volume_diffs": ar["weighted_volume_diffs"]}
         write("e1.json", rnd(e1, 5))
 
     # ---- personas + bots
@@ -398,6 +412,13 @@ def tables(meta, e1, e2, e3, mixer=None, stretch=None) -> None:
             L += ["", f"Pre-registered sensitivity ({b}; does not change the verdicts): " + "; ".join(
                 f"{p} N_eff/n {v['neff_norm']:.3f} {fmt_ci(v['neff_norm_ci95'])}" for p, v in sv["pools"].items())
                 + "; " + "; ".join(f"{k} {v['point']:.3f} {fmt_ci(v['ci95'])}" for k, v in sv["diffs"].items())]
+    if e2 and e2.get("closed_loop_neff"):
+        cl = e2["closed_loop_neff"]
+        L += ["", f"Pre-registered sensitivity (closed loop: bots trading in the same E2 markets without the shock, run "
+              f"`{e2['run_id']}`; does not change the verdicts): " + "; ".join(
+                  f"{p} N_eff {v['neff']:.2f} of {v['n_included']}, N_eff/n {v['neff_norm']:.3f} {fmt_ci(v['neff_norm_ci95'])}"
+                  for p, v in cl["pools"].items())
+              + "; " + "; ".join(f"{k} {v['point']:.3f} {fmt_ci(v['ci95'])}" for k, v in cl["diffs"].items())]
     if e2:
         L += ["", f"## E2 — crash amplification ({e2['n_seeds']} paired seeds; shock {e2['shock']})", "",
               "| market | mean max abs(mid-F)/F | median | median recovery (steps) | censored | mean excess over no-shock twin |",
@@ -429,6 +450,44 @@ def tables(meta, e1, e2, e3, mixer=None, stretch=None) -> None:
               "; ".join(f"{p}: {', '.join(v) or 'none'}" for p, v in sb["buy_and_hold_like"].items()),
               "", "C within-family mean correlation: " +
               ", ".join(f"{k} {v:.2f}" for k, v in sb["C_within_family_mean_corr"].items())]
+    if e1 and e1.get("activity_robustness"):
+        ar = e1["activity_robustness"]
+        L += ["", f"## E1 — exploratory, post-hoc: activity filters and activity-weighted N_eff (run `{ar['run_id']}`)", "",
+              "Activity = steps with a position change (trade-steps), mean per 5000-step tape over the 30 E1 tapes. "
+              "Filters are applied per pool on top of the pre-registered zero-variance exclusion: bottom25 drops the least "
+              "active 25% of each pool; minK keeps bots averaging at least K trade-steps per tape (K = 10, 50, 100). Primary pools from "
+              f"`{'`, `'.join(k for k, v in ar['sources'].items() if 'P' in v)}`, stretch pools from "
+              f"`{'`, `'.join(k for k, v in ar['sources'].items() if 'P' not in v)}` (same tapes). 2000 paired bootstrap "
+              "resamples over tapes. Exploratory; does not change H1/H2.", "",
+              "Median trade-steps per tape: " + ", ".join(f"{p} {v:.1f}" for p, v in ar["median_trade_steps_per_tape"].items()),
+              "", "| filter | pool | bots removed by filter | bots included | N_eff [95% CI] | N_eff/n [95% CI] |",
+              "|---|---|---|---|---|---|"]
+        for fn, fv in ar["filters"].items():
+            for p, r in fv["pools"].items():
+                if r.get("neff") is None:
+                    L.append(f"| {fn} | {p} | {r['removed_by_filter']} | {r['kept']} | n/a | n/a |")
+                    continue
+                L.append(f"| {fn} | {p} | {r['removed_by_filter']} | {r['n_included']} | {r['neff']:.2f} "
+                         f"{fmt_ci(r['neff_ci95'])} | {r['neff_norm']:.3f} {fmt_ci(r['neff_norm_ci95'])} |")
+        L += ["", "| filter | difference in N_eff/n | point | 95% CI |", "|---|---|---|---|"]
+        for fn, fv in ar["filters"].items():
+            for dn, dv in fv["diffs_neff_norm"].items():
+                L.append(f"| {fn} | {dn} | {dv['point']:+.3f} | {fmt_ci(dv['ci95'])} |")
+        L += ["", "Activity-weighted N_eff = 1 / sum_ij w_i w_j C_ij^2 with w = each bot's share of its pool's activity "
+              "(1 for identical bots; for independent bots it equals the ceiling 1 / sum w_i^2, the Kish effective number "
+              "of bots).", "",
+              "| pool | weighted by trade-steps: N_eff_w [95% CI] | ceiling | N_eff_w / ceiling | weighted by volume: "
+              "N_eff_w [95% CI] | ceiling |", "|---|---|---|---|---|---|"]
+        for p, v in ar["weighted"].items():
+            vv = ar["weighted_volume"][p]
+            ci4 = lambda c: f"[{c[0]:.4f}, {c[1]:.4f}]"  # noqa: E731  4 decimals: copy rounds these to 1, no double rounding
+            L.append(f"| {p} | {v['neff_w']:.4f} {ci4(v['neff_w_ci95'])} | {v['kish_ceiling']:.4f} | {v['ratio']:.4f} | "
+                     f"{vv['neff_w']:.4f} {ci4(vv['neff_w_ci95'])} | {vv['kish_ceiling']:.4f} |")
+        L += ["", "| difference in N_eff_w | by trade-steps [95% CI] | by volume [95% CI] |", "|---|---|---|"]
+        for dn, dv in ar["weighted_diffs"].items():
+            vv = ar["weighted_volume_diffs"][dn]
+            L.append(f"| {dn} | {dv['neff_w_point']:+.4f} [{dv['neff_w_ci95'][0]:.4f}, {dv['neff_w_ci95'][1]:.4f}] | "
+                     f"{vv['neff_w_point']:+.4f} [{vv['neff_w_ci95'][0]:.4f}, {vv['neff_w_ci95'][1]:.4f}] |")
     if e2 and e2.get("diagnostics"):
         dg = e2["diagnostics"]
         L += ["", f"## E2 — exploratory, post-hoc: price-measure diagnostics (run `{dg['run_id']}`)", "",

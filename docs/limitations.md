@@ -101,7 +101,10 @@ real markets.
   whole window, persona markets are slightly closer to F (−0.002 [−0.003, −0.001]).
 - **Sparse bots look independent.** The median persona bot trades in 5% of 10-step bins. Rarely-moving series are
   mechanically uncorrelated, so N_eff rewards inactivity. Activity-matched comparisons (exploratory) remove P's
-  advantage over C among bots active at least half the time.
+  advantage over C among bots active at least half the time. Weighting each bot by how often it trades (exploratory,
+  run `e1-activity`) brings the persona bots from 27.9 minds to 5.4, against 3.6 for the neutral bots and 6.7 for the
+  classic designs: the persona-vs-neutral gap shrinks a lot, and the persona bots fall below the classic designs.
+  Dropping rare traders by count, by contrast, leaves N_eff/n of the remaining persona bots near 0.7.
 - **Open-loop fills inflate the similarity of market makers.** The neutral pool's N_eff is 3.6 of 40 open loop and 6.4
   closed loop.
 - **Intraday horizon.** 5000-step tapes favour short-horizon strategies; persona bots with multi-day or multi-year

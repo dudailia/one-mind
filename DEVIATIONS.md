@@ -141,3 +141,18 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   shock-independent runaways reported; 20-bot pools' E2 no longer compared with the 40-bot C; `sensitivity.py` gained
   no-shock twins and runaway counts (run `sensitivity-twin`; same means as `sensitivity-fix`). In the small market 5
   of 20 P seeds run away before the shock or in the twin, and P without P40, C, N and background-only never exceed 0.5.
+
+## Pre-posting robustness check (2026-12-16, after all other results; exploratory, post-hoc)
+- **Activity filters and activity-weighted N_eff** (`scripts/e1_activity.py`, run `e1-activity`), requested by the
+  owner before posting. Not pre-registered; does not change H1/H2. The weighting (N_eff_w = 1 / Σ w_i w_j C_ij², w =
+  each bot's share of its pool's trade-steps, with a traded-volume variant) and the thresholds (bottom 25% per pool;
+  10, 50, 100 trade-steps per tape) were chosen before looking at their output, after seeing the activity
+  distributions (P median 64.4 trade-steps per tape, N 4001.9). Result: the per-bot gap (N_eff/n) survives every
+  filter, but the activity-weighted persona count is 5.4 (N 3.6, C 6.7), so the persona-vs-neutral gap shrinks from
+  27.9 vs 3.6 to 5.4 vs 3.6, and weighted P falls below C (P − C −1.4 [−1.7, −1.2]).
+- **Headline copy changed in response.** The README, the site hero and the three LinkedIn variants now lead with the
+  neutral-prompt finding, give the activity-weighted counts next to the pre-registered ones, and describe H3 as driven by
+  one bot (P40) and a weakness of this simulator (a single resting order can set the best bid, and the mid and the
+  background market maker follow it). `scripts/check_numbers.py` checks that every number in that copy is in
+  `results/aggregate/tables.md`. The 6.7 for C was first written as 6.8, a double rounding of the 6.75 printed in
+  tables.md (true value 6.7498); tables.md now prints these values to 4 decimals.

@@ -34,10 +34,14 @@ was computed.
   traders out of 40 (6.4 when they trade against each other). Most wrote the same inventory-skewed market maker.
 - **Personas bought diversity, the opposite of my prediction.** 27.9 effective minds out of 37, against 14.6 out of 40
   for the classic designs. Much of it, though, comes from persona bots that rarely trade, and rarely-trading bots look
-  independent by construction. Among bots that trade most of the time, no difference was detected.
-- **The crash result was one bot.** Persona markets dislocated more after the shock, as pre-registered. But one persona
+  independent by construction. Among bots that trade most of the time, no difference was detected. A later check
+  weighted each bot by how often it trades: the persona bots then count as 5.4 minds, against 3.6 for the plain request
+  and 6.7 for the classic designs (exploratory). Dropping rare traders by count keeps the gap per bot; weighting by
+  trading shrinks it a lot.
+- **The crash result was one bot and a simulator weakness.** Persona markets dislocated more after the shock, as pre-registered. But one persona
   bot, a 1970s floor specialist laddering "stabilizing" bids, set the price at the worst moment in 35 of 50 markets.
-  Without it, no difference. In a second batch of persona bots from the same model the diversity held, and the crash effect shrank to about 4% of
+  Its deep bids became the best bid once the shock emptied the book, and nothing in my simulator (no price band, no
+  reference price) stopped one resting order from setting the price. Without it, no difference. In a second batch of persona bots from the same model the diversity held, and the crash effect shrank to about 4% of
   its size.
 
 ## What went wrong, and what I did about it

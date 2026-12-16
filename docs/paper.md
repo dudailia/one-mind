@@ -27,7 +27,9 @@ The pre-registered "one mind" hypothesis came out **opposite**:
   did not dislocate more after the shock than classic-design markets (no shock-attributable difference detected).
 
 Personas buy diversity (H2 contradicted), but much of it comes from persona bots that rarely trade. Among bots that trade
-most of the time, persona bots are not more diverse than classic designs.
+most of the time, persona bots are not more diverse than classic designs. In an exploratory robustness check, removing
+rarely trading bots leaves the persona-vs-neutral gap per bot intact, but weighting each bot by how often it trades
+shrinks it a lot: 5.4 effective minds for the persona bots, 3.6 for the neutral ones and 6.7 for the classic designs.
 
 The pre-registered crash-amplification hypothesis was **supported**: mean max |mid − F|/F was 0.113 in persona markets
 against 0.023 in classic ones. Exploratory analyses show what it measured, though:
@@ -195,7 +197,25 @@ threshold, the outcome depends on the threshold:
 - **50%:** no difference is detected (6 P bots, 0.584 vs 0.636; 69% of C subsets reach P).
 
 Among bots that trade most of the time, the persona bots are not more diverse than the classic designs. N stays far
-below both at every threshold. On the C side, its diversity is partly an artefact of how we built it: the five VAL bots
+below both at every threshold.
+
+**Activity filters and activity weighting (exploratory, post-hoc, added after all other results; `scripts/e1_activity.py`,
+run `e1-activity`; all pools, including the stretch pools of §5.6, on the same 30 tapes).** Activity here is the number of
+steps in which a bot's position changed, per 5000-step tape: median 64.4 for P, 4001.9 for N, 1466.8 for C.
+- *Filters.* Dropping the least active 25% of each pool, or keeping only bots averaging at least 10, 50 or 100 such
+  steps per tape, keeps P − N in N_eff/n between +0.608 and +0.665 (all CIs far above 0) and P − C between +0.348 and
+  +0.448. The fixed thresholds remove 11, 19 and 24 P bots and no N bot; P's N_eff falls with its bot count, to 11.2
+  of 16 at 100 steps per tape.
+- *Weighting.* With w_i a bot's share of its pool's activity and C the correlation matrix, we use
+  N_eff_w = 1 / Σ_ij w_i w_j C_ij², the participation ratio of diag(√w) C diag(√w). It is 1 for identical bots and
+  1 / Σ w_i² (the Kish effective number, the ceiling) for independent ones. Weighted by trade-steps: P 5.4 [5.3, 5.4]
+  (ceiling 8.8), N 3.6 [3.5, 3.7] (ceiling 39.5), C 6.7 [6.5, 7.0] (ceiling 24.3); P − N +1.8 [1.7, 1.9], P − C −1.4
+  [−1.7, −1.2]. Weighted by traded volume: P 6.0, N 3.4, C 8.1; P − C −2.0.
+
+So the persona bots that trade are mostly unlike one another (N_eff_w at 0.608 of its ceiling, against 0.090 for N and
+0.277 for C), but P's trading is concentrated in a few bots, worth about 8.8 equally busy ones. Counted by bots, personas
+buy a lot of diversity; counted by trading, they buy a little over the neutral prompt, and fall below the classic
+designs, the direction H1 predicted. The primary verdicts are unchanged; this weighting was not pre-registered. On the C side, its diversity is partly an artefact of how we built it: the five VAL bots
 correlate at 0.91 with one another, so that family is nearly one bot.
 
 **The size of N's collapse depends on the fill model.** In the open loop, every passive quote at a price is filled by

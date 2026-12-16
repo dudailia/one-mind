@@ -4,10 +4,15 @@
 E1 ?= e1-repro
 E2 ?= e2-repro
 
-.PHONY: test verify e1 e2 e3 aggregate compare reproduce site lint figures paper
+.PHONY: test verify e1 e2 e3 aggregate compare reproduce site lint figures paper numbers
 
 lint:
 	uv run ruff check .
+
+# Every number in the README findings and the LinkedIn posts must be in results/aggregate/tables.md.
+numbers:
+	uv run python scripts/check_numbers.py
+	uv run python scripts/check_posts.py
 
 test:
 	uv run pytest -q

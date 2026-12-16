@@ -5,6 +5,12 @@ the trading strategy of 40 very different trader personas, and 40 more times wit
 put every bot in a simulated limit-order-book market and measured how many *effectively independent* behaviors they
 produce, against a benchmark of 40 classic-design bots we coded ourselves (8 literature designs × 5 parameter settings).
 
+**In short:** 40 bots written from the same plain prompt behave like **3.6** independent traders. Persona prompts make
+the bots unlike each other (27.9 effective minds of 37 by count), but most persona bots barely trade: weighted by how
+much each bot trades, the persona bots count as about **5.4** minds, against 3.6 for the plain prompt and 6.7 for the
+classic designs (exploratory). The pre-registered crash result (H3) was driven by one bot and a weakness of this
+simulator; we do not read it as evidence that persona bots herd into crashes.
+
 > This is a simulation. Nothing was traded live, with real money or on real exchange data. Findings are about bots written
 > by `claude-opus-5-5` in December 2026, in this simulator, on the synthetic ticker FLSH.
 
@@ -21,42 +27,51 @@ pool.
 > (that rule covers errors, and this bug raised none: a recorded deviation). No verdict changed; the persona crash depth fell from 16.5% to 11.3%. Both runs are kept and compared in `DEVIATIONS.md` and
 > `docs/paper.md` §5.0.
 
-| | persona bots (P) | neutral-prompt bots (N) | classic designs (C) |
+| effective number of minds | persona bots (P) | plain-prompt bots (N) | classic designs (C) |
 |---|---|---|---|
-| effective number of minds, open loop (pre-registered) | **27.9** [26.7, 27.9] of 37 (3 flat bots excluded) | **3.6** [3.5, 3.7] of 40 | **14.6** [14.3, 14.8] of 40 |
-| same, closed loop (pre-registered sensitivity) | 24.1 of 38 | 6.4 of 40 | 11.1 of 40 |
-| mean max price gap after the shock (pre-registered) | 11.3% | 2.9% | 2.3% |
+| open loop (pre-registered) | **27.9** [26.7, 27.9] of 37 (3 flat bots excluded) | **3.6** [3.5, 3.7] of 40 | **14.6** [14.3, 14.8] of 40 |
+| closed loop (pre-registered sensitivity) | 24.1 of 38 | 6.4 of 40 | 11.1 of 40 |
+| weighted by how often each bot trades (exploratory, run `e1-activity`) | **5.4** [5.3, 5.4]; ceiling 8.8 | **3.6** [3.5, 3.7]; ceiling 39.5 | **6.7** [6.5, 7.0]; ceiling 24.3 |
 
 1. **The one mind showed up in the default answer.** Asked the same plain question in 40 fresh sessions, the model wrote
    40 bots that mostly implement the same idea, a passive inventory-skewed market maker. Together they behave like 3.6
-   independent traders [3.5, 3.7], or 6.4 when they trade against each other. Markets full of these near-identical bots
-   did not dislocate more after the shock than classic-design markets: no shock-attributable difference was detected
-   (N − C excess +0.001 [−0.000, 0.003]).
-2. **Personas spread the bots out, partly by making many of them trade rarely.** Pre-registered H1 ("persona bots are
-   less diverse than classic designs") came out **opposite** (C − P in N_eff/n −0.388 [−0.392, −0.376]). H2 ("personas
-   don't buy diversity") was **contradicted** (P − N +0.662 [0.650, 0.665]). The median persona bot trades in only 5% of
-   10-step bins. Among bots that trade at least half the time (only 6 persona bots qualify), no difference from classic
-   designs was detected (exploratory, run `e1-subsets-fix`).
-3. **The crash result is mostly one bot.** Pre-registered H3 and H3b ("persona markets dislocate more after the same
-   shock") were **supported on both** (P − C +0.090 [0.055, 0.128]). Exploratory analyses (runs `e2-loo-fix`,
-   `e2-peaks-fix`, `e2-replay-fix`) show what that measured. Most of the effect comes from P40, a 1970s "exchange floor
-   specialist obligated to keep an orderly market". When the shock empties the bid side, its deep stabilizing bids become
-   the best bid and pull the quoted mid down. P40 owns the best bid at the peak in 35 of 50 seeds, which carry 89% of
-   the summed deviation. Without P40, no difference is detected (P − C −0.000 [−0.003, 0.003]). Over the whole
-   post-shock window, persona markets were slightly closer to the fundamental than classic ones (mean deviation P − C
-   −0.002 [−0.003, −0.001]).
-   The gap also depends on the setting (exploratory, run `sensitivity-twin`, 20 seeds per cell). With a smaller shock no
-   difference is detected, in a deeper market it disappears or reverses slightly, and in a thinner market it grows (P − C +0.471
-   [0.418, 0.521] at half the background liquidity), where the persona bots other than P40 also add a small excess
-   (+0.016 [0.009, 0.025]). In that thin market, 5 of 20 persona markets run away even without the shock (none do once
-   P40 is removed), so part of that gap is not a shock response.
+   independent traders [3.5, 3.7], or 6.4 when they trade against each other. All 40 trade constantly, so no activity
+   filter or weighting changes this number. Markets full of these near-identical bots did not dislocate more after the
+   shock than classic-design markets: no shock-attributable difference was detected (N − C excess +0.001 [−0.000, 0.003]).
+2. **Personas made the bots unlike each other, but most persona bots barely trade.** Pre-registered H1 ("persona bots
+   are less diverse than classic designs") came out **opposite** (C − P in N_eff/n −0.388 [−0.392, −0.376]). H2
+   ("personas don't buy diversity") was **contradicted** (P − N +0.662 [0.650, 0.665]). How much of that is activity
+   (exploratory, run `e1-activity`; activity = steps in which a bot's position changed): the median persona bot does so
+   in 64.4 steps per 5,000-step tape, the median plain-prompt bot in 4001.9.
+   - *Dropping rare traders keeps the gap per bot.* Removing the least active 25% of each pool, or keeping only bots
+     that average at least 10, 50 or 100 such steps per tape, leaves P − N in N_eff/n between +0.608 and +0.665. But
+     the persona count itself shrinks with every bot removed: 11.2 minds of the 16 persona bots left at 100 steps per
+     tape (24 removed), against 3.6 of 40 plain-prompt bots (none removed).
+   - *Weighting by activity shrinks the gap a lot.* Counting each bot by how often it trades, the persona bots are 5.4
+     minds and the plain-prompt bots 3.6 (P − N +1.8 [1.7, 1.9]); by traded volume, 6.0 and 3.4. Weighted this way,
+     persona bots are **less** diverse than the classic designs (P − C −1.4 [−1.7, −1.2]; by volume −2.0), the
+     direction H1 predicted. The persona bots that trade are mostly unlike each other (0.608 of the weighted ceiling,
+     against 0.090 for the plain prompt), but their trading is concentrated in few bots: it is worth about 8.8 equally
+     busy bots.
+3. **The pre-registered crash result was driven by one bot and a weakness of this simulator.** H3 and H3b ("persona
+   markets dislocate more after the same shock") were **supported on both** (mean largest price gap 11.3% vs 2.3% for
+   classic designs; P − C +0.090 [0.055, 0.128]). Exploratory analyses (runs `e2-loo-fix`, `e2-peaks-fix`,
+   `e2-replay-fix`) show what that measured. The bot is P40, a 1970s "exchange floor specialist obligated to keep an
+   orderly market". When the shock empties the bid side, its deep stabilizing bids become the best bid, and the quoted
+   mid falls halfway to that one order. That is the simulator weakness: nothing like an exchange price band or
+   reference price stops a single resting order from setting the price, and the background market maker quotes around
+   that mid. P40 owns the best bid at the peak in 35 of 50 seeds, which carry 89% of the summed deviation. Without P40,
+   no difference is detected (P − C −0.000 [−0.003, 0.003]). Over the whole post-shock window, persona markets were
+   slightly closer to the fundamental than classic ones (mean deviation P − C −0.002 [−0.003, −0.001]). The same weakness
+   lets far-away orders run prices away in thin markets even without a shock (runs `mixer-twin`, `sensitivity-twin`, and
+   2 of 50 markets of a prompt-variant pool without P40; `docs/limitations.md`).
 4. **Replication (exploratory, run `stretch`).** A second persona pool from the same model, same cards, 40 new sessions
-   (P2), is a little less diverse than P (N_eff/n 0.686 vs 0.753) but far above the classic designs. The large
-   crash effect did **not** recur: P2 − C was +0.003 [0.001, 0.006], about 4% of P's +0.090 (the CI is above 0, so the
-   locked sign rule would still read "supported"). Sonnet-written persona bots trade more and are less diverse;
-   Haiku's are slightly less diverse, and a quarter of them never trade. Adding "Be original: avoid common, textbook
-   strategies." to the neutral prompt raised its diversity from 0.18 to 0.27 (20 bots each), still far below any persona
-   pool; all 20 bots still manage inventory.
+   (P2), is a little less diverse than P (N_eff/n 0.686 vs 0.753) but far above the classic designs; weighted by
+   activity it is 6.5 minds. The large crash effect did **not** recur: P2 − C was +0.003 [0.001, 0.006], about 4% of P's
+   +0.090 (the CI is above 0, so the locked sign rule would still read "supported"). Sonnet-written persona bots trade
+   more and are less diverse; Haiku's are slightly less diverse, and a quarter of them never trade. Adding "Be original:
+   avoid common, textbook strategies." to the neutral prompt raised its diversity from 0.18 to 0.27 (20 bots each), still
+   far below any persona pool; all 20 bots still manage inventory.
 
 What this does and does not show: see `docs/paper.md` ([PDF](docs/paper.pdf)) and `docs/limitations.md`.
 

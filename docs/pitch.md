@@ -17,7 +17,8 @@ measurement on synthetic data.
 ## What the prototype showed (in this simulator; bots written by claude-opus-5-5 in December 2026)
 - The measurement separates pools sharply: 40 bots from one neutral prompt behaved like 3.6 independent traders (6.4 when
   trading together); 40 persona-prompted bots like 27.9 of 37; 40 classic designs like 14.6 (primary runs e1-fix,
-  e2-fix). A second persona pool from the same model replicated the ordering (exploratory).
+  e2-fix). A second persona pool from the same model replicated the ordering (exploratory). Weighted by how often each
+  bot trades, the persona bots count as only 5.4 (plain 3.6, classic 6.7; exploratory, run e1-activity).
 - How the model is asked matters a lot: the monoculture appeared with the default request (primary results from one model; small exploratory pools from two more models differ in how often their bots trade). A platform whose users all type similar requests may carry far fewer strategies than it has users (hypothesis).
 - Inactivity looks like diversity, and one unusual bot can dominate a market-level stress number. A useful meter needs
   activity-matched comparisons and a per-strategy influence (leave-one-out) view, not just one headline number. The

@@ -447,7 +447,19 @@ export function h3PairCopy(e2: E2 | null, badgeOf: (id: string) => string): { se
     : tiers
       ? `; in an exploratory re-run, ${tiers.replace(/; /g, ' and ')}`
       : '';
-  const sentence = {
+  // One bot and a simulator weakness: printed only when exactly one bot's removal erases the difference AND that bot
+  // owned the best bid at the peak in more than half of the persona markets (e2.json peak_owners_P, exploratory).
+  const po = e2!.peak_owners_P;
+  const owners = Object.entries(po?.main_best_bid_owner_at_peak ?? {}).sort(([, a], [, b]) => (b.seeds ?? 0) - (a.seeds ?? 0));
+  const [topId, top] = owners[0] ?? [];
+  const driver =
+    erasers.length === 1 && topId === erasers[0].bot && isNum(top?.seeds) && isNum(po?.n_seeds) && top!.seeds! > po!.n_seeds! / 2
+      ? { badge: badgeOf(topId!), seeds: top!.seeds!, n: po!.n_seeds!, run: po?.run_id }
+      : null;
+  const oneBot = driver && s !== 'supported on neither'
+    ? `After the same sell shock, persona-bot markets showed a larger price gap (pre-registered: ${s}), driven by one bot, ${driver.badge}, and a weakness of this simulator.`
+    : null;
+  const sentence = oneBot ?? {
     'supported on both': `After the same sell shock, persona-bot markets showed a larger price gap on both pre-registered measures${qual}.`,
     'supported on one (H3)': `After the same sell shock, persona-bot markets showed a larger largest gap, but not a larger gap attributable to the shock${qual}.`,
     'supported on one (H3b)': `After the same sell shock, persona-bot markets showed a larger gap attributable to the shock, but not a larger largest gap${qual}.`,
@@ -467,7 +479,10 @@ export function h3PairCopy(e2: E2 | null, badgeOf: (id: string) => string): { se
   const lede =
     `Pre-registered summary for H3 and H3b: <strong class="outcome">${esc(s)}</strong> (H3 <strong class="outcome">${esc(v3?.outcome ?? 'n/a')}</strong>, H3b <strong class="outcome">${esc(v3b?.outcome ?? 'n/a')}</strong>). ` +
     `Mean largest gap between price and fundamental value after the shock: persona-bot markets ${pct(P?.max_dev_mean, 2)}, classic-design markets ${pct(C?.max_dev_mean, 2)}. ` +
-    `Persona minus classic: ${diffText(pc?.max_dev, 100, ' points')} on the largest gap (H3, ${ciScaled(v3?.ci95 ?? pc?.max_dev?.ci95, 100)}) and ${diffText(pc?.excess_max_dev, 100, ' points')} on the excess over the same seed without the shock (H3b, ${ciScaled(v3b?.ci95 ?? pc?.excess_max_dev?.ci95, 100)}).${surv}`;
+    `Persona minus classic: ${diffText(pc?.max_dev, 100, ' points')} on the largest gap (H3, ${ciScaled(v3?.ci95 ?? pc?.max_dev?.ci95, 100)}) and ${diffText(pc?.excess_max_dev, 100, ' points')} on the excess over the same seed without the shock (H3b, ${ciScaled(v3b?.ci95 ?? pc?.excess_max_dev?.ci95, 100)}).${surv}` +
+    (oneBot && driver
+      ? ` Exploratory: once the shock emptied the bid side, ${esc(driver.badge)}’s deep bids became the best bid, and the quoted midpoint fell halfway to that one order; this simulator has no price band or reference price to stop it. ${esc(driver.badge)} owned the best bid at the peak in ${driver.seeds} of ${driver.n} persona markets${driver.run ? ` (run ${esc(driver.run)})` : ''}, and without it the difference disappears.`
+      : '');
   return { sentence, lede, status: STATUS[v3?.outcome ?? ''] ?? 'supported' };
 }
 

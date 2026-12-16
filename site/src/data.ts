@@ -162,6 +162,20 @@ export interface Subsets extends Stamped {
   buy_and_hold_like?: Partial<Record<Pool, string[]>>;
   C_within_family_mean_corr?: Record<string, number>;
 }
+export interface WeightedNeff {
+  neff_w?: number;
+  kish_ceiling?: number;
+  ratio?: number;
+  neff_w_ci95?: CI;
+}
+export interface ActivityRobustness {
+  run_id?: string;
+  exploratory?: boolean;
+  median_trade_steps_per_tape?: Record<string, number>;
+  weighted?: Record<string, WeightedNeff>;
+  weighted_diffs?: Record<string, { neff_w_point?: number; neff_w_ci95?: CI }>;
+  weighted_volume?: Record<string, WeightedNeff>;
+}
 export interface E1 extends Stamped {
   bin_size?: number;
   n_tapes?: number;
@@ -175,6 +189,8 @@ export interface E1 extends Stamped {
   points?: { id: string; pool: Pool; x?: number | null; y?: number | null; cluster?: number | null }[];
   embedding_method?: string;
   subsets?: Subsets;
+  /** Exploratory, post-hoc (run e1-activity): activity filters and activity-weighted N_eff. */
+  activity_robustness?: ActivityRobustness;
   /** Behavior correlation matrix of the persona bots (rounded), ids in matrix order. */
   corr_P?: { ids?: string[]; matrix?: number[][] };
 }

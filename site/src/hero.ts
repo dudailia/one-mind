@@ -103,6 +103,13 @@ export function initHero(
         ? ` But the median persona bot traded in only ${pct(subsets!.median_activity!.P, 0)} of ${bin} bins: much of that spread is bots that rarely trade.`
         : ` The median persona bot traded in ${pct(subsets!.median_activity!.P, 0)} of ${bin} bins.`;
     }
+    // Exploratory activity weighting (run e1-activity): each bot counts by how often it trades.
+    const w = e1?.activity_robustness?.weighted;
+    if (pool === 'P' && isNum(w?.P?.neff_w) && isNum(w?.N?.neff_w)) {
+      // The run id is in the field caption (runs ... e1-activity).
+      const wc = isNum(w?.C?.neff_w) ? `, classic designs ${fmt(w!.C!.neff_w!, 1)}` : '';
+      s += ` Weighted by how often each bot trades, they count as only ${fmt(w!.P!.neff_w!, 1)} minds (plain-prompt bots ${fmt(w!.N!.neff_w!, 1)}${wc}; exploratory).`;
+    }
     return s;
   };
   if (pItems.length) fieldEls.P.querySelector('.field-title')!.textContent = `Written for ${words(pItems.length)} different personas`;
@@ -112,7 +119,7 @@ export function initHero(
 
   const legend = silent.size ? 'Grey badges have no persona; dashed badges never traded.' : 'Grey badges have no persona.';
   readout.innerHTML = `<span class="hint">Hover or tap a badge to meet that bot; click it, or tap it again, to open its page. ${legend}</span>`;
-  const runs = [e1?.run_id, subsets?.run_id].filter(Boolean).map((r) => esc(r)).join(' and ');
+  const runs = [e1?.run_id, subsets?.run_id, e1?.activity_robustness?.run_id].filter(Boolean).map((r) => esc(r)).join(' and ');
   cap.innerHTML = `Each badge is one bot, run in this simulator. Bots that trade alike pile up; persona bots line up by how often they trade (method under Method). ${runs ? `From ${dataLink('e1.json')}, runs ${runs}` : source('e1.json', e1).replace(/\.$/, '')}; badges from ${dataLink('personas.json')}. <a href="#bots">Every bot has its own page</a>.`;
 
   const fields: FieldState[] = [];

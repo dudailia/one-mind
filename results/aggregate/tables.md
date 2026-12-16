@@ -1,6 +1,6 @@
 # ONE MIND — results tables
 
-Generated 2026-12-16T14:44:03+00:00 by scripts/aggregate.py. Run ids: E1 `e1-fix`, E2 `e2-fix`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
+Generated 2026-12-16T19:04:02+00:00 by scripts/aggregate.py. Run ids: E1 `e1-fix`, E2 `e2-fix`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
 
 ## Pools
 
@@ -54,6 +54,8 @@ Pre-registered sensitivity (active_only; does not change the verdicts): P N_eff/
 
 Pre-registered sensitivity (drop_mostly_disabled; does not change the verdicts): P N_eff/n 0.753 [0.741, 0.755]; N N_eff/n 0.091 [0.088, 0.093]; C N_eff/n 0.365 [0.358, 0.371]; C-P -0.388 [-0.392, -0.376]; P-N 0.662 [0.651, 0.665]; C-N 0.274 [0.266, 0.281]
 
+Pre-registered sensitivity (closed loop: bots trading in the same E2 markets without the shock, run `e2-fix`; does not change the verdicts): P N_eff 24.12 of 38, N_eff/n 0.635 [0.624, 0.643]; C N_eff 11.14 of 40, N_eff/n 0.278 [0.275, 0.282]; N N_eff 6.41 of 40, N_eff/n 0.160 [0.155, 0.167]; C-P -0.356 [-0.365, -0.344]; P-N 0.474 [0.460, 0.486]; C-N 0.118 [0.110, 0.125]
+
 ## E2 — crash amplification (50 paired seeds; shock {'step': 1500, 'total_qty': 2000, 'duration': 100})
 
 | market | mean max abs(mid-F)/F | median | median recovery (steps) | censored | mean excess over no-shock twin |
@@ -101,6 +103,104 @@ Median share of nonzero 10-step bins: P 0.052, N 0.966, C 0.453
 Buy-and-hold-like bots (median nonzero bins per tape <= 3): P: P18, P25, P27, P33; N: none; C: none
 
 C within-family mean correlation: BRK 0.09, MAX 0.09, MMK 0.29, MOM 0.03, MRV 0.26, OFI 0.17, RSI 0.13, VAL 0.91
+
+## E1 — exploratory, post-hoc: activity filters and activity-weighted N_eff (run `e1-activity`)
+
+Activity = steps with a position change (trade-steps), mean per 5000-step tape over the 30 E1 tapes. Filters are applied per pool on top of the pre-registered zero-variance exclusion: bottom25 drops the least active 25% of each pool; minK keeps bots averaging at least K trade-steps per tape (K = 10, 50, 100). Primary pools from `e1-fix`, stretch pools from `e1-stretch` (same tapes). 2000 paired bootstrap resamples over tapes. Exploratory; does not change H1/H2.
+
+Median trade-steps per tape: P 64.4, N 4001.9, C 1466.8, P2 95.4, PS 665.2, PH 110.9, A1 360.2, A2 34.4, A3 3537.1
+
+| filter | pool | bots removed by filter | bots included | N_eff [95% CI] | N_eff/n [95% CI] |
+|---|---|---|---|---|---|
+| baseline | P | 0 | 37 | 27.85 [26.697, 27.931] | 0.753 [0.742, 0.755] |
+| baseline | N | 0 | 40 | 3.63 [3.534, 3.731] | 0.091 [0.088, 0.093] |
+| baseline | C | 0 | 40 | 14.59 [14.300, 14.842] | 0.365 [0.358, 0.371] |
+| baseline | P2 | 0 | 39 | 26.75 [26.297, 27.026] | 0.686 [0.675, 0.693] |
+| baseline | PS | 0 | 20 | 15.08 [14.928, 15.207] | 0.754 [0.746, 0.760] |
+| baseline | PH | 0 | 15 | 14.05 [13.870, 14.188] | 0.937 [0.925, 0.946] |
+| baseline | A1 | 0 | 19 | 13.60 [12.626, 13.701] | 0.716 [0.701, 0.721] |
+| baseline | A2 | 0 | 19 | 18.68 [18.588, 18.686] | 0.983 [0.978, 0.983] |
+| baseline | A3 | 0 | 20 | 5.38 [5.232, 5.518] | 0.269 [0.262, 0.276] |
+| bottom25 | P | 10 | 30 | 22.82 [22.572, 22.951] | 0.761 [0.752, 0.765] |
+| bottom25 | N | 10 | 30 | 3.21 [3.129, 3.288] | 0.107 [0.104, 0.110] |
+| bottom25 | C | 10 | 30 | 9.37 [9.167, 9.559] | 0.312 [0.306, 0.319] |
+| bottom25 | P2 | 10 | 30 | 21.73 [21.505, 21.878] | 0.724 [0.717, 0.729] |
+| bottom25 | PS | 5 | 15 | 10.67 [10.536, 10.784] | 0.711 [0.702, 0.719] |
+| bottom25 | PH | 5 | 15 | 14.05 [13.870, 14.188] | 0.937 [0.925, 0.946] |
+| bottom25 | A1 | 5 | 15 | 10.00 [9.891, 10.100] | 0.667 [0.659, 0.673] |
+| bottom25 | A2 | 5 | 15 | 14.76 [14.695, 14.769] | 0.984 [0.980, 0.985] |
+| bottom25 | A3 | 5 | 15 | 4.97 [4.853, 5.086] | 0.331 [0.324, 0.339] |
+| min10 | P | 11 | 29 | 21.91 [21.667, 22.048] | 0.755 [0.747, 0.760] |
+| min10 | N | 0 | 40 | 3.63 [3.534, 3.731] | 0.091 [0.088, 0.093] |
+| min10 | C | 0 | 40 | 14.59 [14.300, 14.842] | 0.365 [0.358, 0.371] |
+| min10 | P2 | 9 | 31 | 21.95 [21.714, 22.122] | 0.708 [0.700, 0.714] |
+| min10 | PS | 0 | 20 | 15.08 [14.928, 15.207] | 0.754 [0.746, 0.760] |
+| min10 | PH | 7 | 13 | 12.79 [12.754, 12.812] | 0.984 [0.981, 0.986] |
+| min10 | A1 | 4 | 16 | 10.89 [10.776, 10.994] | 0.681 [0.674, 0.687] |
+| min10 | A2 | 5 | 15 | 14.76 [14.695, 14.769] | 0.984 [0.980, 0.985] |
+| min10 | A3 | 0 | 20 | 5.38 [5.232, 5.518] | 0.269 [0.262, 0.276] |
+| min50 | P | 19 | 21 | 14.98 [14.814, 15.120] | 0.714 [0.705, 0.720] |
+| min50 | N | 0 | 40 | 3.63 [3.534, 3.731] | 0.091 [0.088, 0.093] |
+| min50 | C | 0 | 40 | 14.59 [14.300, 14.842] | 0.365 [0.358, 0.371] |
+| min50 | P2 | 17 | 23 | 15.65 [15.468, 15.796] | 0.680 [0.673, 0.687] |
+| min50 | PS | 4 | 16 | 11.50 [11.365, 11.617] | 0.719 [0.710, 0.726] |
+| min50 | PH | 8 | 12 | 11.80 [11.756, 11.814] | 0.983 [0.980, 0.984] |
+| min50 | A1 | 5 | 15 | 10.00 [9.891, 10.100] | 0.667 [0.659, 0.673] |
+| min50 | A2 | 11 | 9 | 8.80 [8.773, 8.820] | 0.978 [0.975, 0.980] |
+| min50 | A3 | 0 | 20 | 5.38 [5.232, 5.518] | 0.269 [0.262, 0.276] |
+| min100 | P | 24 | 16 | 11.18 [11.041, 11.300] | 0.699 [0.690, 0.706] |
+| min100 | N | 0 | 40 | 3.63 [3.534, 3.731] | 0.091 [0.088, 0.093] |
+| min100 | C | 3 | 37 | 12.97 [12.705, 13.208] | 0.351 [0.343, 0.357] |
+| min100 | P2 | 20 | 20 | 13.11 [12.952, 13.236] | 0.655 [0.648, 0.662] |
+| min100 | PS | 5 | 15 | 10.67 [10.536, 10.784] | 0.711 [0.702, 0.719] |
+| min100 | PH | 9 | 11 | 10.82 [10.780, 10.836] | 0.983 [0.980, 0.985] |
+| min100 | A1 | 5 | 15 | 10.00 [9.891, 10.100] | 0.667 [0.659, 0.673] |
+| min100 | A2 | 11 | 9 | 8.80 [8.773, 8.820] | 0.978 [0.975, 0.980] |
+| min100 | A3 | 0 | 20 | 5.38 [5.232, 5.518] | 0.269 [0.262, 0.276] |
+
+| filter | difference in N_eff/n | point | 95% CI |
+|---|---|---|---|
+| baseline | P-N | +0.662 | [0.651, 0.664] |
+| baseline | P-C | +0.388 | [0.376, 0.392] |
+| baseline | C-N | +0.274 | [0.266, 0.281] |
+| baseline | P2-N | +0.595 | [0.584, 0.603] |
+| bottom25 | P-N | +0.654 | [0.645, 0.659] |
+| bottom25 | P-C | +0.448 | [0.440, 0.453] |
+| bottom25 | C-N | +0.205 | [0.198, 0.212] |
+| bottom25 | P2-N | +0.617 | [0.609, 0.623] |
+| min10 | P-N | +0.665 | [0.656, 0.670] |
+| min10 | P-C | +0.391 | [0.382, 0.396] |
+| min10 | C-N | +0.274 | [0.266, 0.281] |
+| min10 | P2-N | +0.617 | [0.609, 0.624] |
+| min50 | P-N | +0.623 | [0.615, 0.629] |
+| min50 | P-C | +0.349 | [0.341, 0.356] |
+| min50 | C-N | +0.274 | [0.266, 0.281] |
+| min50 | P2-N | +0.590 | [0.581, 0.597] |
+| min100 | P-N | +0.608 | [0.599, 0.616] |
+| min100 | P-C | +0.348 | [0.341, 0.356] |
+| min100 | C-N | +0.260 | [0.252, 0.267] |
+| min100 | P2-N | +0.565 | [0.557, 0.572] |
+
+Activity-weighted N_eff = 1 / sum_ij w_i w_j C_ij^2 with w = each bot's share of its pool's activity (1 for identical bots; for independent bots it equals the ceiling 1 / sum w_i^2, the Kish effective number of bots).
+
+| pool | weighted by trade-steps: N_eff_w [95% CI] | ceiling | N_eff_w / ceiling | weighted by volume: N_eff_w [95% CI] | ceiling |
+|---|---|---|---|---|---|
+| P | 5.3545 [5.2850, 5.4222] | 8.8134 | 0.6075 | 6.0267 [5.9517, 6.0902] | 8.9500 |
+| N | 3.5658 [3.4734, 3.6638] | 39.5187 | 0.0902 | 3.3948 [3.3101, 3.4843] | 37.4788 |
+| C | 6.7498 [6.4932, 7.0206] | 24.3285 | 0.2774 | 8.0712 [7.9388, 8.1838] | 20.7478 |
+| P2 | 6.5338 [6.4261, 6.6309] | 10.3755 | 0.6297 | 6.2162 [6.0726, 6.3430] | 10.0718 |
+| PS | 6.8114 [6.7144, 6.9118] | 10.2327 | 0.6656 | 5.9888 [5.8924, 6.0930] | 9.0302 |
+| PH | 5.8539 [5.8054, 5.8963] | 5.9462 | 0.9845 | 3.5425 [3.5053, 3.5792] | 3.6058 |
+| A1 | 6.1415 [6.0414, 6.2420] | 8.8669 | 0.6926 | 5.6395 [5.5476, 5.7346] | 8.0978 |
+| A2 | 4.3400 [4.3136, 4.3641] | 4.4062 | 0.9850 | 5.0013 [4.9556, 5.0450] | 5.1017 |
+| A3 | 5.3141 [5.1749, 5.4478] | 18.7192 | 0.2839 | 5.1457 [5.0049, 5.2811] | 17.2037 |
+
+| difference in N_eff_w | by trade-steps [95% CI] | by volume [95% CI] |
+|---|---|---|
+| P-N | +1.7887 [1.6673, 1.9074] | +2.6319 [2.5186, 2.7372] |
+| P-C | -1.3953 [-1.6606, -1.1638] | -2.0445 [-2.1497, -1.9396] |
+| C-N | +3.1840 [2.8954, 3.4884] | +4.6763 [4.5160, 4.8264] |
+| P2-N | +2.9680 [2.8325, 3.0955] | +2.8213 [2.6665, 2.9677] |
 
 ## E2 — exploratory, post-hoc: price-measure diagnostics (run `e2-diag-fix`)
 
