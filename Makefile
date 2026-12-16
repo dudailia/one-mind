@@ -1,10 +1,10 @@
 # ONE MIND — one-command reproduction of every table and figure from the saved bots (no model calls).
-# Reproduction runs use their own IDs (the primary runs e1-main/e2-main are never overwritten) and are compared
+# Reproduction runs use their own IDs (the primary runs e1-fix/e2-fix are never overwritten) and are compared
 # with the primary runs byte for byte (scripts/compare_runs.py).
 E1 ?= e1-repro
 E2 ?= e2-repro
 
-.PHONY: test verify e1 e2 e3 aggregate compare reproduce site lint
+.PHONY: test verify e1 e2 e3 aggregate compare reproduce site lint figures paper
 
 lint:
 	uv run ruff check .
@@ -35,6 +35,13 @@ compare:
 	uv run python scripts/compare_runs.py e2-fix $(E2)
 
 reproduce: test verify e3 e2 compare
+
+# Figures and paper from saved results (primary and exploratory runs).
+figures:
+	uv run python scripts/figures.py
+
+paper: figures
+	uv run python scripts/build_paper.py
 
 site:
 	cd site && npm install && npm run build
