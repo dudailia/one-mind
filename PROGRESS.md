@@ -1,5 +1,29 @@
 # ONE MIND — progress log
 
+## READ THIS FIRST (updated 2026-12-16 ~08:55 UTC; keep current)
+**What works:** simulator (order book, market, sandbox, open-loop tapes, metrics; 273 tests pass), generator with full raw
+log, three validated pools (P 40/40, N 40/40, C 40/40; bots byte-identical to raw output), locked pre-registration
+(commit 0a1b797), primary runs e1-main / e2-main with guards, identical determinism re-runs, E3 + exploratory E2
+diagnostics, aggregated site data (`site/data/`), tables (`results/aggregate/tables.md`). Site iteration 2 in progress.
+
+**Headline numbers (bots written by claude-opus-5-5 in December 2026, in this simulator):**
+- E1 effective number of minds, N_eff (N_eff/n): persona pool P 27.0 of 36 trading bots (0.750); neutral pool N 3.6 of
+  40 (0.091); classic pool C 14.6 of 40 (0.365).
+  H1 "one mind" (P less diverse than C): **opposite**. H2 "personas don't buy diversity": **contradicted**.
+  The "one mind" shows up in the NEUTRAL pool: almost every neutral bot is the same passive market maker.
+- E2 crash test: mean max |mid−F|/F after the identical shock: P 0.165, C 0.023, N 0.029, background only 0.015.
+  H3 and H3b: **supported on both** (P − C +0.142 [0.097, 0.191]). Magnitude depends on the price measure (exploratory:
+  VWAP +0.060, last trade +0.413); mechanism (exploratory): thin books + synchronized stop-loss exits of a few personas.
+
+**Calls used:** 82 of 120 (core). Stretch cap 250 authorized (D3), not yet used.
+
+**Open issues:** skeptic phase-4 review pending (`reviews/phase-4.md`); README/paper results sections not written yet;
+design-critic rounds not yet run; large result arrays not committed (D8, regenerate with `make reproduce`).
+
+**Next five steps:** (1) address skeptic phase-4 findings; (2) write results into README, paper, abstract, limitations,
+pitch, LinkedIn post, video script (Phase 6) + skeptic; (3) designer iteration 2 → design-critic ×2 → fixes; (4) stretch
+Phase 7 (P2 replication, model pools, ablations) within the 250-call cap; (5) Phases 8–13 in order.
+
 ## Where to pick up
 Phase 2 generation DONE (P 40/40, N 40/40 valid; 82/120 calls). Phase 1 skeptic review passed with fixes (`reviews/phase-1.md`).
 Site iteration 1 committed.
