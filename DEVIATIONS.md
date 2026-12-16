@@ -139,4 +139,5 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   effect did not recur" (P2 − C +0.003 [0.001, 0.006], which the locked sign rule would still call "supported");
   docs now say the re-run *extends* the exclusions rule (which covers engine errors) rather than follows it; A1's two
   shock-independent runaways reported; 20-bot pools' E2 no longer compared with the 40-bot C; `sensitivity.py` gained
-  no-shock twins and runaway counts (run `sensitivity-twin`).
+  no-shock twins and runaway counts (run `sensitivity-twin`; same means as `sensitivity-fix`). In the small market 5
+  of 20 P seeds run away before the shock or in the twin, and P without P40, C, N and background-only never exceed 0.5.

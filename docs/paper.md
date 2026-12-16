@@ -277,9 +277,10 @@ not further from the fundamental than classic ones.
 - **Persona traits.** A persona's stated horizon predicts how often its bot trades. Spearman with activity is −0.55 and
   with turnover −0.62 (horizons coded from short to long). Risk appetite predicts little (|ρ| ≤ 0.22).
 
-### 5.5 Sensitivity (exploratory, post-hoc; run `sensitivity-fix`)
-Not pre-registered. Full tables: `results/sensitivity-fix/tables.md` (from `scripts/sensitivity.py` and
-`scripts/sensitivity_tables.py`).
+### 5.5 Sensitivity (exploratory, post-hoc; runs `sensitivity-fix`, `sensitivity-twin`)
+Not pre-registered. Full tables: `results/sensitivity-twin/tables.md` (from `scripts/sensitivity.py` and
+`scripts/sensitivity_tables.py`). `sensitivity-twin` repeats `sensitivity-fix` (same means, to every digit) and adds a
+no-shock twin per run, so that runaway prices that do not need the shock can be counted (§5.7).
 
 - **E1 ordering holds in every regime tried.** On 10 tapes each in five regimes (base, calm, high volatility, trending,
   jumpy), N_eff/n ranks P (0.70–0.80) > C (0.33–0.44) > N (0.09–0.10). C − P stays negative (−0.34 to −0.47) and P − N
@@ -292,7 +293,7 @@ Not pre-registered. Full tables: `results/sensitivity-fix/tables.md` (from `scri
   | base | +0.026 [−0.006, +0.073] | +0.071 [+0.027, +0.121] | +0.484 [+0.451, +0.513] |
   | large (double the background liquidity) | −0.002 [−0.003, −0.001] | −0.002 [−0.004, −0.001] | +0.005 [−0.001, +0.011] |
 
-<!-- figure: fig3_sensitivity.svg | P − C in mean max deviation by market size and shock size (exploratory, run sensitivity-fix). -->
+<!-- figure: fig3_sensitivity.svg | P − C in mean max deviation by market size and shock size (exploratory, run sensitivity-twin). -->
 
   The pre-registered setting (base, 2000) is near the edge. With a smaller shock no difference is detected, and in a
   deeper market the gap disappears or reverses slightly. A thinner market or a larger shock makes it much bigger.
@@ -301,6 +302,12 @@ Not pre-registered. Full tables: `results/sensitivity-fix/tables.md` (from `scri
   positive in the small market at 2000 and 4000 (+0.016, +0.027) and in the base market at 4000 (+0.010). So the "one
   bot" reading of §5.3 holds in the pre-registered setting. In thinner markets the other persona bots add a small
   excess of their own, an order of magnitude below P40's.
+- **The thin-market P values are partly runaways.** In the small market, 5 of 20 P seeds run away (|mid − F|/F above
+  0.5) before the shock or in their no-shock twin, in every shock size, and up to 9 more exceed 0.5 only after the
+  shock. At the base market's 4000 shock, 13 of 20 exceed 0.5 after the shock and none before it. P without P40 never
+  exceeds 0.5 in any cell, and neither do C, N or the background-only market. So the large thin-market P − C values
+  mix P40's deep bids with prices that run away without the shock; the median P max (0.09 to 0.53 in the small market)
+  is the better summary there.
 
 ### 5.6 Replication, other models and prompt ablations (exploratory)
 Made after the primary analysis with the same template, runners and settings (`scripts/analyze_stretch.py`, runs

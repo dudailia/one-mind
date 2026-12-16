@@ -88,7 +88,7 @@ real markets.
 - **The large crash effect did not recur.** A second persona pool from the same model and cards (P2, exploratory)
   showed a tiny excess (P2 − C +0.003 [0.001, 0.006], about 4% of P's; the locked sign rule would still read
   "supported"). The E1 ordering did replicate.
-- **The crash gap depends on market depth and shock size** (exploratory sensitivity, run `sensitivity-fix`). At the
+- **The crash gap depends on market depth and shock size** (exploratory sensitivity, runs `sensitivity-fix` / `sensitivity-twin`). At the
   pre-registered setting it is near an edge. With a 1000-share shock or double the background liquidity, no P − C gap is
   detected (or it is slightly negative). With half the liquidity or a 4000-share shock it is several times larger. The E1 ordering
   (P > C > N in N_eff/n) held in all five tape regimes tried.

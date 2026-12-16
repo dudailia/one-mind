@@ -45,10 +45,11 @@ pool.
    the summed deviation. Without P40, no difference is detected (P − C −0.000 [−0.003, 0.003]). Over the whole
    post-shock window, persona markets were slightly closer to the fundamental than classic ones (mean deviation P − C
    −0.002 [−0.003, −0.001]).
-   The gap also depends on the setting (exploratory, run `sensitivity-fix`, 20 seeds per cell). With a smaller shock no
+   The gap also depends on the setting (exploratory, run `sensitivity-twin`, 20 seeds per cell). With a smaller shock no
    difference is detected, in a deeper market it disappears or reverses slightly, and in a thinner market it grows (P − C +0.471
    [0.418, 0.521] at half the background liquidity), where the persona bots other than P40 also add a small excess
-   (+0.016 [0.009, 0.025]).
+   (+0.016 [0.009, 0.025]). In that thin market, 5 of 20 persona markets run away even without the shock (none do once
+   P40 is removed), so part of that gap is not a shock response.
 4. **Replication (exploratory, run `stretch`).** A second persona pool from the same model, same cards, 40 new sessions
    (P2), is a little less diverse than P (N_eff/n 0.686 vs 0.753) but far above the classic designs. The large
    crash effect did **not** recur: P2 − C was +0.003 [0.001, 0.006], about 4% of P's +0.090 (the CI is above 0, so the

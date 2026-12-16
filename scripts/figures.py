@@ -1,6 +1,6 @@
 """Paper figures (Phase 11), drawn only from saved results files. Each figure's caption in the paper names its run ids.
 
-uv run python scripts/figures.py [--e1 e1-fix] [--e2 e2-fix] [--loo e2-loo-fix] [--sens sensitivity-fix] [--mixer mixer-twin]
+uv run python scripts/figures.py [--e1 e1-fix] [--e2 e2-fix] [--loo e2-loo-fix] [--sens sensitivity-twin] [--mixer mixer-twin]
                                  [--stretch stretch]
 Writes docs/figures/*.svg. A figure whose input is missing is skipped with a message.
 """
@@ -171,7 +171,7 @@ def main() -> None:
     ap.add_argument("--e1", default="e1-fix")
     ap.add_argument("--e2", default="e2-fix")
     ap.add_argument("--loo", default="e2-loo-fix")
-    ap.add_argument("--sens", default="sensitivity-fix")
+    ap.add_argument("--sens", default="sensitivity-twin")
     ap.add_argument("--mixer", default="mixer-twin")
     ap.add_argument("--stretch", default="stretch")
     a = ap.parse_args()
