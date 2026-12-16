@@ -6,7 +6,7 @@ and e2_stats.json, e2_replay_<pool>.json (bytes). Meta and summary files are not
 wall-clock times). Prints per-file results and, for differing position arrays, the bots whose columns differ.
 Exit code 1 if anything differs.
 
-uv run python scripts/compare_runs.py e1-main e1-rerun
+uv run python scripts/compare_runs.py e1-fix e1-fix-rerun
 """
 
 from __future__ import annotations

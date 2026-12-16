@@ -320,13 +320,14 @@ None of this changes a pre-registered verdict.
 | A3 (20) | neutral + the same sentence | 0.269 [0.262, 0.276] | 0.96 | 0.030 (0.031) |
 | C (40) / N (40) | primary benchmarks | 0.365 / 0.091 | 0.45 / 0.97 | 0.023 / 0.029 |
 
-<!-- figure: fig5_stretch.svg | N_eff/n for the replication, model and ablation pools (exploratory, run stretch). -->
+<!-- figure: fig4_stretch.svg | N_eff/n for the replication, model and ablation pools (exploratory, run stretch). -->
 
 N_eff/n is not comparable across pool sizes (20-bot pools score higher), so each 20-bot pool is compared with the first
 20 bots of its reference pool.
 - **The E1 reading replicates.** A second persona pool from the same model is a little less diverse than the first
   (P2 − P −0.067 [−0.076, −0.053]) but stays far above the classic designs (C − P2 −0.321) and the neutral pool. The same
-  persona's two bots correlate at 0.31 on average (median 0.18), against 0.01 for bots of different personas. The persona
+  persona's two bots correlate at a median of 0.18 (mean 0.31, lifted by two buy-and-hold personas at 0.98 and 1.00),
+  against 0.01 for bots of different personas. The persona
   steers the bot, but two sessions with the same card often write different strategies.
 - **The size of the E2 effect does not replicate.** P2 − C is +0.003 [0.001, 0.006] (excess over the no-shock twin
   +0.003 [0.0005, 0.006]). Under the locked rule that would still read "supported on both", but at about 4% of P's
@@ -364,10 +365,10 @@ also occurred in 2 of 50 A1 markets, which contain no P40 (§5.6). So it is a pr
 plus far-away resting orders, not of one bot. No P, C, N or background-only market of the primary E2 runs ran away
 before the shock or in its twin; one primary P market exceeded 0.5 after the shock (§5.3).
 
-<!-- figure: fig4_mixer.svg | Market mixer: median crash depth and recovery time by AI share (exploratory, run mixer-twin). -->
+<!-- figure: fig5_mixer.svg | Market mixer: median crash depth and recovery time by AI share (exploratory, run mixer-twin). -->
 
 - With N bots, the median crash depth rises slowly from 0.022 (all classic) to 0.031 (all N), with no runaways; the mean
-  recovery time grows and more runs are censored at high N shares (4 of 20 at 100%).
+  recovery time (mixer definition, see `scripts/mixer.py`) grows and more runs are censored at high N shares (4 of 20 at 100%).
 - With P bots, the median is flat (0.021–0.029) up to 40% AI share and then irregular (0.040 at 50%, 0.147 at 90%,
   0.042 at 100%). The means are dominated by the runs with P40, which is drawn in more runs as the share grows.
 

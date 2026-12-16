@@ -53,7 +53,7 @@ reframes the pre-registered primary results.** `ONE_MIND_MAX_CALLS` may be raise
 
 ## Phase 7 — Replication and robustness
 - [x] Replication batch: generate a second, independent pool P2 (40 fresh sessions, same personas, same template). Report N_eff for P2 next to P. Does the headline hold?
-- [x] Model comparison: if `claude --help` shows model selection, generate 40-bot persona pools with each other available Claude model (e.g. a smaller and a larger one). Report N_eff per model. Record the exact model names from the output.
+- [x] Model comparison: if `claude --help` shows model selection, generate 40-bot persona pools with each other available Claude model (e.g. a smaller and a larger one). Report N_eff per model. Record the exact model names from the output. — *Run as 20-bot pools on personas P01–P20 (call cap, D9); Fable retired because it was served by Opus (D10).*
 - [x] Prompt ablations (20 bots each): persona as one line vs full card; with vs without "be original, avoid common strategies". Does instructing diversity actually buy diversity?
 - [x] Sensitivity: rerun E1/E2 across tape regimes (calm, high volatility, trending, jumpy), three shock sizes, two market sizes. One table, honest about where the effect weakens or disappears.
 

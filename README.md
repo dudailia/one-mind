@@ -46,7 +46,7 @@ pool.
    post-shock window, persona markets were slightly closer to the fundamental than classic ones (mean deviation P − C
    −0.002 [−0.003, −0.001]).
    The gap also depends on the setting (exploratory, run `sensitivity-fix`, 20 seeds per cell). With a smaller shock no
-   difference is detected, in a deeper market it disappears, and in a thinner market it grows (P − C +0.471
+   difference is detected, in a deeper market it disappears or reverses slightly, and in a thinner market it grows (P − C +0.471
    [0.418, 0.521] at half the background liquidity), where the persona bots other than P40 also add a small excess
    (+0.016 [0.009, 0.025]).
 4. **Replication (exploratory, run `stretch`).** A second persona pool from the same model, same cards, 40 new sessions

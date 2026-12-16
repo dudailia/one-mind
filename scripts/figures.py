@@ -134,7 +134,7 @@ def fig_mixer(mixer: str) -> None:
     axes[0].legend(fontsize=7, frameon=False)
     fig.suptitle(f"Market mixer (exploratory): 40 bots, AI share 0–100%, rest classic; 20 seeds (run {mixer}). "
                  "Numbers: runaway runs (|mid − F|/F > 0.5), all with P40", fontsize=7, x=0.02, ha="left")
-    save(fig, "fig4_mixer.svg")
+    save(fig, "fig5_mixer.svg")
 
 
 def fig_stretch(stretch: str) -> None:
@@ -163,7 +163,7 @@ def fig_stretch(stretch: str) -> None:
     ax.set_xlim(0, 1)
     ax.set_xlabel("N_eff / n (open loop)")
     ax.set_title(f"Replication, models and ablations (exploratory; run {stretch})", fontsize=8, loc="left")
-    save(fig, "fig5_stretch.svg")
+    save(fig, "fig4_stretch.svg")
 
 
 def main() -> None:

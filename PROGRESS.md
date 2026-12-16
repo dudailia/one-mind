@@ -69,6 +69,8 @@ Subagents never run `claude -p` and never touch `generation/raw/` or `bots/`.
   20 the ablations use), compared with P and P2 restricted to P01–P20; ablations A1–A3 20 each. Planned 160 calls + up to
   8 retries; if the cap is reached, the remaining jobs are reported as not generated. Full model names, not aliases.
   Stretch generation validates with the final sandbox (fresh process). Everything stretch is exploratory/replication.
+  Note (Phase 13 skeptic N2): P2 and A1–A3 were requested with the alias `opus`, not the full name; every one of those
+  calls reported `claude-opus-5-5`, so there was no effect, but it departs from this decision.
 - D10. **PF is not a Fable pool.** Calls 86, 87 and 94 requested `--model claude-fable-5-2`; the JSON `modelUsage` of all three
   reports `claude-opus-5-5`. The CLI fell back without an error. PF was retired after these 3 bots (they stay in the raw log
   and in `bots/PF/`, labelled "requested Fable, served Opus" and excluded from the model comparison). The generator now stops

@@ -23,7 +23,7 @@ Measures per run (window = 1000 steps from the shock start):
 Cell summaries: mean over seeds with a bootstrap 95% CI (10,000 resamples, seed 13), the median, and the same means
 over non-runaway runs.
 
-uv run python scripts/mixer.py --run-id mixer [--workers 7]
+uv run python scripts/mixer.py --run-id mixer-twin [--workers 7]
 Writes results/<run_id>/mixer.json.
 """
 
@@ -121,7 +121,7 @@ def boot(x: np.ndarray) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-id", default="mixer")
+    ap.add_argument("--run-id", default="mixer-twin")
     ap.add_argument("--workers", type=int, default=7)
     a = ap.parse_args()
     import yaml
@@ -130,6 +130,8 @@ def main() -> None:
     start = tree_state(ROOT)
     t0 = time.time()
     out_dir = ROOT / "results" / a.run_id
+    if (out_dir / "mixer.json").exists():
+        raise SystemExit(f"results/{a.run_id}/mixer.json exists; choose a new --run-id")
     out_dir.mkdir(parents=True, exist_ok=True)
     jobs = [(ai, k, s, cfg_y) for ai in AI_POOLS for k in SHARES for s in SEEDS]
     with get_context("spawn").Pool(a.workers) as pool_:

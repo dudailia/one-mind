@@ -1,6 +1,6 @@
 """E3 (exploratory): code similarity vs behavior similarity, hidden twins, persona traits.
 
-uv run python scripts/analyze_e3.py --e1-run e1-main
+uv run python scripts/analyze_e3.py --e1-run e1-fix
 Writes results/<e1_run>/e3_summary.json. Everything here is exploratory and labelled so.
 """
 

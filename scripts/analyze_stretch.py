@@ -166,7 +166,11 @@ def main() -> None:
             return {"seeds_max_above": [int(s) for s, b in zip(v["seeds"], big, strict=True) if b],
                     "seeds_pre_or_twin_above": [int(s) for s, pr, tw in zip(v["seeds"], v["pre_max"], v["twin_max"], strict=True)
                                                 if pr > RUNAWAY or tw > RUNAWAY],
-                    "max_mean_without_max_above": float(v["max"][~big].mean()) if (~big).any() else None}
+                    "max_mean_without_max_above": float(v["max"][~big].mean()) if (~big).any() else None,
+                    "per_seed_flagged": {str(int(s)): {"max": float(mx), "pre_max": float(pr), "twin_max": float(tw)}
+                                         for s, mx, pr, tw in zip(v["seeds"], v["max"], v["pre_max"], v["twin_max"],
+                                                                  strict=True)
+                                         if mx > RUNAWAY or pr > RUNAWAY or tw > RUNAWAY}}
 
         out["e2"] = {"pools": {p: {**{k: float(v[k].mean()) for k in ("max", "max_median5", "mean")},
                                    "shock_filled": v["shock_filled"],

@@ -20,7 +20,7 @@ real markets.
 - **The background market maker follows the mid.** It quotes around the current mid, so a bot's far-away resting order
   that becomes the best quote in a thin book can drag the market maker, and the price, with it. This never happened in
   the primary E2 markets (no market moved more than 50% from F before the shock or in its no-shock twin), but it did in
-  22 of 220 mixed persona/classic markets of the exploratory mixer, all with bot P40 present (run `mixer-twin`), and in
+  22 of the 180 mixed persona/classic markets (10–90% persona share) of the exploratory mixer, all with bot P40 present (run `mixer-twin`), and in
   2 of 50 markets of the A1 ablation pool, which has no P40 (plus one A1 market that ran away after the shock). It is a
   property of the mid-following market maker plus far-away resting orders, not of one bot. The 0.5 threshold that
   defines a runaway was chosen after seeing the first mixer grid. Real exchanges use price bands and reference prices that would stop it.
