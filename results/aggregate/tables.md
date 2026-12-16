@@ -1,6 +1,6 @@
 # ONE MIND — results tables
 
-Generated 2026-12-16T13:52:42+00:00 by scripts/aggregate.py. Run ids: E1 `e1-fix`, E2 `e2-fix`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
+Generated 2026-12-16T13:56:59+00:00 by scripts/aggregate.py. Run ids: E1 `e1-fix`, E2 `e2-fix`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
 
 ## Pools
 
@@ -113,6 +113,22 @@ C within-family mean correlation: BRK 0.09, MAX 0.09, MMK 0.29, MOM 0.03, MRV 0.
 
 P − C by measure: max_dev_mid +0.0899 [0.0551, 0.1284]; max_dev_two_sided +0.0898 [0.0548, 0.1284]; max_dev_last_trade +0.3057 [0.2184, 0.3978]; max_dev_vwap +0.0373 [0.0194, 0.0584]
 
+## E2 — exploratory, post-hoc: owner of the best bid at each P peak (run `e2-peaks-fix`)
+
+Re-runs reproduce the saved prices: True. Seeds: 50.
+
+| main owner of the best bid at the peak step | seeds | share of P's summed max dev |
+|---|---|---|
+| P40 | 35 | 0.887 |
+| MM | 3 | 0.062 |
+| P28 | 3 | 0.021 |
+| P04 | 2 | 0.006 |
+| P15 | 2 | 0.004 |
+| none | 2 | 0.010 |
+| P16 | 1 | 0.004 |
+| P20 | 1 | 0.003 |
+| P24 | 1 | 0.003 |
+
 ## E2 — exploratory, post-hoc: spike-robust measures and leave-one-out (run `e2-loo-fix`)
 
 | measure | P | C | N | none | P − C [95% CI] | N − C [95% CI] |
@@ -185,3 +201,44 @@ Runaway: |mid − F|/F above 0.5 before the shock or in the same seed's no-shock
 | N | 80% | 0 (0) | 0 (0) | 0.0280 [0.0251, 0.0302] | 0.0302 | 0.0075 [0.0046, 0.0105] | 243 [146, 370] | 2 | 0 |
 | N | 90% | 0 (0) | 0 (0) | 0.0298 [0.0277, 0.0317] | 0.0312 | 0.0051 [0.0034, 0.0069] | 262 [133, 399] | 3 | 0 |
 | N | 100% | 0 (0) | 0 (0) | 0.0295 [0.0266, 0.0315] | 0.0310 | 0.0057 [0.0038, 0.0075] | 315 [179, 483] | 4 | 0 |
+
+## Replication, models, ablations — exploratory (run `stretch`)
+
+| section | pool | N_eff | bots included | N_eff/n [95% CI] | median activity |
+|---|---|---|---|---|---|
+| replication | P | 27.85 | 37 | 0.753 [0.741, 0.755] | 0.052 |
+| replication | P2 | 26.75 | 39 | 0.686 [0.674, 0.694] | 0.088 |
+| replication | N | 3.63 | 40 | 0.091 [0.088, 0.093] | 0.966 |
+| replication | C | 14.59 | 40 | 0.365 [0.358, 0.371] | 0.453 |
+| replication | P2 - P | | | -0.067 [-0.076, -0.053] | |
+| replication | C - P2 | | | -0.321 [-0.330, -0.308] | |
+| replication | P2 - N | | | +0.595 [0.583, 0.603] | |
+| models | P[1-20] | 18.05 | 19 | 0.950 [0.944, 0.952] |  |
+| models | P2[1-20] | 17.94 | 19 | 0.944 [0.939, 0.945] |  |
+| models | PS | 15.08 | 20 | 0.754 [0.746, 0.760] | 0.419 |
+| models | PH | 14.05 | 15 | 0.937 [0.925, 0.946] | 0.091 |
+| models | PS - P[1-20] | | | -0.196 [-0.202, -0.188] | |
+| models | PH - P[1-20] | | | -0.014 [-0.024, -0.001] | |
+| ablations | P[1-20] | 18.05 | 19 | 0.950 [0.944, 0.952] |  |
+| ablations | N[1-20] | 3.55 | 20 | 0.177 [0.173, 0.182] |  |
+| ablations | A1 | 13.60 | 19 | 0.716 [0.702, 0.721] | 0.456 |
+| ablations | A2 | 18.68 | 19 | 0.983 [0.978, 0.984] | 0.033 |
+| ablations | A3 | 5.38 | 20 | 0.269 [0.262, 0.276] | 0.959 |
+| ablations | A1 - P[1-20] | | | -0.235 [-0.247, -0.227] | |
+| ablations | A2 - P[1-20] | | | +0.033 [0.029, 0.037] | |
+| ablations | A3 - N[1-20] | | | +0.091 [0.086, 0.097] | |
+
+Persona reproducibility (P vs P2, same persona): mean corr 0.307 (median 0.175); different personas 0.011
+
+| E2 pool | mean max dev | median | max of 5-step median | window mean | runaway seeds (max > 0.5) | mean max without them | minus C, max [95% CI] |
+|---|---|---|---|---|---|---|---|
+| C | 0.0230 | 0.0224 | 0.0223 | 0.0062 | — | 0.0230 |  |
+| N | 0.0294 | 0.0309 | 0.0289 | 0.0116 | — | 0.0294 | +0.0063 [0.005, 0.008] |
+| P | 0.1130 | 0.0399 | 0.0437 | 0.0041 | [5041] | 0.1050 | +0.0899 [0.055, 0.128] |
+| none | 0.0148 | 0.0140 | 0.0138 | 0.0026 | — | 0.0148 | -0.0082 [-0.009, -0.007] |
+| A1 | 0.2321 | 0.0223 | 0.2275 | 0.0084 | [5003] | 0.0281 | +0.2091 [0.000, 0.621] |
+| A2 | 0.0206 | 0.0206 | 0.0197 | 0.0032 | — | 0.0206 | -0.0025 [-0.004, -0.001] |
+| A3 | 0.0304 | 0.0308 | 0.0299 | 0.0126 | — | 0.0304 | +0.0074 [0.006, 0.009] |
+| P2 | 0.0263 | 0.0241 | 0.0207 | 0.0042 | — | 0.0263 | +0.0033 [0.001, 0.006] |
+| PH | 0.0143 | 0.0138 | 0.0129 | 0.0033 | — | 0.0143 | -0.0088 [-0.010, -0.007] |
+| PS | 0.0220 | 0.0215 | 0.0212 | 0.0042 | — | 0.0220 | -0.0010 [-0.002, 0.000] |

@@ -1,21 +1,52 @@
-# LinkedIn post (≤ 1300 characters)
+# LinkedIn posts (each ≤ 1,300 characters)
 
-Character count of the text between the markers: see the line at the end (computed with Python `len`).
+Three variants. Every number is from `results/aggregate/tables.md` (primary runs `e1-fix`, `e2-fix`) or the
+exploratory run named in `docs/paper.md`. Character counts of the text between each pair of markers are computed by
+`scripts/check_posts.py` and listed at the end.
 
-<!-- post -->
-If everyone asks the same AI to write their trading bot, is the market turning into one mind?
+## A. Finding first
+<!-- post A -->
+I asked one AI model to write 80 trading bots in 80 fresh sessions. Given the same plain request, 40 of them behaved like 3.6 independent traders.
 
-I tested it in a simulator. One model (claude-opus-5-5, December 2026) wrote 80 bots in fresh, independent sessions: 40 for very different trader personas, 40 from one plain request. As a benchmark I coded 40 classic strategy designs (8 families x 5 settings). Hypotheses were pre-registered before any behavior of the generated bots was computed.
+The setup, in a simulator: claude-opus-5-5 (December 2026) wrote 40 bots for very different trader personas and 40 from one plain request. As a benchmark I coded 40 classic strategy designs. Hypotheses were pre-registered first.
 
-What I found:
+1. The plain request gave near-copies: mostly the same inventory-skewed market maker. Telling the model to "be original" barely helped.
+2. Personas spread the bots out (27.9 effective minds of 37, vs 14.6 of 40 for classic designs), the opposite of what I predicted. Much of that spread is bots that rarely trade.
+3. Persona markets showed a bigger price gap after the same shock, as pre-registered. Digging in: it was mostly one bot. A second batch of persona bots did not reproduce it.
 
-1. The one mind showed up in the default answer. Forty sessions with the same plain request wrote bots that mostly behave alike: 3.6 effective independent traders out of 40 in a replay test, 6.4 when they trade against each other.
+I also found a bug in my own sandbox after locking the plan. I fixed it, re-ran everything, and kept both runs in the repo.
 
-2. Personas spread the bots out (27 of 36, vs 14.6 of 40 for the classic designs), the opposite of what I pre-registered. Much of that spread, though, is persona bots that rarely trade.
-
-3. Persona markets showed a much bigger price gap after the same shock, as pre-registered. Then I dug in: it was mostly one bot, a 1970s exchange specialist whose deep bids briefly set the price. Remove it and the gap shrinks from 14 to 0.3 percentage points.
-
-Simulation only, no real money or market data. Code, every raw model output and the messy parts are in the repo.
+Simulation only, no real money or market data. Code, raw model outputs and the messy parts are public.
 <!-- /post -->
 
-Characters: 1251
+## B. Story first
+<!-- post B -->
+Last night an AI coding agent ran a pre-registered experiment for me while I slept: can forty AI-written trading bots be forty different minds?
+
+One model wrote 40 bots for 40 invented traders (a 1929 margin speculator reading the tape, a pension-fund risk officer, a crypto market maker...) and 40 more from one plain request, each in a fresh session. I coded 40 classic designs as a benchmark and put everything in a simulated order book.
+
+The plain request produced near-copies: 3.6 effective independent traders out of 40. The personas did the opposite of what I predicted and beat the classic designs on diversity, though partly by writing bots that barely trade.
+
+The crash test was the humbling part. Persona markets fell further after the same sell shock, exactly as pre-registered. Then the replays showed it was mostly one bot: a 1970s floor specialist whose deep "stabilizing" bids became the best bid. A second batch from the same personas didn't reproduce it. And after locking the plan I found a sandbox bug that had silenced two bots. Fixed, re-ran, kept both versions.
+
+The lesson I'm keeping: a market-level number can be one bot.
+
+Simulation only. Code and every raw model output are public.
+<!-- /post -->
+
+## C. Visual first (to go with the site's hero image)
+<!-- post C -->
+Forty badges on the left, forty on the right. Same AI model, same simulator, December 2026.
+
+Left: bots written for 40 different trader personas. They behave like 27.9 independent minds out of 37.
+Right: bots written from one plain request. They collapse into a few stacks, 3.6 independent minds out of 40. Most are the same inventory-skewed market maker.
+
+For scale, 40 classic strategy designs I coded score 14.6.
+
+The crash test has a twist. Persona markets dropped further after the same shock, as I had pre-registered, but one bot did most of it, and a second batch of persona bots didn't repeat it.
+
+Pre-registered, simulation only, no real money or market data. I found and fixed a bug after locking the plan; both runs are in the repo, with every raw model output.
+<!-- /post -->
+
+## Character counts
+Run `uv run python scripts/check_posts.py`.

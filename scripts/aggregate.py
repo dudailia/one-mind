@@ -82,6 +82,8 @@ def main() -> None:
     ap.add_argument("--e1-run")
     ap.add_argument("--e2-diag", default="e2-diag-fix")
     ap.add_argument("--e2-loo", default="e2-loo-fix")
+    ap.add_argument("--stretch", default="stretch", help="exploratory replication/models/ablations (analyze_stretch.py)")
+    ap.add_argument("--e2-peaks", default="e2-peaks-fix", help="exploratory owner of the best bid at each P peak")
     ap.add_argument("--e1-subsets", default="e1-subsets-fix")
     ap.add_argument("--replay-run", default="e2-replay-fix")
     ap.add_argument("--e2-run")
@@ -217,6 +219,12 @@ def main() -> None:
                                 "largest_drop_when_removed": rb["largest_drop_when_removed"],
                                 "leave_one_out_top": {p: {b: rb["leave_one_out"][p][b] for b in bs[:3]}
                                                       for p, bs in rb["largest_drop_when_removed"].items()}}
+        pk_f = ROOT / "results" / a.e2_peaks / "peak_owners_P.json" if a.e2_peaks else None
+        if pk_f and pk_f.exists():
+            pk = json.loads(pk_f.read_text())
+            e2["peak_owners_P"] = {"run_id": pk["run_id"], "exploratory": True, "post_hoc": True,
+                                   "n_seeds": len(pk["per_seed"]), "all_identical_to_source": pk["all_identical_to_source"],
+                                   "main_best_bid_owner_at_peak": pk["main_best_bid_owner_at_peak"]}
         write("e2.json", rnd(e2, 5))
         rep_dir = ROOT / "results" / a.replay_run if a.replay_run else None
         for pool in ("P", "C", "N", "none"):
@@ -284,7 +292,17 @@ def main() -> None:
                  "n_bots": m["meta"]["config"]["n_bots"], "runaway_threshold": 0.5, "cells": m["cells"]}
         write("mixer.json", rnd(mixer, 4))
 
-    tables(meta, e1, e2, e3, mixer)
+    # ---- Stretch (exploratory / replication, Phase 7)
+    stretch = None
+    sf = ROOT / "results" / a.stretch / "stretch_summary.json" if a.stretch else None
+    if sf and sf.exists():
+        st = json.loads(sf.read_text())
+        stretch = {k: v for k, v in st.items() if k != "meta"}
+        stretch["generated_at"] = gen_at
+        stretch["source_runs"] = {"e1": "e1-stretch", "e2": "e2-stretch"}
+        write("stretch.json", rnd(stretch, 4))
+
+    tables(meta, e1, e2, e3, mixer, stretch)
     print("wrote", sorted(p.name for p in SITE.glob("*.json")))
 
 
@@ -325,7 +343,7 @@ def fmt_ci(c) -> str:
     return f"[{c[0]:.3f}, {c[1]:.3f}]"
 
 
-def tables(meta, e1, e2, e3, mixer=None) -> None:
+def tables(meta, e1, e2, e3, mixer=None, stretch=None) -> None:
     AGG.mkdir(parents=True, exist_ok=True)
     L = ["# ONE MIND — results tables", "", f"Generated {meta['generated_at']} by scripts/aggregate.py. "
          f"Run ids: E1 `{meta['e1_run_id']}`, E2 `{meta['e2_run_id']}`. Model: `{meta['model']}`. "
@@ -415,6 +433,13 @@ def tables(meta, e1, e2, e3, mixer=None) -> None:
                      f"{v['shock_filled_mean']:.0f} |")
         L += ["", "P − C by measure: " + "; ".join(f"{m} {v['point']:+.4f} [{v['ci95'][0]:.4f}, {v['ci95'][1]:.4f}]"
                                                    for m, v in dg["comparisons_P_C"].items())]
+    if e2 and e2.get("peak_owners_P"):
+        po = e2["peak_owners_P"]
+        L += ["", f"## E2 — exploratory, post-hoc: owner of the best bid at each P peak (run `{po['run_id']}`)", "",
+              f"Re-runs reproduce the saved prices: {po['all_identical_to_source']}. Seeds: {po['n_seeds']}.", "",
+              "| main owner of the best bid at the peak step | seeds | share of P's summed max dev |", "|---|---|---|"]
+        for o, v in po["main_best_bid_owner_at_peak"].items():
+            L.append(f"| {o} | {v['seeds']} | {v['share_of_summed_max_dev']:.3f} |")
     if e2 and e2.get("robustness"):
         rb = e2["robustness"]
         rm = rb["robust_measures"]
@@ -479,6 +504,30 @@ def tables(meta, e1, e2, e3, mixer=None) -> None:
                      f"{c['shock_runaway']} ({c['shock_runaway_with_P40']}) | "
                      f"{cell_ci(c['max_no_runaway'])} | {c['max']['median']:.4f} | {cell_ci(c['excess_max_no_runaway'])} | "
                      f"{cell_ci(c['recovery_no_runaway'], '.0f')} | {c['censored']} | {c['runs_with_P40']} |")
+    if stretch:
+        L += ["", f"## Replication, models, ablations — exploratory (run `{stretch['run_id']}`)", "",
+              "| section | pool | N_eff | bots included | N_eff/n [95% CI] | median activity |", "|---|---|---|---|---|---|"]
+        for sec in ("replication", "models", "ablations"):
+            for pl, v in stretch[sec]["pools"].items():
+                act = stretch["median_activity"].get(pl)
+                act_s = "" if act is None else f"{act:.3f}"
+                L.append(f"| {sec} | {pl} | {v['neff']:.2f} | {v['n_included']} | {v['neff_norm']:.3f} "
+                         f"{fmt_ci(v['neff_norm_ci95'])} | {act_s} |")
+            for dn, dv in stretch[sec]["diffs"].items():
+                L.append(f"| {sec} | {dn} | | | {dv['point']:+.3f} {fmt_ci(dv['ci95'])} | |")
+        L += ["", f"Persona reproducibility (P vs P2, same persona): mean corr "
+              f"{stretch['persona_reproducibility']['same_persona_corr_mean']:.3f} (median "
+              f"{stretch['persona_reproducibility']['same_persona_corr_median']:.3f}); different personas "
+              f"{stretch['persona_reproducibility']['different_persona_corr_mean']:.3f}", "",
+              "| E2 pool | mean max dev | median | max of 5-step median | window mean | runaway seeds (max > 0.5) | "
+              "mean max without them | minus C, max [95% CI] |", "|---|---|---|---|---|---|---|---|"]
+        for pl, v in stretch["e2"]["pools"].items():
+            mc = stretch["e2"]["minus_C"].get(pl, {}).get("max")
+            mc_s = f"{mc['point']:+.4f} {fmt_ci(mc['ci95'])}" if mc else ""
+            L.append(f"| {pl} | {v['max']:.4f} | {v['max_median_over_seeds']:.4f} | {v['max_median5']:.4f} | "
+                     f"{v['mean']:.4f} | {v['runaway']['seeds_max_above'] or '—'} | "
+                     f"{v['runaway']['max_mean_without_max_above']:.4f} | "
+                     f"{mc_s} |")
     (AGG / "tables.md").write_text("\n".join(L) + "\n")
 
 
