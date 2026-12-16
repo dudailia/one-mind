@@ -1,6 +1,18 @@
 # ONE MIND — progress log
 
-## READ THIS FIRST (updated 2026-12-16 ~17:00 UTC; keep current)
+## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
+**Latest (pre-posting robustness check, owner request; exploratory, run `e1-activity`, commit ff2fe77):** does the
+persona-vs-plain gap survive removing or down-weighting rarely trading bots? **Per bot, yes; weighted by trading, it
+shrinks a lot.** Dropping the bottom 25% by activity, or keeping bots with ≥10/50/100 trade-steps per tape, keeps
+P − N in N_eff/n at +0.608 to +0.665 (removes 10/11/19/24 P bots, 0 N bots except the 10 in bottom25). But
+activity-weighted N_eff is P 5.4, N 3.6, C 6.7 (P − N +1.8 [1.7, 1.9]; P − C −1.4 [−1.7, −1.2]); by volume 6.0 / 3.4 /
+8.1. So "27.9 vs 3.6" overstates what the market sees: the persona bots that trade are unlike each other, but trading
+is concentrated in about 8.8 bots' worth. README, site hero, all three LinkedIn variants now lead with the plain-prompt
+finding (3.6 minds, robust to every filter: all N bots trade constantly), give the weighted counts, and describe H3 as
+driven by one bot (P40) and a simulator weakness. `make numbers` checks every number in the README findings and posts
+against `results/aggregate/tables.md` (passes; the site hero text was checked the same way from a rendered page).
+Pre-registered verdicts unchanged. Logged in DEVIATIONS.md ("Pre-posting robustness check").
+
 **State:** every phase in PLAN.md is done except the parts that need the owner. Core Phases 0–6 are done and
 skeptic-reviewed. Stretch Phases 7–13 are done, apart from Phase 11's `make reproduce`, which is marked partial in
 PLAN. The Phase 13 skeptic review (`reviews/phase-13.md`) was a pass with fixes, and every fix was applied except N1,
@@ -17,6 +29,8 @@ E1–E3 primary + exploratory runs, aggregate tables (`results/aggregate/tables.
 pitch, customer discovery, `writeup/`).
 
 **Headline numbers (bots written by claude-opus-5-5 in December 2026, in this simulator):**
+- Lead finding: 40 plain-prompt bots behave like 3.6 minds (any filter or weighting). Persona bots 27.9 of 37 by count,
+  5.4 weighted by activity (C 6.7; exploratory, e1-activity).
 - E1 (e1-fix): N_eff P 27.85 of 37 (N_eff/n 0.753), N 3.63 of 40 (0.091), C 14.59 of 40 (0.365). H1 **opposite**
   (C − P −0.388 [−0.392, −0.376]); H2 **contradicted** (P − N +0.662 [0.650, 0.665]).
 - E2 (e2-fix): mean max |mid−F|/F P 0.113, C 0.023, N 0.029, none 0.015. H3/H3b **supported on both**
@@ -41,8 +55,8 @@ copy vs `results/aggregate/tables.md` (the design critic's round 4 audit found e
 remote; (5) optional: chain exploratory reruns into a `make exploratory` target with -repro ids and compare.
 
 **Before posting anything (owner):** push the repo and deploy the site first (the posts point readers to them; the
-agent cannot push or deploy under the permission rules); re-read `docs/linkedin_post.md` against
-`results/aggregate/tables.md`.
+agent cannot push or deploy under the permission rules); run `make numbers` (checks the posts and README findings
+against `results/aggregate/tables.md`).
 
 ## Where to pick up
 Phase 2 generation DONE (P 40/40, N 40/40 valid; 82/120 calls). Phase 1 skeptic review passed with fixes (`reviews/phase-1.md`).
