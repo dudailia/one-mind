@@ -14,8 +14,8 @@ behavior, cut at correlation 0.5). Site states are named by section anchor (`#he
 | 0:06–0:15 | `#made`: the generation-log grid scrolling; caption "in this simulator · bots written by claude-opus-5-5, December 2026" | "I had one model write 80 bots in fresh sessions: forty for very different trader personas, forty from one plain request. As a benchmark, forty classic strategy designs." |
 | 0:15–0:27 | `#hero` after the field settles: the grey badges collapse into piles; readout shows N 3.6 of 40 | "The plain-request bots mostly behave alike. Forty of them act like three and a half independent traders, about six when they trade against each other." |
 | 0:27–0:37 | `#hero` readout P 27.9 of 37 next to classic 14.6 of 40 | "Personas spread them out, more than the classic designs: the opposite of what I predicted. But many persona bots barely trade, and a bot that rarely trades looks independent." |
-| 0:37–0:50 | `#crash`: scrub the replay to the largest gap; then `#loo`, the bar for SPQ (P40) | "After the same sell shock, persona markets showed a bigger price gap, as pre-registered. But in 35 of 50 markets, one bot's deep backup bids set the price at the worst moment: a 1970s floor specialist. Remove it, and the gap disappears." |
-| 0:50–0:55 | Stretch module in `#results` ("Exploratory: does it replicate?") | "A second batch of persona bots kept the diversity, and the crash effect shrank to a sliver." (caption: P2 − C +0.003 [0.001, 0.006], run stretch) |
+| 0:37–0:50 | `#crash`: scrub the replay to the largest gap; then `#results`, the H3 chart's hollow leave-one-out row for SPQ (P40) | "After the same sell shock, persona markets showed a bigger price gap, as pre-registered. But in 35 of 50 markets, one bot's deep backup bids set the price at the worst moment: a 1970s floor specialist. Remove it, and the gap disappears." |
+| 0:50–0:55 | Replication module `#results-replicate` ("Does it replicate?", exploratory) | "A second batch of persona bots kept the diversity, and the crash effect shrank to a sliver." (caption: P2 − C +0.003 [0.001, 0.006], run stretch) |
 | 0:55–1:00 | Disclaimer card: "Simulation only. No real money. Pre-registered. A post-lock bug was fixed; both runs are in the repo." | "In this simulator, the one mind lives in the default answer. Everything is in the repo, including the bug a test caught after I locked the plan." |
 
 ## Shot list
@@ -27,8 +27,8 @@ behavior, cut at correlation 0.5). Site states are named by section anchor (`#he
    (the caption names it), hold 2 s on the order-book panel. The replayed seed is the persona market with the median
    largest gap (5022). In that seed the best bid at the peak belongs to RTQ (P28), not SPQ, so the voice-over's 35-of-50
    line refers to all seeds (`e2-peaks-fix`), not to the replayed one. Keep the on-screen caption that says so.
-6. **Leave-one-out** (`#loo`): hold on the SPQ bar, 2 s.
-7. **Replication module** (`#results`, exploratory strip): hold 3 s on the P / P2 rows.
+6. **Leave-one-out** (`#results`, H3 chart): hold on the hollow SPQ row, 2 s.
+7. **Replication module** (`#results-replicate`): hold 3 s on the P / P2 rows.
 8. **End card**: static, white on the page background colour, 5 s.
 
-The site states in shots 5 and 7 depend on designer iteration 5; re-check the anchors after it lands.
+Anchors checked against site iteration 6. The market mixer is on its own page (`#mixer`) and is not in the video.
