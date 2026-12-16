@@ -60,7 +60,9 @@ def max_calls() -> int:
     return int(os.environ.get("ONE_MIND_MAX_CALLS", "120"))
 
 
-def model_alias() -> str:
+def model_alias(pool: str | None = None) -> str:
+    if pool and pool in POOLS and POOLS[pool][1]:
+        return POOLS[pool][1]
     return os.environ.get("ONE_MIND_MODEL", "opus")
 
 
@@ -86,14 +88,30 @@ def persona_text(p: dict) -> str:
     return "\n".join(f"  {k.replace('_', ' ')}: {p[k]}" for k in PERSONA_FIELDS)
 
 
+# Pool -> (prompt template, model alias, n bots). Core pools: P, N. Stretch pools (Phase 7, exploratory/replication):
+# P2 replication; PS/PH/PF persona pools with other models; A1 one-line persona, A2 card + "be original",
+# A3 neutral + "be original" (20 bots each).
+POOLS = {
+    "P": ("persona.txt", None, 40), "N": ("neutral.txt", None, 40), "smoke": ("neutral.txt", None, 1),
+    "P2": ("persona.txt", None, 40),
+    "PS": ("persona.txt", "sonnet", 40), "PH": ("persona.txt", "haiku", 40), "PF": ("persona.txt", "fable", 40),
+    "A1": ("persona_oneline.txt", None, 20), "A2": ("persona_original.txt", None, 20), "A3": ("neutral_original.txt", None, 20),
+}
+
+
+def pool_uses_persona(pool: str) -> bool:
+    return "{persona}" in (GEN / "prompts" / POOLS[pool][0]).read_text() or \
+        "{oneline}" in (GEN / "prompts" / POOLS[pool][0]).read_text()
+
+
 def build_prompt(pool: str, persona: dict | None) -> str:
-    if pool.startswith("P"):
-        t = (GEN / "prompts" / "persona.txt").read_text()
-        return t.format(persona=persona_text(persona), interface=interface()).strip() + "\n"
-    if pool.startswith("N") or pool == "smoke":
-        t = (GEN / "prompts" / "neutral.txt").read_text()
-        return t.format(interface=interface()).strip() + "\n"
-    raise ValueError(pool)
+    t = (GEN / "prompts" / POOLS[pool][0]).read_text()
+    fields = {"interface": interface()}
+    if "{persona}" in t:
+        fields["persona"] = persona_text(persona)
+    if "{oneline}" in t:
+        fields["oneline"] = f"{persona['archetype']} ({persona['era']}, {persona['venue']})"
+    return t.format(**fields).strip() + "\n"
 
 
 def build_retry(original: str, code: str | None, error: str) -> str:
@@ -111,7 +129,7 @@ def call_claude(prompt: str, tag: str, meta: dict) -> dict:
     if calls_used() >= max_calls():
         raise SystemExit(f"ONE_MIND_MAX_CALLS={max_calls()} reached; refusing to call.")
     n = calls_used() + 1
-    model = model_alias()
+    model = model_alias(meta["pool"])
     out_dir = RAW / meta["pool"]
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = f"{tag}_call{n:03d}"
@@ -219,10 +237,11 @@ def jobs(pools: list[str]) -> list[tuple[str, str, dict | None]]:
     personas = yaml.safe_load((GEN / "personas.yaml").read_text())
     js: list[tuple[str, str, dict | None]] = []
     for pool in pools:
-        if pool.startswith("P"):
-            js += [(pool, p["id"], p) for p in personas]
-        elif pool.startswith("N"):
-            js += [(pool, f"N{i:02d}", None) for i in range(1, 41)]
+        n = POOLS[pool][2]
+        if pool_uses_persona(pool):
+            js += [(pool, p["id"], p) for p in personas[:n]]
+        else:
+            js += [(pool, f"{pool}{i:02d}" if pool != "N" else f"N{i:02d}", None) for i in range(1, n + 1)]
     random.Random(ORDER_SEED).shuffle(js)  # interleave pools so time-of-generation is balanced
     return js
 

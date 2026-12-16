@@ -1,0 +1,3 @@
+Write a profitable intraday trading strategy for this interface. Be original: avoid common, textbook strategies.
+
+{interface}
