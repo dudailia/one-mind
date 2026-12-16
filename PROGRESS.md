@@ -1,7 +1,10 @@
 # ONE MIND — progress log
 
 ## Where to pick up
-Phase 0 in progress. See phase sections below; unchecked boxes are open.
+Phase 2 generation running (`scripts/generate.py run --pools P N`, log `generation/raw/run_PN.log`, resumable: rerun the
+same command). Phase 1 awaiting skeptic review (`reviews/phase-1.md`). Site iteration 1 being scaffolded by `designer`.
+Next: when generation finishes → re-validate all bots under final sandbox (D7) → fill pool counts in PREREGISTRATION.md →
+mark LOCKED → commit → record hash here → run E1/E2/E3 (commands in Phase 4 section).
 
 ## Team (`.claude/agents/`)
 researcher · persona-writer · test-engineer · designer · skeptic · design-critic.
@@ -38,6 +41,37 @@ Subagents never run `claude -p` and never touch `generation/raw/` or `bots/`.
   validation at its last attempt (attempt 1 -> the automated retry runs with the new error; attempt 2 -> failed).
   At the time of the fix, all 8 finished P/N bots and all 40 C bots pass the final sandbox.
 
-## Phase 0 — Setup and related work
 Plan: uv project (py3.12), ruff, pytest+hypothesis, GH Actions CI (lint + tests), .gitignore. Related work by `researcher`
 subagent in parallel with Phase 1.
+- [x] Skeleton, CI (`.github/workflows/ci.yml`; not run on GitHub: no remote configured, push is not allowed).
+- [x] `docs/related_work.md` (15 sources, researcher agent). Closest prior work: Tabasi et al. 2026 (effective population of
+  LLM agents; personas don't restore diversity) and Ross et al. 2026. Our angle: code-written-once bots, executed position
+  changes in an order book, pre-registered vs a classic-design pool. Our N_eff (participation ratio) ≠ Tabasi's N_eff.
+
+## Phase 1 — Market engine
+Plan: own LOB (`onemind/book.py`), market (`market.py`: GBM+jumps fundamental, ZI flow, A–S market maker, ledger, limits),
+sandbox (`sandbox.py`), open-loop tapes (`tape.py`), metrics (`metrics.py`).
+- [x] Engine + sandbox + tapes + metrics. 180 tests (`uv run pytest -q`, ~3.5 s), written by test-engineer; 5 real bugs
+  found and fixed (D7).
+- [x] Background stylized facts: `results/bg-facts/facts.json` (`scripts/background_facts.py`). Fat tails: yes (excess
+  kurtosis 10–35, jump-driven). Volatility clustering: short-lived (ac1 |r| ≈ 0.25 at 10-step sampling, ≈ 0 at lag 10).
+  Return autocorrelation: positive and rising with horizon (+0.06 / +0.11 / +0.31 at 1 / 10 / 50-step sampling) — NOT
+  realistic; prices lag a diffusing fundamental, so trend-following is favored in this simulator. Goes in limitations.
+- [x] Speed: 10k steps 0.56 s background-only; 4.9 s with 40 pool-C bots.
+- [ ] Skeptic review → `reviews/phase-1.md`, findings addressed.
+
+## Phase 2 — Strategy pools
+Plan: personas (persona-writer, committed ec455a8 before generation) → prompts committed (894e96e) → smoke call → P+N
+interleaved generation → C written from literature (7bac260) → validation + retry rule → re-validation under final sandbox.
+- [x] personas.yaml, prompts, generator, pool C.
+- [ ] P and N generation (running).
+
+## Phase 4 commands (after the lock)
+```
+uv run python scripts/run_e1.py --run-id e1-main && uv run python scripts/analyze_e1.py --run-id e1-main
+uv run python scripts/analyze_e3.py --e1-run e1-main
+uv run python scripts/run_e2.py --run-id e2-main && uv run python scripts/analyze_e2.py --run-id e2-main
+uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
+```
+
+## Phase 0 detail

@@ -1,9 +1,9 @@
 # ONE MIND — overnight plan
 
 ## Phase 0 — Setup and related work (~40 min)
-- [ ] Skeleton, `uv` project, ruff, pytest, CI (GitHub Actions: lint + tests), `.gitignore`.
-- [ ] Related work: AI/LLM-generated trading strategies; algorithmic herding and crowding; model monoculture as systemic risk (regulator and academic writing); agent-based market simulators; measures of strategy crowding and effective dimensionality.
-- [ ] `docs/related_work.md`: 8–15 sources actually opened, one line each on relevance and how ONE MIND differs. Five-sentence novelty statement; if someone already did exactly this, say so and sharpen the angle.
+- [x] Skeleton, `uv` project, ruff, pytest, CI (GitHub Actions: lint + tests), `.gitignore`.
+- [x] Related work: AI/LLM-generated trading strategies; algorithmic herding and crowding; model monoculture as systemic risk (regulator and academic writing); agent-based market simulators; measures of strategy crowding and effective dimensionality.
+- [x] `docs/related_work.md`: 8–15 sources actually opened, one line each on relevance and how ONE MIND differs. Five-sentence novelty statement; if someone already did exactly this, say so and sharpen the angle.
 
 ## Phase 1 — Market engine (~2 h)
 - [ ] Fundamental value: GBM + Poisson jumps. Background liquidity: zero-intelligence traders and an Avellaneda–Stoikov market maker so every market has a floor of liquidity.
