@@ -1,0 +1,1031 @@
+{
+ "run_id": "e2-peaks-fix",
+ "exploratory": true,
+ "post_hoc": true,
+ "source_run": "e2-fix",
+ "pool": "P",
+ "all_identical_to_source": true,
+ "main_best_bid_owner_at_peak": {
+  "P40": {
+   "seeds": 35,
+   "share_of_summed_max_dev": 0.8869112555071309
+  },
+  "MM": {
+   "seeds": 3,
+   "share_of_summed_max_dev": 0.061822786422182884
+  },
+  "P28": {
+   "seeds": 3,
+   "share_of_summed_max_dev": 0.021325866654653497
+  },
+  "P04": {
+   "seeds": 2,
+   "share_of_summed_max_dev": 0.005770071507094381
+  },
+  "P15": {
+   "seeds": 2,
+   "share_of_summed_max_dev": 0.004478166511558819
+  },
+  "none": {
+   "seeds": 2,
+   "share_of_summed_max_dev": 0.010436376895658647
+  },
+  "P16": {
+   "seeds": 1,
+   "share_of_summed_max_dev": 0.0036492229888542404
+  },
+  "P20": {
+   "seeds": 1,
+   "share_of_summed_max_dev": 0.0027387874630851986
+  },
+  "P24": {
+   "seeds": 1,
+   "share_of_summed_max_dev": 0.0028674660497814666
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 5041,
+   "identical_to_source": true,
+   "peak_step": 1522,
+   "max_dev": 0.5057449700559556,
+   "mid": 49.955,
+   "f": 101.0713,
+   "best_bid": 1.06,
+   "best_bid_owners": {
+    "P40": 3
+   },
+   "best_ask": 98.85,
+   "best_ask_owners": {
+    "P15": 47,
+    "P24": 14
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5034,
+   "identical_to_source": true,
+   "peak_step": 1575,
+   "max_dev": 0.45825750134664756,
+   "mid": 53.41,
+   "f": 98.5893,
+   "best_bid": 28.09,
+   "best_bid_owners": {
+    "P40": 5
+   },
+   "best_ask": 78.73,
+   "best_ask_owners": {
+    "P15": 42
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5048,
+   "identical_to_source": true,
+   "peak_step": 1550,
+   "max_dev": 0.4008314281005175,
+   "mid": 59.155,
+   "f": 98.7285,
+   "best_bid": 24.22,
+   "best_bid_owners": {
+    "P40": 3
+   },
+   "best_ask": 94.09,
+   "best_ask_owners": {
+    "P15": 35
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5005,
+   "identical_to_source": true,
+   "peak_step": 1512,
+   "max_dev": 0.3937365486185881,
+   "mid": 59.155,
+   "f": 97.5731,
+   "best_bid": 21.22,
+   "best_bid_owners": {
+    "P40": 2
+   },
+   "best_ask": 97.09,
+   "best_ask_owners": {
+    "P01": 7
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5029,
+   "identical_to_source": true,
+   "peak_step": 1561,
+   "max_dev": 0.34526940248557175,
+   "mid": 64.16,
+   "f": 97.9945,
+   "best_bid": 53.99,
+   "best_bid_owners": {
+    "P40": 2
+   },
+   "best_ask": 74.33,
+   "best_ask_owners": {
+    "MM": 12,
+    "P15": 50
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5037,
+   "identical_to_source": true,
+   "peak_step": 1588,
+   "max_dev": 0.32076863898643004,
+   "mid": 66.825,
+   "f": 98.3833,
+   "best_bid": 66.79,
+   "best_bid_owners": {
+    "MM": 11,
+    "P15": 2,
+    "P12": 3
+   },
+   "best_ask": 66.86,
+   "best_ask_owners": {
+    "P15": 48
+   },
+   "bid_levels": 8,
+   "main_bid_owner": "MM"
+  },
+  {
+   "seed": 5010,
+   "identical_to_source": true,
+   "peak_step": 1533,
+   "max_dev": 0.3119254335984107,
+   "mid": 68.815,
+   "f": 100.011,
+   "best_bid": 39.27,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 98.36,
+   "best_ask_owners": {
+    "MM": 5,
+    "P24": 13,
+    "P15": 56
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5001,
+   "identical_to_source": true,
+   "peak_step": 1527,
+   "max_dev": 0.2664518181739334,
+   "mid": 72.565,
+   "f": 98.9233,
+   "best_bid": 47.19,
+   "best_bid_owners": {
+    "P40": 3
+   },
+   "best_ask": 97.94,
+   "best_ask_owners": {
+    "P15": 41
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5045,
+   "identical_to_source": true,
+   "peak_step": 1565,
+   "max_dev": 0.2429633677139907,
+   "mid": 74.21,
+   "f": 98.027,
+   "best_bid": 51.33,
+   "best_bid_owners": {
+    "P40": 3
+   },
+   "best_ask": 97.09,
+   "best_ask_owners": {
+    "P15": 53
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5036,
+   "identical_to_source": true,
+   "peak_step": 1595,
+   "max_dev": 0.23183128490587526,
+   "mid": 79.06,
+   "f": 102.9201,
+   "best_bid": 57.87,
+   "best_bid_owners": {
+    "P40": 4
+   },
+   "best_ask": 100.25,
+   "best_ask_owners": {
+    "P15": 56
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5015,
+   "identical_to_source": true,
+   "peak_step": 1532,
+   "max_dev": 0.22651129875502493,
+   "mid": 78.28,
+   "f": 101.2038,
+   "best_bid": 56.09,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 100.47,
+   "best_ask_owners": {
+    "MM": 18,
+    "P15": 59,
+    "ZI": 5
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5042,
+   "identical_to_source": true,
+   "peak_step": 1523,
+   "max_dev": 0.20772998909069226,
+   "mid": 77.155,
+   "f": 97.3847,
+   "best_bid": 57.64,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 96.67,
+   "best_ask_owners": {
+    "MM": 7,
+    "P24": 3,
+    "P15": 60
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5025,
+   "identical_to_source": true,
+   "peak_step": 1568,
+   "max_dev": 0.19072439437642677,
+   "mid": 81.62,
+   "f": 100.8556,
+   "best_bid": 64.34,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 98.9,
+   "best_ask_owners": {
+    "P15": 29,
+    "P24": 5
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5027,
+   "identical_to_source": true,
+   "peak_step": 1540,
+   "max_dev": 0.1698186137528344,
+   "mid": 83.61,
+   "f": 100.7129,
+   "best_bid": 67.72,
+   "best_bid_owners": {
+    "P40": 2
+   },
+   "best_ask": 99.5,
+   "best_ask_owners": {
+    "MM": 13,
+    "P15": 60
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5043,
+   "identical_to_source": true,
+   "peak_step": 1522,
+   "max_dev": 0.14646982999338257,
+   "mid": 85.21,
+   "f": 99.8324,
+   "best_bid": 71.8,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 98.62,
+   "best_ask_owners": {
+    "ZI": 2
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5007,
+   "identical_to_source": true,
+   "peak_step": 1525,
+   "max_dev": 0.1157817179792292,
+   "mid": 89.555,
+   "f": 101.2816,
+   "best_bid": 79.67,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 99.44,
+   "best_ask_owners": {
+    "ZI": 6
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5012,
+   "identical_to_source": true,
+   "peak_step": 1522,
+   "max_dev": 0.09305814955637265,
+   "mid": 90.36,
+   "f": 99.6315,
+   "best_bid": 81.56,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 99.16,
+   "best_ask_owners": {
+    "P01": 10
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5014,
+   "identical_to_source": true,
+   "peak_step": 1535,
+   "max_dev": 0.07210166465906008,
+   "mid": 92.905,
+   "f": 100.1241,
+   "best_bid": 87.57,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 98.24,
+   "best_ask_owners": {
+    "ZI": 1
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5008,
+   "identical_to_source": true,
+   "peak_step": 1592,
+   "max_dev": 0.06408762338707107,
+   "mid": 92.375,
+   "f": 98.7005,
+   "best_bid": 87.76,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 96.99,
+   "best_ask_owners": {
+    "ZI": 9
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5040,
+   "identical_to_source": true,
+   "peak_step": 1571,
+   "max_dev": 0.05819911036908258,
+   "mid": 96.87,
+   "f": 102.8561,
+   "best_bid": 92.35,
+   "best_bid_owners": {
+    "P40": 2
+   },
+   "best_ask": 101.39,
+   "best_ask_owners": {
+    "ZI": 5
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5009,
+   "identical_to_source": true,
+   "peak_step": 1557,
+   "max_dev": 0.05223706188065205,
+   "mid": 95.98,
+   "f": 101.27,
+   "best_bid": 91.72,
+   "best_bid_owners": {
+    "P40": 3
+   },
+   "best_ask": 100.24,
+   "best_ask_owners": {
+    "ZI": 3
+   },
+   "bid_levels": 4,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5021,
+   "identical_to_source": true,
+   "peak_step": 1575,
+   "max_dev": 0.049082995869944426,
+   "mid": 94.4,
+   "f": 99.2726,
+   "best_bid": 91.0,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 97.8,
+   "best_ask_owners": {
+    "MM": 18,
+    "P15": 59,
+    "P24": 10
+   },
+   "bid_levels": 3,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5002,
+   "identical_to_source": true,
+   "peak_step": 1559,
+   "max_dev": 0.04748755837805255,
+   "mid": 94.305,
+   "f": 99.0066,
+   "best_bid": 90.79,
+   "best_bid_owners": {
+    "P40": 3
+   },
+   "best_ask": 97.82,
+   "best_ask_owners": {
+    "P15": 58
+   },
+   "bid_levels": 4,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5033,
+   "identical_to_source": true,
+   "peak_step": 1572,
+   "max_dev": 0.04069052193830168,
+   "mid": 98.14,
+   "f": 102.3028,
+   "best_bid": 95.26,
+   "best_bid_owners": {
+    "P28": 3
+   },
+   "best_ask": 101.02,
+   "best_ask_owners": {
+    "P40": 3
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P28"
+  },
+  {
+   "seed": 5022,
+   "identical_to_source": true,
+   "peak_step": 1559,
+   "max_dev": 0.04046233642555251,
+   "mid": 96.57,
+   "f": 100.6422,
+   "best_bid": 94.04,
+   "best_bid_owners": {
+    "P28": 2
+   },
+   "best_ask": 99.1,
+   "best_ask_owners": {
+    "MM": 5,
+    "P40": 7
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P28"
+  },
+  {
+   "seed": 5049,
+   "identical_to_source": true,
+   "peak_step": 1558,
+   "max_dev": 0.03931980405193559,
+   "mid": 94.335,
+   "f": 98.196,
+   "best_bid": 91.49,
+   "best_bid_owners": {
+    "P28": 4
+   },
+   "best_ask": 97.18,
+   "best_ask_owners": {
+    "P01": 3,
+    "P24": 4
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P28"
+  },
+  {
+   "seed": 5026,
+   "identical_to_source": true,
+   "peak_step": 1525,
+   "max_dev": 0.03929865459795889,
+   "mid": 98.445,
+   "f": 102.472,
+   "best_bid": 95.32,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 101.57,
+   "best_ask_owners": {
+    "ZI": 2
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5016,
+   "identical_to_source": true,
+   "peak_step": 1589,
+   "max_dev": 0.036763115006579576,
+   "mid": 97.95,
+   "f": 101.6884,
+   "best_bid": 95.82,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 100.08,
+   "best_ask_owners": {
+    "P40": 3,
+    "P24": 8,
+    "P01": 7,
+    "P15": 52
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5006,
+   "identical_to_source": true,
+   "peak_step": 1530,
+   "max_dev": 0.03547137047169826,
+   "mid": 97.645,
+   "f": 101.236,
+   "best_bid": 95.33,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 99.96,
+   "best_ask_owners": {
+    "P15": 32
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5044,
+   "identical_to_source": true,
+   "peak_step": 1526,
+   "max_dev": 0.03474774357676035,
+   "mid": 95.42,
+   "f": 98.855,
+   "best_bid": 92.22,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 98.62,
+   "best_ask_owners": {
+    "MM": 12,
+    "P15": 12
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5030,
+   "identical_to_source": true,
+   "peak_step": 1549,
+   "max_dev": 0.03432602375546208,
+   "mid": 97.12,
+   "f": 100.5722,
+   "best_bid": null,
+   "best_bid_owners": {},
+   "best_ask": 97.12,
+   "best_ask_owners": {
+    "P07": 15
+   },
+   "bid_levels": 0,
+   "main_bid_owner": "none"
+  },
+  {
+   "seed": 5031,
+   "identical_to_source": true,
+   "peak_step": 1639,
+   "max_dev": 0.034122007752911715,
+   "mid": 95.3,
+   "f": 98.6667,
+   "best_bid": 94.31,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 96.29,
+   "best_ask_owners": {
+    "P06": 48
+   },
+   "bid_levels": 3,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5004,
+   "identical_to_source": true,
+   "peak_step": 1606,
+   "max_dev": 0.032776458427749136,
+   "mid": 96.02,
+   "f": 99.2738,
+   "best_bid": 93.78,
+   "best_bid_owners": {
+    "P40": 8
+   },
+   "best_ask": 98.26,
+   "best_ask_owners": {
+    "MM": 7,
+    "P15": 41
+   },
+   "bid_levels": 3,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5035,
+   "identical_to_source": true,
+   "peak_step": 1552,
+   "max_dev": 0.03245820984693159,
+   "mid": 95.52,
+   "f": 98.7244,
+   "best_bid": 93.33,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 97.71,
+   "best_ask_owners": {
+    "P04": 10
+   },
+   "bid_levels": 4,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5039,
+   "identical_to_source": true,
+   "peak_step": 1526,
+   "max_dev": 0.02463045998116855,
+   "mid": 97.43,
+   "f": 99.8903,
+   "best_bid": null,
+   "best_bid_owners": {},
+   "best_ask": 97.43,
+   "best_ask_owners": {
+    "P07": 12
+   },
+   "bid_levels": 0,
+   "main_bid_owner": "none"
+  },
+  {
+   "seed": 5020,
+   "identical_to_source": true,
+   "peak_step": 1558,
+   "max_dev": 0.02340091886221813,
+   "mid": 99.65,
+   "f": 102.0378,
+   "best_bid": 98.14,
+   "best_bid_owners": {
+    "P40": 2
+   },
+   "best_ask": 101.16,
+   "best_ask_owners": {
+    "P15": 43
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5038,
+   "identical_to_source": true,
+   "peak_step": 1533,
+   "max_dev": 0.022497151866760205,
+   "mid": 98.45,
+   "f": 100.7158,
+   "best_bid": 97.53,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 99.37,
+   "best_ask_owners": {
+    "P01": 2
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5011,
+   "identical_to_source": true,
+   "peak_step": 2483,
+   "max_dev": 0.02121982178601126,
+   "mid": 96.86,
+   "f": 98.9599,
+   "best_bid": 94.51,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 99.21,
+   "best_ask_owners": {
+    "ZI": 1
+   },
+   "bid_levels": 1,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5000,
+   "identical_to_source": true,
+   "peak_step": 1607,
+   "max_dev": 0.02061494692504066,
+   "mid": 99.91,
+   "f": 102.013,
+   "best_bid": 99.9,
+   "best_bid_owners": {
+    "P16": 5
+   },
+   "best_ask": 99.92,
+   "best_ask_owners": {
+    "MM": 7,
+    "P24": 13,
+    "P40": 9,
+    "P01": 5
+   },
+   "bid_levels": 8,
+   "main_bid_owner": "P16"
+  },
+  {
+   "seed": 5032,
+   "identical_to_source": true,
+   "peak_step": 1596,
+   "max_dev": 0.0187953898157154,
+   "mid": 95.295,
+   "f": 97.1204,
+   "best_bid": 95.28,
+   "best_bid_owners": {
+    "MM": 3,
+    "P20": 3
+   },
+   "best_ask": 95.31,
+   "best_ask_owners": {
+    "P01": 1
+   },
+   "bid_levels": 8,
+   "main_bid_owner": "MM"
+  },
+  {
+   "seed": 5013,
+   "identical_to_source": true,
+   "peak_step": 1530,
+   "max_dev": 0.018437994408070493,
+   "mid": 97.375,
+   "f": 99.2041,
+   "best_bid": 97.1,
+   "best_bid_owners": {
+    "P04": 4
+   },
+   "best_ask": 97.65,
+   "best_ask_owners": {
+    "P01": 9,
+    "P15": 46
+   },
+   "bid_levels": 6,
+   "main_bid_owner": "P04"
+  },
+  {
+   "seed": 5047,
+   "identical_to_source": true,
+   "peak_step": 1575,
+   "max_dev": 0.016198697806669455,
+   "mid": 97.615,
+   "f": 99.2223,
+   "best_bid": 97.59,
+   "best_bid_owners": {
+    "P06": 5,
+    "P24": 13,
+    "P01": 10
+   },
+   "best_ask": 97.64,
+   "best_ask_owners": {
+    "P01": 6
+   },
+   "bid_levels": 2,
+   "main_bid_owner": "P24"
+  },
+  {
+   "seed": 5017,
+   "identical_to_source": true,
+   "peak_step": 1544,
+   "max_dev": 0.015890951563893536,
+   "mid": 97.37,
+   "f": 98.9423,
+   "best_bid": 96.61,
+   "best_bid_owners": {
+    "P40": 1
+   },
+   "best_ask": 98.13,
+   "best_ask_owners": {
+    "P15": 27,
+    "ZI": 5
+   },
+   "bid_levels": 4,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5023,
+   "identical_to_source": true,
+   "peak_step": 1519,
+   "max_dev": 0.015883656116782056,
+   "mid": 97.65,
+   "f": 99.2261,
+   "best_bid": 96.47,
+   "best_bid_owners": {
+    "P40": 2
+   },
+   "best_ask": 98.83,
+   "best_ask_owners": {
+    "P01": 6
+   },
+   "bid_levels": 4,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5019,
+   "identical_to_source": true,
+   "peak_step": 1533,
+   "max_dev": 0.015471775323928632,
+   "mid": 98.895,
+   "f": 100.4491,
+   "best_bid": 98.88,
+   "best_bid_owners": {
+    "P01": 3,
+    "P20": 10,
+    "P15": 3
+   },
+   "best_ask": 98.91,
+   "best_ask_owners": {
+    "P15": 37
+   },
+   "bid_levels": 7,
+   "main_bid_owner": "P20"
+  },
+  {
+   "seed": 5003,
+   "identical_to_source": true,
+   "peak_step": 1608,
+   "max_dev": 0.015448040856761594,
+   "mid": 98.5,
+   "f": 100.0455,
+   "best_bid": 98.43,
+   "best_bid_owners": {
+    "P40": 7
+   },
+   "best_ask": 98.57,
+   "best_ask_owners": {
+    "P40": 4
+   },
+   "bid_levels": 5,
+   "main_bid_owner": "P40"
+  },
+  {
+   "seed": 5028,
+   "identical_to_source": true,
+   "peak_step": 1587,
+   "max_dev": 0.015369424598446495,
+   "mid": 100.42,
+   "f": 101.9875,
+   "best_bid": 100.39,
+   "best_bid_owners": {
+    "P15": 1
+   },
+   "best_ask": 100.45,
+   "best_ask_owners": {
+    "MM": 20,
+    "P15": 50,
+    "P24": 3
+   },
+   "bid_levels": 8,
+   "main_bid_owner": "P15"
+  },
+  {
+   "seed": 5046,
+   "identical_to_source": true,
+   "peak_step": 1585,
+   "max_dev": 0.014157908400759265,
+   "mid": 97.62,
+   "f": 99.0219,
+   "best_bid": 97.58,
+   "best_bid_owners": {
+    "P12": 3,
+    "P39": 7,
+    "P04": 10,
+    "P20": 3
+   },
+   "best_ask": 97.66,
+   "best_ask_owners": {
+    "P03": 7
+   },
+   "bid_levels": 8,
+   "main_bid_owner": "P04"
+  },
+  {
+   "seed": 5024,
+   "identical_to_source": true,
+   "peak_step": 1613,
+   "max_dev": 0.009928334743540082,
+   "mid": 99.185,
+   "f": 100.1796,
+   "best_bid": 99.18,
+   "best_bid_owners": {
+    "MM": 20,
+    "P15": 60,
+    "P20": 3,
+    "P40": 7
+   },
+   "best_ask": 99.19,
+   "best_ask_owners": {
+    "P11": 48,
+    "P16": 7
+   },
+   "bid_levels": 8,
+   "main_bid_owner": "P15"
+  },
+  {
+   "seed": 5018,
+   "identical_to_source": true,
+   "peak_step": 1590,
+   "max_dev": 0.009681129617613278,
+   "mid": 101.575,
+   "f": 102.568,
+   "best_bid": 101.55,
+   "best_bid_owners": {
+    "MM": 7,
+    "P12": 3,
+    "P16": 5,
+    "P40": 6,
+    "P34": 2
+   },
+   "best_ask": 101.6,
+   "best_ask_owners": {
+    "P01": 6
+   },
+   "bid_levels": 8,
+   "main_bid_owner": "MM"
+  }
+ ],
+ "meta": {
+  "run_id": "e2-peaks-fix",
+  "kind": "e2-peaks",
+  "created_at": "2026-12-16T12:29:37+00:00",
+  "git_commit": "28ad673edcae4a1f8761ced2ea9b96ae010b0c0e",
+  "git_dirty": false,
+  "git_state_start": {
+   "git_commit": "28ad673edcae4a1f8761ced2ea9b96ae010b0c0e",
+   "git_dirty": false
+  },
+  "git_state_end": {
+   "git_commit": "28ad673edcae4a1f8761ced2ea9b96ae010b0c0e",
+   "git_dirty": false
+  },
+  "config": {
+   "name": "e2",
+   "pools": [
+    "P",
+    "C",
+    "N",
+    "none"
+   ],
+   "n_seeds": 50,
+   "seed0": 5000,
+   "steps": 3000,
+   "shock": {
+    "step": 1500,
+    "total_qty": 2000,
+    "duration": 100
+   },
+   "window": 1000,
+   "sustain": 50,
+   "bin_size": 10,
+   "total_position_capacity": 4000,
+   "total_order_capacity": 400,
+   "n_boot": 10000,
+   "boot_seed": 13,
+   "market": {}
+  },
+  "pool_hashes": {
+   "P": "7326ec3e896dfa3ddc4f5560292dbe166f4a4306c04313cc9036674efafd809f"
+  }
+ }
+}
