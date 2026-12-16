@@ -10,9 +10,9 @@ Two questions about the primary E2 result:
    to 200 steps after the shock end, averaged over seeds; and net position change over the same window.
 
 The markets are rebuilt with the same code, seeds and configuration as the primary run (deterministic), so the price
-paths are identical to e2-main; the script checks that the mids match the saved e2-main arrays.
+paths are identical to the --e2-run run; the script checks that the mids match the saved arrays of the --e2-run run.
 
-uv run python scripts/e2_diagnostics.py --e2-run e2-main --run-id e2-diag
+uv run python scripts/e2_diagnostics.py --e2-run e2-fix --run-id e2-diag
 Writes results/<run_id>/e2_diagnostics.json.
 """
 
@@ -102,7 +102,7 @@ def _work(args):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--e2-run", default="e2-main")
+    ap.add_argument("--e2-run", default="e2-fix")
     ap.add_argument("--run-id", default="e2-diag")
     ap.add_argument("--workers", type=int, default=7)
     a = ap.parse_args()

@@ -7,7 +7,7 @@ of the C bots above the same threshold (rng seed 0), and the N bots likewise. Al
 "buy-once-and-hold"-like bots (median number of nonzero 10-step bins per tape at most 3), and mean within-family
 correlation of C (8 designs × 5 settings; family read from each bot's header).
 
-uv run python scripts/e1_subsets.py --e1-run e1-main --run-id e1-subsets
+uv run python scripts/e1_subsets.py --e1-run e1-fix --run-id e1-subsets
 Writes results/<run_id>/e1_subsets.json.
 """
 
@@ -29,7 +29,7 @@ from onemind.runmeta import run_meta  # noqa: E402
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--e1-run", default="e1-main")
+    ap.add_argument("--e1-run", default="e1-fix")
     ap.add_argument("--run-id", default="e1-subsets")
     a = ap.parse_args()
     src = ROOT / "results" / a.e1_run

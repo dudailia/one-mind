@@ -1,16 +1,16 @@
 """EXPLORATORY, post-hoc (added after the primary E2 result and the skeptic's phase-4 review; not pre-registered;
 never changes H3/H3b).
 
-1. Spike-robust dislocation measures, computed from the saved e2-main arrays (no re-run): the pre-registered max of
+1. Spike-robust dislocation measures, computed from the saved arrays of the --e2-run run (no re-run): the pre-registered max of
    |mid − F|/F over the window, the max of its 5-step rolling median, the max of its 10-step rolling mean, the 99th and
    95th percentiles over the window, the mean over the window, the number of window steps above 5%, and the step of the
    peak. Paired bootstrap of (P − C) and (N − C) over seeds (10,000 resamples, seed 13).
-2. Leave-one-out: for every valid bot of pools P, C, N, rebuild the shock-run markets of e2-main with that bot removed
+2. Leave-one-out: for every valid bot of pools P, C, N, rebuild the shock-run markets of the --e2-run run (default e2-fix) with that bot removed
    and capacity kept at the full pool's rule (round(4000/n_full) per bot), 50 seeds, same seeds; report the pool's
    mean max deviation and the 5-step-median measure without that bot, and P − C with P's bot removed (bootstrap as above,
-   against the unchanged C runs). A "drop nothing" job reproduces e2-main exactly (checked).
+   against the unchanged C runs). A "drop nothing" job reproduces the --e2-run run exactly (checked).
 
-uv run python scripts/e2_robustness.py --e2-run e2-main --run-id e2-loo [--pools P C N] [--workers 7]
+uv run python scripts/e2_robustness.py --e2-run e2-fix --run-id e2-loo [--pools P C N] [--workers 7]
 Writes results/<run_id>/e2_robustness.json.
 """
 
@@ -82,7 +82,7 @@ def _work(args):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--e2-run", default="e2-main")
+    ap.add_argument("--e2-run", default="e2-fix")
     ap.add_argument("--run-id", default="e2-loo")
     ap.add_argument("--pools", nargs="*", default=["P", "C", "N"])
     ap.add_argument("--workers", type=int, default=7)

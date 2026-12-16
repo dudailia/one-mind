@@ -1,11 +1,11 @@
-"""EXPLORATORY: crash replays for the site, for any seed of e2-main, with the owner of every resting order in the
+"""EXPLORATORY: crash replays for the site, for any seed of the --e2-run run (default e2-fix), with the owner of every resting order in the
 top book levels (bot name, "MM" market maker, "ZI" background traders), so the page can say whose bid the price fell
-to. Rebuilds the shock-run markets of e2-main (same code, seeds, configuration; mids checked against the saved arrays).
+to. Rebuilds the shock-run markets of the --e2-run run (default e2-fix) (same code, seeds, configuration; mids checked against the saved arrays).
 
 Default seed: the "typical" P seed, i.e. the seed whose P max deviation is the median over the 50 seeds (the larger of
 the two middle values). Also writes the same seed for C, N and background only.
 
-uv run python scripts/e2_replay.py --e2-run e2-main --run-id e2-replay [--seed S]
+uv run python scripts/e2_replay.py --e2-run e2-fix --run-id e2-replay [--seed S]
 Writes results/<run_id>/replay_<pool>_<seed>.json.
 """
 
@@ -74,7 +74,7 @@ def replay(pool: str, seed: int, cfg_y: dict, lo: int, hi: int) -> tuple[dict, n
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--e2-run", default="e2-main")
+    ap.add_argument("--e2-run", default="e2-fix")
     ap.add_argument("--run-id", default="e2-replay")
     ap.add_argument("--seed", type=int)
     a = ap.parse_args()

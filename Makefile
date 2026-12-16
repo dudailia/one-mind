@@ -27,12 +27,12 @@ e2:
 	uv run python scripts/analyze_e2.py --run-id $(E2)
 
 aggregate:
-	uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
-	uv run python scripts/explorer_data.py --e1 e1-main --e2 e2-main
+	uv run python scripts/aggregate.py --e1-run e1-fix --e2-run e2-fix
+	uv run python scripts/explorer_data.py --e1 e1-fix --e2 e2-fix
 
 compare:
-	uv run python scripts/compare_runs.py e1-main $(E1)
-	uv run python scripts/compare_runs.py e2-main $(E2)
+	uv run python scripts/compare_runs.py e1-fix $(E1)
+	uv run python scripts/compare_runs.py e2-fix $(E2)
 
 reproduce: test verify e3 e2 compare
 

@@ -85,6 +85,8 @@ def main() -> None:
     ap.add_argument("--e1-subsets", default="e1-subsets")
     ap.add_argument("--replay-run", default="e2-replay")
     ap.add_argument("--e2-run")
+    ap.add_argument("--prev-e1", default="e1-main", help="pre-fix primary E1 run, reported next to the re-run")
+    ap.add_argument("--prev-e2", default="e2-main", help="pre-fix primary E2 run, reported next to the re-run")
     ap.add_argument("--repo-url", default="", help="public repo URL, if any (left empty until the owner sets one)")
     ap.add_argument("--site-dir", default=None, help="where to write site data (tests use a temp dir)")
     ap.add_argument("--agg-dir", default=None)
@@ -119,6 +121,7 @@ def main() -> None:
             "stretch_calls_used": len(cl) - len(core_calls), "stretch_call_cap": 250,
             "call_cap": 120, "pools": {p: pool_counts(p) for p in ("P", "N", "C")},
             "repo_url": a.repo_url, "e1_run_id": a.e1_run, "e2_run_id": a.e2_run, **prereg_info()}
+    meta["fix_comparison"] = fix_comparison(a.prev_e1, a.e1_run, a.prev_e2, a.e2_run)
     write("meta.json", meta)
 
     # ---- E1
@@ -270,6 +273,30 @@ def main() -> None:
     print("wrote", sorted(p.name for p in SITE.glob("*.json")))
 
 
+def fix_comparison(prev_e1, e1_run, prev_e2, e2_run) -> dict | None:
+    """Pre-fix primary runs (sandbox import bug, DEVIATIONS.md) next to the re-runs: N_eff/n, E2 means, verdicts."""
+    r = ROOT / "results"
+    if not (prev_e1 and e1_run and prev_e2 and e2_run) or prev_e1 == e1_run:
+        return None
+    paths = [r / prev_e1 / "e1_summary.json", r / e1_run / "e1_summary.json",
+             r / prev_e2 / "e2_summary.json", r / e2_run / "e2_summary.json"]
+    if not all(x.exists() for x in paths):
+        return None
+    a1, b1, a2, b2 = (json.loads(x.read_text()) for x in paths)
+    out = {"runs": {"before": [prev_e1, prev_e2], "after": [e1_run, e2_run]}, "e1": {}, "e2": {}, "verdicts": {}}
+    for p in a1["primary"]["pools"]:
+        out["e1"][p] = {"before": a1["primary"]["pools"][p]["neff_norm"], "after": b1["primary"]["pools"][p]["neff_norm"],
+                        "before_neff": a1["primary"]["pools"][p]["neff"], "after_neff": b1["primary"]["pools"][p]["neff"]}
+    for p in a2["aggregate"]:
+        out["e2"][p] = {"before": a2["aggregate"][p]["max_dev_mean"], "after": b2["aggregate"][p]["max_dev_mean"]}
+    out["e2"]["P-C"] = {"before": a2["comparisons"]["P-C"]["max_dev"], "after": b2["comparisons"]["P-C"]["max_dev"]}
+    for h in ("H1", "H2"):
+        out["verdicts"][h] = {"before": a1["verdicts"][h]["outcome"], "after": b1["verdicts"][h]["outcome"]}
+    for h in ("H3", "H3b"):
+        out["verdicts"][h] = {"before": a2["verdicts"][h]["outcome"], "after": b2["verdicts"][h]["outcome"]}
+    return out
+
+
 def fmt_ci(c) -> str:
     return f"[{c[0]:.3f}, {c[1]:.3f}]"
 
@@ -282,6 +309,21 @@ def tables(meta, e1, e2, e3) -> None:
          "| pool | generated | valid | failed |", "|---|---|---|---|"]
     for p, v in meta["pools"].items():
         L.append(f"| {p} | {v['generated']} | {v['valid']} | {v['failed']} |")
+    fc = meta.get("fix_comparison")
+    if fc:
+        L += ["", f"## Before and after the post-lock sandbox fix (DEVIATIONS.md): `{fc['runs']['before'][0]}`/"
+              f"`{fc['runs']['before'][1]}` → `{fc['runs']['after'][0]}`/`{fc['runs']['after'][1]}`", "",
+              "| quantity | before fix | after fix (primary) |", "|---|---|---|"]
+        for p, v in fc["e1"].items():
+            L.append(f"| E1 N_eff/n {p} | {v['before']:.3f} | {v['after']:.3f} |")
+        for p, v in fc["e2"].items():
+            if p == "P-C":
+                L.append(f"| E2 P − C mean max dev | {v['before']['point']:+.3f} {fmt_ci(v['before']['ci95'])} | "
+                         f"{v['after']['point']:+.3f} {fmt_ci(v['after']['ci95'])} |")
+            else:
+                L.append(f"| E2 mean max dev {p} | {v['before']:.3f} | {v['after']:.3f} |")
+        for h, v in fc["verdicts"].items():
+            L.append(f"| {h} | {v['before']} | {v['after']} |")
     if e1:
         L += ["", f"## E1 — effective number of minds (bin {e1['bin_size']} steps, {e1['n_tapes']} tapes x "
               f"{e1['steps']} steps, {e1['n_boot']} paired bootstrap resamples over tapes)", "",

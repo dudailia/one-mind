@@ -73,9 +73,9 @@ def boot(d: np.ndarray) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", default="stretch")
-    ap.add_argument("--e1-main", default="e1-main")
+    ap.add_argument("--e1-main", default="e1-fix")
     ap.add_argument("--e1-stretch", default="e1-stretch")
-    ap.add_argument("--e2-main", default="e2-main")
+    ap.add_argument("--e2-main", default="e2-fix")
     ap.add_argument("--e2-stretch", default="e2-stretch")
     a = ap.parse_args()
     meta = json.loads((ROOT / "results" / a.e1_main / "e1_meta.json").read_text())

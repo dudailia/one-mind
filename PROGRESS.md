@@ -60,6 +60,12 @@ Subagents never run `claude -p` and never touch `generation/raw/` or `bots/`.
   and in `bots/PF/`, labelled "requested Fable, served Opus" and excluded from the model comparison). The generator now stops
   any model pool whose served model differs from the requested one (exit 4) and refuses `--pools PF`. The model comparison
   is Opus (P) vs Sonnet (PS) vs Haiku (PH). Restarted 10:30 UTC: `generation/raw/run_stretch2.log` (P2 PS PH A1 A2 A3).
+- D11. **Post-lock sandbox import bug** (DEVIATIONS.md): fixed in 201fa62; primary experiments re-run as e1-fix / e2-fix,
+  which are the primary results from then on (pre-fix e1-main / e2-main kept and shown alongside). The stretch generator
+  had imported the old sandbox, so it was stopped right after a completed bot (10:38:30 UTC) and restarted with the fix
+  (`generation/raw/run_stretch3.log`). One call it had just started (PH, claude-haiku-5-5) was killed after ~2 s and
+  never logged; it is not in calls.jsonl. No stretch attempt had failed because of the bug (the two invalid attempts so
+  far are `global` statements). The mixer run started on the old engine was stopped and discarded before it wrote output.
 - D5. Engine calibration (background only, no pool bots): ZI rate 8/step, fundamental weight 0.3, ZI order lifetime 40
   steps; Avellaneda–Stoikov MM with a *known* sigma (3 ticks/step) because an estimated sigma made the MM's inventory
   skew explode into crash spirals. Bot limits: max_position 100, max_order_qty 10, 10 orders/step (fixed before generation;

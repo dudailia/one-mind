@@ -13,7 +13,7 @@ Per bot:
   used for the replays), and over all 50 seeds the mean net position change during the 100-step shock (1500-1600)
   and the share of seeds in which the bot bought into the shock.
 
-uv run python scripts/explorer_data.py [--e1 e1-main] [--e2 e2-main]   ->  site/data/explorer.json
+uv run python scripts/explorer_data.py [--e1 e1-fix] [--e2 e2-fix]   ->  site/data/explorer.json
 """
 
 from __future__ import annotations
@@ -39,8 +39,8 @@ SHOCK = (1500, 1600)
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--e1", default="e1-main")
-    ap.add_argument("--e2", default="e2-main")
+    ap.add_argument("--e1", default="e1-fix")
+    ap.add_argument("--e2", default="e2-fix")
     a = ap.parse_args()
     d1, d2 = ROOT / "results" / a.e1, ROOT / "results" / a.e2
     ids = json.loads((d1 / "e1_bots.json").read_text())
