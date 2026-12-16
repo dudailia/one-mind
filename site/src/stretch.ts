@@ -1,0 +1,151 @@
+// "Does it replicate?" (exploratory, not pre-registered; run stretch from e1-stretch / e2-stretch).
+// One compact module at the end of Results: a dot-and-interval strip of minds per bot for the new pools
+// next to their reference rows, and the two honest headlines (the diversity ordering replicated; the
+// sell-shock result did not). Every number and every model name comes from site/data/stretch.json.
+// Twenty-bot pools are drawn in their own group: they compare only with the twenty-bot reference rows.
+
+import { dataLink, esc, fmt, signed, tagEnd, words } from './copy';
+import { isCI, isNum, type CI } from './data';
+import { intervalChart, type Row } from './results';
+
+interface SPool {
+  neff?: number;
+  n_included?: number;
+  neff_norm?: number;
+  neff_norm_ci95?: CI;
+}
+interface SDiff {
+  point?: number;
+  ci95?: CI;
+}
+export interface Stretch {
+  run_id?: string;
+  exploratory?: boolean;
+  model_names?: Record<string, string>;
+  pools_present?: Record<string, number>;
+  replication?: { pools?: Record<string, SPool>; diffs?: Record<string, SDiff> };
+  persona_reproducibility?: { same_persona_corr_mean?: number; same_persona_corr_median?: number; different_persona_corr_mean?: number; n_personas_both_active?: number };
+  models?: { pools?: Record<string, SPool>; diffs?: Record<string, SDiff> };
+  ablations?: { pools?: Record<string, SPool>; diffs?: Record<string, SDiff> };
+  e2?: { minus_C?: Record<string, { max?: SDiff }> };
+  source_runs?: Record<string, string>;
+}
+
+export function renderStretch(host: HTMLElement, st: Stretch | null): void {
+  if (!st) return; // nothing on the page until the file exists; this module is optional and exploratory
+  const rp = st.replication?.pools ?? {};
+  const rd = st.replication?.diffs ?? {};
+  const mp = st.models?.pools ?? {};
+  const ap = st.ablations?.pools ?? {};
+  const mn = st.model_names ?? {};
+  const pc = st.pools_present ?? {};
+  const nn = (p?: SPool): number | undefined => p?.neff_norm;
+  const sents: string[] = [];
+
+  // What was generated (counts and model names from the file).
+  const intro: string[] = [];
+  if (isNum(pc.P2) && mn.P2) intro.push(`the same ${words(pc.P2)} persona cards in ${words(pc.P2)} new sessions of ${esc(mn.P2)}`);
+  const others = (['PS', 'PH'] as const).filter((k) => mn[k]).map((k) => esc(mn[k]));
+  if (others.length && isNum(pc.PS ?? pc.PH)) intro.push(`cards 1 to ${pc.PS ?? pc.PH} with ${others.join(' and ')}`);
+  const nAbl = ['A1', 'A2', 'A3'].filter((k) => isNum(pc[k])).length;
+  if (nAbl) intro.push(`${words(nAbl)} prompt variants`);
+  let introText = '';
+  if (intro.length) introText = `New pools, generated after the pre-registered analysis: ${intro.join('; ')}.`;
+
+  // 1. Diversity ordering: replicated only if the new persona pool is above classic and plain-prompt with CIs clear of 0.
+  const P = nn(rp.P);
+  const P2 = nn(rp.P2);
+  const Cn = nn(rp.C);
+  const Nn = nn(rp.N);
+  const cp2 = rd['C - P2'];
+  const p2n = rd['P2 - N'];
+  if (isNum(P2) && isNum(P) && isNum(Cn) && isNum(Nn) && isCI(cp2?.ci95) && isCI(p2n?.ci95)) {
+    const held = cp2!.ci95![1] < 0 && p2n!.ci95![0] > 0;
+    sents.push(
+      held
+        ? `The diversity ordering replicated: the new persona sessions scored ${fmt(P2)} minds per bot (the pre-registered pool ${fmt(P)}), still far above classic designs (${fmt(Cn)}) and the plain prompt (${fmt(Nn)}).`
+        : `The diversity ordering did not fully replicate: the new persona sessions scored ${fmt(P2)} minds per bot (the pre-registered pool ${fmt(P)}; classic designs ${fmt(Cn)}, plain prompt ${fmt(Nn)}).`,
+    );
+  }
+
+  // 2. Sell shock: new persona pool minus classic, against the pre-registered pool's difference.
+  const mc = st.e2?.minus_C;
+  const d2 = mc?.P2?.max;
+  const d1 = mc?.P?.max;
+  if (isNum(d2?.point) && isNum(d1?.point)) {
+    const ci = (c?: CI): string => (isCI(c) ? ` (95% CI ${fmt(c[0] * 100, 2)} to ${fmt(c[1] * 100, 2)})` : '');
+    const smaller = isCI(d2!.ci95) && isCI(d1!.ci95) && d2!.ci95[1] < d1!.ci95[0];
+    sents.push(
+      `${smaller ? 'The sell-shock result did not replicate' : 'On the sell shock'}: new persona bots minus classic designs on the largest gap was ${signed(d2!.point! * 100, 2)} points${ci(d2!.ci95)}, against ${signed(d1!.point! * 100, 2)} for the pre-registered persona pool.`,
+    );
+  }
+
+  // 3. The plain prompt told to be original (20-bot pools).
+  const N20 = nn(ap['N[1-20]']);
+  const A3 = nn(ap.A3);
+  const P20 = nn(ap['P[1-20]']);
+  if (isNum(N20) && isNum(A3)) {
+    const small = isNum(P20) && A3 - N20 < P20 - A3;
+    sents.push(`Telling the plain prompt to be original moved it ${small ? 'only ' : ''}from ${fmt(N20)} to ${fmt(A3)} minds per bot${isNum(P20) ? `, against ${fmt(P20)} for the persona cards` : ''} (twenty-bot pools).`);
+  }
+
+  if (!sents.length) return;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'result minor stretch';
+  const pr = st.persona_reproducibility;
+  const repro =
+    isNum(pr?.same_persona_corr_mean) && isNum(pr?.different_persona_corr_mean)
+      ? ` The same card in two sessions gave bots whose trading correlated ${fmt(pr!.same_persona_corr_mean)} on average${isNum(pr!.same_persona_corr_median) ? ` (median ${fmt(pr!.same_persona_corr_median)})` : ''}, two different cards ${fmt(pr!.different_persona_corr_mean)}.`
+      : '';
+  const runs = st.source_runs ? Object.values(st.source_runs).filter(Boolean).map(esc).join(' and ') : '';
+  wrap.innerHTML = `<div class="col"><h3 class="minor">Does it replicate?${tagEnd(false).replace('exploratory', 'exploratory, not pre-registered')}</h3><p class="lede">${sents.join(' ')}</p></div>
+    <div class="chart"></div>
+    <p class="cap">${introText} Twenty-bot pools use persona cards 1 to 20 and compare only with the twenty-bot rows: minds per bot rise as a pool shrinks. “Be original”: the prompt also asked for an original strategy.${repro} These pools do not replace the pre-registered results above. From ${dataLink('stretch.json')}${st.run_id ? `, run ${esc(st.run_id)}` : ''}${runs ? ` (source runs ${runs})` : ''}.</p>`;
+  host.appendChild(wrap);
+
+  const row = (label: string, p?: SPool): Row => ({
+    label,
+    point: p?.neff_norm,
+    ci: p?.neff_norm_ci95,
+    value: isNum(p?.neff) ? `${fmt(p!.neff!, 1)} of ${p!.n_included ?? '?'}` : 'n/a',
+  });
+  const rows: Row[] = [];
+  const g40 = [
+    rp.P && row('Persona cards (pre-registered)', rp.P),
+    rp.P2 && row('Same cards, new sessions', rp.P2),
+    rp.C && row('Classic designs', rp.C),
+    rp.N && row('Plain prompt', rp.N),
+  ].filter(Boolean) as Row[];
+  if (g40.length) rows.push({ label: `${isNum(pc.P) ? cap(words(pc.P)) : 'Forty'} bots per pool`, header: true }, ...g40);
+  const g20 = [
+    ap['P[1-20]'] && row(`Cards, ${mn.P ?? 'original model'}`, ap['P[1-20]']),
+    mp.PS && row(`Cards, ${mn.PS ?? 'second model'}`, mp.PS),
+    mp.PH && row(`Cards, ${mn.PH ?? 'third model'}`, mp.PH),
+    ap.A1 && row('Persona as one line', ap.A1),
+    ap.A2 && row('Card + be original', ap.A2),
+    ap['N[1-20]'] && row('Plain prompt', ap['N[1-20]']),
+    ap.A3 && row('Plain prompt + be original', ap.A3),
+  ].filter(Boolean) as Row[];
+  const n20 = pc.PS ?? pc.A1;
+  if (g20.length) rows.push({ label: `${isNum(n20) ? cap(words(n20)) : 'Twenty'} bots per pool, cards 1 to ${isNum(n20) ? n20 : 20}`, header: true }, ...g20);
+
+  const el = wrap.querySelector<HTMLElement>('.chart')!;
+  const render = (): void =>
+    intervalChart(el, rows, {
+      domain: [0, 1],
+      tick: (v) => fmt(v, 1),
+      compact: 22,
+      axis: 'Minds per bot (minds ÷ bots included), 95% CI.',
+      aria: `Minds per bot in the replication pools: ${rows.filter((r) => !r.header).map((r) => `${r.label} ${fmt(r.point)}`).join(', ')}.`,
+    });
+  render();
+  let lastW = el.clientWidth;
+  new ResizeObserver(() => {
+    if (el.clientWidth === lastW) return;
+    lastW = el.clientWidth;
+    render();
+  }).observe(el);
+}
+
+const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);

@@ -2,8 +2,9 @@ import './styles.css';
 import { FIXTURES, load, whenNear, type E1, type E2, type E3, type FixComparison, type Meta, type Mixer, type Personas, type Replay } from './data';
 import { initHero } from './hero';
 import { initMade } from './made';
-import { initCrash, looFigure } from './crash';
+import { initCrash } from './crash';
 import { initResults } from './results';
+import { renderStretch, type Stretch } from './stretch';
 import { initMethod } from './method';
 import { looShare, nPrimary, setPrimaryCount } from './copy';
 import type { ExplorerContext, Route } from './explorer';
@@ -39,21 +40,23 @@ async function main(): Promise<void> {
   initMade(personas, e3, meta, plainIds, e1, looShare(e2)?.bot ?? null);
   initHero(personas, e1, e2, meta);
   initCrash((k) => load<Replay>(`replay_${k}`), e2, list);
-  looFigure(document.getElementById('loo')!, e2, list);
-  initMixer(list);
+  initMixer(list, e2?.window);
   initResults(e1, e2, e3, list);
+  whenNear(document.getElementById('results')!, () => {
+    load<Stretch>('stretch').then((st) => renderStretch(document.getElementById('results-body')!, st));
+  });
   initMethod(meta, list.length || null, e1, e2, list);
 
   initRouter({ personas: list, e1, e2, e3, meta });
 }
 
 /** The market mixer renders nothing until site/data/mixer.json exists (no placeholder numbers). */
-function initMixer(list: Personas['personas']): void {
+function initMixer(list: Personas['personas'], windowSteps?: number): void {
   const host = document.getElementById('mixer')!;
   whenNear(document.getElementById('crash')!, () => {
     load<Mixer>('mixer').then((mx) => {
       if (!mx || !Array.isArray(mx.cells) || !mx.cells.length) return;
-      import('./mixer').then((m) => m.renderMixer(host, mx, list));
+      import('./mixer').then((m) => m.renderMixer(host, mx, list, windowSteps));
     });
   });
 }

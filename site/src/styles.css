@@ -14,7 +14,12 @@
   --cobalt: #3555a3;
   --plum: #6c4a7e;
   --plain: #6b7782; /* jacket of a badge with no persona: 3.7:1 on Fog */
-  --silent: #c9d0d6; /* unused since iteration 4: silent persona bots keep their jacket on a dashed frame */
+  /* Dashed frames of never-traded persona badges, at least 3:1 on the ground (iteration 5). */
+  --mustard-frame: #94711b; /* 3.7:1 on Fog */
+  --oxblood-frame: #8c3b3b;
+  --pine-frame: #2f6b57;
+  --cobalt-frame: #3555a3;
+  --plum-frame: #6c4a7e;
   --line-b: #3555a3; /* second bot in the compare view (cobalt jacket, 6.0:1 on Fog) */
   --diff: rgba(138, 150, 161, 0.22); /* lines found in only one of two compared bots */
 
@@ -38,7 +43,11 @@
     --plate: #e4e8eb;
     --code-ground: #15202a;
     --plain: #8a96a1; /* 5.1:1 on Night */
-    --silent: #4a5967;
+    --mustard-frame: #c79a2b; /* 6.0:1 on Night */
+    --oxblood-frame: #b86a6a; /* 3.9:1 */
+    --pine-frame: #4f9a80; /* 4.6:1 */
+    --cobalt-frame: #6f8bd0; /* 4.7:1 */
+    --plum-frame: #9c7ab0; /* 4.3:1 */
     --line-b: #8fa6e0; /* 6.3:1 on Night */
     --diff: rgba(138, 150, 161, 0.18);
   }
@@ -486,7 +495,7 @@ select option {
 
 /* ---------- sections ---------- */
 .sec {
-  margin-top: clamp(64px, 7vw, 92px);
+  margin-top: clamp(64px, 6vw, 80px);
 }
 /* Method is reference material: one step down the scale. */
 #method .prose {
@@ -774,9 +783,20 @@ input[type='range']::-moz-range-thumb {
 .crash-stage .c-chart {
   order: 1;
 }
-.crash-stage .c-book {
+.crash-stage .c-book-wrap {
   order: 2;
   margin-top: 10px;
+  position: relative;
+}
+/* Real links laid over the canvas strip badges: keyboard reachable, visible focus, same click target. */
+.strip-links a {
+  position: absolute;
+  display: block;
+  border-radius: 2px;
+}
+.strip-links a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 .crash-stage .crash-controls {
   order: 3;
@@ -792,18 +812,12 @@ input[type='range']::-moz-range-thumb {
   order: 3;
   margin-bottom: 14px;
 }
-.crash.narrow .c-book {
+.crash.narrow .c-book-wrap {
   order: 4;
 }
 .crash canvas.c-book {
   display: block;
   width: 100%;
-}
-.loo {
-  margin-top: clamp(40px, 5vw, 64px);
-}
-.loo .chart {
-  max-width: 980px;
 }
 .chart text.loo-badge {
   font-weight: 700;
@@ -821,7 +835,7 @@ input[type='range']::-moz-range-thumb {
 
 /* ---------- results ---------- */
 .result {
-  margin-top: clamp(48px, 5vw, 68px);
+  margin-top: clamp(44px, 4.5vw, 60px);
 }
 .result.minor {
   margin-top: clamp(32px, 3.5vw, 44px);
@@ -1184,15 +1198,18 @@ a.btn {
   color: var(--ink-2);
   max-width: var(--measure);
 }
-.chart .loo-b {
-  cursor: pointer;
-}
 .chart a:focus-visible {
   outline: none;
 }
-.chart a:focus-visible .loo-b rect.hit {
-  stroke: var(--ink);
+/* Leave-one-out badges in the H3 difference chart: a ring on hover and keyboard focus. */
+.chart .row-badge .focus-ring {
+  fill: none;
+  stroke: transparent;
   stroke-width: 2;
+}
+.chart a:hover .row-badge .focus-ring,
+.chart a:focus-visible .row-badge .focus-ring {
+  stroke: var(--ink);
 }
 .crash-readout dt {
   font-size: 0.875rem;
@@ -1578,36 +1595,8 @@ a.one:focus-visible .badge .focus-ring {
 .mixer {
   margin-top: clamp(40px, 5vw, 64px);
 }
-.mixer-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 28px;
-  align-items: center;
-  margin-top: 6px;
-}
-.mix-slide {
-  flex: 1 1 320px;
-  max-width: 560px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.mix-slide label {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.mix-slide output {
-  font-family: var(--sans);
-  font-weight: 650;
-  min-width: 3.2em;
-  text-align: right;
-}
-.mixer-read {
-  font-size: 1.0625rem;
-  max-width: var(--measure);
-  margin: 10px 0 0;
-  min-height: 3.2em;
+.mixer .lede {
+  margin-bottom: 0;
 }
 .mixer-charts {
   display: grid;
@@ -1653,10 +1642,13 @@ a.one:focus-visible .badge .focus-ring {
   stroke: var(--ink-2);
   stroke-width: 1.5;
 }
-.mixer-charts .pick {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.5;
+/* Runaway runs: the crash colour as a mark (3.2:1 on Night, 4.0:1 on Fog), the count in ink. */
+.mixer-charts .runaway {
+  fill: var(--signal);
+}
+.mixer-charts text.runaway-n {
+  fill: var(--ink);
+  font-weight: 600;
 }
 
 @media (max-width: 700px) {
@@ -1668,4 +1660,102 @@ a.one:focus-visible .badge .focus-ring {
 
 .formula sub {
   line-height: 0;
+}
+
+/* ---------- iteration 5: captions as margin notes on wide screens ----------
+   The text column is 66ch and figures run wider, which left the right third of the page empty beside
+   every caption. From 1180 px, a figure's caption sits in a 300 px column to the right of the figure,
+   top-aligned with it, instead of under it. Saves about 500 px of page height at 1440 without cutting
+   a word, and keeps each caption next to the marks it explains. */
+@media (min-width: 1180px) {
+  .result:has(> .chart),
+  .mixer,
+  #crash-fig {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 48px;
+    align-items: start;
+  }
+  .result:has(> .chart) > *,
+  .mixer > *,
+  #crash-fig > * {
+    grid-column: 1 / -1;
+  }
+  .result:has(> .chart) > .chart,
+  .mixer > .mixer-charts {
+    grid-column: 1;
+  }
+  .result:has(> .chart) > p.cap,
+  .mixer > p.cap {
+    grid-column: 2;
+    margin-top: 6px;
+  }
+  #crash-fig > .crash-event {
+    grid-column: 1;
+  }
+  #crash-fig > p.cap {
+    grid-column: 2;
+    margin-top: 22px;
+  }
+}
+.twin-line .src {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+/* Iteration 5: the hero caption sits in the right column under the readout (it was a full-width line under
+   both fields); the twins' compare button sits under their badges. */
+.field-under #field-cap {
+  margin-top: 4px;
+}
+.twin-side .twin-actions {
+  margin-top: 14px;
+}
+/* Method: the sandbox-fix note is a margin note beside the first two paragraphs on wide screens (the same
+   300 px note column as the figure captions). */
+@media (min-width: 1180px) {
+  #method .col {
+    max-width: none;
+  }
+  #method-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 48px;
+    align-items: start;
+  }
+  #method-body > * {
+    grid-column: 1;
+  }
+  #method-body > .fix-note {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0.3em;
+  }
+  #method h2 {
+    max-width: var(--measure);
+  }
+}
+/* How they were made: the exploratory E3 sentence is a margin note beside the intro on wide screens. */
+@media (min-width: 1180px) {
+  #made .col {
+    max-width: none;
+  }
+  #made h2 {
+    max-width: var(--measure);
+  }
+  #made-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    column-gap: 48px;
+    align-items: start;
+  }
+  #made-intro > * {
+    grid-column: 1;
+  }
+  #made-intro > .e3-line {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0.25em;
+    font-size: 0.9375rem;
+  }
 }

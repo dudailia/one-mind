@@ -206,6 +206,14 @@ export interface E2 extends Stamped {
   diagnostics?: Diagnostics;
   /** Exploratory, post-hoc (run e2-loo): spike-robust measures and leave-one-out. */
   robustness?: Robustness;
+  /** Exploratory, post-hoc (run e2-peaks): who held the best bid at each persona seed's largest gap. */
+  peak_owners_P?: {
+    run_id?: string;
+    n_seeds?: number;
+    all_identical_to_source?: boolean;
+    /** Owner id ("P40", "MM", "none") -> seeds in which it held the best bid at the peak, and those seeds' share of the summed largest gaps. */
+    main_best_bid_owner_at_peak?: Record<string, { seeds?: number; share_of_summed_max_dev?: number }>;
+  };
 }
 
 export type RobustMeasure = 'max' | 'max_median5' | 'max_mean10' | 'p99' | 'p95' | 'mean' | 'steps_above_5pct';

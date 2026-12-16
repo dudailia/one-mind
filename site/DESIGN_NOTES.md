@@ -497,3 +497,118 @@ DEVIATIONS.md. It is absent until the field exists.
   readout, the index and the leave-one-out badges.
 - The Playwright MCP writes its own snapshot logs to `/Users/iliaduda/code/one-mind/.playwright-mcp/` (outside site/);
   I did not create or edit anything there myself.
+
+## Iteration 5 (16 Dec 2026): fixed runs (e1-fix, e2-fix), mixer-twin, peak owners, replication module, Phase 10
+
+Inputs: regenerated `site/data/*.json` (e1-fix / e2-fix primary; e2-loo-fix, e2-diag-fix, e2-replay-fix, e2-peaks-fix,
+mixer-twin, stretch exploratory), the lead's brief for this round, CRITIQUE.md round 2 (already addressed in iteration 4).
+Build: `npm run build` passes check-dist. **Initial JS 49.3 KB gzipped**; lazy chunks mixer 3.5 KB and explorer 6.9 KB;
+all JS 57.7 KB; CSS 5.9 KB. 0 console errors or warnings on the story page (all four replay markets toggled, explorer
+routes visited). No horizontal overflow at 390 or 360 (story, `#bot/P/P40`, `#compare`).
+**Page height: 7,567 px at 1440** (iteration 4: 7,611 without the mixer; 8,482 at the start of this round with the
+mixer; 9,201 after adding the replication module, before the cuts). **12,697 px at 390** (iteration 4: 11,180 without
+the mixer); the margin-note layout below only applies from 1180 px, so phones paid for the two new modules.
+Screenshots: `screenshots/iter5/` (`1440-light-full`, `1440-dark-full`, `390-light-full`, `390-dark-full`, hero
+viewports `1440-light-hero`, `1440-dark-hero`, `390-light-hero`, `390-dark-hero`, details `1440-light-mixer`,
+`1440-light-replicate`, `1440-light-h3-focus-badge`, `1440-light-strip-focus`, and `before-1440-light-full` (start of
+the round)); `screenshots/readme-hero.png` (1440 light hero, for the README).
+
+### Data changes handled
+1. **Mixer (run mixer-twin), rebuilt as a static figure.** The means were in the thousands in some persona cells, so the
+   left chart plots `max.median` over all runs for both pools (persona filled, plain-prompt hollow), and every mix with
+   runaway runs gets a Signal triangle and its count (`runaway + shock_runaway`) in a "ran away" row above the plot.
+   Signal is allowed: a runaway is a crash. The right chart is `recovery_no_runaway` mean and CI. The lede is generated:
+   plain-prompt median "rose from 2.2% with none to 3.1% with all of them, and no run ran away"; persona median "stayed
+   between 2.1% and 2.9% up to 40%, then moved irregularly: between 2.1% and 14.7% (at 90%)"; "In 30 of 200 such runs
+   the price ran more than 50% away from value (22 before the shock or also without one, 8 only after it); every one of
+   them contained SPQ (P40)". "Up to 40%" is the longest prefix of shares whose persona median stays inside the
+   plain-prompt range; "irregularly" is printed only if the medians after it are not monotone, and only then the closing
+   "In this simulator, that is not a smooth dose-response from AI share to crash depth." "Every" is computed from
+   `runaway_with_P40 == runaway` and `shock_runaway_with_P40 == shock_runaway` in every mixed cell (the bot id is read
+   from the key). The caption says censored runs count as 1,000 steps (window from e2.json; answer to TODO-LEAD 8), that
+   pre-shock runaway runs are left out of the recovery chart, and points to the paper's section 5.7 for the traced
+   mechanism. Labelled exploratory, post-hoc.
+2. **Peak owners.** The replay paragraph still takes the replayed seed's peak owner from the replay (seed 5022: "The only
+   bids left in the book were RTQ's"; the chart label says "RTQ's bid sets the price"). It now adds, from
+   `peak_owners_P`: "Across all fifty persona seeds, the best bid at the largest gap was SPQ's in 35 (those seeds hold
+   88.7% of the summed largest gaps); RTQ, as in this seed, in 3 (exploratory, post-hoc, run e2-peaks-fix)." No copy
+   says SPQ sets the peak in the replayed seed. "Of all fifty seeds, 24 had a larger gap" is dropped for the persona
+   market (the intro already says it is the median seed); it stays for the other markets.
+3. **Replication module, "Does it replicate? (exploratory, not pre-registered)"**, at the end of Results, after every
+   pre-registered block, in the minor heading size. One compact dot-and-interval chart (22 px rows) with two groups:
+   forty-bot pools (pre-registered persona pool, same cards in new sessions, classic, plain prompt) and twenty-bot pools
+   (cards 1 to 20 with each model, persona as one line, card + be original, plain prompt, plain prompt + be original);
+   the caption says twenty-bot pools compare only with the twenty-bot rows and that these pools do not replace the
+   pre-registered results. Lede: "The diversity ordering replicated: the new persona sessions scored 0.69 minds per bot
+   (the pre-registered pool 0.75), still far above classic designs (0.36) and the plain prompt (0.09). The sell-shock
+   result did not replicate: new persona bots minus classic designs on the largest gap was +0.33 points (95% CI 0.09 to
+   0.58), against +8.99 for the pre-registered persona pool. Telling the plain prompt to be original moved it only from
+   0.18 to 0.27 minds per bot, against 0.95 for the persona cards (twenty-bot pools)." Each verdict word is conditional
+   on the data (see SCHEMA.md). Model names come from `model_names`. The persona-reproducibility correlation (0.31 same
+   card, 0.01 different cards) is in the caption.
+4. **Fix note.** Renders from `meta.fix_comparison` with `silenced` (MKZ, POQ linked). Bug fixed: persona minds per bot
+   rounds to 0.75 before and after, so iteration 4 printed "unchanged" although minds went 27.0 → 27.9. A pool is now
+   "unchanged" only if both numbers print the same: "persona bots 0.75 (27.0 → 27.9 minds), classic designs 0.36 and
+   plain-prompt bots 0.09 unchanged".
+5. **OG image** regenerated (`npm run og`, rasterized at 1200x630 from `og.svg` into `public/og.png`): now labelled
+   e1-fix, e2-fix. `SITE_ORIGIN` and `meta.repo_url` stay empty; og:image stays relative (build warns) and repository
+   paths render as plain text.
+
+### Removed this round (Phase 10)
+1. **The per-seed strip in the H3 block** (and its note). It was the most alarming picture on the page, and its spread
+   is now explained by the leave-one-out rows and the peak-owner sentence.
+2. **The standalone leave-one-out figure** (about 440 px). The bots whose removal erases more than half of P − C (SPQ,
+   RTQ, PGX) are now rows of the H3 difference chart, each drawn with its pit badge and linked to its page (the badge
+   device keeps its second use); one sentence gives the range for every other bot ("+5.5 to +13.0 points").
+3. **The mixer's slider, pool toggle and per-mix sentence.** Both pools are on the charts at once; one lede carries the
+   finding.
+4. **The window-average sentence** in the H3 paragraph (the same number is a chart row), the H3 caption's "No active
+   bots" sentence (its strip is gone), the quoted card beliefs in the twins sentence (replaced by the archetypes, which
+   are shorter and show what the two cards share without the page claiming it), the twins caption (source inline).
+5. **Captions as margin notes from 1180 px.** Not a cut of words: a figure's caption, the replay caption, the mixer
+   caption, the Method fix note and the E3 sentence sit in a 300 px column to the right, top-aligned with what they
+   explain, instead of under it. The right third of the page was empty beside every caption. This saved about 500 px.
+6. Smaller: hero caption moved into the right column under the readout; twins button under their badges; the H1
+   activity-subset block lost its own heading (a run-in "Exploratory, post-hoc." paragraph like H3's); section spacing
+   92 → 80 px, result spacing 68 → 60 px; replay strip badges 36 → 33 px so all 29 fit one row.
+
+### Accessibility pass (what was checked, what was fixed)
+- **Keyboard path.** Walked every focusable element in DOM order with `focus()` and read the computed focus style:
+  78 stops (skip link, one roving stop per hero field, unsort button, caption data links, bot select, card badge, code
+  block, details summaries, twins links and button, 29 replay strip badges, play, zoom, speed and market radios, step
+  slider, mixer and replication links, H3 badge rows, method links). Every one shows a 2 px ink outline or the badge
+  focus ring. The two links that reported none sit inside closed `<details>` and are not reachable until opened.
+- **Replay strip badges (iteration 4 open issue).** They were canvas-only, mouse/touch. Each badge now has a real
+  `<a>` laid exactly over it (`.strip-links`, positioned from the same hit boxes the canvas draws), so Tab reaches them
+  in strip order with a visible outline on the badge, Enter opens the bot page, and the canvas click handler is gone
+  (clicks land on the links). The link label adds "holds the best bid at this step" for the ringed bot. On phones the
+  set follows the visible badges; links are reused by id so focus survives playback.
+- **Dashed frames of never-traded badges (iteration 4 open issue).** Measured: oxblood 2.1:1, plum 2.2:1, cobalt 2.2:1,
+  pine 2.5:1 on Night, and mustard 2.1:1 on Fog. New `--<jacket>-frame` tokens per mode: light mustard `#94711B` (3.7:1),
+  dark oxblood `#B86A6A` (3.9:1), pine `#4F9A80` (4.6:1), cobalt `#6F8BD0` (4.7:1), plum `#9C7AB0` (4.3:1); the others
+  keep the jacket colour (all ≥ 5:1). Filled badges are unchanged (their letters sit on the light plate).
+- **Contrast scan** (script in the browser, light and dark): 363 text nodes each, 0 below AA (4.5:1, or 3:1 for large
+  text; SVG text against its plate or the ground). Essential marks (filled and hollow dots, CI bars, zero and mark
+  lines, runaway triangles, dashed frames): 0 below 3:1 in either mode. Signal on Night is 3.2:1, used only for marks.
+- **Reduced motion.** With `prefers-reduced-motion: reduce` the hero swaps position while the layer fades out and in
+  (sampled: transform jumps at opacity 0, no intermediate positions). The stylesheet has no transitions or animations;
+  the replay plays only on Play; the mixer is now static.
+- **Open:** on phones the replay's strip links come before the play controls in tab order, while the strip is drawn
+  below the order book (DOM order follows the wide layout).
+
+### NEEDS-LEAD
+1. `stretch.json` has no human-readable description of the prompt variants. The labels "Persona as one line", "Card + be
+   original", "Plain prompt + be original" and the caption's "the prompt also asked for an original strategy" are written
+   from the lead's message, not from data. Please add `pool_labels` (or the exact added sentence) to stretch.json.
+2. Confirm that `recovery_no_runaway` leaves out only the `runaway` runs (before the shock or in the twin) and keeps the
+   `shock_runaway` runs. The data are consistent with that (P 50%: mean × 16 is an integer), and the caption says so.
+3. `SITE_ORIGIN` (src/config.ts) and `meta.repo_url` are still empty by request; set both, rebuild, and rerun
+   `npm run og` plus the 1200x630 rasterization if the data change again.
+
+### Self-critique, iteration 5
+- *Memorable thing:* still the grey pile beside the coloured persona badges. The badge device now appears in the H3 chart
+  (SPQ at zero) instead of a separate strip, which ties the shock result to a persona in the same figure as the verdict.
+- *What still reads long:* the H3 exploratory paragraph (five sentences) and the mixer lede (six). Both are honesty
+  content; the next cut would be the classic-distress sentence moving into the H3 caption.
+- *Phone length* (12,697) grew because margin notes do not apply there. Next phone-only candidates: the twenty-bot group
+  of the replication chart behind a details element, and the mixer's recovery chart.

@@ -88,7 +88,16 @@ def main() -> None:
         pos.update(p2)
         ids.update(i2)
     have = set(pos)
+    pool_labels = {"P": "persona card (primary)", "P2": "persona card, 40 new sessions (replication)",
+                   "N": "neutral prompt (primary)", "C": "classic designs (primary benchmark)",
+                   "PS": "persona card, claude-sonnet-5-5", "PH": "persona card, claude-haiku-5-5",
+                   "A1": "persona as one line instead of the card",
+                   "A2": "persona card + \"Be original: avoid common, textbook strategies.\"",
+                   "A3": "neutral prompt + \"Be original: avoid common, textbook strategies.\"",
+                   "P[1-20]": "persona card, personas P01-P20 (reference for 20-bot pools)",
+                   "P2[1-20]": "replication, personas P01-P20", "N[1-20]": "neutral prompt, bots N01-N20 (reference for A3)"}
     out = {"run_id": a.run_id, "exploratory": True, "is_replication": True, "model_names": MODEL_OF,
+           "pool_labels": pool_labels,
            "pools_present": {p: len(ids[p]) for p in sorted(have)}}
 
     def cols(pool: str, wanted: list[str] | None = None) -> list[int]:

@@ -1,6 +1,6 @@
 # ONE MIND — results tables
 
-Generated 2026-12-16T14:15:21+00:00 by scripts/aggregate.py. Run ids: E1 `e1-fix`, E2 `e2-fix`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
+Generated 2026-12-16T14:18:28+00:00 by scripts/aggregate.py. Run ids: E1 `e1-fix`, E2 `e2-fix`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
 
 ## Pools
 

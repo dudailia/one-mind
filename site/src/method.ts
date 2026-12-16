@@ -49,7 +49,7 @@ export function initMethod(meta: Meta | null, nPersonas: number | null, e1: E1 |
     ${rules.length ? `<details class="rules-d"><summary>How verdicts were assigned (the pre-registered rules, quoted)</summary><ul class="rules">${rules.map(([h, r]) => `<li><strong>${esc(h)}</strong>: ${esc(r)}.</li>`).join('')}</ul></details>` : '<p>The verdict rules are not available yet.</p>'}
     ${fixNote(meta?.fix_comparison, L, personas, [meta?.e1_run_id, meta?.e2_run_id])}
     <p>Limits. This is a simulation: one synthetic ticker, FLSH, no real money, no live trading, no real exchange data. The bots come from one model in one month; nothing here shows that real markets behave this way. More in ${P('docs/limitations.md')}; the full method is in ${P('docs/paper.md')}.</p>
-    <p>To check a number${hasRepo ? '' : ' (paths are relative to the project repository, which is not linked from this page yet)'}: read the rules in ${P('PREREGISTRATION.md')} and the deviations in ${P('DEVIATIONS.md')}; open the raw model outputs in ${P('generation/raw')} and the bots in ${P('bots')}; rebuild every number with ${P('scripts/aggregate.py')}. Each figure names its data file and run.</p>`;
+    <p>To check a number: each figure names its data file (linked) and run; ${P('scripts/aggregate.py')} rebuilds every file from the saved results, next to the raw model outputs in ${P('generation/raw')} and the bots in ${P('bots')}${hasRepo ? '' : ' (paths in the project repository, not linked from this page yet)'}.</p>`;
 
   const foot = document.getElementById('foot')!;
   const when = dateOnly(meta?.generated_at);
@@ -62,16 +62,23 @@ function fixNote(fc: FixComparison | undefined, L: (path: string, text: string) 
   const POOL: Record<string, string> = { P: 'persona bots', C: 'classic designs', N: 'plain-prompt bots' };
   const arrow = (a: string, b: string): string => (a === b ? `${a} (unchanged)` : `${a} → ${b}`);
   const parts: string[] = [];
-  const e1p = (['P', 'C', 'N'] as const)
-    .map((k) => {
-      const v = fc.e1?.[k];
-      if (!isNum(v?.before) || !isNum(v?.after)) return '';
-      const same = fmt(v!.before) === fmt(v!.after);
-      const hasN = isNum(v!.before_neff) && isNum(v!.after_neff);
-      if (same) return `${POOL[k]} ${fmt(v!.after)}${hasN ? ` (${fmt(v!.after_neff, 1)} minds)` : ''}, unchanged`;
-      return `${POOL[k]} ${fmt(v!.before)} → ${fmt(v!.after)}${hasN ? ` (${fmt(v!.before_neff, 1)} → ${fmt(v!.after_neff, 1)} minds)` : ''}`;
-    })
-    .filter(Boolean);
+  // A pool is "unchanged" only if both minds per bot (2 dp) and minds (1 dp) print the same (iteration 5:
+  // persona bots went 27.0 -> 27.9 minds while minds per bot stayed 0.75, which iteration 4 called unchanged).
+  const changed: string[] = [];
+  const same: string[] = [];
+  for (const k of ['P', 'C', 'N'] as const) {
+    const v = fc.e1?.[k];
+    if (!isNum(v?.before) || !isNum(v?.after)) continue;
+    const hasN = isNum(v!.before_neff) && isNum(v!.after_neff);
+    const normSame = fmt(v!.before) === fmt(v!.after);
+    const nSame = !hasN || fmt(v!.before_neff, 1) === fmt(v!.after_neff, 1);
+    if (normSame && nSame) same.push(`${POOL[k]} ${fmt(v!.after)}`);
+    else
+      changed.push(
+        `${POOL[k]} ${normSame ? fmt(v!.after) : `${fmt(v!.before)} → ${fmt(v!.after)}`}${hasN && !nSame ? ` (${fmt(v!.before_neff, 1)} → ${fmt(v!.after_neff, 1)} minds)` : ''}`,
+      );
+  }
+  const e1p = [...changed, ...(same.length ? [`${same.length > 1 ? `${same.slice(0, -1).join(', ')} and ${same[same.length - 1]}` : same[0]} unchanged`] : [])];
   if (e1p.length) parts.push(`minds per bot, ${e1p.join(', ')}`);
   const pc = fc.e2?.['P-C'];
   if (isNum(pc?.before?.point) && isNum(pc?.after?.point)) {

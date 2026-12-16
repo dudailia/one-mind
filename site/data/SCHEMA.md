@@ -185,7 +185,7 @@ computed in the browser and labelled "on these four tapes only, not the study's 
 when it comes from the data. Badges and family names of classic bots come from `bots.json` (`badge`, `family`, and the
 first docstring line of the hand-written code).
 
-### mixer.json (exploratory market mixer; the section renders nothing until the file exists)
+### mixer.json (iteration 4 contract; superseded by the iteration 5 section below)
 ```json
 { "run_id": "...", "exploratory": true, "seeds": [...],
   "cells": [ { "ai_pool": "P" | "N", "share": 0.0..1.0, "n_ai": 12, "n_seeds": 20, "censored": 0,
@@ -204,3 +204,32 @@ its CI. `robust_measures.per_pool_median.P.steps_above_5pct` and `per_pool_mean.
 ### Dev-only mocks
 `npm run fixtures` also writes `site/fixtures/mock/{mixer,fix_comparison}.json` (synthetic, run_id FIXTURE).
 `?mock=mixer,fix_comparison` on the dev server loads just those on top of the real data. Production ignores it.
+
+## Fields the site reads since iteration 5
+
+### mixer.json (run mixer-twin)
+Per cell the site reads `ai_pool`, `share`, `n_ai`, `n_seeds`, `max.median` (plotted: median largest gap over all runs,
+runaway runs included), `runaway` and `shock_runaway` (their sum is the count drawn above each mix with a Signal mark),
+`runaway_with_<id>` / `shock_runaway_with_<id>` (the sentence says "every one of them contained <badge>" only when both
+equal `runaway` / `shock_runaway` in every cell with share > 0), `recovery_no_runaway.{mean, ci95}` (the recovery chart)
+and `censored`. Top level: `runaway_threshold`, `seeds`. `max.mean` is no longer shown (runaway runs make it meaningless).
+The caption says censored runs count as the window length (`e2.json window`), per the lead.
+Assumption to confirm: `recovery_no_runaway` leaves out the `runaway` runs (before the shock or in the twin) but keeps the
+`shock_runaway` runs; the caption says so (the P 50% cell's mean is a multiple of 1/16, consistent with 20 - 4 runs).
+
+### e2.json `peak_owners_P` (run e2-peaks-fix)
+`{ run_id, n_seeds, all_identical_to_source, main_best_bid_owner_at_peak: { <id | "MM" | "none">: { seeds, share_of_summed_max_dev } } }`.
+Used only in the persona replay paragraph: the replayed seed's own peak owner comes from `replay_P.json`
+(`bid_owners` at the largest gap); this field adds "across all N persona seeds the best bid at the largest gap was X's
+in k (those seeds hold s% of the summed largest gaps); Y, as in this seed, in j".
+
+### stretch.json (run stretch; exploratory replication, not pre-registered)
+Read by `src/stretch.ts`: `model_names`, `pools_present`, `replication.pools.{P,P2,C,N}.{neff, n_included, neff_norm,
+neff_norm_ci95}`, `replication.diffs["C - P2"|"P2 - N"].ci95` (the "ordering replicated" sentence needs both CIs clear
+of 0), `ablations.pools.{"P[1-20]","N[1-20]",A1,A2,A3}`, `models.pools.{PS,PH}`, `persona_reproducibility.{same_persona_corr_mean,
+same_persona_corr_median, different_persona_corr_mean}`, `e2.minus_C.{P,P2}.max.{point, ci95}` ("did not replicate" only
+when the P2 interval lies entirely below the P interval), `source_runs`. Twenty-bot pools are drawn in their own group.
+The module renders nothing if the file is missing.
+
+### meta.json `fix_comparison`
+Unchanged shape. A pool is printed as "unchanged" only when both minds per bot (2 dp) and minds (1 dp) print the same.

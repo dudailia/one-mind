@@ -4,10 +4,10 @@
 
 import { scaleLinear } from 'd3-scale';
 import { botHref } from './badge';
-import { bonf, esc, fmt, h1Copy, h2Copy, h3PairCopy, looBots, missing, pct, POOL_NAME, signed, source, tag, tagEnd, words, type ResultCopy } from './copy';
+import { bonf, esc, fmt, h1Copy, h2Copy, h3PairCopy, looBots, missing, orList, pct, POOL_NAME, signed, source, tag, tagEnd, words, type ResultCopy } from './copy';
 import { isCI, isNum, type CI, type Diff, type E1, type E2, type E3, type Persona } from './data';
 
-interface Row {
+export interface Row {
   label: string;
   point?: number;
   ci?: CI;
@@ -17,6 +17,8 @@ interface Row {
   alt?: { point?: number; ci?: CI };
   /** A group heading inside the chart (no data). */
   header?: boolean;
+  /** A pit badge drawn before the label, linked to the bot's page (leave-one-out rows). */
+  badge?: { letters: string; jacket?: string; href: string };
 }
 
 interface ChartOpts {
@@ -27,15 +29,17 @@ interface ChartOpts {
   axis: string;
   aria: string;
   nullLabel?: string;
+  /** Tighter rows (the H3 difference chart and the replication module): the row height in px. */
+  compact?: number;
 }
 
-function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void {
+export function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void {
   const W = el.clientWidth || 600;
   const stacked = W < 560;
   const labW = stacked ? 0 : Math.min(210, W * 0.27);
   // The value sits 16 px right of the plot, not in a detached column (critique round 2, SHOULD-7).
   const valW = stacked ? 0 : Math.min(132, Math.max(96, W * 0.12));
-  const rowH = (r: Row): number => (r.header ? 26 : stacked ? (r.alt ? 64 : 56) : r.alt ? 46 : 38);
+  const rowH = (r: Row): number => (o.compact ? (r.header ? 28 : stacked ? 36 : o.compact) : r.header ? 26 : stacked ? (r.alt ? 64 : 56) : r.alt ? 46 : 38);
   const top = 8;
   const H = top + rows.reduce((s, r) => s + rowH(r), 0) + 26;
   const x = scaleLinear().domain(o.domain).nice().range([labW + 8, W - valW - 8]);
@@ -49,7 +53,7 @@ function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void {
       let yy = top;
       for (const r of rows) {
         const h = rowH(r);
-        if (!r.header) s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="${yy + 22}" y2="${yy + h}"/>`;
+        if (!r.header) s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="${yy + (o.compact ? 19 : 22)}" y2="${yy + h}"/>`;
         yy += h;
       }
       s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="${yy}" y2="${H - 20}"/>`;
@@ -70,15 +74,24 @@ function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void {
   rows.forEach((r) => {
     const h = rowH(r);
     if (r.header) {
-      s += `<text class="group-label" x="${stacked ? x.range()[0] : 0}" y="${y0 + 17}">${esc(r.label)}</text>`;
+      s += `<text class="group-label" x="${stacked ? x.range()[0] : 0}" y="${y0 + h - 9}">${esc(r.label)}</text>`;
       y0 += h;
       return;
     }
-    const mid = y0 + (stacked ? 36 : h / 2) + (stacked && r.alt ? -2 : 0);
+    const mid = y0 + (stacked ? (o.compact ? 27 : 36) : h / 2) + (stacked && r.alt ? -2 : 0);
     const cy = r.alt ? mid - 6 : mid;
     const cyAlt = mid + 8;
-    if (stacked) s += `<text class="row-label" x="${x.range()[0]}" y="${y0 + 16}">${esc(r.label)}${r.value ? `<tspan class="val" dx="8">${esc(r.value)}</tspan>` : ''}</text>`;
-    else s += `<text class="row-label" x="0" y="${mid}" dominant-baseline="middle">${esc(r.label)}</text>`;
+    const bw = 34;
+    const bh = 22;
+    const bx = stacked ? x.range()[0] : 0;
+    const by = stacked ? y0 - 1 : mid - bh / 2;
+    if (r.badge) {
+      const fill = r.badge.jacket ? `var(--${r.badge.jacket})` : 'var(--plain)';
+      s += `<a href="${esc(r.badge.href)}" aria-label="Open ${esc(r.badge.letters)}’s page"><g class="row-badge" transform="translate(${bx},${by})"><rect class="focus-ring" x="-3" y="-3" width="${bw + 6}" height="${bh + 6}" rx="3"/><rect width="${bw}" height="${bh}" rx="2" fill="${fill}"/><rect x="2.5" y="5" width="${bw - 5}" height="${bh - 7.5}" rx="1" fill="var(--plate)"/><text class="loo-badge" x="${bw / 2}" y="${5 + (bh - 7.5) / 2 + 0.5}" text-anchor="middle" dominant-baseline="middle">${esc(r.badge.letters)}</text></g></a>`;
+    }
+    const lx = r.badge ? bw + 8 : 0;
+    if (stacked) s += `<text class="row-label" x="${x.range()[0] + lx}" y="${y0 + (o.compact ? 14 : 16)}">${esc(r.label)}${r.value ? `<tspan class="val" dx="8">${esc(r.value)}</tspan>` : ''}</text>`;
+    else s += `<text class="row-label" x="${lx}" y="${mid}" dominant-baseline="middle">${esc(r.label)}</text>`;
     if (isCI(r.ci)) s += ciMarks(r.ci, cy, 'ci');
     if (r.alt && isCI(r.alt.ci)) s += ciMarks(r.alt.ci, cyAlt, 'ci alt');
     if (isNum(r.nullTick)) {
@@ -103,38 +116,6 @@ function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void {
     cap.querySelector('.axis-lead')?.remove();
     cap.insertAdjacentHTML('afterbegin', `<span class="axis-lead">${o.axis} </span>`);
   }
-}
-
-function stripChart(el: HTMLElement, groups: { label: string; values: number[]; median?: number; note?: string }[], aria: string): void {
-  const W = el.clientWidth || 600;
-  const stacked = W < 560;
-  const labW = stacked ? 0 : Math.min(210, W * 0.27);
-  const rowH = stacked ? 48 : 30;
-  const noted = groups.filter((g) => g.note);
-  const noteH = 0;
-  const H = 6 + groups.length * rowH + noteH + 26;
-  const all = groups.flatMap((g) => g.values).filter(isNum);
-  const x = scaleLinear().domain([0, Math.max(...all, 0.0001)]).nice().range([labW + 8, W - 8]);
-  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(aria)}">`;
-  for (const t of x.ticks(5)) s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="6" y2="${H - 20}"/>`;
-  groups.forEach((g, i) => {
-    const cy = 6 + i * rowH + (stacked ? 32 : rowH / 2);
-    if (stacked) s += `<text class="row-label" x="${x.range()[0]}" y="${cy - 16}">${esc(g.label)}</text>`;
-    else s += `<text class="row-label" x="0" y="${cy}" dominant-baseline="middle">${esc(g.label)}</text>`;
-    g.values.forEach((v, k) => {
-      if (!isNum(v)) return;
-      const jitter = ((k * 7919) % 17) / 17 - 0.5;
-      s += `<circle class="seed" cx="${x(v)}" cy="${cy + jitter * 14}" r="2.6"/>`;
-    });
-    if (isNum(g.median)) s += `<line class="ci" x1="${x(g.median)}" x2="${x(g.median)}" y1="${cy - 11}" y2="${cy + 11}"/>`;
-    if (!g.values.length) s += `<text x="${x.range()[0]}" y="${cy}" dominant-baseline="middle">not available yet</text>`;
-  });
-  const ay = H - 20 - noteH;
-  s += `<line class="axis" x1="${x.range()[0]}" x2="${x.range()[1]}" y1="${ay}" y2="${ay}"/>`;
-  for (const t of x.ticks(5)) s += `<text x="${x(t)}" y="${ay + 16}" text-anchor="middle">${fmt(t * 100, 0)}%</text>`;
-  // Notes sit under the axis, at the plot's left edge, one line per noted row (critique round 2, MUST-4).
-  s += `</svg>${noted.map((g) => `<p class="strip-note"><b>${esc(g.label)}:</b> ${esc(g.note!)}.</p>`).join('')}<p class="axis-note">Largest gap between price and fundamental value after the shock, one dot per seed; the bar marks the median.</p>`;
-  el.innerHTML = s;
 }
 
 function block(parent: HTMLElement, c: ResultCopy, caption: string, missingHtml: string, withChart = true): HTMLElement | null {
@@ -257,7 +238,9 @@ function subsetsBlock(body: HTMLElement, e1: E1 | null, renders: (() => void)[])
     : `Persona bots stayed more diverse than classic ones even among the most active bots.${tagEnd()}`;
   const bin = isNum(e1.bin_size) ? `${e1.bin_size}-step` : 'fixed-length';
   const lastRow = isNum(last?.n_P) && isNum(frac) ? ` Among the ${words(last.n_P!)} persona bots active in at least ${pct(Number(lastK), 0)} of bins, ${pct(frac, 0)} of random classic subsets of the same size score at least as high (minds per bot rise as a pool shrinks, hence the size matching).` : '';
-  wrap.innerHTML = `<div class="col"><h3 class="minor">${sentence}</h3><p class="lede">The median persona bot traded in ${pct(sub!.median_activity?.P, 0)} of ${bin} bins, the median classic bot in ${pct(sub!.median_activity?.C, 0)}.${lastRow}</p></div>`;
+  // Iteration 5 (page length): no heading of its own; a run-in paragraph under the H1 chart, like the H3
+  // exploratory paragraph. The sentence's verdict leads it.
+  wrap.innerHTML = `<div class="col"><p class="lede">${tag()}. ${sentence.replace(tagEnd(), '')} The median persona bot traded in ${pct(sub!.median_activity?.P, 0)} of ${bin} bins, the median classic bot in ${pct(sub!.median_activity?.C, 0)}.${lastRow}</p></div>`;
   // The chart sits behind <details> (iteration 4, page length): the sentence carries the finding.
   const det = document.createElement('details');
   det.innerHTML = `<summary>Show every activity threshold</summary>`;
@@ -269,7 +252,6 @@ function subsetsBlock(body: HTMLElement, e1: E1 | null, renders: (() => void)[])
   det.appendChild(inner);
   wrap.appendChild(det);
   det.addEventListener('toggle', () => det.open && renders.forEach((f) => f === draw && f()));
-  void tag;
   const draw = (): void => {
     if (!det.open) return;
     const rows: Row[] = keys.map((k) => {
@@ -344,13 +326,32 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
   const ci = (c: unknown, k = 100, d = 2): string => (isCI(c) ? `95% CI ${fmt(c[0] * k, d)} to ${fmt(c[1] * k, d)}` : 'CI n/a');
   // Leave-one-out (MUST-2): every bot whose removal erases more than half of P − C, with its CI.
   // The leave-one-out numbers themselves are in the sell-shock section (looFigure); not repeated here.
+  // The leave-one-out sentence (iteration 5: the separate leave-one-out figure is gone; its movers are rows
+  // of the difference chart below, and this sentence gives the range for all other bots).
+  const loo = r?.leave_one_out_P;
+  const asRun = e2!.comparisons?.['P-C']?.max_dev?.point;
+  if (loo && isNum(asRun)) {
+    const marked = new Set(movers.map((m) => m.bot));
+    const vals = Object.entries(loo).filter(([, v]) => isNum(v.P_minus_C_max?.point)).map(([id, v]) => ({ id, v: v.P_minus_C_max!.point! * 100 }));
+    const others = vals.filter((d) => !marked.has(d.id)).map((d) => d.v);
+    const nSeeds = isNum(e2!.n_seeds) ? `${words(e2!.n_seeds!)} ` : '';
+    const rest = others.length ? `without any ${movers.length ? 'other ' : ''}single bot it stays between ${signed(Math.min(...others), 1)} and ${signed(Math.max(...others), 1)} points` : '';
+    const named = movers.length ? `Removing ${orList(movers.map((m) => esc(badgeOf(m.bot))))} erases most of it (badge rows in the chart below); ` : '';
+    parts.push(
+      `We re-ran the ${nSeeds}persona markets ${words(vals.length)} times, each time without one persona bot${r?.run_id ? ` (run ${esc(r.run_id)})` : ''}. ${named}${rest}.${movers.length > 1 ? ' The effects are not additive.' : ''}`,
+    );
+  }
   // Steps above 5% (MUST-3): median and mean, both from the data.
   const mdS = med?.P?.steps_above_5pct;
   const mnS = mean?.P?.steps_above_5pct;
   if (isNum(mdS)) {
     const st = (v: number): string => `${fmt(v, Number.isInteger(v) ? 0 : 1)} ${v === 1 ? 'step' : 'steps'}`;
     const avg = isNum(mnS) ? `; averaged over seeds it was ${st(mnS)}${mnS > 2 * mdS ? ', because a few seeds stayed far off for longer' : ''}` : '';
-    parts.push(`In the median persona market the price was more than 5% off value for ${st(mdS)}${avg}.`);
+    parts.push(
+      mdS === 0
+        ? `In the median persona market the price was never more than 5% off value${isNum(mnS) ? `; averaged over seeds it was off by that much for ${st(mnS)}${mnS > 0 ? ', because a few seeds stayed far off for longer' : ''}` : ''}.`
+        : `In the median persona market the price was more than 5% off value for ${st(mdS)}${avg}.`,
+    );
   }
   // Without the top bot, on the 5-step median gap (MUST-3, "say it").
   const top = movers[0];
@@ -361,10 +362,7 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
     const word = isCI(c5) ? (c5[1] < 0 ? 'slightly calmer than' : c5[0] > 0 ? 'rougher than' : 'no different from') : m5!.point! < 0 ? 'calmer than' : 'rougher than';
     parts.push(`Without ${esc(badgeOf(top.bot))}, persona markets were ${word} classic ones on the largest 5-step median gap (${signed(m5!.point! * 100, 2)} points, ${ci(c5)}).`);
   }
-  if (isNum(rc?.mean?.point))
-    parts.push(
-      `Averaged over the window after the shock, persona markets were ${isCI(rc!.mean!.ci95) && rc!.mean!.ci95[0] <= 0 && rc!.mean!.ci95[1] >= 0 ? 'no further from value than classic ones' : rc!.mean!.point! > 0 ? 'further from value than classic ones' : 'closer to value than classic ones'} (${signed(rc!.mean!.point! * 100, 2)} points, ${ci(rc!.mean!.ci95)}).`,
-    );
+  // Iteration 5: the window-average sentence is gone; the same number is a row of the difference chart.
   const total = e2!.shock?.total_qty;
   // TODO-LEAD: the classic-distress sentence assumes no-bid steps are frequent enough to matter; it is
   // printed only when classic markets averaged at least one no-bid step per seed.
@@ -374,40 +372,30 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
     );
   const explo = parts.length ? `<p class="lede">${tag()}. ${parts.join(' ')}</p>` : '';
   wrap.innerHTML = `<div class="col"><h3>${esc(pair.sentence)}</h3><p class="lede">${pair.lede}</p>${explo}</div>`;
-  const ch = document.createElement('div');
-  ch.className = 'chart';
-  const strip = document.createElement('div');
+  // Iteration 5 removal: the per-seed strip (the scariest picture on the page, and its spread is explained by
+  // the leave-one-out figure and the peak-owner sentence in the sell-shock section). The difference chart stays.
   const diff = document.createElement('div');
-  diff.className = 'chart-sub';
-  ch.append(strip, diff);
-  wrap.appendChild(ch);
+  diff.className = 'chart';
+  wrap.appendChild(diff);
   const runs = [r?.run_id, e2!.diagnostics?.run_id].filter(Boolean).map((x) => esc(x)).join(' and ');
   const nPer = e2!.closed_loop_neff?.pools?.P?.n_bots;
   wrap.insertAdjacentHTML(
     'beforeend',
-    `<p class="cap">Conditional on ${isNum(nPer) ? `these ${nPer} bots per pool` : 'these bots'}.${isNum(e2!.n_seeds) ? ` ${e2!.n_seeds} seeds per market.` : ''} “No active bots” is the same market with background liquidity only.${e2Disablements(e2)} ${source('e2.json', e2)}${runs ? ` Exploratory rows: runs ${runs}.` : ''}</p>`,
+    `<p class="cap">Conditional on ${isNum(nPer) ? `these ${nPer} bots per pool` : 'these bots'}.${isNum(e2!.n_seeds) ? ` ${e2!.n_seeds} seeds per market.` : ''}${e2Disablements(e2)} ${source('e2.json', e2)}${runs ? ` Exploratory rows: runs ${runs}.` : ''}</p>`,
   );
-  // MUST-4: the persona row of the per-seed strip says what its far dots are, from the data.
-  const looMean = (id: string): number | undefined => (r?.leave_one_out_P?.[id] ?? r?.leave_one_out_top?.P?.[id])?.mean_max;
-  const noteParts = [
-    isNum(mdS) ? `in the median seed the price was over 5% off value for ${fmt(mdS, 0)} ${mdS === 1 ? 'step' : 'steps'}` : '',
-    ...movers.filter((m) => isNum(looMean(m.bot))).map((m) => `without ${badgeOf(m.bot)} the mean largest gap is ${pct(looMean(m.bot), 1)}`),
-  ].filter(Boolean);
-  const note = noteParts.length ? `${noteParts.join('; ')} (mean with all: ${pct(e2!.pools?.P?.max_dev_mean, 1)})` : undefined;
   renders.push(() => {
-    const groups = (['none', 'C', 'N', 'P'] as const).map((k) => ({
-      label: POOL_NAME[k],
-      values: e2!.pools?.[k]?.per_seed_max_dev ?? [],
-      median: e2!.pools?.[k]?.max_dev_median,
-      note: k === 'P' ? note : undefined,
-    }));
-    stripChart(strip, groups, 'Largest price gap per seed for each market type.');
     const pc = e2!.comparisons?.['P-C'];
     const rows: Row[] = [
       { ...pts(pc?.max_dev), label: 'H3: largest gap' },
       { ...pts(pc?.excess_max_dev), label: 'H3b: excess over no shock' },
     ];
     const ex: Row[] = [];
+    // Leave-one-out (moved here from the sell-shock section in iteration 5): one row per bot whose removal
+    // erases more than half of P − C, drawn with its pit badge and linked to its page.
+    for (const m of movers) {
+      const p = personas.find((q) => q.id === m.bot);
+      ex.push({ ...pts(m.without), label: 'removed, largest gap', badge: { letters: badgeOf(m.bot), jacket: p?.jacket, href: botHref(`P/${m.bot}`) } });
+    }
     if (rc?.max_median5) ex.push({ ...pts(rc.max_median5), label: 'Largest 5-step median gap' });
     if (rc?.mean) ex.push({ ...pts(rc.mean), label: 'Average gap over the window' });
     if (ex.length) rows.push({ label: 'Exploratory, post-hoc', header: true }, ...ex);
@@ -415,12 +403,12 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
     intervalChart(diff, rows, {
       domain: span(undefined, undefined, ...vals),
       zero: true,
+      compact: 28,
       tick: (v) => fmt(v, 0),
-      axis: 'Bottom chart: persona minus classic, mean over seeds, percentage points, 95% CI; dashed line, no difference.',
+      axis: 'Persona minus classic markets, mean over seeds, percentage points, 95% CI; dashed line, no difference.',
       aria: `Persona minus classic: ${rows.filter((q) => !q.header).map((q) => `${q.label} ${fmt(q.point)} points`).join(', ')}.`,
     });
   });
-  void botHref;
 }
 
 /** Bonferroni-adjusted interval (four primary tests) as a short caption phrase. */

@@ -1,12 +1,12 @@
 // "The sell shock": canvas replay of one E2 seed (the typical persona market, exploratory replay run
 // e2-replay). Price vs fundamental, the depth ladder with the owner of each level, and the bots'
 // badges. Signal red marks only the shock window and a short outline pulse when a bot sells.
-// Below it, the leave-one-out figure (exploratory, post-hoc, run e2-loo). Motion only answers the user.
+// The leave-one-out result moved to the H3 block in Results (iteration 5). Motion only answers the user.
 
 import { scaleLinear } from 'd3-scale';
 import { botHref } from './badge';
-import { esc, fmt, looBots, missing, orList, pct, signed, source, tagEnd, words } from './copy';
-import { isCI, isNum, whenNear, type E2, type Persona, type Pool, type Replay } from './data';
+import { esc, fmt, missing, pct, source, words } from './copy';
+import { isNum, whenNear, type E2, type Persona, type Pool, type Replay } from './data';
 
 type Market = Pool | 'none';
 const MARKET_LABEL: Record<Market, string> = { P: 'Persona bots', C: 'Classic designs', N: 'Plain-prompt bots', none: 'Background only' };
@@ -136,7 +136,7 @@ function buildCrash(
   fig.innerHTML = `
     <div class="crash-stage">
       <canvas class="c-chart" role="img"></canvas>
-      <canvas class="c-book" aria-hidden="true"></canvas>
+      <div class="c-book-wrap"><canvas class="c-book" aria-hidden="true"></canvas><div class="strip-links" role="group" aria-label="Bots in this replay; each link opens the bot’s page"></div></div>
       <div class="crash-controls">
         <button type="button" class="btn" data-act="play">Play the shock</button>
         <button type="button" class="btn quiet" data-act="zoom" aria-pressed="false">Zoom to the gap</button>
@@ -159,6 +159,7 @@ function buildCrash(
   const book = fig.querySelector<HTMLCanvasElement>('canvas.c-book')!;
   const ctx = canvas.getContext('2d')!;
   const bctx = book.getContext('2d')!;
+  const linkHost = fig.querySelector<HTMLElement>('.strip-links')!;
   const playBtn = fig.querySelector<HTMLButtonElement>('[data-act="play"]')!;
   const zoomBtn = fig.querySelector<HTMLButtonElement>('[data-act="zoom"]')!;
   const scrub = fig.querySelector<HTMLInputElement>('#scrub')!;
@@ -242,12 +243,13 @@ function buildCrash(
     wide = W >= 760;
     fig.classList.toggle('narrow', !wide);
     const n = cur.labels.length;
-    perRow = Math.max(1, Math.min(n, Math.floor((W + 4) / ((wide ? 35 : 40) + 4))));
+    perRow = Math.max(1, Math.min(n, Math.floor((W + 4) / ((wide ? 33 : 40) + 4))));
     const stripH = n === 0 ? 0 : wide ? Math.ceil(n / perRow) * 34 + 6 : 22 + 34;
     bookH = wide ? stripH : LADDER_H_NARROW + 12 + stripH;
     setup(canvas, ctx, wide ? CHART_H_WIDE : CHART_H_NARROW);
     setup(book, bctx, Math.max(1, bookH));
     book.style.display = bookH > 0 ? 'block' : 'none';
+    linkHost.hidden = bookH <= 0;
   }
 
   const font = (px: number, weight = 400): string => `${weight} ${px}px 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif`;
@@ -528,28 +530,40 @@ function buildCrash(
     c.fillText(hasOwners ? 'Bar = size; named if a bot or the maker owns most' : 'Bar length = size', box.x, ky);
   }
 
-  /** Badge rectangles in the strip (canvas coordinates), for click-to-open. */
+  /** Badge rectangles in the strip (canvas coordinates). Each gets a real link laid over it (iteration 5):
+   *  keyboard users tab through the strip badges with a visible focus ring, and mouse and touch clicks land
+   *  on the same links, so the canvas needs no click handler of its own. */
   const hits: { x: number; y: number; w: number; h: number; id: string }[] = [];
-  let hitTop = 0;
+  const linkEls = new Map<string, HTMLAnchorElement>();
   const botKey = (id: string): string | null => {
     const pool = cur.pool === 'none' ? null : cur.pool;
     return pool ? `${pool}/${id}` : null;
   };
-  book.addEventListener('click', (ev) => {
-    const rect = book.getBoundingClientRect();
-    const px = ev.clientX - rect.left;
-    const py = ev.clientY - rect.top;
-    const h = hits.find((b) => px >= b.x - 2 && px <= b.x + b.w + 2 && py >= b.y - 2 && py <= b.y + b.h + 2);
-    const k = h ? botKey(h.id) : null;
-    if (k) window.location.hash = botHref(k);
-  });
-  book.addEventListener('mousemove', (ev) => {
-    const rect = book.getBoundingClientRect();
-    const px = ev.clientX - rect.left;
-    const py = ev.clientY - rect.top;
-    book.style.cursor = hits.some((b) => px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) ? 'pointer' : '';
-  });
-  void hitTop;
+  function syncLinks(holderId: string | null): void {
+    const seen = new Set<string>();
+    for (const h of hits) {
+      const k = botKey(h.id);
+      if (!k) continue;
+      seen.add(k);
+      let a = linkEls.get(k);
+      if (!a) {
+        a = document.createElement('a');
+        a.href = botHref(k);
+        linkHost.appendChild(a);
+        linkEls.set(k, a);
+      }
+      const name = cur.labels[cur.indexOf.get(h.id) ?? -1]?.text ?? h.id;
+      const label = `Open ${name}’s page${h.id === holderId ? ' (holds the best bid at this step)' : ''}`;
+      if (a.getAttribute('aria-label') !== label) a.setAttribute('aria-label', label);
+      const st = `left:${h.x.toFixed(0)}px;top:${h.y.toFixed(0)}px;width:${h.w.toFixed(0)}px;height:${h.h.toFixed(0)}px`;
+      if (a.getAttribute('style') !== st) a.setAttribute('style', st);
+    }
+    for (const [k, a] of linkEls) {
+      if (seen.has(k)) continue;
+      a.remove();
+      linkEls.delete(k);
+    }
+  }
 
   /** Steps over which a sell pulse fades: about 300 ms of playback, or just this step when paused. */
   const pulseSpan = (): number => (playing ? Math.max(1, Math.round(0.3 * (zoom ? ZOOM_RATE : BASE_RATE) * speed)) : 1);
@@ -570,7 +584,6 @@ function buildCrash(
     const rr = cur.r;
     const inShockNow = isNum(rr.shock_step) && isNum(rr.shock_end) && rr.t[idx] >= rr.shock_step && rr.t[idx] < rr.shock_end;
     hits.length = 0;
-    hitTop = box.y;
     let shown = labels.map((_, i) => i);
     let top = box.y;
     if (!wide) {
@@ -591,7 +604,7 @@ function buildCrash(
       shown = shown.slice(0, perRow);
       top = box.y + 22;
     }
-    const bw = Math.min(wide ? 36 : 40, (box.w - gap * (perRow - 1)) / perRow);
+    const bw = Math.min(wide ? 33 : 40, (box.w - gap * (perRow - 1)) / perRow);
     const bh = Math.min(28, bw * 0.72);
     shown.forEach((i, slot) => {
       const lab = labels[i];
@@ -625,6 +638,7 @@ function buildCrash(
         c.globalAlpha = 1;
       }
     });
+    syncLinks(holder >= 0 ? labels[holder].id : null);
   }
 
   /** What happened at the largest gap of the replayed seed, written from the replay itself. */
@@ -657,11 +671,37 @@ function buildCrash(
     }
     const all = e2?.per_seed_max_dev_by_seed?.[cur.pool];
     const mine = all?.find((d) => d[0] === r.seed)?.[1];
-    if (all && isNum(mine)) {
+    // Only when the intro does not already say this seed is the median one.
+    const typicalSeed = cur.pool === 'P' && !!r.selection && /median/i.test(r.selection);
+    if (all && isNum(mine) && !typicalSeed) {
       const larger = all.filter((d) => d[1] > mine).length;
       parts.push(`Of all ${words(all.length)} seeds of this market, ${larger === 0 ? 'none' : larger} had a larger gap.`);
     }
+    const po = peakContext(bb?.owner);
+    if (po) parts.push(po);
     return parts.join(' ');
+  }
+
+  /** Persona market only: whose bid was the best bid at the peak across all seeds (e2.json peak_owners_P),
+   *  set against the replayed seed's owner, which comes from the replay itself. */
+  function peakContext(hereOwner: string | undefined): string {
+    const po = e2?.peak_owners_P;
+    const own = po?.main_best_bid_owner_at_peak;
+    if (cur.pool !== 'P' || !own) return '';
+    const rows = Object.entries(own).filter(([, v]) => isNum(v.seeds)).sort((a, b) => b[1].seeds! - a[1].seeds!);
+    if (!rows.length) return '';
+    const n = po!.n_seeds ?? rows.reduce((s2, [, v]) => s2 + v.seeds!, 0);
+    const who = (id: string): string => (id === 'MM' ? 'the background market maker' : id === 'none' ? 'nobody' : esc(ownerName(cur, id)));
+    const [topId, top] = rows[0];
+    const share = isNum(top.share_of_summed_max_dev) ? ` (those seeds hold ${pct(top.share_of_summed_max_dev, 1)} of the summed largest gaps)` : '';
+    let here = '';
+    if (hereOwner && hereOwner !== topId && isBot(hereOwner)) {
+      const mine = own[hereOwner]?.seeds;
+      here = isNum(mine) ? `; ${who(hereOwner)}, as in this seed, in ${mine}` : '';
+    }
+    const sameSeed = hereOwner === topId ? ', as in this seed' : '';
+    const run = po!.run_id ? ` (exploratory, post-hoc, run ${esc(po!.run_id)})` : ' (exploratory, post-hoc)';
+    return `Across all ${words(n)} persona seeds, the best bid at the largest gap was ${who(topId)}’s in ${top.seeds}${sameSeed}${share}${here}${run}.`;
   }
 
   function setCaption(): void {
@@ -674,7 +714,7 @@ function buildCrash(
     out('event').innerHTML = eventText();
     const strip = cur.labels.length
       ? wide
-        ? 'Badges are the active bots (click one to open its page): ringed, holding the best bid; outlined, selling (red inside the shock window).'
+        ? 'Badges are the active bots, each a link to its page: ringed, holding the best bid; outlined, selling (red inside the shock window).'
         : 'Under the order book: the bot holding the best bid (ringed) and the bots selling now; tap one to open its page.'
       : 'This market has no active bots, only the background liquidity.';
     const run = r.replay_run_id ? `From replay_${esc(cur.pool)}.json, run ${esc(r.replay_run_id)} (exploratory replay of ${esc(r.run_id ?? 'the primary run')}).` : source(`replay_${esc(cur.pool)}.json`, r);
@@ -787,94 +827,4 @@ function buildCrash(
     setCaption();
     draw();
   }).observe(fig);
-}
-
-/** Exploratory, post-hoc: persona minus classic (largest gap) with each persona bot removed in turn.
- *  Every bot whose removal moves P − C by more than half of the full effect is drawn as its pit badge,
- *  linked to its page (critique round 2, MUST-2). */
-export function looFigure(host: HTMLElement, e2: E2 | null, personaList: Persona[]): void {
-  const personas = new Map(personaList.map((p) => [p.id, p]));
-  const r = e2?.robustness;
-  const loo = r?.leave_one_out_P;
-  const movers = looBots(e2);
-  const wrap = document.createElement('div');
-  wrap.className = 'loo';
-  host.appendChild(wrap);
-  const asRunF = e2?.comparisons?.['P-C']?.max_dev?.point;
-  if (!loo || !isNum(asRunF)) {
-    wrap.innerHTML = `<h3 class="minor">Remove one bot at a time${tagEnd()}</h3>${missing('The leave-one-out analysis', 'e2.json (robustness)', 'the e2-loo script')}`;
-    return;
-  }
-  const asRun = asRunF * 100;
-  const rows = Object.entries(loo)
-    .filter(([, v]) => isNum(v.P_minus_C_max?.point))
-    .map(([id, v]) => ({ id, v: v.P_minus_C_max!.point! * 100 }));
-  const marked = new Set(movers.map((m) => m.bot));
-  const badge = (id: string): string => personas.get(id)?.badge ?? id;
-  const others = rows.filter((d) => !marked.has(d.id)).map((d) => d.v);
-  const ciTxt = (ci: unknown): string => (isCI(ci) ? ` (95% CI ${fmt(ci[0] * 100, 2)} to ${fmt(ci[1] * 100, 2)})` : '');
-  const names = movers.map((m) => esc(badge(m.bot)));
-  const heading = !movers.length
-    ? `No single persona bot carries the difference`
-    : movers.length === 1
-      ? movers[0].share >= 0.8
-        ? `Without ${names[0]}, the difference all but disappears`
-        : `Without ${names[0]}, most of the difference disappears`
-      : `Without ${orList(names)}, most of the difference disappears`;
-  // Badge plus era only: the archetypes are one click away on each bot's page (iteration 4, page length).
-  const without = movers.map((m) => `without ${esc(badge(m.bot))}${personas.get(m.bot)?.era ? ` (${esc(personas.get(m.bot)!.era!)})` : ''}, it is ${signed(m.without.point! * 100, 2)}${ciTxt(m.without.ci95)}`);
-  const rest = others.length
-    ? `without any ${movers.length ? 'other ' : ''}single bot it stays between ${signed(Math.min(...others), 1)} and ${signed(Math.max(...others), 1)}`
-    : '';
-  const sentences = [...without, rest].filter(Boolean);
-  const listed = sentences.length > 1 ? `${sentences.slice(0, -1).join('; ')}; ${sentences[sentences.length - 1]}` : sentences[0] ?? '';
-  const nSeeds = isNum(e2!.n_seeds) ? `${words(e2!.n_seeds!)} ` : '';
-  wrap.innerHTML = `<div class="col"><h3 class="minor">${heading}.${tagEnd()}</h3>
-    <p class="lede">We re-ran the ${nSeeds}persona markets ${words(rows.length)} times, each time without one persona bot. With all ${words(rows.length)}, persona minus classic is ${signed(asRun, 1)} points on the largest gap. ${listed.charAt(0).toUpperCase() + listed.slice(1)}.${movers.length > 1 ? ' The effects are not additive: each of these bots alone carries most of the gap.' : ''}</p></div>
-    <div class="chart loo-chart"></div>
-    <p class="cap">Mean largest gap after the shock, persona minus classic markets, in percentage points; one dot per removed bot${movers.length ? `; a badge marks each bot whose removal erases more than half of the difference (click it to open its page)` : ''}. ${source('e2.json (robustness)', r ?? null)}</p>`;
-  const el = wrap.querySelector<HTMLElement>('.loo-chart')!;
-  const render = (): void => {
-    const W = el.clientWidth || 600;
-    const H = 104;
-    const cy = 50;
-    const vals = rows.map((d) => d.v);
-    const x = scaleLinear().domain([Math.min(0, ...vals), Math.max(asRun, ...vals)]).nice().range([10, W - 10]);
-    const aria = `Persona minus classic with one bot removed: ${movers.map((m) => `${badge(m.bot)} ${fmt(m.without.point! * 100, 2)} points`).join(', ')}${others.length ? `${movers.length ? ', the other' : ''} ${others.length} between ${fmt(Math.min(...others), 1)} and ${fmt(Math.max(...others), 1)}` : ''}.`;
-    let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(aria)}">`;
-    for (const t of x.ticks(6)) s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="14" y2="${H - 20}"/><text x="${x(t)}" y="${H - 4}" text-anchor="middle">${fmt(t, 0)}</text>`;
-    s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="10" y2="${H - 20}"/>`;
-    s += `<line class="mark" x1="${x(asRun)}" x2="${x(asRun)}" y1="10" y2="${H - 20}"/><text class="mark-label" x="${x(asRun) - 5}" y="12" text-anchor="end">all ${rows.length} bots</text>`;
-    rows.forEach((d, k) => {
-      if (marked.has(d.id)) return;
-      const jitter = (((k * 7919) % 13) / 13 - 0.5) * 18;
-      s += `<circle class="seed" cx="${x(d.v).toFixed(1)}" cy="${(cy + jitter).toFixed(1)}" r="3.4"/>`;
-    });
-    // each removed bot that matters, drawn as its pit badge and linked to its page; labels alternate above/below
-    const bw = 40;
-    const bh = 28;
-    let prevRight = -Infinity;
-    movers.forEach((m, j) => {
-      const id = m.bot;
-      const p = personas.get(id);
-      let bx = Math.max(2, Math.min(W - bw - 2, x(m.without.point! * 100) - bw / 2));
-      const lift = bx < prevRight + 4 ? (j % 2 ? 1 : -1) : 0;
-      prevRight = bx + bw;
-      const by = cy - bh / 2 + lift * 18;
-      const jacket = p?.jacket ? `var(--${p.jacket})` : 'var(--plain)';
-      const above = j % 2 === 0;
-      s += `<a href="${botHref(`P/${id}`)}" aria-label="Open ${esc(badge(id))}’s page"><g class="loo-b" transform="translate(${bx.toFixed(1)},${by})"><rect class="hit" x="-4" y="-4" width="${bw + 8}" height="${bh + 8}" fill="transparent"/><rect width="${bw}" height="${bh}" rx="2" fill="${jacket}"/><rect x="2.5" y="6" width="${bw - 5}" height="${bh - 8.5}" rx="1" fill="var(--plate)"/><text class="loo-badge" x="${bw / 2}" y="${6 + (bh - 8.5) / 2 + 0.5}" text-anchor="middle" dominant-baseline="middle">${esc(badge(id))}</text></g></a>`;
-      s += `<text class="row-label" x="${bx.toFixed(1)}" y="${above ? by - 6 : by + bh + 14}">without ${esc(badge(id))}</text>`;
-      bx = 0;
-    });
-    s += `<line class="axis" x1="${x.range()[0]}" x2="${x.range()[1]}" y1="${H - 20}" y2="${H - 20}"/></svg>`;
-    el.innerHTML = s;
-  };
-  render();
-  let lastW = el.clientWidth;
-  new ResizeObserver(() => {
-    if (el.clientWidth === lastW) return;
-    lastW = el.clientWidth;
-    render();
-  }).observe(el);
 }

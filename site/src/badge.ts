@@ -4,9 +4,12 @@
 import type { Jacket } from './data';
 
 export const JACKETS: Jacket[] = ['mustard', 'oxblood', 'pine', 'cobalt', 'plum'];
-/** 'none' = a persona bot that never traded: no jacket color, just the outline (see .badge.silent). */
 export const jacketVar = (j: string | undefined): string =>
-  JACKETS.includes(j as Jacket) ? `var(--${j})` : j === 'none' ? 'var(--silent)' : 'var(--plain)';
+  JACKETS.includes(j as Jacket) ? `var(--${j})` : 'var(--plain)';
+
+/** Dashed frame of a never-traded badge: a per-mode frame tint of the jacket that keeps 3:1 against the
+ *  page ground (iteration 5; plum, oxblood, pine and cobalt were about 2.1-2.5:1 on Night, mustard 2.1:1 on Fog). */
+const frameVar = (j: string | undefined): string => (JACKETS.includes(j as Jacket) ? `var(--${j}-frame)` : 'var(--plain)');
 
 /** Inner SVG markup for a badge of size w x h with its top-left at (0, 0).
  *  silent = a persona bot that never traded: the jacket colour stays on a dashed frame, the plate is hollow. */
@@ -24,7 +27,7 @@ export function badgeMarkup(letters: string, jacket: string | undefined, w: numb
     const sw = Math.max(1.5, w * 0.035);
     return `
     <rect class="focus-ring" x="-3.5" y="-3.5" width="${w + 7}" height="${h + 7}" rx="4"></rect>
-    <rect x="${sw / 2}" y="${sw / 2}" width="${w - sw}" height="${h - sw}" rx="2.5" fill="var(--ground)" stroke="${jacketVar(jacket)}" stroke-width="${sw.toFixed(1)}" stroke-dasharray="${(w * 0.09).toFixed(1)} ${(w * 0.06).toFixed(1)}"></rect>
+    <rect x="${sw / 2}" y="${sw / 2}" width="${w - sw}" height="${h - sw}" rx="2.5" fill="var(--ground)" stroke="${frameVar(jacket)}" stroke-width="${sw.toFixed(1)}" stroke-dasharray="${(w * 0.09).toFixed(1)} ${(w * 0.06).toFixed(1)}"></rect>
     <text class="letters" x="${w / 2}" y="${top + ph * 0.56}" text-anchor="middle" dominant-baseline="middle" font-size="${fs.toFixed(1)}">${letters}</text>`;
   }
   return `

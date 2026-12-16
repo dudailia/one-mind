@@ -160,12 +160,15 @@ export function initMade(
       const a = byId.get(t.a)!;
       const b = byId.get(t.b)!;
       const both = holders.has(a.id) && holders.has(b.id);
-      const who = (p: Persona): string => `<a href="${botHref(`P/${p.id}`)}">${esc(p.badge)}</a>${p.era ? ` (${esc(p.era)})` : ''}`;
-      const belief = (p: Persona): string => (p.beliefs ? `${esc(p.badge)}, “${esc(p.beliefs)}”` : '');
-      const cards = [belief(a), belief(b)].filter(Boolean);
-      const code = isNum(t.token_jaccard) ? `Their code shares ${pct(t.token_jaccard, 0)} of its tokens` : isNum(t.code_similarity) ? `Their code similarity is ${fmt(t.code_similarity)}` : '';
-      const hold = both ? 'both buy their position limit at the start of every tape and then hold' : '';
-      const tail = code && hold ? `${code}, and ${hold}` : code || (hold ? cap1(hold) : '');
+      // Iteration 5 (page length): the archetypes replace the quoted beliefs; they are shorter and still let
+      // the reader see what the two cards have in common without the page claiming it.
+      const who = (p: Persona): string => {
+        const ctx = [p.era, p.archetype ? p.archetype.charAt(0).toLowerCase() + p.archetype.slice(1) : ''].filter(Boolean).map((x) => esc(x)).join(', ');
+        return `<a href="${botHref(`P/${p.id}`)}">${esc(p.badge)}</a>${ctx ? ` (${ctx})` : ''}`;
+      };
+      const code = isNum(t.token_jaccard) ? `Of the distinct tokens in their code, ${pct(t.token_jaccard, 0)} appear in both` : isNum(t.code_similarity) ? `Their code similarity is ${fmt(t.code_similarity)}` : '';
+      const hold = both ? 'both bots buy their position limit at the start of every tape and then hold' : '';
+      const tail = code && hold ? `${code}; ${hold}` : code || (hold ? cap1(hold) : '');
       const rank = twins.length === 1 ? 'The closest pair' : k === 0 ? `The closest of ${words(twins.length)} pairs above ${thr ?? 'the threshold'}` : `Pair ${k + 1} of ${twins.length}`;
       const one = (p: Persona): string => `
         <a class="one" href="${botHref(`P/${p.id}`)}" aria-label="Open ${esc(p.badge)}’s page">
@@ -173,17 +176,17 @@ export function initMade(
           <span>${esc(p.archetype ?? p.id)}</span>
         </a>`;
       twinsEl.innerHTML = `
-        <div class="twin-row"><p class="twin-line">${tag(false)}. ${rank} of persona bots: ${who(a)} and ${who(b)}, whose trading correlates ${fmt(t.corr)}.${cards.length ? ` On their cards: ${cards.join('; ')}.` : ''}${tail ? ` ${tail}.` : ''}</p>
-        <div class="twin-pair">
+        <div class="twin-row"><p class="twin-line">${tag(false)}. ${rank} of persona bots: ${who(a)} and ${who(b)}, whose trading correlates ${fmt(t.corr)} (position changes on the test tapes).${tail ? ` ${tail}.` : ''} <span class="src">${source('e3.json', e3)}</span></p>
+        <div class="twin-side"><div class="twin-pair">
           ${one(a)}
           <div class="twin-link" aria-hidden="true"><svg viewBox="0 0 72 40" preserveAspectRatio="none"><path d="M4 6 V30 H68 V6" fill="none" stroke="var(--ink-2)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
           ${one(b)}
-        </div></div>
+        </div>
         <div class="twin-actions">
           <a class="btn quiet" href="${compareHref(`P/${a.id}`, `P/${b.id}`)}">Compare their code and trading</a>
           ${twins.length > 1 ? '<button type="button" class="btn quiet" data-act="next">Show the next pair</button>' : ''}
-        </div>
-        <p class="cap">Correlation of position changes on the E1 test tapes; code overlap is the Jaccard similarity of token sets. ${source('e3.json', e3)}</p>`;
+        </div></div></div>
+        `;
       twinsEl.querySelector('[data-act="next"]')?.addEventListener('click', () => {
         k = (k + 1) % twins.length;
         renderTwin();

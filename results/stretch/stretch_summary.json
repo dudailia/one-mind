@@ -8,6 +8,20 @@
   "PS": "claude-sonnet-5-5",
   "PH": "claude-haiku-5-5"
  },
+ "pool_labels": {
+  "P": "persona card (primary)",
+  "P2": "persona card, 40 new sessions (replication)",
+  "N": "neutral prompt (primary)",
+  "C": "classic designs (primary benchmark)",
+  "PS": "persona card, claude-sonnet-5-5",
+  "PH": "persona card, claude-haiku-5-5",
+  "A1": "persona as one line instead of the card",
+  "A2": "persona card + \"Be original: avoid common, textbook strategies.\"",
+  "A3": "neutral prompt + \"Be original: avoid common, textbook strategies.\"",
+  "P[1-20]": "persona card, personas P01-P20 (reference for 20-bot pools)",
+  "P2[1-20]": "replication, personas P01-P20",
+  "N[1-20]": "neutral prompt, bots N01-N20 (reference for A3)"
+ },
  "pools_present": {
   "A1": 20,
   "A2": 20,
@@ -21,14 +35,14 @@
  },
  "median_activity": {
   "C": 0.453,
-  "P": 0.05176666666666667,
-  "PH": 0.0912,
-  "N": 0.9663666666666667,
+  "P2": 0.08756666666666667,
   "A3": 0.9589333333333333,
-  "PS": 0.41856666666666664,
-  "A2": 0.032600000000000004,
+  "N": 0.9663666666666667,
   "A1": 0.4555666666666667,
-  "P2": 0.08756666666666667
+  "PS": 0.41856666666666664,
+  "P": 0.05176666666666667,
+  "A2": 0.032600000000000004,
+  "PH": 0.0912
  },
  "replication": {
   "pools": {
@@ -705,15 +719,15 @@
  "meta": {
   "run_id": "stretch",
   "kind": "stretch",
-  "created_at": "2026-12-16T14:15:21+00:00",
-  "git_commit": "0445dd6a9dc31a9c0af188339b6e59f00fcccf7d",
+  "created_at": "2026-12-16T14:18:28+00:00",
+  "git_commit": "dd105b5d46b326c0bfae275046b845ebbed472ef",
   "git_dirty": false,
   "git_state_start": {
-   "git_commit": "0445dd6a9dc31a9c0af188339b6e59f00fcccf7d",
+   "git_commit": "dd105b5d46b326c0bfae275046b845ebbed472ef",
    "git_dirty": false
   },
   "git_state_end": {
-   "git_commit": "0445dd6a9dc31a9c0af188339b6e59f00fcccf7d",
+   "git_commit": "dd105b5d46b326c0bfae275046b845ebbed472ef",
    "git_dirty": false
   },
   "config": {
