@@ -1,0 +1,441 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R09_persona_constraints",
+ "recipe": "R09_persona_constraints",
+ "slots": {
+  "R09_persona_constraints_s01": {
+   "assignment": {
+    "channel": "long_trend",
+    "horizon": "h_mid",
+    "persona": "P28"
+   },
+   "attempts": [
+    {
+     "call": 123,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s01_a1_call123.code.py",
+     "error": "Sandbox rule violated: line 22: attribute '.core' not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 128,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s01_a2_call128.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s01.py",
+   "chosen_call": 128,
+   "final": true,
+   "prompt_sha256": "fa2585fed0e813de52d737a2188acf6bbf9938b8723571ab1fc12a21573d12d0",
+   "slot": 0,
+   "summary": "A patient, long-only retiree who keeps a small base holding, buys in small lots only when the smoothed price sits well below its long-run (300-step) average, posts bids below the market, scales out for modest profits as price recovers, cuts",
+   "valid": true
+  },
+  "R09_persona_constraints_s02": {
+   "assignment": {
+    "channel": "trade_signs",
+    "horizon": "h_short",
+    "persona": "P22"
+   },
+   "attempts": [
+    {
+     "call": 124,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s02_a1_call124.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s02.py",
+   "chosen_call": 124,
+   "final": true,
+   "prompt_sha256": "c8cd1db13a5d424ea3f7e11b9e1ce63c40abf794814140c6a111a0656750f747",
+   "slot": 1,
+   "summary": "Works small \"parent orders\" like an agency desk, scheduling child slices evenly over 15-30 steps, starting and speeding up contrarian to signed trade flow (buy when sellers dominate, never chase buyers), mostly resting passively at the touc",
+   "valid": true
+  },
+  "R09_persona_constraints_s03": {
+   "assignment": {
+    "channel": "touch_imbalance",
+    "horizon": "h_long",
+    "persona": "P31"
+   },
+   "attempts": [
+    {
+     "call": 127,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s03_a1_call127.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s03.py",
+   "chosen_call": 127,
+   "final": true,
+   "prompt_sha256": "d87334e8f1bf651d6e6e32a0e3c7cf54fc1bb7d41159dfc74281b8850b22b759",
+   "slot": 2,
+   "summary": "A nervous long-only fund manager who scales a modest long position up and down in small steps according to a slow-smoothed queue imbalance at the best bid/ask, dumps everything quickly when price drops sharply, volatility jumps or the bid q",
+   "valid": true
+  },
+  "R09_persona_constraints_s04": {
+   "assignment": {
+    "channel": "depth_profile",
+    "horizon": "h_tiny",
+    "persona": "P18"
+   },
+   "attempts": [
+    {
+     "call": 131,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s04_a1_call131.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s04.py",
+   "chosen_call": 131,
+   "final": true,
+   "prompt_sha256": "b691f2a03ffa708c0ce543d4d9fd96659ee6de112816e6d780e8f1031a9562c7",
+   "slot": 3,
+   "summary": "A herd-following, long-biased margin buyer that reads the full five-level depth of both sides of the book as the \"group chat\", piles in with growing size when bid-side liquidity dominates, holds through mild dips, and sells out after a few ",
+   "valid": true
+  },
+  "R09_persona_constraints_s05": {
+   "assignment": {
+    "channel": "trade_price_dispersion",
+    "horizon": "h_mid",
+    "persona": "P36"
+   },
+   "attempts": [
+    {
+     "call": 132,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s05_a1_call132.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s05.py",
+   "chosen_call": 132,
+   "final": true,
+   "prompt_sha256": "504e2a888dfab6caa49e49ae0a6b3fb4d1c192056d7a027024640832b6aa8ecb",
+   "slot": 4,
+   "summary": "A home-built volatility-regime indicator stack that trades moving-average crossover breakouts when recent trade-price volatility expands and Bollinger-style overbought/oversold mean reversion when it contracts, sizes positions inversely to ",
+   "valid": true
+  },
+  "R09_persona_constraints_s06": {
+   "assignment": {
+    "channel": "depth_changes",
+    "horizon": "h_short",
+    "persona": "P08"
+   },
+   "attempts": [
+    {
+     "call": 134,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s06_a1_call134.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s06.py",
+   "chosen_call": 134,
+   "final": true,
+   "prompt_sha256": "bbdaabedd4ac284f86db2e1dff2bcd332181e6ac7a9a4f63fb80267fb082353f",
+   "slot": 5,
+   "summary": "A 1992 ring jobber who follows the operator by reading step-to-step depth changes. Bids stacking up while offers vanish mean the big man is buying, so it buys behind him in chunks and holds for 10-50 steps; it gets out fast when offers star",
+   "valid": true
+  },
+  "R09_persona_constraints_s07": {
+   "assignment": {
+    "channel": "spread",
+    "horizon": "h_long",
+    "persona": "P05"
+   },
+   "attempts": [
+    {
+     "call": 136,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s07_a1_call136.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s07.py",
+   "chosen_call": 136,
+   "final": true,
+   "prompt_sha256": "a6579e10c486bb33c8716bdc7da3dde587c40a69bc530eb71d073b229d1f885b",
+   "slot": 6,
+   "summary": "A 1929 tape-reading margin speculator that reads a tightening bid-ask spread with buyer-initiated volume as the pool accumulating and rides a large long for hundreds of steps, averages down on dips, adjusts size a few shares at a time, and ",
+   "valid": true
+  },
+  "R09_persona_constraints_s08": {
+   "assignment": {
+    "channel": "trade_sizes",
+    "horizon": "h_tiny",
+    "persona": "P11"
+   },
+   "attempts": [
+    {
+     "call": 138,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s08_a1_call138.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s08.py",
+   "chosen_call": 138,
+   "final": true,
+   "prompt_sha256": "afdea8435333bed4d5f5b784d550215fbd2b0219ce79a4e8a20c6dd23a5e1b90",
+   "slot": 7,
+   "summary": "Fibonacci pullback day-trader that buys 61.8% retracements in uptrends (sells them in downtrends) when an unusually large print confirms the level is holding, with tight stops, swing-extreme targets, and exits within 1-10 steps.",
+   "valid": true
+  },
+  "R09_persona_constraints_s09": {
+   "assignment": {
+    "channel": "trade_vs_mid",
+    "horizon": "h_mid",
+    "persona": "P01"
+   },
+   "attempts": [
+    {
+     "call": 140,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s09_a1_call140.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s09.py",
+   "chosen_call": 140,
+   "final": true,
+   "prompt_sha256": "b8cb659db18df1d0d473c30a4f54dec72074bfc15c1c4d2d4c91f7de55d294be",
+   "slot": 8,
+   "summary": "A pit-local scalper that reads where recent trades printed against the current mid, fades whichever side is panicking (buying when paper dumps below mid, selling when it lifts above), holds the trade for roughly 50-300 steps while scalping ",
+   "valid": true
+  },
+  "R09_persona_constraints_s10": {
+   "assignment": {
+    "channel": "own_pnl",
+    "horizon": "h_short",
+    "persona": "P13"
+   },
+   "attempts": [
+    {
+     "call": 142,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s10_a1_call142.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s10.py",
+   "chosen_call": 142,
+   "final": true,
+   "prompt_sha256": "29b15bb11921a5b19aa397931533d1cb003113601b56bdb708001ce22456b7ff",
+   "slot": 9,
+   "summary": "An insider-chasing momentum speculator that jumps into sharp price moves with market orders, pyramids or trims as the move continues or stalls, grabs profits fast on mark-to-market gains, dumps on large losses, and sizes each bet by how the",
+   "valid": true
+  },
+  "R09_persona_constraints_s11": {
+   "assignment": {
+    "channel": "short_returns",
+    "horizon": "h_long",
+    "persona": "P16"
+   },
+   "attempts": [
+    {
+     "call": 144,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s11_a1_call144.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s11.py",
+   "chosen_call": 144,
+   "final": true,
+   "prompt_sha256": "754149d25cf5ea7abe7b51f3f6578f0551a98f922b8889fb96f351f5808d44ac",
+   "slot": 10,
+   "summary": "A floor market maker that fades the last few steps of mid-price moves around fair value, slowly building and decaying an inventory target that is typically held for hundreds of steps, scalps single lots against every tick wobble, and flatte",
+   "valid": true
+  },
+  "R09_persona_constraints_s12": {
+   "assignment": {
+    "channel": "inventory",
+    "horizon": "h_tiny",
+    "persona": "P29"
+   },
+   "attempts": [
+    {
+     "call": 147,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s12_a1_call147.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s12.py",
+   "chosen_call": 147,
+   "final": true,
+   "prompt_sha256": "39c22f0bfa1207101eff0b35b4b7aeee073f0bdc4c192f8c992db425c83627a8",
+   "slot": 11,
+   "summary": "Rules-based channel-breakout trend follower that enters on breaks of the recent high/low, scales in by fixed units, and exits mechanically on a channel stop, a volatility stop, or a holding-time limit of about 10 steps.",
+   "valid": true
+  },
+  "R09_persona_constraints_s13": {
+   "assignment": {
+    "channel": "long_trend",
+    "horizon": "h_mid",
+    "persona": "P17"
+   },
+   "attempts": [
+    {
+     "call": 148,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s13_a1_call148.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s13.py",
+   "chosen_call": 148,
+   "final": true,
+   "prompt_sha256": "b3b1444d70323019f62c544f41636f3742853d2af92b0bacf5595f2a783f13c6",
+   "slot": 12,
+   "summary": "Houston-desk trend rider that enters on long-lookback channel breakouts confirmed by regression slope, pyramids while the price keeps making new extremes, and exits when new highs (or lows) stall, the channel breaks, or the trade ages past ",
+   "valid": true
+  },
+  "R09_persona_constraints_s14": {
+   "assignment": {
+    "channel": "trade_signs",
+    "horizon": "h_short",
+    "persona": "P10"
+   },
+   "attempts": [
+    {
+     "call": 151,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s14_a1_call151.code.py",
+     "error": "Sandbox rule violated: line 27: attribute '.core' not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    }
+   ],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 156,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "8f977c7c6cfd86ac8dd130e16064e410331ada7b096d2190d8391b61ca90c9fe",
+   "slot": 13
+  },
+  "R09_persona_constraints_s15": {
+   "assignment": {
+    "channel": "touch_imbalance",
+    "horizon": "h_long",
+    "persona": "P09"
+   },
+   "attempts": [
+    {
+     "call": 152,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s15_a1_call152.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s15.py",
+   "chosen_call": 152,
+   "final": true,
+   "prompt_sha256": "ad39291829b0c35c06678f5a53a57e0c8a25e60f71aa968e25e059423d601247",
+   "slot": 14,
+   "summary": "Follows a smoothed touch queue imbalance (bid size vs ask size at the best quotes) into a directional position held roughly 300-1500 steps, building and trimming it in small aggressive clips timed to moments when the opposite touch queue is",
+   "valid": true
+  },
+  "R09_persona_constraints_s16": {
+   "assignment": {
+    "channel": "depth_profile",
+    "horizon": "h_tiny",
+    "persona": "P06"
+   },
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 155,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 158,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "9ea8e5f7154e147bfefca4bbeb0a858bd364d244ab28ae8e0b27e86069bac8f4",
+   "slot": 15
+  }
+ }
+}

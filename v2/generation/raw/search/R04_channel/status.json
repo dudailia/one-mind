@@ -1,0 +1,392 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R04_channel",
+ "recipe": "R04_channel",
+ "slots": {
+  "R04_channel_s01": {
+   "assignment": {
+    "channel": "long_trend"
+   },
+   "attempts": [
+    {
+     "call": 54,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s01_a1_call054.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s01.py",
+   "chosen_call": 54,
+   "final": true,
+   "prompt_sha256": "46155338771252da7dc7ce561f49b76348cedc6323fa22b9dde8e168ca7b6418",
+   "slot": 0,
+   "summary": "Trades toward a target position built from the stored long-run mid-price path, combining a slow EMA-crossover trend signal with mean reversion of price around its ~300-step average, and forces small trades whenever it would otherwise sit id",
+   "valid": true
+  },
+  "R04_channel_s02": {
+   "assignment": {
+    "channel": "own_pnl"
+   },
+   "attempts": [
+    {
+     "call": 55,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s02_a1_call055.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s02.py",
+   "chosen_call": 55,
+   "final": true,
+   "prompt_sha256": "2792205abaae14600754a92dcb94b8d747c29d962ff3850aa4e21166b39a1d29",
+   "slot": 1,
+   "summary": "A \"win-stay, lose-shift\" PnL-feedback trader that holds a directional position, adds to it while its mark-to-market PnL for the current episode rises, flips direction when that PnL draws down past a volatility-scaled stop, and shrinks size ",
+   "valid": true
+  },
+  "R04_channel_s03": {
+   "assignment": {
+    "channel": "trade_signs"
+   },
+   "attempts": [
+    {
+     "call": 56,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s03_a1_call056.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s03.py",
+   "chosen_call": 56,
+   "final": true,
+   "prompt_sha256": "7bad28ec91d72b60a29cbe7e2ea101a77815ba2d8f2560a99fb67f44b51586b0",
+   "slot": 2,
+   "summary": "Trades toward a target position set by a recency-weighted imbalance of buyer- versus seller-initiated trade volume, using limit or market orders, with a drawdown brake for risk control and a guaranteed minimum trading cadence.",
+   "valid": true
+  },
+  "R04_channel_s04": {
+   "assignment": {
+    "channel": "trade_sizes"
+   },
+   "attempts": [
+    {
+     "call": 57,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s04_a1_call057.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s04.py",
+   "chosen_call": 57,
+   "final": true,
+   "prompt_sha256": "95cc28659bad4adbdc451fa440b3d270f11362a0da7f4bad236cb8672eaba9f3",
+   "slot": 3,
+   "summary": "Follows the recency-weighted net direction of unusually large trade prints (as informed flow), fades small-print noise, and trades toward the resulting target position with market and limit orders, adding a stop-loss and forced small rebala",
+   "valid": true
+  },
+  "R04_channel_s05": {
+   "assignment": {
+    "channel": "spread"
+   },
+   "attempts": [
+    {
+     "call": 58,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s05_a1_call058.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s05.py",
+   "chosen_call": 58,
+   "final": true,
+   "prompt_sha256": "ffb990308880cfaa1ba03c2bdb93f827d3676ab13711c4ff8387aacffee59b35",
+   "slot": 4,
+   "summary": "Spread-regime market maker that quotes inside wide spreads, scales size with spread z-score, leans quotes and takes liquidity based on which side of the book drove recent spread changes, and forces small trades when the spread is cheap to c",
+   "valid": true
+  },
+  "R04_channel_s06": {
+   "assignment": {
+    "channel": "inventory"
+   },
+   "attempts": [
+    {
+     "call": 59,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s06_a1_call059.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s06.py",
+   "chosen_call": 59,
+   "final": true,
+   "prompt_sha256": "5f894ec0ca60405ba54dda2cad85df14e8b43a079f21de72db0821fb686aaeab",
+   "slot": 5,
+   "summary": "An inventory-lifecycle trader that cycles through build, hold, and unwind phases based on its own position and how long it has held it, keeping the direction after winning trades and flipping it after losing ones, with P&L stops as risk con",
+   "valid": true
+  },
+  "R04_channel_s07": {
+   "assignment": {
+    "channel": "trade_vs_mid"
+   },
+   "attempts": [
+    {
+     "call": 60,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s07_a1_call060.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s07.py",
+   "chosen_call": 60,
+   "final": true,
+   "prompt_sha256": "fe82a6b8af50fd5ea97d21c22c9910de2ccda4f48daaac5426102a0a63488b37",
+   "slot": 6,
+   "summary": "Trades momentum in the direction of where recent trades printed relative to the current mid, using a recency- and volume-weighted trade-location signal to set a target position that is pursued with market orders and skewed passive quotes.",
+   "valid": true
+  },
+  "R04_channel_s08": {
+   "assignment": {
+    "channel": "trade_price_dispersion"
+   },
+   "attempts": [
+    {
+     "call": 61,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s08_a1_call061.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s08.py",
+   "chosen_call": 61,
+   "final": true,
+   "prompt_sha256": "e3ce3142411ac3bd27cd1adbbbffcf77d66cd96764dcafda492e15d4efa1ae05",
+   "slot": 7,
+   "summary": "Volatility-regime switcher that fades price deviations from a dispersion-normalized mean when short-term trade-price volatility is calm and follows breakouts when short-term volatility expands, sizing positions inversely to volatility and t",
+   "valid": true
+  },
+  "R04_channel_s09": {
+   "assignment": {
+    "channel": "depth_profile"
+   },
+   "attempts": [
+    {
+     "call": 62,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s09_a1_call062.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s09.py",
+   "chosen_call": 62,
+   "final": true,
+   "prompt_sha256": "13d653dba476a8ddfaf93b803c2a597348b127aa17fb73331aaac375b59d0985",
+   "slot": 8,
+   "summary": "Trades toward a target position set by a smoothed, distance-weighted imbalance of all five depth levels on both sides of the book, with liquidity \"center of mass\" skew as a second depth feature and drawdown-based risk scaling.",
+   "valid": true
+  },
+  "R04_channel_s10": {
+   "assignment": {
+    "channel": "short_returns"
+   },
+   "attempts": [
+    {
+     "call": 63,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s10_a1_call063.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s10.py",
+   "chosen_call": 63,
+   "final": true,
+   "prompt_sha256": "1dba976d102d89c920b2d676e9f9ab4d0125cc843ccf46ba5656cc64708c89ee",
+   "slot": 9,
+   "summary": "Short-horizon mid-price momentum that sets a target position from a volatility-normalized, weighted sum of the last few mid-price changes, flips the signal's sign if it has recently been predicting the wrong way, and trades toward the targe",
+   "valid": true
+  },
+  "R04_channel_s11": {
+   "assignment": {
+    "channel": "depth_changes"
+   },
+   "attempts": [
+    {
+     "call": 64,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s11_a1_call064.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s11.py",
+   "chosen_call": 64,
+   "final": true,
+   "prompt_sha256": "3ed4d39a580ea1852532b93098e30fd5de938fa1ceb9672f6d786351fd4d6dd8",
+   "slot": 10,
+   "summary": "Trades multi-level order flow imbalance computed from step-to-step changes in visible book depth, steering position toward a target proportional to the normalized imbalance signal, with drawdown-based risk scaling and an activity floor.",
+   "valid": true
+  },
+  "R04_channel_s12": {
+   "assignment": {
+    "channel": "touch_imbalance"
+   },
+   "attempts": [
+    {
+     "call": 65,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s12_a1_call065.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s12.py",
+   "chosen_call": 65,
+   "final": true,
+   "prompt_sha256": "573f89928ce49a70a0974abf6dc403f3046e93801d37a706d98408dbd8f23a01",
+   "slot": 11,
+   "summary": "Trade toward a target position set by the smoothed bid/ask queue imbalance at the touch, using market orders for strong or large signals and passive touch quotes otherwise, with forced small trades to avoid idling and a drawdown-based risk ",
+   "valid": true
+  },
+  "R04_channel_s13": {
+   "assignment": {
+    "channel": "long_trend"
+   },
+   "attempts": [
+    {
+     "call": 66,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s13_a1_call066.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s13.py",
+   "chosen_call": 66,
+   "final": true,
+   "prompt_sha256": "46155338771252da7dc7ce561f49b76348cedc6323fa22b9dde8e168ca7b6418",
+   "slot": 12,
+   "summary": "Fits a linear trend line to the last ~400 stored mid prices, trades toward that line when the smoothed price strays from it (with a mild tilt in the trend's direction), and makes small dither trades so the position changes at least every ot",
+   "valid": true
+  },
+  "R04_channel_s14": {
+   "assignment": {
+    "channel": "own_pnl"
+   },
+   "attempts": [
+    {
+     "call": 67,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s14_a1_call067.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s14.py",
+   "chosen_call": 67,
+   "final": true,
+   "prompt_sha256": "2792205abaae14600754a92dcb94b8d747c29d962ff3850aa4e21166b39a1d29",
+   "slot": 13,
+   "summary": "Equity-curve trend follower that holds a directional bet, flips it when its own mark-to-market PnL trends down, sizes it from PnL confidence and drawdown from the equity high-water mark, and keeps trading through constant rebalancing.",
+   "valid": true
+  },
+  "R04_channel_s15": {
+   "assignment": {
+    "channel": "trade_signs"
+   },
+   "attempts": [
+    {
+     "call": 68,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s15_a1_call068.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s15.py",
+   "chosen_call": 68,
+   "final": true,
+   "prompt_sha256": "7bad28ec91d72b60a29cbe7e2ea101a77815ba2d8f2560a99fb67f44b51586b0",
+   "slot": 14,
+   "summary": "Trades in the direction of recent order-flow imbalance (buyer- vs seller-initiated signed trade volume), sizing a target position by the recency-weighted imbalance and moving toward it with market and passive limit orders, plus forced small",
+   "valid": true
+  },
+  "R04_channel_s16": {
+   "assignment": {
+    "channel": "trade_sizes"
+   },
+   "attempts": [
+    {
+     "call": 69,
+     "code_file": "v2/generation/raw/search/R04_channel/R04_channel_s16_a1_call069.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R04_channel/R04_channel_s16.py",
+   "chosen_call": 69,
+   "final": true,
+   "prompt_sha256": "95cc28659bad4adbdc451fa440b3d270f11362a0da7f4bad236cb8672eaba9f3",
+   "slot": 15,
+   "summary": "Follows the direction of unusually large trade prints (informed flow), fades the imbalance of small prints, and maps the decayed signal to a target position it trades toward actively.",
+   "valid": true
+  }
+ }
+}

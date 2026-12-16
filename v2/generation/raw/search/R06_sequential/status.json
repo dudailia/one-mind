@@ -1,0 +1,392 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R06_sequential",
+ "recipe": "R06_sequential",
+ "slots": {
+  "R06_sequential_s01": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 87,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s01_a1_call087.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s01.py",
+   "chosen_call": 87,
+   "final": true,
+   "prompt_sha256": "766753e2e01913bf472be27ebc73f62ae997a85cc945f26ba8413e8046f26492",
+   "slot": 0,
+   "summary": "Combines weighted order-book depth imbalance with recent signed trade flow to set a target inventory, closes large gaps with market orders, and quotes skewed passive limits around the touch, forcing a small trade whenever it has been idle f",
+   "valid": true
+  },
+  "R06_sequential_s02": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 90,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s02_a1_call090.code.py",
+     "error": "Sandbox rule violated: line 85: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 94,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s02_a2_call094.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s02.py",
+   "chosen_call": 94,
+   "final": true,
+   "prompt_sha256": "587ef8be98788098b0585ed3b0ca163d1fd3ec92356ed87582115b3e98c5cc08",
+   "slot": 1,
+   "summary": "Slow contrarian mean-reversion that fades the mid's deviation from a long EWMA fair value (volatility-normalized z-score from prices only, ignoring book depth and trade flow), sizing a target inventory against the move, working toward it wi",
+   "valid": true
+  },
+  "R06_sequential_s03": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 98,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s03_a1_call098.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s03.py",
+   "chosen_call": 98,
+   "final": true,
+   "prompt_sha256": "42747662734a5eccdaabf9325c6e7b440f4d0f12bcb945e91ef0a0a38454f5c9",
+   "slot": 2,
+   "summary": "Short-horizon trend follower that rides breakouts in recent trade prices, combining a fast/slow EMA crossover on last-trade price with a Donchian-channel breakout and a volatility filter, entering with market orders in the direction of the ",
+   "valid": true
+  },
+  "R06_sequential_s04": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 101,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s04_a1_call101.code.py",
+     "error": "Sandbox rule violated: line 139: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 105,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s04_a2_call105.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s04.py",
+   "chosen_call": 105,
+   "final": true,
+   "prompt_sha256": "a90e8a9a5ecf7b58d161a5e0ffcbf59c30c228441561c1e7781e3be62a2ac299",
+   "slot": 3,
+   "summary": "Very-short-horizon liquidity-shock fader that detects abrupt 3-step price jumps and bursts of one-sided aggressive flow, then leans against them with a quickly decaying contrarian target worked mostly through passive quotes inside the sprea",
+   "valid": true
+  },
+  "R06_sequential_s05": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 108,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s05_a1_call108.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s05.py",
+   "chosen_call": 108,
+   "final": true,
+   "prompt_sha256": "d90157c836ec4eaf801441c27481688ee657ab55c72f09e0b1428eef53bfe0c7",
+   "slot": 4,
+   "summary": "Regime-adaptive order-flow-imbalance trader that measures queue changes at the touch between steps (Cont-style OFI), smooths them over a medium horizon, and follows or fades that flow depending on the recent lag-1 autocorrelation of mid-pri",
+   "valid": true
+  },
+  "R06_sequential_s06": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 111,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s06_a1_call111.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s06.py",
+   "chosen_call": 111,
+   "final": true,
+   "prompt_sha256": "9ca7ffb7addc90a1dcedf6a6c86def3045e92a91d72e4d81dbb38073119657fa",
+   "slot": 5,
+   "summary": "Block-print informed trader that separates large trades (above a rolling size percentile) from small trades, follows large-print flow while fading small-print flow over a ~30-step horizon, flips to fading block flow when the price does not ",
+   "valid": true
+  },
+  "R06_sequential_s07": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 115,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s07_a1_call115.code.py",
+     "error": "Sandbox rule violated: line 88: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 119,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s07_a2_call119.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s07.py",
+   "chosen_call": 119,
+   "final": true,
+   "prompt_sha256": "9da6e71c65108882212bf9142fe3d7b07ac587d96b7922901e4f80401beddd2f",
+   "slot": 6,
+   "summary": "Direction-neutral volatility-scaled market maker (Avellaneda-Stoikov style) that quotes two-sided layered limits around an inventory-shifted reservation price, widens or tightens its quotes based on the spread regime and realized volatility",
+   "valid": true
+  },
+  "R06_sequential_s08": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 122,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s08_a1_call122.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s08.py",
+   "chosen_call": 122,
+   "final": true,
+   "prompt_sha256": "87e3c204ec3ec9f0a0f6dc6365b62942f8075dd6e5ffd3c9cfbf3c707ff6d07b",
+   "slot": 7,
+   "summary": "Price-volume divergence trader that follows a medium-horizon (~40-step) volatility-normalized mid move when traded volume is surging relative to its slow baseline and fades the same move when volume is drying up, executing via joined passiv",
+   "valid": true
+  },
+  "R06_sequential_s09": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 125,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s09_a1_call125.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s09.py",
+   "chosen_call": 125,
+   "final": true,
+   "prompt_sha256": "354b232978e66a51962a968f08dab3c3cf92d63b1fffeb9c46bf810003fdf847",
+   "slot": 8,
+   "summary": "Slow time-series momentum that sets a target inventory from regression-slope trend strength on the mid over two long windows (120 and 300 steps), normalized by random-walk noise, and works toward it mostly with passive touch quotes plus sma",
+   "valid": true
+  },
+  "R06_sequential_s10": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 129,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s10_a1_call129.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s10.py",
+   "chosen_call": 129,
+   "final": true,
+   "prompt_sha256": "a08f7de323152820c5a6ee47fd493d2088ae20805cbb24bcabf99e6370b91b3f",
+   "slot": 9,
+   "summary": "Book-geometry trader that reads the price spacing of the visible limit-order ladder (how many ticks the 5 levels span on each side, ignoring queue sizes), leans toward the side whose ladder is sparse in price (less resistance to movement) o",
+   "valid": true
+  },
+  "R06_sequential_s11": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 135,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s11_a1_call135.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s11.py",
+   "chosen_call": 135,
+   "final": true,
+   "prompt_sha256": "c189c8370e87ac73552d6807ecc77b5ba7bfdea33ba7ef93d8d4cb358eecafd3",
+   "slot": 10,
+   "summary": "Volume-profile auction trader that builds a decaying session volume-at-price histogram from observed trades, rides momentum through low-volume price nodes toward the next high-volume node, and mean-reverts to the node center when price sits",
+   "valid": true
+  },
+  "R06_sequential_s12": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 139,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s12_a1_call139.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s12.py",
+   "chosen_call": 139,
+   "final": true,
+   "prompt_sha256": "05685d45c33deddf963908cf735b7b0753664d6b8742d1d60cd05f7c53c5ee9e",
+   "slot": 11,
+   "summary": "Flow-unexplained price-move fader that estimates a rolling Kyle-lambda (price impact per unit of signed trade flow), isolates the part of recent mid moves NOT justified by order flow, and leans against that cumulative residual over a ~12-st",
+   "valid": true
+  },
+  "R06_sequential_s13": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 143,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s13_a1_call143.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s13.py",
+   "chosen_call": 143,
+   "final": true,
+   "prompt_sha256": "f700a2831c12828c4a6a466cae4c1db7f79eb6ff0d419a2b013a1a33109724d4",
+   "slot": 12,
+   "summary": "Higher-moment contrarian that sets a target inventory from the rolling skewness of mid-price returns over ~120 steps (fading the skew, so it buys after left-tail crash-like returns and sells after right-tail spike-like returns), damped by e",
+   "valid": true
+  },
+  "R06_sequential_s14": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 146,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s14_a1_call146.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s14.py",
+   "chosen_call": 146,
+   "final": true,
+   "prompt_sha256": "91292b5300037616279f1685d916ce6f47b5e013254c157c16268843098575f8",
+   "slot": 13,
+   "summary": "Online recursive-least-squares autoregressive forecaster that learns, with exponential forgetting, how multi-scale block returns (5/10/20/40-step) and spread state predict the next 10-step mid move, then sizes a skill-weighted target invent",
+   "valid": true
+  },
+  "R06_sequential_s15": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 150,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s15_a1_call150.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s15.py",
+   "chosen_call": 150,
+   "final": true,
+   "prompt_sha256": "3d93fa3bbd567b53dd3823b69750d607563daf920585a174313e16786ef35b3f",
+   "slot": 14,
+   "summary": "Liquidity-resilience trader that detects touch/spread shocks, waits three steps to see whether the depleted side of the book refills (resilient, so it fades the shock) or the opposite quote follows through (fragile, so it follows the shock)",
+   "valid": true
+  },
+  "R06_sequential_s16": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 154,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 157,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "a79b2df71919ebee42bd99c3f7a8ea1d5dc8fc61c2563d8176554997d34aae31",
+   "slot": 15
+  }
+ }
+}

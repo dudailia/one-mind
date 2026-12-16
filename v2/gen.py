@@ -43,8 +43,16 @@ BOTS = ROOT / "v2" / "bots"
 CALLS = RAW / "calls.jsonl"
 MODEL = "claude-opus-5-5"
 SEARCH_MAX_CALLS = 520
-RATE_RE = re.compile(r"rate.?limit|usage limit|limit reached|overloaded|429|quota|too many requests|"
-                     r"resets? at|hit your limit", re.I)
+RATE_RE = re.compile(r"rate.?limit|usage.?limit|limit reached|overloaded|429|quota|too many requests|"
+                     r"resets? at|resets \d|hit your .{0,24}limit", re.I)
+
+
+def is_limit_reply(parsed: dict, text: str, stderr: str) -> bool:
+    """Usage or rate limit: the CLI reports api_error_status 429 / api_error "usage_limit_reached" in its JSON
+    (bug fixed after round 1: the text check alone missed "You've hit your 5-hour limit")."""
+    if parsed.get("api_error_status") == 429 or "limit" in str(parsed.get("api_error") or ""):
+        return True
+    return bool(RATE_RE.search((text or "") + " " + (stderr or "")))
 BACKOFF = [60, 300, 900, 1800]
 
 
@@ -149,7 +157,7 @@ def call_claude(prompt: str, out_dir: Path, stem: str, meta: dict) -> dict:
         text = so
     rec = {"call": n, **meta, "model_requested": MODEL, "models_reported": models, "started_at": started,
            "duration_s": dur, "exit_code": rc, "is_error": is_error,
-           "rate_limited": bool(is_error and RATE_RE.search(text + " " + se)),
+           "rate_limited": bool(is_error and is_limit_reply(parsed, text, se)),
            "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
            "prompt_file": rel(out_dir / f"{stem}.prompt.txt"),
            "stdout_file": rel(out_dir / f"{stem}.stdout.json"),
@@ -311,8 +319,17 @@ class Batch:
         prompt, assign = build_prompt(self.recipe, self.phase, k, earlier)
         base = {"phase": self.phase, "recipe": self.recipe.id, "pool": self.pool, "slot": sid}
         entry = {"slot": k, "assignment": assign, "attempts": [], "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()}
+        prior = self.st["slots"].get(sid)  # resume a slot whose usage-limit attempts were discarded (repair-limits)
+        if prior and not prior.get("final"):
+            assert prior["prompt_sha256"] == entry["prompt_sha256"], f"{sid}: prompt changed on resume"
+            entry["attempts"] = [a for a in prior["attempts"] if a["kind"] in ("first", "retry")]
+            entry["discarded_usage_limit_attempts"] = prior.get("discarded_usage_limit_attempts", [])
+            for a in entry["attempts"]:
+                a["_code"] = (ROOT / a["code_file"]).read_text() if a.get("code_file") else None
         chosen = None
         for att in (1, 2):
+            if att <= len(entry["attempts"]):
+                continue
             if att == 1:
                 p, kind = prompt, "first"
             else:
@@ -411,6 +428,46 @@ def run(phase: str, recipe_ids: list[str], pool: str | None, n_slots: int, worke
     return code
 
 
+def limit_calls() -> set[int]:
+    """Calls whose reply was a usage/rate limit (judged from the saved raw JSON)."""
+    out = set()
+    if not CALLS.exists():
+        return out
+    for line in CALLS.read_text().splitlines():
+        r = json.loads(line)
+        try:
+            parsed = json.loads((ROOT / r["stdout_file"]).read_text())
+        except (json.JSONDecodeError, OSError):
+            parsed = {}
+        if r.get("is_error") and is_limit_reply(parsed, parsed.get("result", ""), ""):
+            out.add(r["call"])
+    return out
+
+
+def repair_limits() -> None:
+    """Discard attempts whose reply was a usage limit (no model ran) and reopen those slots for regeneration.
+    The calls stay in calls.jsonl and count toward the caps; the list is written to usage_limit_calls.json."""
+    bad = limit_calls()
+    (RAW / "usage_limit_calls.json").write_text(json.dumps(sorted(bad)) + "\n")
+    for sf in sorted(RAW.glob("*/*/status.json")):
+        st = json.loads(sf.read_text())
+        changed = 0
+        for e in st["slots"].values():
+            drop = [a for a in e["attempts"] if a["call"] in bad]
+            if not drop:
+                continue
+            assert not any(a["valid"] for a in drop)
+            e["discarded_usage_limit_attempts"] = e.get("discarded_usage_limit_attempts", []) + drop
+            e["attempts"] = [a for a in e["attempts"] if a["call"] not in bad]
+            for k in ("final", "valid", "bot_file", "chosen_call", "summary", "critic"):
+                e.pop(k, None)
+            changed += 1
+        if changed:
+            sf.write_text(json.dumps(st, indent=1, sort_keys=True) + "\n")
+            print(f"{sf.parent.name}: reopened {changed} slots")
+    print(f"usage-limit calls: {len(bad)}")
+
+
 def status() -> None:
     for sf in sorted(RAW.glob("*/*/status.json")):
         st = json.loads(sf.read_text())
@@ -423,7 +480,7 @@ def status() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "status"])
+    ap.add_argument("cmd", choices=["run", "status", "repair-limits"])
     ap.add_argument("--phase", choices=["search", "final"], default="search")
     ap.add_argument("--recipes", nargs="*", default=[])
     ap.add_argument("--pool")
@@ -432,6 +489,9 @@ def main() -> None:
     a = ap.parse_args()
     if a.cmd == "status":
         status()
+        return
+    if a.cmd == "repair-limits":
+        repair_limits()
         return
     if a.phase == "final" and (len(a.recipes) != 1 or not a.pool):
         raise SystemExit("final: exactly one recipe and --pool")

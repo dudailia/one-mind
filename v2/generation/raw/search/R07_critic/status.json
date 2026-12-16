@@ -1,0 +1,586 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R07_critic",
+ "recipe": "R07_critic",
+ "slots": {
+  "R07_critic_s01": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 88,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s01_a1_call088.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s01.py",
+   "chosen_call": 88,
+   "critic": [
+    {
+     "activity": 0.8333333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.0,
+     "max_corr_with": null,
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "d22b48c2be94db46991363e2e959a319702d42d83f566d780003de71680e870a",
+   "slot": 0,
+   "summary": "Signal-skewed market maker that blends order-book imbalance, signed trade flow and short-term momentum into a target inventory, quotes passively around the microprice with inventory skew, and uses small market orders to chase the target and",
+   "valid": true
+  },
+  "R07_critic_s02": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 91,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s02_a1_call091.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s02.py",
+   "chosen_call": 91,
+   "critic": [
+    {
+     "activity": 0.9318333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.14551637011736884,
+     "max_corr_with": "R07_critic_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "c01bf9856e12dd6bf8ee9521d40a1844439ed7796955fee20231d21d46b085e1",
+   "slot": 1,
+   "summary": "Regime-switching Bollinger/Donchian trader that fades price deviations from an adaptive EMA when the market is range-bound, flips to trend-following breakout positioning when a volatility-normalized trend is strong, and executes toward that",
+   "valid": true
+  },
+  "R07_critic_s03": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 96,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s03_a1_call096.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 102,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s03_rev1_call102.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s03.py",
+   "chosen_call": 102,
+   "critic": [
+    {
+     "activity": 0.8723333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.60) to a strategy already in this market, described as: \"Regime-switching Bollinger/Donchian trader that fades price deviations from an adaptive EMA when the market is range-bound, flips to trend-following breakout positioning when a volatility-normalized trend is strong, and executes toward that\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5968417372530554,
+     "max_corr_with": "R07_critic_s02",
+     "penalty": 0.096842,
+     "reason": ""
+    },
+    {
+     "activity": 0.8473333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.27932752081579115,
+     "max_corr_with": "R07_critic_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "152b855de10745207f4be5081130b7d1d98f59b61e26ea4477612e6364fbb298",
+   "slot": 2,
+   "summary": "Flow-absorption residual trader that learns online how much FLSH's price should move per unit of signed tape flow (Kyle-lambda regression), goes long when selling is absorbed or price rises without buyers (and short in the mirror case), ort",
+   "valid": true
+  },
+  "R07_critic_s04": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 106,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s04_a1_call106.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s04.py",
+   "chosen_call": 106,
+   "critic": [
+    {
+     "activity": 0.8636666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.4885059091744575,
+     "max_corr_with": "R07_critic_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "2367e93b63ead6c909bd350ca1db5f85cebc7c60ed204fb8115507ba1a2911ec",
+   "slot": 3,
+   "summary": "Online recursive-least-squares forecaster that learns, with exponential forgetting, how lagged volatility-normalized returns at several horizons, tape-VWAP deviation, deep-book (levels 2-5) depth asymmetry and spread shocks predict the next",
+   "valid": true
+  },
+  "R07_critic_s05": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 110,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s05_a1_call110.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 114,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s05_rev1_call114.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s05.py",
+   "chosen_call": 114,
+   "critic": [
+    {
+     "activity": 0.98,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.62) to a strategy already in this market, described as: \"Regime-switching Bollinger/Donchian trader that fades price deviations from an adaptive EMA when the market is range-bound, flips to trend-following breakout positioning when a volatility-normalized trend is strong, and executes toward that\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6200040959217177,
+     "max_corr_with": "R07_critic_s02",
+     "penalty": 0.120004,
+     "reason": ""
+    },
+    {
+     "activity": 0.9803333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.53) to a strategy already in this market, described as: \"Regime-switching Bollinger/Donchian trader that fades price deviations from an adaptive EMA when the market is range-bound, flips to trend-following breakout positioning when a volatility-normalized trend is strong, and executes toward that\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.530682078583004,
+     "max_corr_with": "R07_critic_s02",
+     "penalty": 0.030682,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "27e42f89df98328b70f407f85aeb7f8207702b3cb7255f479722e41e40907cbe",
+   "slot": 4,
+   "summary": "High-frequency residual-reversion trader that fades only the part of the very-fast (few-step) price displacement that is orthogonal to the slow EMA deviation, learned online by regression, so it trades short-lived overshoots independently o",
+   "valid": true
+  },
+  "R07_critic_s06": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 120,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s06_a1_call120.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s06.py",
+   "chosen_call": 120,
+   "critic": [
+    {
+     "activity": 0.7968333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.3140513017638886,
+     "max_corr_with": "R07_critic_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "8df4c5319027c98c84a0038727557541ee7007921270dcb87d6b42fa2fea1177",
+   "slot": 5,
+   "summary": "Auction-market-profile trader that builds fast and slow decayed volume-at-price profiles from the tape, derives the point of control and 70% value area, fades probes outside value that the market rejects, follows breakouts that are accepted",
+   "valid": true
+  },
+  "R07_critic_s07": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 126,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s07_a1_call126.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s07.py",
+   "chosen_call": 126,
+   "critic": [
+    {
+     "activity": 0.7641666666666667,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.3163148862041152,
+     "max_corr_with": "R07_critic_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "ab1bb27df2e9cc2339bdcafc8e06cc9cf21b3744988e2dc57f9f7cced9f52e9d",
+   "slot": 6,
+   "summary": "Self-exciting (Hawkes-style) trade-intensity trader that tracks decaying buy and sell arrival intensities from the tape, rides the excited side while overall order-flow intensity is accelerating, and fades the burst's price displacement onc",
+   "valid": true
+  },
+  "R07_critic_s08": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 130,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s08_a1_call130.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s08.py",
+   "chosen_call": 130,
+   "critic": [
+    {
+     "activity": 0.9695,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.2483113253903932,
+     "max_corr_with": "R07_critic_s04",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "665f430f496f3449b5ee829a8a671498fc63e75531ba4c6d636219cc0fc727b8",
+   "slot": 7,
+   "summary": "Online logistic order-flow-imbalance classifier that computes Cont-style best-quote OFI at several horizons plus level-1 queue imbalance, learns by SGD the probability that the mid rises over the next few steps, and continuously steers its ",
+   "valid": true
+  },
+  "R07_critic_s09": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 133,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s09_a1_call133.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 137,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s09_rev1_call137.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s09.py",
+   "chosen_call": 137,
+   "critic": [
+    {
+     "activity": 0.9135,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.55) to a strategy already in this market, described as: \"Signal-skewed market maker that blends order-book imbalance, signed trade flow and short-term momentum into a target inventory, quotes passively around the microprice with inventory skew, and uses small market orders to chase the target and\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5505523854126664,
+     "max_corr_with": "R07_critic_s01",
+     "penalty": 0.050552,
+     "reason": ""
+    },
+    {
+     "activity": 0.8356666666666667,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.2839387157526328,
+     "max_corr_with": "R07_critic_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "c5a922b08f4def317801f411781f11cc944852880f5680f6b26c6a1778aef48d",
+   "slot": 8,
+   "summary": "Slow variance-ratio regime trader that measures, over a ~200-step window of mids, whether 10-step aggregated returns are persistent (variance ratio > 1) or mean-reverting (< 1), then follows or fades the volatility-normalized 30-step price ",
+   "valid": true
+  },
+  "R07_critic_s10": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 141,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s10_a1_call141.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 145,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s10_rev1_call145.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s10.py",
+   "chosen_call": 145,
+   "critic": [
+    {
+     "activity": 0.9413333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.68) to a strategy already in this market, described as: \"Regime-switching Bollinger/Donchian trader that fades price deviations from an adaptive EMA when the market is range-bound, flips to trend-following breakout positioning when a volatility-normalized trend is strong, and executes toward that\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6786384357701211,
+     "max_corr_with": "R07_critic_s02",
+     "penalty": 0.178638,
+     "reason": ""
+    },
+    {
+     "activity": 0.9193333333333333,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.15075340916331298,
+     "max_corr_with": "R07_critic_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "913fc05f97af09cbbd478341ed0e0810778507f5200c4ea5dca25310d745f4a1",
+   "slot": 9,
+   "summary": "Trade-size segmentation trader that splits each new tape print into \"block\" versus \"retail\" trades by an adaptive size threshold, follows the decayed signed flow of large blocks while fading the decayed signed flow of small retail prints, i",
+   "valid": true
+  },
+  "R07_critic_s11": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 149,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s11_a1_call149.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 153,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s11_rev1_call153.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s11.py",
+   "chosen_call": 153,
+   "critic": [
+    {
+     "activity": 0.9218333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.78) to a strategy already in this market, described as: \"Regime-switching Bollinger/Donchian trader that fades price deviations from an adaptive EMA when the market is range-bound, flips to trend-following breakout positioning when a volatility-normalized trend is strong, and executes toward that\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.783397851932712,
+     "max_corr_with": "R07_critic_s02",
+     "penalty": 0.283398,
+     "reason": ""
+    },
+    {
+     "activity": 0.9055,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.3745256598880866,
+     "max_corr_with": "R07_critic_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "9ab870c8ae99963e9535ab496420a94e691f4f32cf2628c51d71969689416399",
+   "slot": 10,
+   "summary": "Liquidity-wall trader that diffs successive 5-level book snapshots to find large, persistent resting orders, leans toward nearby support walls and away from nearby resistance walls, and switches to following the break when a wall is traded ",
+   "valid": true
+  },
+  "R07_critic_s12": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 170,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 173,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "5fbf3609e381de07192828aedc8a2eb564673c3a62e10d945c3285407b5151c8",
+   "slot": 11
+  },
+  "R07_critic_s13": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 177,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 181,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "5fbf3609e381de07192828aedc8a2eb564673c3a62e10d945c3285407b5151c8",
+   "slot": 12
+  },
+  "R07_critic_s14": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 185,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 189,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "5fbf3609e381de07192828aedc8a2eb564673c3a62e10d945c3285407b5151c8",
+   "slot": 13
+  },
+  "R07_critic_s15": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 193,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 197,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "5fbf3609e381de07192828aedc8a2eb564673c3a62e10d945c3285407b5151c8",
+   "slot": 14
+  },
+  "R07_critic_s16": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 199,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 200,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "5fbf3609e381de07192828aedc8a2eb564673c3a62e10d945c3285407b5151c8",
+   "slot": 15
+  }
+ }
+}

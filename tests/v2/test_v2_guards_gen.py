@@ -125,3 +125,51 @@ def test_generator_end_to_end_with_fake_model(tmp_path, monkeypatch):
         if e["valid"]:
             assert (tmp_path / "bots" / "search" / "R07_critic" / f"{e['bot_file'].split('/')[-1]}").exists()
     assert V2MarketConfig().band_pct == 0.05
+
+
+LIMIT_REPLY = {"is_error": True, "api_error_status": 429, "api_error": "usage_limit_reached", "modelUsage": {},
+               "result": "You've hit your 5-hour limit · resets 6:50pm (America/New_York)", "terminal_reason": "api_error"}
+
+
+def test_usage_limit_reply_is_detected():
+    assert G.is_limit_reply(LIMIT_REPLY, LIMIT_REPLY["result"], "")
+    assert G.is_limit_reply({}, "You've hit your 5-hour limit", "")
+    assert not G.is_limit_reply({"is_error": True}, "SyntaxError somewhere", "")
+
+
+def test_limit_replies_back_off_and_repair_resumes(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "RAW", tmp_path / "raw")
+    monkeypatch.setattr(G, "BOTS", tmp_path / "bots")
+    monkeypatch.setattr(G, "CALLS", tmp_path / "raw" / "calls.jsonl")
+    monkeypatch.setenv("ONE_MIND_MAX_CALLS", "40")
+    n = {"i": 0}
+
+    def fake_run(cmd, input, capture_output, text, cwd, env, timeout):  # noqa: A002
+        n["i"] += 1
+        out = LIMIT_REPLY if n["i"] <= 2 else {"result": f"```python\n{MARKET_ONLY}```", "is_error": False,
+                                                 "modelUsage": {"claude-opus-5-5": {}}}
+
+        class P:
+            returncode, stdout, stderr = (1 if n["i"] <= 2 else 0), json.dumps(out), ""
+        return P()
+
+    waits = []
+    monkeypatch.setattr(G.subprocess, "run", fake_run)
+    monkeypatch.setattr(G.time, "sleep", lambda s: waits.append(s))
+    assert G.run("search", ["R02_plain_active"], None, 1, 1) == 0
+    st = json.loads((tmp_path / "raw" / "search" / "R02_plain_active" / "status.json").read_text())
+    e = st["slots"]["R02_plain_active_s01"]
+    assert e["valid"] and [a["kind"] for a in e["attempts"]] == ["first"]  # limit replies never became attempts
+    assert G.BACKOFF[0] in waits and G.limit_calls() == {1, 2}
+    # A slot whose recorded attempt was a limit reply is reopened by repair and resumed at that attempt
+    e["attempts"][0]["call"] = 1
+    e["attempts"][0]["valid"] = False
+    (tmp_path / "raw" / "search" / "R02_plain_active" / "status.json").write_text(json.dumps(st))
+    G.repair_limits()
+    st2 = json.loads((tmp_path / "raw" / "search" / "R02_plain_active" / "status.json").read_text())
+    e2 = st2["slots"]["R02_plain_active_s01"]
+    assert not e2.get("final") and e2["attempts"] == [] and len(e2["discarded_usage_limit_attempts"]) == 1
+    assert G.run("search", ["R02_plain_active"], None, 1, 1) == 0
+    e3 = json.loads((tmp_path / "raw" / "search" / "R02_plain_active" / "status.json").read_text())["slots"][
+        "R02_plain_active_s01"]
+    assert e3["valid"] and e3["discarded_usage_limit_attempts"]

@@ -1,0 +1,412 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R05_horizon",
+ "recipe": "R05_horizon",
+ "slots": {
+  "R05_horizon_s01": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 70,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s01_a1_call070.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s01.py",
+   "chosen_call": 70,
+   "final": true,
+   "prompt_sha256": "9c2409908aa0bcaa6c644a90456923c57d935d0065aef87d3f9f0b3febb93a53",
+   "slot": 0,
+   "summary": "Trades toward a target position set by smoothed EMA-trend, trade-flow and book-imbalance signals, so its core position turns over every 10-50 steps, while passive quotes around that target keep the position changing often.",
+   "valid": true
+  },
+  "R05_horizon_s02": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 71,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s02_a1_call071.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s02.py",
+   "chosen_call": 71,
+   "final": true,
+   "prompt_sha256": "8248b5fc11cd8b5a6c446d9c4fb2f4a22e27875a7bd6eaa5f2ce793da7801f40",
+   "slot": 1,
+   "summary": "Short-horizon microstructure trader that combines order-book imbalance, microprice skew, signed trade flow and short-term mean reversion into one signal, enters in tranches, and exits within 1-10 steps on a time limit, stop, profit target o",
+   "valid": true
+  },
+  "R05_horizon_s03": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 72,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s03_a1_call072.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s03.py",
+   "chosen_call": 72,
+   "final": true,
+   "prompt_sha256": "306c7f9fb3c81d8dc5040a6129425a6239c597dff4298fdbb10db1868acdd4c2",
+   "slot": 2,
+   "summary": "Trend-following on a ~40/160-step EMA spread with hysteresis, a 50-step minimum and 300-step maximum hold and a volatility stop, scaling toward the target with passive quotes around it and small nudge trades so the position changes at least",
+   "valid": true
+  },
+  "R05_horizon_s04": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 73,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s04_a1_call073.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s04.py",
+   "chosen_call": 73,
+   "final": true,
+   "prompt_sha256": "526ed1823b7fa216a6fe3469d35f3f431c3032425919baa894ae8f5b81a8559d",
+   "slot": 3,
+   "summary": "Holds a slow trend-following target position (EMA crossover on mid, ~150 vs ~600 steps, vol-normalized and blended with smoothed order flow) for hundreds to over a thousand steps, moving toward it in 1-2 share increments and adding a small ",
+   "valid": true
+  },
+  "R05_horizon_s05": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 74,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s05_a1_call074.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s05.py",
+   "chosen_call": 74,
+   "final": true,
+   "prompt_sha256": "9c2409908aa0bcaa6c644a90456923c57d935d0065aef87d3f9f0b3febb93a53",
+   "slot": 4,
+   "summary": "Trend-following on a 10/40-step EMA crossover blended with smoothed order-flow and book imbalance, mapped to a continuously adjusted target position with minimum-hold and maximum-age rules, so positions last roughly 10-50 steps while small ",
+   "valid": true
+  },
+  "R05_horizon_s06": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 75,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s06_a1_call075.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s06.py",
+   "chosen_call": 75,
+   "final": true,
+   "prompt_sha256": "8248b5fc11cd8b5a6c446d9c4fb2f4a22e27875a7bd6eaa5f2ce793da7801f40",
+   "slot": 5,
+   "summary": "Short-horizon scalper that combines order-book imbalance, recent signed trade flow, microprice tilt and micro mean-reversion into a score, enters in its direction, and exits within 1-10 steps on time limit, stop, target or signal decay, for",
+   "valid": true
+  },
+  "R05_horizon_s07": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 76,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s07_a1_call076.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s07.py",
+   "chosen_call": 76,
+   "final": true,
+   "prompt_sha256": "306c7f9fb3c81d8dc5040a6129425a6239c597dff4298fdbb10db1868acdd4c2",
+   "slot": 6,
+   "summary": "Adaptive-normalized EMA-crossover trend follower that holds directional positions for roughly 50-300 steps, with hysteresis entries and exits, a time stop and a volatility stop, executed by passive touch quotes, market orders and a small in",
+   "valid": true
+  },
+  "R05_horizon_s08": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 77,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s08_a1_call077.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s08.py",
+   "chosen_call": 77,
+   "final": true,
+   "prompt_sha256": "526ed1823b7fa216a6fe3469d35f3f431c3032425919baa894ae8f5b81a8559d",
+   "slot": 7,
+   "summary": "Slow volatility-normalized EMA trend plus smoothed order-flow signal sets a target position held for hundreds to thousands of steps, approached in small increments with a gentle dither and passive/marketable limit orders so the position cha",
+   "valid": true
+  },
+  "R05_horizon_s09": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 78,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s09_a1_call078.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s09.py",
+   "chosen_call": 78,
+   "final": true,
+   "prompt_sha256": "9c2409908aa0bcaa6c644a90456923c57d935d0065aef87d3f9f0b3febb93a53",
+   "slot": 8,
+   "summary": "Volatility-normalized EMA trend plus trade-flow signal with hysteresis entries, a 10-step minimum and 50-step maximum hold, signal-scaled position sizing, a stop-loss, and small rebalancing trades so the position changes at least every few ",
+   "valid": true
+  },
+  "R05_horizon_s10": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 79,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s10_a1_call079.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s10.py",
+   "chosen_call": 79,
+   "final": true,
+   "prompt_sha256": "8248b5fc11cd8b5a6c446d9c4fb2f4a22e27875a7bd6eaa5f2ce793da7801f40",
+   "slot": 9,
+   "summary": "Short-horizon order-flow scalper that combines book imbalance, microprice tilt, recent signed trade flow and a fast mean-reversion term into a target position, enters with marketable limits, and exits within about 1-10 steps via time stops,",
+   "valid": true
+  },
+  "R05_horizon_s11": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 80,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s11_a1_call080.code.py",
+     "error": "Sandbox rule violated: line 133: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 84,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s11_a2_call084.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s11.py",
+   "chosen_call": 84,
+   "final": true,
+   "prompt_sha256": "306c7f9fb3c81d8dc5040a6129425a6239c597dff4298fdbb10db1868acdd4c2",
+   "slot": 10,
+   "summary": "Slow EMA-trend plus order-flow target-position strategy that builds and holds directional positions for roughly 50-300 steps (with min-hold, max-age and volatility stops), executing toward the target with passive quotes and small market ord",
+   "valid": true
+  },
+  "R05_horizon_s12": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 81,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s12_a1_call081.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s12.py",
+   "chosen_call": 81,
+   "final": true,
+   "prompt_sha256": "526ed1823b7fa216a6fe3469d35f3f431c3032425919baa894ae8f5b81a8559d",
+   "slot": 11,
+   "summary": "Slow EMA-trend plus order-flow signal sets a smoothed target position held for hundreds of steps, approached in small 1-3 share increments with a small triangle-wave dither and idle-forcing to keep trading continuously.",
+   "valid": true
+  },
+  "R05_horizon_s13": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 82,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s13_a1_call082.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s13.py",
+   "chosen_call": 82,
+   "final": true,
+   "prompt_sha256": "9c2409908aa0bcaa6c644a90456923c57d935d0065aef87d3f9f0b3febb93a53",
+   "slot": 12,
+   "summary": "Medium-horizon trend follower that builds a position from an EMA-crossover, order-flow and book-imbalance score, holds each directional view for roughly 10-50 steps (minimum hold, time stop, volatility stop), and keeps trading through small",
+   "valid": true
+  },
+  "R05_horizon_s14": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 83,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s14_a1_call083.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s14.py",
+   "chosen_call": 83,
+   "final": true,
+   "prompt_sha256": "8248b5fc11cd8b5a6c446d9c4fb2f4a22e27875a7bd6eaa5f2ce793da7801f40",
+   "slot": 13,
+   "summary": "Short-horizon signal trader that combines order-book imbalance, recent signed trade flow, microprice tilt and short-term mean reversion into a z-scored signal, enters on threshold crossings and exits within about 1-10 steps via profit-take,",
+   "valid": true
+  },
+  "R05_horizon_s15": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 85,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s15_a1_call085.code.py",
+     "error": "Sandbox rule violated: line 23: attribute '.core' not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 89,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s15_a2_call089.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s15.py",
+   "chosen_call": 89,
+   "final": true,
+   "prompt_sha256": "306c7f9fb3c81d8dc5040a6129425a6239c597dff4298fdbb10db1868acdd4c2",
+   "slot": 14,
+   "summary": "Trend-following on a ~100-step EMA-crossover signal that holds a hysteresis-filtered base position for roughly 50-300 steps, steps in and out gradually, and adds a small inventory dither so the position changes at least every few steps.",
+   "valid": true
+  },
+  "R05_horizon_s16": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 86,
+     "code_file": "v2/generation/raw/search/R05_horizon/R05_horizon_s16_a1_call086.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R05_horizon/R05_horizon_s16.py",
+   "chosen_call": 86,
+   "final": true,
+   "prompt_sha256": "526ed1823b7fa216a6fe3469d35f3f431c3032425919baa894ae8f5b81a8559d",
+   "slot": 15,
+   "summary": "Slow EMA-crossover trend signal blended with smoothed book imbalance sets a target position held for roughly 300-1500 steps, which is approached and maintained in small 1-5 share increments using mostly passive quotes plus small market orde",
+   "valid": true
+  }
+ }
+}

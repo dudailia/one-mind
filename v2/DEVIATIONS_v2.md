@@ -13,3 +13,16 @@ locked engine is **not** changed: every pre-registered v2 analysis uses it. The 
 background-only tapes, where the v2 engine matches v1 to four decimals (`none` pool), so it is essentially unaffected;
 the closed-loop secondary is affected. Added, labelled exploratory: the same E2 re-run with the clamp switched off
 (band only, run `e2-v1band`), and the final closed-loop test will also be reported under this band-only variant.
+
+## DV1. Generator bug: usage-limit replies counted as failed validations (bug fix in `v2/gen.py`, 2026-12-16, round 1)
+During round 1 the subscription hit its 5-hour usage limit. Calls 154–200 (47 calls) returned the CLI's limit reply
+("You've hit your 5-hour limit · resets …", JSON `api_error_status` 429, `api_error` "usage_limit_reached"); no model
+ran. The generator's limit check looked only at the reply text with a pattern that missed the "5-hour" wording, so these
+replies were recorded as attempts without a code block, and 23 slots were marked failed (R10_crowd_aware all 16, R07
+s12–s16, R06 s16, R09 s16; R09 s14's retry). CLAUDE.md requires backing off and retrying on a usage limit, never
+failing, so this is a bug. Fix: limit replies are detected from the JSON fields (`is_limit_reply`, tested); `repair-limits`
+removes only attempts whose reply was a limit reply (kept in the slot's `discarded_usage_limit_attempts` and listed in
+`v2/generation/raw/usage_limit_calls.json`), reopens those slots, and the generator resumes each at the attempt it had
+reached (R09 s14 keeps its genuine first attempt, which failed a sandbox rule, and gets its real retry). The 47 calls stay
+in `calls.jsonl` and count toward both caps. No valid bot was affected, and no score had been used for any decision
+(round-1 scores of the affected recipes were discarded and recomputed after regeneration).

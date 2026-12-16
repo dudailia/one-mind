@@ -1,0 +1,424 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R08_factorial",
+ "recipe": "R08_factorial",
+ "slots": {
+  "R08_factorial_s01": {
+   "assignment": {
+    "channel": "trade_signs",
+    "direction": "fade",
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 92,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s01_a1_call092.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s01.py",
+   "chosen_call": 92,
+   "final": true,
+   "prompt_sha256": "44a5143811c3bd0adcc6ac82ae57c8c38f1bc415e713cbe8ca863aa0de574b8f",
+   "slot": 0,
+   "summary": "Fades a slow-moving, z-scored imbalance of buyer- versus seller-initiated trade volume by steering toward a contrarian target position, with a small dither so that it trades at least every few steps.",
+   "valid": true
+  },
+  "R08_factorial_s02": {
+   "assignment": {
+    "channel": "trade_vs_mid",
+    "direction": "follow",
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 93,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s02_a1_call093.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s02.py",
+   "chosen_call": 93,
+   "final": true,
+   "prompt_sha256": "cdb4cd71869ce07d0131226ad10e4f52d8a7e73deaff0616afaa75632ab274aa",
+   "slot": 1,
+   "summary": "Measures where recent trades printed relative to the current mid (volume- and recency-weighted, in spread units), smooths that into a slow normalized pressure signal, and steers the position toward a signal-following target in small steps o",
+   "valid": true
+  },
+  "R08_factorial_s03": {
+   "assignment": {
+    "channel": "trade_sizes",
+    "direction": "fade",
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 95,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s03_a1_call095.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s03.py",
+   "chosen_call": 95,
+   "final": true,
+   "prompt_sha256": "6cc4e75c55b627f2f05bf478ad990a6bd4cddc9b8547c78bac52aa5bd67277e7",
+   "slot": 2,
+   "summary": "Detects unusually large trade prints relative to the recent size distribution, builds a decaying signed score of large-print flow, and fades it (shorts after large buys, buys after large sells) with a 1-10 step holding period and gradual sc",
+   "valid": true
+  },
+  "R08_factorial_s04": {
+   "assignment": {
+    "channel": "touch_imbalance",
+    "direction": "follow",
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 97,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s04_a1_call097.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s04.py",
+   "chosen_call": 97,
+   "final": true,
+   "prompt_sha256": "af3a7b5319681abfc5d78f9e4336107b2c81e9f516e62d62aa5a7ee70fdccafe",
+   "slot": 3,
+   "summary": "Follows a smoothed queue imbalance at the touch by steering its position toward a signal-proportional target, holding each directional position for about 10 to 50 steps and nudging the position whenever it has sat idle for a couple of steps",
+   "valid": true
+  },
+  "R08_factorial_s05": {
+   "assignment": {
+    "channel": "depth_changes",
+    "direction": "fade",
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 99,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s05_a1_call099.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s05.py",
+   "chosen_call": 99,
+   "final": true,
+   "prompt_sha256": "5a3ba64d0343f64b3b3d75d5d569594215b0ac8fdbfada251b2dac8e8161d189",
+   "slot": 4,
+   "summary": "Computes multi-level order-flow imbalance from step-to-step changes in visible bid/ask depth, smooths and z-scores it, and fades it by holding a contrarian position for roughly 50-300 steps, adjusting toward the target with passive touch qu",
+   "valid": true
+  },
+  "R08_factorial_s06": {
+   "assignment": {
+    "channel": "long_trend",
+    "direction": "follow",
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 100,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s06_a1_call100.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s06.py",
+   "chosen_call": 100,
+   "final": true,
+   "prompt_sha256": "15a21349bb5e2e41010045593ad504b2ea47fbee383f1e31007fd5a52322df85",
+   "slot": 5,
+   "summary": "Slow trend-follower that blends a volatility-normalized EMA crossover (120/600) with a 500-step momentum score over its own stored mid-price history, maps the result to a smoothed target position via tanh, and steps toward it a few shares a",
+   "valid": true
+  },
+  "R08_factorial_s07": {
+   "assignment": {
+    "channel": "trade_price_dispersion",
+    "direction": "fade",
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 103,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s07_a1_call103.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s07.py",
+   "chosen_call": 103,
+   "final": true,
+   "prompt_sha256": "9fe5582fd93ab996625ec3888cd197ac04c3959fb23d0c3fad752cece7942a2b",
+   "slot": 6,
+   "summary": "Fades price moves measured against the recent spread of trade prices, scaled up or down by short-term versus long-term volatility, and holds each position for about 1 to 10 steps.",
+   "valid": true
+  },
+  "R08_factorial_s08": {
+   "assignment": {
+    "channel": "inventory",
+    "direction": "follow",
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 104,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s08_a1_call104.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s08.py",
+   "chosen_call": 104,
+   "final": true,
+   "prompt_sha256": "7da9638de8867253a46cd4eef4b7800666dcffbff7f7bf26fcef5d89daad8b83",
+   "slot": 7,
+   "summary": "Trend-following position manager that enters in the direction of a blended momentum/order-flow signal, scales in with marketable limit orders, holds each position for a planned 12-40 steps (exiting early only on a strong reversal after 10 s",
+   "valid": true
+  },
+  "R08_factorial_s09": {
+   "assignment": {
+    "channel": "own_pnl",
+    "direction": "fade",
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 107,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s09_a1_call107.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s09.py",
+   "chosen_call": 107,
+   "final": true,
+   "prompt_sha256": "17f1fc30dec2a624f2868dcdd0bba4b00f138dddac536f3c1941c8660415510a",
+   "slot": 8,
+   "summary": "Infers the recent price direction from its own mark-to-market equity changes per share held, fades that inferred move by targeting the opposite position for roughly 50-300 steps, and keeps trading every step with small inventory jitter arou",
+   "valid": true
+  },
+  "R08_factorial_s10": {
+   "assignment": {
+    "channel": "spread",
+    "direction": "follow",
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 109,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s10_a1_call109.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s10.py",
+   "chosen_call": 109,
+   "final": true,
+   "prompt_sha256": "64348d3cb99b83c4b0ae69bae690d825fd77f07c1dffefb08dcc127933c5c202",
+   "slot": 9,
+   "summary": "Decomposes each change in the bid-ask spread into bid-side vs ask-side aggression/retreat (weighting spread-tightening moves more heavily), smooths this signed spread-flow over a few hundred steps scaled by spread tightness, and trend-follo",
+   "valid": true
+  },
+  "R08_factorial_s11": {
+   "assignment": {
+    "channel": "depth_profile",
+    "direction": "fade",
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 112,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s11_a1_call112.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s11.py",
+   "chosen_call": 112,
+   "final": true,
+   "prompt_sha256": "1ab59e0b21b6f8efd3b161e070dc44074c2dda6a7169d9b5927310a33b5ffd6e",
+   "slot": 10,
+   "summary": "Fades a distance-weighted five-level order book depth imbalance (shorting when resting bid liquidity dominates, buying when ask liquidity dominates), holding each position for roughly 1-10 steps with aggressive limit-order execution.",
+   "valid": true
+  },
+  "R08_factorial_s12": {
+   "assignment": {
+    "channel": "short_returns",
+    "direction": "follow",
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 113,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s12_a1_call113.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s12.py",
+   "chosen_call": 113,
+   "final": true,
+   "prompt_sha256": "a3015c3cc28114ee40a6027b5467744f6b121b9838c6146639ce46adf1ece4ed",
+   "slot": 11,
+   "summary": "Short-horizon mid-price momentum that enters in the direction of the normalized 4-step mid change, scales into and out of the position in 10-share increments, holds each trade for roughly 15-45 steps, and flips or exits when the hold expire",
+   "valid": true
+  },
+  "R08_factorial_s13": {
+   "assignment": {
+    "channel": "trade_signs",
+    "direction": "fade",
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 116,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s13_a1_call116.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s13.py",
+   "chosen_call": 116,
+   "final": true,
+   "prompt_sha256": "44a5143811c3bd0adcc6ac82ae57c8c38f1bc415e713cbe8ca863aa0de574b8f",
+   "slot": 12,
+   "summary": "Fades a slow-moving, recency-weighted buyer/seller trade-sign imbalance signal by steering inventory against it over roughly 50-300 steps, executing with a mix of passive quotes and small market orders plus a gentle dither so the position c",
+   "valid": true
+  },
+  "R08_factorial_s14": {
+   "assignment": {
+    "channel": "trade_vs_mid",
+    "direction": "follow",
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 117,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s14_a1_call117.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s14.py",
+   "chosen_call": 117,
+   "final": true,
+   "prompt_sha256": "cdb4cd71869ce07d0131226ad10e4f52d8a7e73deaff0616afaa75632ab274aa",
+   "slot": 13,
+   "summary": "Follows a smoothed trade-location signal (volume-weighted position of recent prints relative to mid, scaled by spread), holding a directional position for roughly 300-1500 steps and stepping toward a signal-scaled target in small increments",
+   "valid": true
+  },
+  "R08_factorial_s15": {
+   "assignment": {
+    "channel": "trade_sizes",
+    "direction": "fade",
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 118,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s15_a1_call118.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s15.py",
+   "chosen_call": 118,
+   "final": true,
+   "prompt_sha256": "6cc4e75c55b627f2f05bf478ad990a6bd4cddc9b8547c78bac52aa5bd67277e7",
+   "slot": 14,
+   "summary": "Detects unusually large trade prints relative to the recent size distribution, builds a decaying signed large-print flow signal, and fades it by taking the opposite position for a short randomized holding period of 1-10 steps, re-entering q",
+   "valid": true
+  },
+  "R08_factorial_s16": {
+   "assignment": {
+    "channel": "touch_imbalance",
+    "direction": "follow",
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 121,
+     "code_file": "v2/generation/raw/search/R08_factorial/R08_factorial_s16_a1_call121.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R08_factorial/R08_factorial_s16.py",
+   "chosen_call": 121,
+   "final": true,
+   "prompt_sha256": "af3a7b5319681abfc5d78f9e4336107b2c81e9f516e62d62aa5a7ee70fdccafe",
+   "slot": 15,
+   "summary": "Follows smoothed queue imbalance at the touch, entering in the direction of the imbalance, sizing with signal strength, holding each directional trade for roughly 10-50 steps, and rebalancing every few steps so it stays active.",
+   "valid": true
+  }
+ }
+}

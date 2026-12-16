@@ -1,0 +1,202 @@
+[2026-12-16T20:38:45+00:00] search: 10 batches; calls used 0/700 (search 0/520)
+  [2026-12-16T20:39:16+00:00] R01_persona_active/R01_persona_active_s02 attempt 1: VALID
+  [2026-12-16T20:39:18+00:00] R01_persona_active/R01_persona_active_s03 attempt 1: invalid: Sandbox rule violated: line 77: global/nonlocal not allowed
+  [2026-12-16T20:39:26+00:00] R01_persona_active/R01_persona_active_s01 attempt 1: VALID
+  [2026-12-16T20:39:31+00:00] R01_persona_active/R01_persona_active_s04 attempt 1: VALID
+  [2026-12-16T20:39:36+00:00] R01_persona_active/R01_persona_active_s03 attempt 2: VALID
+  [2026-12-16T20:40:05+00:00] R01_persona_active/R01_persona_active_s05 attempt 1: VALID
+  [2026-12-16T20:40:06+00:00] R01_persona_active/R01_persona_active_s06 attempt 1: VALID
+  [2026-12-16T20:40:27+00:00] R01_persona_active/R01_persona_active_s08 attempt 1: VALID
+  [2026-12-16T20:40:27+00:00] R01_persona_active/R01_persona_active_s07 attempt 1: VALID
+  [2026-12-16T20:40:41+00:00] R01_persona_active/R01_persona_active_s09 attempt 1: VALID
+  [2026-12-16T20:40:48+00:00] R01_persona_active/R01_persona_active_s10 attempt 1: VALID
+  [2026-12-16T20:41:03+00:00] R01_persona_active/R01_persona_active_s12 attempt 1: VALID
+  [2026-12-16T20:41:06+00:00] R01_persona_active/R01_persona_active_s11 attempt 1: VALID
+  [2026-12-16T20:41:23+00:00] R01_persona_active/R01_persona_active_s13 attempt 1: VALID
+  [2026-12-16T20:41:31+00:00] R01_persona_active/R01_persona_active_s14 attempt 1: VALID
+  [2026-12-16T20:41:38+00:00] R01_persona_active/R01_persona_active_s15 attempt 1: VALID
+  [2026-12-16T20:41:43+00:00] R01_persona_active/R01_persona_active_s16 attempt 1: VALID
+  [2026-12-16T20:42:04+00:00] R02_plain_active/R02_plain_active_s01 attempt 1: VALID
+  [2026-12-16T20:42:09+00:00] R02_plain_active/R02_plain_active_s03 attempt 1: VALID
+  [2026-12-16T20:42:14+00:00] R02_plain_active/R02_plain_active_s02 attempt 1: VALID
+  [2026-12-16T20:42:28+00:00] R02_plain_active/R02_plain_active_s04 attempt 1: invalid: Sandbox rule violated: line 134: global/nonlocal not allowed
+  [2026-12-16T20:42:53+00:00] R02_plain_active/R02_plain_active_s06 attempt 1: VALID
+  [2026-12-16T20:42:56+00:00] R02_plain_active/R02_plain_active_s04 attempt 2: VALID
+  [2026-12-16T20:42:59+00:00] R02_plain_active/R02_plain_active_s05 attempt 1: VALID
+  [2026-12-16T20:43:03+00:00] R02_plain_active/R02_plain_active_s07 attempt 1: VALID
+  [2026-12-16T20:43:34+00:00] R02_plain_active/R02_plain_active_s08 attempt 1: invalid: Sandbox rule violated: line 173: global/nonlocal not allowed
+  [2026-12-16T20:43:43+00:00] R02_plain_active/R02_plain_active_s10 attempt 1: VALID
+  [2026-12-16T20:43:51+00:00] R02_plain_active/R02_plain_active_s11 attempt 1: VALID
+  [2026-12-16T20:44:04+00:00] R02_plain_active/R02_plain_active_s08 attempt 2: VALID
+  [2026-12-16T20:44:16+00:00] R02_plain_active/R02_plain_active_s09 attempt 1: invalid: Sandbox rule violated: line 187: global/nonlocal not allowed
+  [2026-12-16T20:44:23+00:00] R02_plain_active/R02_plain_active_s12 attempt 1: VALID
+  [2026-12-16T20:44:37+00:00] R02_plain_active/R02_plain_active_s13 attempt 1: VALID
+  [2026-12-16T20:44:55+00:00] R02_plain_active/R02_plain_active_s09 attempt 2: VALID
+  [2026-12-16T20:44:57+00:00] R02_plain_active/R02_plain_active_s14 attempt 1: VALID
+  [2026-12-16T20:45:00+00:00] R02_plain_active/R02_plain_active_s15 attempt 1: VALID
+  [2026-12-16T20:45:30+00:00] R02_plain_active/R02_plain_active_s16 attempt 1: VALID
+  [2026-12-16T20:45:32+00:00] R03_taxonomy/R03_taxonomy_s01 attempt 1: VALID
+  [2026-12-16T20:45:36+00:00] R03_taxonomy/R03_taxonomy_s03 attempt 1: VALID
+  [2026-12-16T20:45:40+00:00] R03_taxonomy/R03_taxonomy_s02 attempt 1: VALID
+  [2026-12-16T20:46:13+00:00] R03_taxonomy/R03_taxonomy_s05 attempt 1: VALID
+  [2026-12-16T20:46:14+00:00] R03_taxonomy/R03_taxonomy_s07 attempt 1: VALID
+  [2026-12-16T20:46:15+00:00] R03_taxonomy/R03_taxonomy_s04 attempt 1: VALID
+  [2026-12-16T20:46:28+00:00] R03_taxonomy/R03_taxonomy_s06 attempt 1: invalid: Sandbox rule violated: line 114: global/nonlocal not allowed
+  [2026-12-16T20:46:58+00:00] R03_taxonomy/R03_taxonomy_s09 attempt 1: VALID
+  [2026-12-16T20:46:58+00:00] R03_taxonomy/R03_taxonomy_s10 attempt 1: VALID
+  [2026-12-16T20:47:00+00:00] R03_taxonomy/R03_taxonomy_s06 attempt 2: VALID
+  [2026-12-16T20:47:02+00:00] R03_taxonomy/R03_taxonomy_s08 attempt 1: VALID
+  [2026-12-16T20:47:31+00:00] R03_taxonomy/R03_taxonomy_s13 attempt 1: VALID
+  [2026-12-16T20:47:41+00:00] R03_taxonomy/R03_taxonomy_s12 attempt 1: VALID
+  [2026-12-16T20:47:43+00:00] R03_taxonomy/R03_taxonomy_s11 attempt 1: VALID
+  [2026-12-16T20:48:00+00:00] R03_taxonomy/R03_taxonomy_s14 attempt 1: VALID
+  [2026-12-16T20:48:15+00:00] R03_taxonomy/R03_taxonomy_s16 attempt 1: VALID
+  [2026-12-16T20:48:18+00:00] R03_taxonomy/R03_taxonomy_s15 attempt 1: VALID
+  [2026-12-16T20:48:19+00:00] R04_channel/R04_channel_s01 attempt 1: VALID
+  [2026-12-16T20:48:47+00:00] R04_channel/R04_channel_s03 attempt 1: VALID
+  [2026-12-16T20:48:50+00:00] R04_channel/R04_channel_s02 attempt 1: VALID
+  [2026-12-16T20:48:56+00:00] R04_channel/R04_channel_s04 attempt 1: VALID
+  [2026-12-16T20:49:13+00:00] R04_channel/R04_channel_s05 attempt 1: VALID
+  [2026-12-16T20:49:18+00:00] R04_channel/R04_channel_s07 attempt 1: VALID
+  [2026-12-16T20:49:27+00:00] R04_channel/R04_channel_s06 attempt 1: VALID
+  [2026-12-16T20:49:32+00:00] R04_channel/R04_channel_s08 attempt 1: VALID
+  [2026-12-16T20:49:43+00:00] R04_channel/R04_channel_s09 attempt 1: VALID
+  [2026-12-16T20:49:59+00:00] R04_channel/R04_channel_s10 attempt 1: VALID
+  [2026-12-16T20:50:02+00:00] R04_channel/R04_channel_s12 attempt 1: VALID
+  [2026-12-16T20:50:07+00:00] R04_channel/R04_channel_s11 attempt 1: VALID
+  [2026-12-16T20:50:29+00:00] R04_channel/R04_channel_s13 attempt 1: VALID
+  [2026-12-16T20:50:38+00:00] R04_channel/R04_channel_s15 attempt 1: VALID
+  [2026-12-16T20:50:43+00:00] R04_channel/R04_channel_s14 attempt 1: VALID
+  [2026-12-16T20:50:48+00:00] R04_channel/R04_channel_s16 attempt 1: VALID
+  [2026-12-16T20:51:17+00:00] R05_horizon/R05_horizon_s01 attempt 1: VALID
+  [2026-12-16T20:51:21+00:00] R05_horizon/R05_horizon_s04 attempt 1: VALID
+  [2026-12-16T20:51:32+00:00] R05_horizon/R05_horizon_s02 attempt 1: VALID
+  [2026-12-16T20:51:39+00:00] R05_horizon/R05_horizon_s03 attempt 1: VALID
+  [2026-12-16T20:52:02+00:00] R05_horizon/R05_horizon_s05 attempt 1: VALID
+  [2026-12-16T20:52:09+00:00] R05_horizon/R05_horizon_s06 attempt 1: VALID
+  [2026-12-16T20:52:15+00:00] R05_horizon/R05_horizon_s08 attempt 1: VALID
+  [2026-12-16T20:52:30+00:00] R05_horizon/R05_horizon_s07 attempt 1: VALID
+  [2026-12-16T20:52:46+00:00] R05_horizon/R05_horizon_s09 attempt 1: VALID
+  [2026-12-16T20:52:51+00:00] R05_horizon/R05_horizon_s10 attempt 1: VALID
+  [2026-12-16T20:53:07+00:00] R05_horizon/R05_horizon_s11 attempt 1: invalid: Sandbox rule violated: line 133: global/nonlocal not allowed
+  [2026-12-16T20:53:11+00:00] R05_horizon/R05_horizon_s12 attempt 1: VALID
+  [2026-12-16T20:53:32+00:00] R05_horizon/R05_horizon_s11 attempt 2: VALID
+  [2026-12-16T20:53:35+00:00] R05_horizon/R05_horizon_s13 attempt 1: VALID
+  [2026-12-16T20:53:42+00:00] R05_horizon/R05_horizon_s14 attempt 1: VALID
+  [2026-12-16T20:53:56+00:00] R05_horizon/R05_horizon_s15 attempt 1: invalid: Sandbox rule violated: line 23: attribute '.core' not allowed
+  [2026-12-16T20:54:07+00:00] R06_sequential/R06_sequential_s01 attempt 1: VALID
+  [2026-12-16T20:54:14+00:00] R07_critic/R07_critic_s01 attempt 1: VALID
+  [2026-12-16T20:54:17+00:00] R05_horizon/R05_horizon_s16 attempt 1: VALID
+  [2026-12-16T20:54:22+00:00] R05_horizon/R05_horizon_s15 attempt 2: VALID
+  [2026-12-16T20:54:39+00:00] R06_sequential/R06_sequential_s02 attempt 1: invalid: Sandbox rule violated: line 85: global/nonlocal not allowed
+  [2026-12-16T20:54:46+00:00] R08_factorial/R08_factorial_s01 attempt 1: VALID
+  [2026-12-16T20:54:52+00:00] R07_critic/R07_critic_s02 attempt 1: VALID
+  [2026-12-16T20:54:55+00:00] R08_factorial/R08_factorial_s02 attempt 1: VALID
+  [2026-12-16T20:55:02+00:00] R06_sequential/R06_sequential_s02 attempt 2: VALID
+  [2026-12-16T20:55:29+00:00] R08_factorial/R08_factorial_s04 attempt 1: VALID
+  [2026-12-16T20:55:29+00:00] R08_factorial/R08_factorial_s03 attempt 1: VALID
+  [2026-12-16T20:55:31+00:00] R06_sequential/R06_sequential_s03 attempt 1: VALID
+  [2026-12-16T20:55:40+00:00] R07_critic/R07_critic_s03 attempt 1: VALID
+  [2026-12-16T20:56:16+00:00] R08_factorial/R08_factorial_s05 attempt 1: VALID
+  [2026-12-16T20:56:16+00:00] R08_factorial/R08_factorial_s06 attempt 1: VALID
+  [2026-12-16T20:56:21+00:00] R06_sequential/R06_sequential_s04 attempt 1: invalid: Sandbox rule violated: line 139: global/nonlocal not allowed
+  [2026-12-16T20:56:25+00:00] R07_critic/R07_critic_s03 revision: valid=True chosen=True
+  [2026-12-16T20:56:43+00:00] R08_factorial/R08_factorial_s07 attempt 1: VALID
+  [2026-12-16T20:56:47+00:00] R06_sequential/R06_sequential_s04 attempt 2: VALID
+  [2026-12-16T20:57:03+00:00] R08_factorial/R08_factorial_s08 attempt 1: VALID
+  [2026-12-16T20:57:16+00:00] R07_critic/R07_critic_s04 attempt 1: VALID
+  [2026-12-16T20:57:28+00:00] R06_sequential/R06_sequential_s05 attempt 1: VALID
+  [2026-12-16T20:57:39+00:00] R08_factorial/R08_factorial_s09 attempt 1: VALID
+  [2026-12-16T20:57:43+00:00] R08_factorial/R08_factorial_s10 attempt 1: VALID
+  [2026-12-16T20:57:58+00:00] R07_critic/R07_critic_s05 attempt 1: VALID
+  [2026-12-16T20:58:14+00:00] R06_sequential/R06_sequential_s06 attempt 1: VALID
+  [2026-12-16T20:58:16+00:00] R08_factorial/R08_factorial_s11 attempt 1: VALID
+  [2026-12-16T20:58:24+00:00] R08_factorial/R08_factorial_s12 attempt 1: VALID
+  [2026-12-16T20:58:52+00:00] R08_factorial/R08_factorial_s13 attempt 1: VALID
+  [2026-12-16T20:58:55+00:00] R06_sequential/R06_sequential_s07 attempt 1: invalid: Sandbox rule violated: line 88: global/nonlocal not allowed
+  [2026-12-16T20:58:57+00:00] R07_critic/R07_critic_s05 revision: valid=True chosen=True
+  [2026-12-16T20:58:58+00:00] R08_factorial/R08_factorial_s14 attempt 1: VALID
+  [2026-12-16T20:59:17+00:00] R06_sequential/R06_sequential_s07 attempt 2: VALID
+  [2026-12-16T20:59:33+00:00] R08_factorial/R08_factorial_s15 attempt 1: VALID
+  [2026-12-16T20:59:38+00:00] R08_factorial/R08_factorial_s16 attempt 1: VALID
+  [2026-12-16T21:00:05+00:00] R06_sequential/R06_sequential_s08 attempt 1: VALID
+  [2026-12-16T21:00:08+00:00] R07_critic/R07_critic_s06 attempt 1: VALID
+  [2026-12-16T21:00:23+00:00] R09_persona_constraints/R09_persona_constraints_s02 attempt 1: VALID
+  [2026-12-16T21:00:42+00:00] R09_persona_constraints/R09_persona_constraints_s01 attempt 1: invalid: Sandbox rule violated: line 22: attribute '.core' not allowed
+  [2026-12-16T21:00:45+00:00] R06_sequential/R06_sequential_s09 attempt 1: VALID
+  [2026-12-16T21:00:47+00:00] R07_critic/R07_critic_s07 attempt 1: VALID
+  [2026-12-16T21:00:59+00:00] R09_persona_constraints/R09_persona_constraints_s03 attempt 1: VALID
+  [2026-12-16T21:01:05+00:00] R09_persona_constraints/R09_persona_constraints_s01 attempt 2: VALID
+  [2026-12-16T21:01:30+00:00] R07_critic/R07_critic_s08 attempt 1: VALID
+  [2026-12-16T21:01:33+00:00] R09_persona_constraints/R09_persona_constraints_s04 attempt 1: VALID
+  [2026-12-16T21:01:34+00:00] R06_sequential/R06_sequential_s10 attempt 1: VALID
+  [2026-12-16T21:01:52+00:00] R09_persona_constraints/R09_persona_constraints_s05 attempt 1: VALID
+  [2026-12-16T21:02:13+00:00] R07_critic/R07_critic_s09 attempt 1: VALID
+  [2026-12-16T21:02:25+00:00] R09_persona_constraints/R09_persona_constraints_s06 attempt 1: VALID
+  [2026-12-16T21:02:33+00:00] R06_sequential/R06_sequential_s11 attempt 1: VALID
+  [2026-12-16T21:02:43+00:00] R09_persona_constraints/R09_persona_constraints_s07 attempt 1: VALID
+  [2026-12-16T21:03:07+00:00] R07_critic/R07_critic_s09 revision: valid=True chosen=True
+  [2026-12-16T21:03:12+00:00] R09_persona_constraints/R09_persona_constraints_s08 attempt 1: VALID
+  [2026-12-16T21:03:20+00:00] R06_sequential/R06_sequential_s12 attempt 1: VALID
+  [2026-12-16T21:03:40+00:00] R09_persona_constraints/R09_persona_constraints_s09 attempt 1: VALID
+  [2026-12-16T21:03:51+00:00] R07_critic/R07_critic_s10 attempt 1: VALID
+  [2026-12-16T21:03:59+00:00] R06_sequential/R06_sequential_s13 attempt 1: VALID
+  [2026-12-16T21:04:22+00:00] R09_persona_constraints/R09_persona_constraints_s10 attempt 1: VALID
+  [2026-12-16T21:04:26+00:00] R09_persona_constraints/R09_persona_constraints_s11 attempt 1: VALID
+  [2026-12-16T21:04:33+00:00] R07_critic/R07_critic_s10 revision: valid=True chosen=True
+  [2026-12-16T21:04:50+00:00] R06_sequential/R06_sequential_s14 attempt 1: VALID
+  [2026-12-16T21:04:59+00:00] R09_persona_constraints/R09_persona_constraints_s12 attempt 1: VALID
+  [2026-12-16T21:05:13+00:00] R09_persona_constraints/R09_persona_constraints_s13 attempt 1: VALID
+  [2026-12-16T21:05:16+00:00] R07_critic/R07_critic_s11 attempt 1: VALID
+  [2026-12-16T21:05:52+00:00] R06_sequential/R06_sequential_s15 attempt 1: VALID
+  [2026-12-16T21:05:53+00:00] R09_persona_constraints/R09_persona_constraints_s15 attempt 1: VALID
+  [2026-12-16T21:05:55+00:00] R09_persona_constraints/R09_persona_constraints_s14 attempt 1: invalid: Sandbox rule violated: line 27: attribute '.core' not allowed
+  [2026-12-16T21:05:57+00:00] R06_sequential/R06_sequential_s16 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:05:58+00:00] R09_persona_constraints/R09_persona_constraints_s16 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:00+00:00] R09_persona_constraints/R09_persona_constraints_s14 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:02+00:00] R06_sequential/R06_sequential_s16 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:03+00:00] R09_persona_constraints/R09_persona_constraints_s16 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:05+00:00] R10_crowd_aware/R10_crowd_aware_s01 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:07+00:00] R10_crowd_aware/R10_crowd_aware_s02 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:08+00:00] R10_crowd_aware/R10_crowd_aware_s03 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:10+00:00] R10_crowd_aware/R10_crowd_aware_s01 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:12+00:00] R10_crowd_aware/R10_crowd_aware_s02 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:13+00:00] R10_crowd_aware/R10_crowd_aware_s03 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:15+00:00] R10_crowd_aware/R10_crowd_aware_s04 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:17+00:00] R10_crowd_aware/R10_crowd_aware_s05 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:17+00:00] R07_critic/R07_critic_s11 revision: valid=True chosen=True
+  [2026-12-16T21:06:18+00:00] R10_crowd_aware/R10_crowd_aware_s06 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:20+00:00] R10_crowd_aware/R10_crowd_aware_s04 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:22+00:00] R07_critic/R07_critic_s12 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:22+00:00] R10_crowd_aware/R10_crowd_aware_s05 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:23+00:00] R10_crowd_aware/R10_crowd_aware_s06 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:25+00:00] R10_crowd_aware/R10_crowd_aware_s07 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:27+00:00] R07_critic/R07_critic_s12 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:27+00:00] R10_crowd_aware/R10_crowd_aware_s08 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:28+00:00] R10_crowd_aware/R10_crowd_aware_s09 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:30+00:00] R10_crowd_aware/R10_crowd_aware_s07 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:32+00:00] R07_critic/R07_critic_s13 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:32+00:00] R10_crowd_aware/R10_crowd_aware_s08 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:33+00:00] R10_crowd_aware/R10_crowd_aware_s09 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:35+00:00] R10_crowd_aware/R10_crowd_aware_s10 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:37+00:00] R07_critic/R07_critic_s13 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:37+00:00] R10_crowd_aware/R10_crowd_aware_s11 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:38+00:00] R10_crowd_aware/R10_crowd_aware_s12 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:40+00:00] R10_crowd_aware/R10_crowd_aware_s10 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:42+00:00] R07_critic/R07_critic_s14 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:42+00:00] R10_crowd_aware/R10_crowd_aware_s11 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:42+00:00] R10_crowd_aware/R10_crowd_aware_s12 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:45+00:00] R10_crowd_aware/R10_crowd_aware_s13 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:47+00:00] R07_critic/R07_critic_s14 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:47+00:00] R10_crowd_aware/R10_crowd_aware_s14 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:47+00:00] R10_crowd_aware/R10_crowd_aware_s15 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:50+00:00] R10_crowd_aware/R10_crowd_aware_s13 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:52+00:00] R07_critic/R07_critic_s15 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:52+00:00] R10_crowd_aware/R10_crowd_aware_s14 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:52+00:00] R10_crowd_aware/R10_crowd_aware_s15 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:55+00:00] R10_crowd_aware/R10_crowd_aware_s16 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:06:57+00:00] R07_critic/R07_critic_s15 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:07:00+00:00] R10_crowd_aware/R10_crowd_aware_s16 attempt 2: invalid: No Python code block found in the reply.
+  [2026-12-16T21:07:02+00:00] R07_critic/R07_critic_s16 attempt 1: invalid: No Python code block found in the reply.
+  [2026-12-16T21:07:07+00:00] R07_critic/R07_critic_s16 attempt 2: invalid: No Python code block found in the reply.
+[2026-12-16T21:07:07+00:00] done; calls used 200/700 (search 200/520)

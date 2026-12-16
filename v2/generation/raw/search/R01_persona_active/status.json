@@ -1,0 +1,402 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R01_persona_active",
+ "recipe": "R01_persona_active",
+ "slots": {
+  "R01_persona_active_s01": {
+   "assignment": {
+    "persona": "P29"
+   },
+   "attempts": [
+    {
+     "call": 4,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s01_a1_call004.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s01.py",
+   "chosen_call": 4,
+   "final": true,
+   "prompt_sha256": "48939cdec7069b3e068d2eb099aa8d41e18a237a81e0ca8df2ecb31939b56660",
+   "slot": 0,
+   "summary": "Turtle-style Donchian breakout follower that buys new 20-step highs and sells new 20-step lows, adds units every half-N in its favour, exits on a 2N stop or a 10-step opposite channel, and resizes units by volatility every step.",
+   "valid": true
+  },
+  "R01_persona_active_s02": {
+   "assignment": {
+    "persona": "P38"
+   },
+   "attempts": [
+    {
+     "call": 2,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s02_a1_call002.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s02.py",
+   "chosen_call": 2,
+   "final": true,
+   "prompt_sha256": "ea7d35bced841be898d0327782cb8517a611ad9000365ea74dc6cd8716c527ac",
+   "slot": 1,
+   "summary": "A calm small investor who buys one or two shares on every red step, never shorts or borrows, and only trims a share on green steps above cost when the holding is nearly full.",
+   "valid": true
+  },
+  "R01_persona_active_s03": {
+   "assignment": {
+    "persona": "P12"
+   },
+   "attempts": [
+    {
+     "call": 1,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s03_a1_call001.code.py",
+     "error": "Sandbox rule violated: line 77: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 6,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s03_a2_call006.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s03.py",
+   "chosen_call": 6,
+   "final": true,
+   "prompt_sha256": "6c94c12f5e7d1c0ad501851a6e1f5f0556257c92050c84f1fabc15132649b6fb",
+   "slot": 2,
+   "summary": "A thin-market broker who quietly bids into weakness and seller pressure to build a long book, then offers into buyer excitement and price stretch above the average, nudging with small market orders whenever the book sits still.",
+   "valid": true
+  },
+  "R01_persona_active_s04": {
+   "assignment": {
+    "persona": "P03"
+   },
+   "attempts": [
+    {
+     "call": 3,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s04_a1_call003.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s04.py",
+   "chosen_call": 3,
+   "final": true,
+   "prompt_sha256": "fc28aa5cffbf9c1704f5bb6836078b771a22e7e833b31ab00b32215bef5d8177",
+   "slot": 3,
+   "summary": "Volatility-budgeted trend follower that sizes positions inversely to measured risk, cuts exposure on drawdowns, and rebalances in small, frequent, worst-case-checked steps while quoting tiny passive orders.",
+   "valid": true
+  },
+  "R01_persona_active_s05": {
+   "assignment": {
+    "persona": "P35"
+   },
+   "attempts": [
+    {
+     "call": 5,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s05_a1_call005.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s05.py",
+   "chosen_call": 5,
+   "final": true,
+   "prompt_sha256": "1c64c6e5061230411df1c0669fe955ebca54a72923e14117e7239b588755f664",
+   "slot": 4,
+   "summary": "A 1990s floor-scalper translation that jumps aboard short order-flow bursts with market orders, banks a few ticks quickly, fades the move once volume dries up, and keeps working small two-sided quotes and nudges so it is always in and out o",
+   "valid": true
+  },
+  "R01_persona_active_s06": {
+   "assignment": {
+    "persona": "P17"
+   },
+   "attempts": [
+    {
+     "call": 7,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s06_a1_call007.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s06.py",
+   "chosen_call": 7,
+   "final": true,
+   "prompt_sha256": "57287ff50d80eb95fe1c559923fad7889a8add2a3503c7b08aa6ce7269111523",
+   "slot": 5,
+   "summary": "Merchant-desk crude style trend rider that enters on channel breakouts, pyramids toward full size while new highs (or lows) keep printing, and scales out as the move stalls, because the barrels don't care about your opinion.",
+   "valid": true
+  },
+  "R01_persona_active_s07": {
+   "assignment": {
+    "persona": "P30"
+   },
+   "attempts": [
+    {
+     "call": 8,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s07_a1_call008.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s07.py",
+   "chosen_call": 8,
+   "final": true,
+   "prompt_sha256": "17ff9608150e4837f31aaf8aa83c2bf509978e28ef9f5282847a0532a1073800",
+   "slot": 6,
+   "summary": "Fades the opening rush back toward the pre-open reference, takes profit through midday, scalps smaller afternoon overreactions under tight desk caps, and goes flat into each pseudo-session close.",
+   "valid": true
+  },
+  "R01_persona_active_s08": {
+   "assignment": {
+    "persona": "P01"
+   },
+   "attempts": [
+    {
+     "call": 9,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s08_a1_call009.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s08.py",
+   "chosen_call": 9,
+   "final": true,
+   "prompt_sha256": "810626d1f78c1170aaa4f70f6e2fbbce452a5f7b5f0c7175456544edbd4b1beb",
+   "slot": 7,
+   "summary": "A pit-local scalper that quotes both sides at or just inside the touch, leans its quotes on order-flow and book imbalance, briefly trades with sudden one-sided bursts of forced flow, scratches any position that goes 3 ticks against it, and ",
+   "valid": true
+  },
+  "R01_persona_active_s09": {
+   "assignment": {
+    "persona": "P32"
+   },
+   "attempts": [
+    {
+     "call": 10,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s09_a1_call010.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s09.py",
+   "chosen_call": 10,
+   "final": true,
+   "prompt_sha256": "9a7ed60a3603bf2c0f8bf2eab08219564d472f47218188b219a72084cf1c1c93",
+   "slot": 8,
+   "summary": "A jaded, bearish swing trader that keeps a small short bias, sells harder into every rally, covers as prices sag, and only flips long briefly after a genuine capitulation panic, sold back on the first bounce.",
+   "valid": true
+  },
+  "R01_persona_active_s10": {
+   "assignment": {
+    "persona": "P06"
+   },
+   "attempts": [
+    {
+     "call": 11,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s10_a1_call011.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s10.py",
+   "chosen_call": 11,
+   "final": true,
+   "prompt_sha256": "de333bdefed2026c67a25ccc9796a246fe7b7c467bd2380fd582fc4cab7287c6",
+   "slot": 9,
+   "summary": "Builds hand-drawn-style candles from the tape and fades exhaustion (three rising/falling bodies) while buying hammers after falls and selling shooting stars after rises, scaling toward a slowly decaying conviction target with market and tou",
+   "valid": true
+  },
+  "R01_persona_active_s11": {
+   "assignment": {
+    "persona": "P16"
+   },
+   "attempts": [
+    {
+     "call": 12,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s11_a1_call012.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s11.py",
+   "chosen_call": 12,
+   "final": true,
+   "prompt_sha256": "f1ec97b60311a4a4e6b8b790a9532fbfbcaf19c51f88131c246ccb50e17cfaff",
+   "slot": 10,
+   "summary": "A 1987-style floor market maker that quotes both sides around a slow fair value, fades rallies and dips with inventory skew, and dumps all inventory at market when moves get unusually large.",
+   "valid": true
+  },
+  "R01_persona_active_s12": {
+   "assignment": {
+    "persona": "P34"
+   },
+   "attempts": [
+    {
+     "call": 13,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s12_a1_call013.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s12.py",
+   "chosen_call": 13,
+   "final": true,
+   "prompt_sha256": "872b04fd8b98138195959be8f41931770bd3a805da823eda5441c3a5a73b3a12",
+   "slot": 11,
+   "summary": "Works alternating large parent orders as tiny passive slices at the touch, pauses when price runs away, and crosses the spread with a small market order only when idleness or the schedule forces it.",
+   "valid": true
+  },
+  "R01_persona_active_s13": {
+   "assignment": {
+    "persona": "P20"
+   },
+   "attempts": [
+    {
+     "call": 14,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s13_a1_call014.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s13.py",
+   "chosen_call": 14,
+   "final": true,
+   "prompt_sha256": "4e754f7a34157381f5bc253e408e11f451ac9fdf43b4b13cf85208f3d2c77601",
+   "slot": 12,
+   "summary": "A superstitious lucky-number trader that buys when the price shows eights or sits near round numbers ending in 8, sells when fours appear or the price nears round numbers ending in 4, quotes only at prices ending in 8, stubbornly holds long",
+   "valid": true
+  },
+  "R01_persona_active_s14": {
+   "assignment": {
+    "persona": "P04"
+   },
+   "attempts": [
+    {
+     "call": 15,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s14_a1_call015.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s14.py",
+   "chosen_call": 15,
+   "final": true,
+   "prompt_sha256": "5a945df3d0c921f1032f29c0d9b1b94daac2c4f082ee935904ff5cf242c6cb49",
+   "slot": 13,
+   "summary": "Inventory-averse two-sided market maker that quotes tight around a flow-adjusted fair value, skews quotes to shed inventory, pulls the inventory-adding side and flattens when the tape turns violent, and nudges the book if it has been idle.",
+   "valid": true
+  },
+  "R01_persona_active_s15": {
+   "assignment": {
+    "persona": "P13"
+   },
+   "attempts": [
+    {
+     "call": 16,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s15_a1_call016.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s15.py",
+   "chosen_call": 16,
+   "final": true,
+   "prompt_sha256": "84f3a167f05188f384a9e4c15058c491a097929b20f92a17eb942bb5823c72a8",
+   "slot": 14,
+   "summary": "Insider-chaser that jumps on sharp price moves backed by aggressive order flow with full-size market orders, grabs quick profits, dumps losers, and probes with small flow-following trades when the tape goes quiet.",
+   "valid": true
+  },
+  "R01_persona_active_s16": {
+   "assignment": {
+    "persona": "P10"
+   },
+   "attempts": [
+    {
+     "call": 17,
+     "code_file": "v2/generation/raw/search/R01_persona_active/R01_persona_active_s16_a1_call017.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R01_persona_active/R01_persona_active_s16.py",
+   "chosen_call": 17,
+   "final": true,
+   "prompt_sha256": "1050bdb3806fb64d7d5996021cfad827d718b295f51216f908bc87add00f353c",
+   "slot": 15,
+   "summary": "A capital-preservation family-office strategy that sits essentially in cash, keeping only a token one-share position, and accumulates a capped long position on volatility-adjusted severe drawdowns, then distributes it as prices recover towa",
+   "valid": true
+  }
+ }
+}

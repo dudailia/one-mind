@@ -1,0 +1,390 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R02_plain_active",
+ "recipe": "R02_plain_active",
+ "slots": {
+  "R02_plain_active_s01": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 18,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s01_a1_call018.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s01.py",
+   "chosen_call": 18,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 0,
+   "summary": "Inventory-skewed passive market maker that quotes around a fair value from book and trade-flow imbalance, with small signal-directed market orders whenever it has gone two steps without a fill.",
+   "valid": true
+  },
+  "R02_plain_active_s02": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 19,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s02_a1_call019.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s02.py",
+   "chosen_call": 19,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 1,
+   "summary": "Inventory-skewed market maker that quotes around a fair value tilted by order-book imbalance and recent trade flow, and sends small marketable orders in the signal direction whenever its position has been flat for two steps, so it always st",
+   "valid": true
+  },
+  "R02_plain_active_s03": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 20,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s03_a1_call020.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s03.py",
+   "chosen_call": 20,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 2,
+   "summary": "Inventory-skewed market maker that quotes around a microprice/order-flow fair value, takes liquidity on strong signals, and forces small inventory-reducing trades whenever it has been idle for two steps.",
+   "valid": true
+  },
+  "R02_plain_active_s04": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 21,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s04_a1_call021.code.py",
+     "error": "Sandbox rule violated: line 134: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 25,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s04_a2_call025.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s04.py",
+   "chosen_call": 25,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 3,
+   "summary": "Inventory-skewed market maker that quotes around a microprice/order-flow fair value, takes liquidity on strong signals, and forces a small trade whenever its position has not changed for two steps.",
+   "valid": true
+  },
+  "R02_plain_active_s05": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 22,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s05_a1_call022.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s05.py",
+   "chosen_call": 22,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 4,
+   "summary": "Inventory-skewed market maker quoting around an imbalance- and flow-adjusted microprice, adding small aggressive trades on strong signals, on inventory breaches, and whenever the position has gone unchanged for two steps.",
+   "valid": true
+  },
+  "R02_plain_active_s06": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 23,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s06_a1_call023.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s06.py",
+   "chosen_call": 23,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 5,
+   "summary": "Inventory-skewed market maker that quotes around an order-book/trade-flow adjusted microprice, layers passive orders inside or at the touch, and fires small signal-driven market orders whenever it has been idle for two steps so it always st",
+   "valid": true
+  },
+  "R02_plain_active_s07": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 24,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s07_a1_call024.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s07.py",
+   "chosen_call": 24,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 6,
+   "summary": "Inventory-skewed market maker that quotes around a book-imbalance and trade-flow adjusted fair price, with small market orders to keep trading active and to cap inventory risk.",
+   "valid": true
+  },
+  "R02_plain_active_s08": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 26,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s08_a1_call026.code.py",
+     "error": "Sandbox rule violated: line 173: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 30,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s08_a2_call030.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s08.py",
+   "chosen_call": 30,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 7,
+   "summary": "Inventory-skewed market maker quoting around a microprice with an order-book and trade-flow signal, plus small market orders whenever its position has not changed for a step so it keeps trading actively.",
+   "valid": true
+  },
+  "R02_plain_active_s09": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 27,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s09_a1_call027.code.py",
+     "error": "Sandbox rule violated: line 187: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 34,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s09_a2_call034.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s09.py",
+   "chosen_call": 34,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 8,
+   "summary": "Adaptive market maker that quotes around an online-learned short-term fair value (microprice, book imbalance, trade flow, trend/reversion), skews quotes by inventory, takes liquidity when the predicted edge is large, and forces small trades",
+   "valid": true
+  },
+  "R02_plain_active_s10": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 28,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s10_a1_call028.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s10.py",
+   "chosen_call": 28,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 9,
+   "summary": "Skewed market maker that quotes around an imbalance- and flow-adjusted microprice, leans quotes against inventory, and uses small market orders to cut risk and to avoid sitting idle.",
+   "valid": true
+  },
+  "R02_plain_active_s11": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 29,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s11_a1_call029.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s11.py",
+   "chosen_call": 29,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 10,
+   "summary": "Skewed market maker that quotes around a microprice-plus-order-flow fair value, takes liquidity on strong flow signals, flattens excess inventory, and forces small trades whenever the position sits unchanged for two steps.",
+   "valid": true
+  },
+  "R02_plain_active_s12": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 31,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s12_a1_call031.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s12.py",
+   "chosen_call": 31,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 11,
+   "summary": "Inventory-skewed market maker that quotes around a microprice/order-flow fair value, improves the spread when it is wide, and adds small market orders to keep trading active and cut inventory risk.",
+   "valid": true
+  },
+  "R02_plain_active_s13": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 32,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s13_a1_call032.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s13.py",
+   "chosen_call": 32,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 12,
+   "summary": "Inventory-skewed market maker that tilts its quotes using order-book imbalance and recent trade flow, crossing the spread on strong signals or when idle to stay active.",
+   "valid": true
+  },
+  "R02_plain_active_s14": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 33,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s14_a1_call033.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s14.py",
+   "chosen_call": 33,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 13,
+   "summary": "Inventory-skewed market maker that quotes around a microprice/order-flow fair value, takes liquidity when the predicted edge beats the half-spread, and forces small trades so it never stays idle.",
+   "valid": true
+  },
+  "R02_plain_active_s15": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 35,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s15_a1_call035.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s15.py",
+   "chosen_call": 35,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 14,
+   "summary": "Skewed market maker that quotes around a microprice/order-flow fair value, scales size and skew with inventory, and uses small market orders to unwind risk and stay active whenever its position has not changed recently.",
+   "valid": true
+  },
+  "R02_plain_active_s16": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 36,
+     "code_file": "v2/generation/raw/search/R02_plain_active/R02_plain_active_s16_a1_call036.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R02_plain_active/R02_plain_active_s16.py",
+   "chosen_call": 36,
+   "final": true,
+   "prompt_sha256": "9675413623adb77e3bdb2880fe2461bfbc2c638bd87bec86ff5796b0e9137f7d",
+   "slot": 15,
+   "summary": "Inventory-skewed market maker that quotes around an order-flow-adjusted microprice and crosses the spread with small orders whenever its position has been unchanged for two steps, so it keeps trading.",
+   "valid": true
+  }
+ }
+}

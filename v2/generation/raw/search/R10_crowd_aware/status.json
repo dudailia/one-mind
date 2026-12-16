@@ -1,0 +1,392 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R10_crowd_aware",
+ "recipe": "R10_crowd_aware",
+ "slots": {
+  "R10_crowd_aware_s01": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 159,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 162,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 0
+  },
+  "R10_crowd_aware_s02": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 160,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 163,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 1
+  },
+  "R10_crowd_aware_s03": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 161,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 164,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 2
+  },
+  "R10_crowd_aware_s04": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 165,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 168,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 3
+  },
+  "R10_crowd_aware_s05": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 166,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 169,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 4
+  },
+  "R10_crowd_aware_s06": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 167,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 171,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 5
+  },
+  "R10_crowd_aware_s07": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 172,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 176,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 6
+  },
+  "R10_crowd_aware_s08": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 174,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 178,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 7
+  },
+  "R10_crowd_aware_s09": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 175,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 179,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 8
+  },
+  "R10_crowd_aware_s10": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 180,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 184,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 9
+  },
+  "R10_crowd_aware_s11": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 182,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 186,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 10
+  },
+  "R10_crowd_aware_s12": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 183,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 187,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 11
+  },
+  "R10_crowd_aware_s13": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 188,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 192,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 12
+  },
+  "R10_crowd_aware_s14": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 190,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 194,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 13
+  },
+  "R10_crowd_aware_s15": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 191,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 195,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 14
+  },
+  "R10_crowd_aware_s16": {
+   "assignment": {},
+   "attempts": [],
+   "discarded_usage_limit_attempts": [
+    {
+     "call": 196,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "first",
+     "models_reported": [],
+     "valid": false
+    },
+    {
+     "call": 198,
+     "code_file": null,
+     "error": "No Python code block found in the reply.",
+     "kind": "retry",
+     "models_reported": [],
+     "valid": false
+    }
+   ],
+   "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
+   "slot": 15
+  }
+ }
+}

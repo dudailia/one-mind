@@ -1,0 +1,402 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R03_taxonomy",
+ "recipe": "R03_taxonomy",
+ "slots": {
+  "R03_taxonomy_s01": {
+   "assignment": {
+    "family": "tsmom_fast"
+   },
+   "attempts": [
+    {
+     "call": 37,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s01_a1_call037.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s01.py",
+   "chosen_call": 37,
+   "final": true,
+   "prompt_sha256": "fb5dc7426b5036070c6cd280e2475b64f58e5fae49249d0a8632c23cdf6ad416",
+   "slot": 0,
+   "summary": "Short-horizon time-series momentum that sets a volatility-normalized target position from the 20/40/60-step price trend (lightly confirmed by signed trade flow) and trades toward it every step, aggressively for large gaps and passively for ",
+   "valid": true
+  },
+  "R03_taxonomy_s02": {
+   "assignment": {
+    "family": "breakout"
+   },
+   "attempts": [
+    {
+     "call": 38,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s02_a1_call038.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s02.py",
+   "chosen_call": 38,
+   "final": true,
+   "prompt_sha256": "babbcc92e7b096009afa8a590f8f505dc0e204a95ce9757a0a03a20ddbcb1347",
+   "slot": 1,
+   "summary": "Adaptive Donchian channel breakout on the mid price that goes long or short when price leaves its recent high-low range, adds to the position while the breakout persists, unwinds as soon as price re-enters the channel, shortens the lookback",
+   "valid": true
+  },
+  "R03_taxonomy_s03": {
+   "assignment": {
+    "family": "ma_cross"
+   },
+   "attempts": [
+    {
+     "call": 39,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s03_a1_call039.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s03.py",
+   "chosen_call": 39,
+   "final": true,
+   "prompt_sha256": "3a8c1374dc4c24c9d59d3f3eb796f2394db06d9f1720f3768040439807365f02",
+   "slot": 2,
+   "summary": "Trades FLSH on a fast/slow EMA crossover (8 vs 48 steps), sizing toward a volatility-normalised target with tanh, taking liquidity for large gaps, quoting passively for small ones, and forcing small trades so it never sits idle.",
+   "valid": true
+  },
+  "R03_taxonomy_s04": {
+   "assignment": {
+    "family": "spread_regime"
+   },
+   "attempts": [
+    {
+     "call": 40,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s04_a1_call040.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s04.py",
+   "chosen_call": 40,
+   "final": true,
+   "prompt_sha256": "e5c566f45ec58551be31476a44034c650f8fa299a83db5d074d624ccfca3fda7",
+   "slot": 3,
+   "summary": "Spread-regime trader that takes liquidity with market orders in the direction of book/flow imbalance when the spread is tight relative to its recent history, and quotes inventory-skewed limit orders inside the spread when it is wide, with a",
+   "valid": true
+  },
+  "R03_taxonomy_s05": {
+   "assignment": {
+    "family": "range_trader"
+   },
+   "attempts": [
+    {
+     "call": 41,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s05_a1_call041.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s05.py",
+   "chosen_call": 41,
+   "final": true,
+   "prompt_sha256": "73f4dfbbde27a7bf035a5ff427ba63764c5a14eef55f1049ed2d8e327383cc95",
+   "slot": 4,
+   "summary": "Rolling-range mean reversion that builds a long position as price nears the percentile-based range floor and a short position near the range ceiling, quotes skewed passive orders around the book every step, crosses the spread when far from ",
+   "valid": true
+  },
+  "R03_taxonomy_s06": {
+   "assignment": {
+    "family": "mm_wide_deep"
+   },
+   "attempts": [
+    {
+     "call": 42,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s06_a1_call042.code.py",
+     "error": "Sandbox rule violated: line 114: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 47,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s06_a2_call047.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s06.py",
+   "chosen_call": 47,
+   "final": true,
+   "prompt_sha256": "df198de71a4ab92050ad3f75858095594a1f95a4e439c8e9adc816e07ef7b580",
+   "slot": 5,
+   "summary": "Rests a volatility-scaled ladder of bids and asks several ticks behind the touch to catch temporary price dislocations, then exits each fill with a reversion-target limit order, and uses stops, time-outs and small market orders to keep inve",
+   "valid": true
+  },
+  "R03_taxonomy_s07": {
+   "assignment": {
+    "family": "tsmom_slow"
+   },
+   "attempts": [
+    {
+     "call": 43,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s07_a1_call043.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s07.py",
+   "chosen_call": 43,
+   "final": true,
+   "prompt_sha256": "966e6f5641fb707215b16ba09d169fe4c39612572aef076b19a58f730fde4685",
+   "slot": 6,
+   "summary": "Slow trend follower that sizes a position from the volatility-normalized gap between 150- and 600-step EMAs of the mid price, holds that direction while ignoring short noise, and keeps trading by working a small alternating inventory wiggle",
+   "valid": true
+  },
+  "R03_taxonomy_s08": {
+   "assignment": {
+    "family": "vol_breakout"
+   },
+   "attempts": [
+    {
+     "call": 44,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s08_a1_call044.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s08.py",
+   "chosen_call": 44,
+   "final": true,
+   "prompt_sha256": "4e9c24de489d8504c59e3b10face1c8b19512af70df82d957fbebfa509c7ca32",
+   "slot": 7,
+   "summary": "Volatility-expansion breakout that goes with the direction of recent momentum and order flow whenever fast EWMA realized volatility jumps well above slow EWMA volatility, manages the position with a trailing stop and time limit, and runs a ",
+   "valid": true
+  },
+  "R03_taxonomy_s09": {
+   "assignment": {
+    "family": "mm_inventory"
+   },
+   "attempts": [
+    {
+     "call": 45,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s09_a1_call045.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s09.py",
+   "chosen_call": 45,
+   "final": true,
+   "prompt_sha256": "9eabecbbc1d6cbc71a71835f5c253786e91c2c9569a9f15ea81c5f5f0f8d2f29",
+   "slot": 8,
+   "summary": "Inventory-skewed market maker that quotes layered bids and asks around a microprice/flow-adjusted fair value, shifts and resizes quotes against its inventory, and uses small market orders to shed excess inventory or break idle streaks.",
+   "valid": true
+  },
+  "R03_taxonomy_s10": {
+   "assignment": {
+    "family": "risk_target"
+   },
+   "attempts": [
+    {
+     "call": 46,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s10_a1_call046.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s10.py",
+   "chosen_call": 46,
+   "final": true,
+   "prompt_sha256": "4318234ab61327394277125f9346fbca08e686d58a2706f0ec7ba27d287f12e3",
+   "slot": 9,
+   "summary": "Holds a slow EMA-trend directional view whose position size scales inversely with short-term EWMA volatility relative to long-run volatility, rebalancing toward that target each step with passive touch quotes, market orders when far from ta",
+   "valid": true
+  },
+  "R03_taxonomy_s11": {
+   "assignment": {
+    "family": "vwap_revert"
+   },
+   "attempts": [
+    {
+     "call": 48,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s11_a1_call048.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s11.py",
+   "chosen_call": 48,
+   "final": true,
+   "prompt_sha256": "7453d23683a512f610c0be4c7042d7fefffa7d28c776a8b5685c67f244b6eba1",
+   "slot": 10,
+   "summary": "Trades mean reversion toward a recency-weighted VWAP of recent trades, sizing the target position by the normalized deviation of mid from VWAP, using market orders for large or stale gaps and skewed passive quotes to stay continuously activ",
+   "valid": true
+  },
+  "R03_taxonomy_s12": {
+   "assignment": {
+    "family": "multi_scale"
+   },
+   "attempts": [
+    {
+     "call": 49,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s12_a1_call049.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s12.py",
+   "chosen_call": 49,
+   "final": true,
+   "prompt_sha256": "9178d8852f1c5f4402221e45ac0a54f85978b134b83fff9076b7c4bd6d53b0e3",
+   "slot": 11,
+   "summary": "Three-timescale voting (fast flow/price deviation, medium EMA crossover, slow trend) sets a volatility-normalized target position, reached with aggressive orders, while skewed passive quotes and an idle guard keep the book position changing",
+   "valid": true
+  },
+  "R03_taxonomy_s13": {
+   "assignment": {
+    "family": "queue_imbalance"
+   },
+   "attempts": [
+    {
+     "call": 50,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s13_a1_call050.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s13.py",
+   "chosen_call": 50,
+   "final": true,
+   "prompt_sha256": "e6e88b427390f7a29ae7611068f66e6e49718d6dadcfe17d66d4e85c847f3e05",
+   "slot": 12,
+   "summary": "Trades best-level queue imbalance by building a position toward the side with less resting size at the touch, taking liquidity when the gap to target is large and quoting passively otherwise, with an idle guard that keeps the position chang",
+   "valid": true
+  },
+  "R03_taxonomy_s14": {
+   "assignment": {
+    "family": "jump_follow"
+   },
+   "attempts": [
+    {
+     "call": 51,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s14_a1_call051.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s14.py",
+   "chosen_call": 51,
+   "final": true,
+   "prompt_sha256": "8c1c0428786d08cae20881ce0f85a3c9f3c518dfb8f474bef1b370b091d5e7bc",
+   "slot": 13,
+   "summary": "Detect sudden large mid-price jumps (z-scored against a robust rolling volatility and confirmed by signed trade flow), then ride them with a decaying directional target position, using market orders right after the jump, passive touch quote",
+   "valid": true
+  },
+  "R03_taxonomy_s15": {
+   "assignment": {
+    "family": "vol_regime"
+   },
+   "attempts": [
+    {
+     "call": 52,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s15_a1_call052.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s15.py",
+   "chosen_call": 52,
+   "final": true,
+   "prompt_sha256": "8e0a2aba901c0497a7d157abadd5ba38a7a4b0f61314e876ae6ce80142c7dc34",
+   "slot": 14,
+   "summary": "Volatility regime switcher that market-makes and fades deviations from a slow EMA when realized volatility is low relative to its own history, and switches to aggressive momentum/order-flow trend following with market orders when realized v",
+   "valid": true
+  },
+  "R03_taxonomy_s16": {
+   "assignment": {
+    "family": "pnl_adaptive"
+   },
+   "attempts": [
+    {
+     "call": 53,
+     "code_file": "v2/generation/raw/search/R03_taxonomy/R03_taxonomy_s16_a1_call053.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R03_taxonomy/R03_taxonomy_s16.py",
+   "chosen_call": 53,
+   "final": true,
+   "prompt_sha256": "275f912f30d6f05821094484397337145706151d0c38d5a03ec6bc87e330cfac",
+   "slot": 15,
+   "summary": "Runs a trend-following and a mean-reversion model side by side on paper, scores each by its decayed recent virtual PnL, and trades FLSH toward the target position of whichever model is currently earning more (with hysteresis), mixing passiv",
+   "valid": true
+  }
+ }
+}
