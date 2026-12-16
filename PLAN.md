@@ -82,3 +82,42 @@ reframes the pre-registered primary results.** `ONE_MIND_MAX_CALLS` may be raise
 
 ## Phase 13 — Final skeptic pass
 - [x] Skeptic reviews all stretch work with the same checklist as the morning audit. Fix what it finds. Update "Read this first". — *reviews/phase-13.md: pass with fixes; fixes applied (N1 not applied: binding sandbox code).*
+
+---
+
+# ONE MIND v2 — "the diversity engine" (added by owner 2026-12-16, after v1 was frozen)
+**v1 is frozen:** no v1 result, bot, run, or pre-registration changes. v2 lives in `v2/` (code, recipes, bots, raw
+generation log, results, docs). `ONE_MIND_MAX_CALLS = 700` for v2 (its own call log, `v2/generation/raw/calls.jsonl`).
+Question: can an automated search find a way of prompting one model that yields bots that are both active and genuinely
+different, beating the classic pool C on activity-weighted N_eff on held-out data?
+
+## Phase 14 — v2 pre-registration (before any v2 generation)
+- [ ] `v2/PREREGISTRATION_v2.md`. Primary metric: activity-weighted N_eff (by trades) of a fresh 40-bot pool generated with the winning recipe, on held-out tapes. Hypothesis: it exceeds pool C and pool P, by the same CI rule as v1. Activity floor: the winning pool's median activity ≥ the classic pool's median.
+- [ ] New seeds for search tapes and held-out tapes. Held-out tapes are never touched during the search. The final pool is generated fresh after the search ends; no search bot counts toward the final result.
+- [ ] Commit, record the hash.
+
+## Phase 15 — Fix the simulator weakness first
+- [ ] Exchange-style price band (limit up / limit down) and a market maker that does not anchor on a single far-away order. Tests for both.
+- [ ] Re-run v1's E2 under the fixed engine as an exploratory comparison. v1's primary results stay exactly as they are.
+
+## Phase 16 — Recipe space
+- [ ] 8–12 reproducible generation recipes in `v2/recipes/`, each as code plus template (persona + activity requirement; taxonomy draw; observation focus; sequential "unlike these"; critic loop; horizon / holding-period constraints; …).
+
+## Phase 17 — Search
+- [ ] Round 1: 16 bots per recipe on search tapes. Score: activity-weighted N_eff/n with the activity floor.
+- [ ] Keep the top 4; a `recipe-designer` subagent proposes mutations and combinations (sees only recipes and search-tape scores, never held-out data). Rounds 2 and 3.
+- [ ] Log every recipe, score and bot. At most 520 calls for the search.
+
+## Phase 18 — Final evaluation
+- [ ] Winning recipe → fresh 40 bots → held-out tapes, plus the closed-loop shock test on the fixed engine. Compare against P, N and C with CIs. If the winner does not beat C, say so plainly.
+
+## Phase 19 — Crowding scanner (research prototype)
+- [ ] `onemind scan path/to/strategy.py`: sandboxed run on the standard tapes → behavior fingerprint, nearest neighbours among all archived bots, crowding score with a plain-English explanation. Library API, CLI, tests.
+- [ ] Site page: interactive demo over precomputed scans of archived bots ("pick a bot, see its crowd"), labelled as a research prototype.
+
+## Phase 20 — Site and launch
+- [ ] "Part 2: can we fix it?" page in the existing design system; two designer → design-critic rounds.
+- [ ] Paper addendum, three part-2 LinkedIn variants (≤ 1,300 characters, honest), updated pitch with the scanner as the wedge (claims labelled as hypotheses).
+
+## Phase 21 — Skeptic review of v2
+- [ ] Overfitting to search tapes, any held-out leak into the search, the recipe-designer seeing what it shouldn't, cherry-picked recipes, numbers not traceable to tables. Fix, then update "Read this first".

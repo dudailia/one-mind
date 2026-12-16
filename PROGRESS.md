@@ -1,6 +1,10 @@
 # ONE MIND — progress log
 
 ## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
+**v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
+(no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
+for v2 (D12). Current v2 phase: 14 (pre-registration). Details in the "v2" section below.
+
 **Latest (pre-posting robustness check, owner request; exploratory, run `e1-activity`, commit ff2fe77):** does the
 persona-vs-plain gap survive removing or down-weighting rarely trading bots? **Per bot, yes; weighted by trading, it
 shrinks a lot.** Dropping the bottom 25% by activity, or keeping bots with ≥10/50/100 trade-steps per tape, keeps
@@ -101,6 +105,11 @@ Subagents never run `claude -p` and never touch `generation/raw/` or `bots/`.
   (`generation/raw/run_stretch3.log`). One call it had just started (PH, claude-haiku-5-5) was killed after ~2 s and
   never logged; it is not in calls.jsonl. No stretch attempt had failed because of the bug (the two invalid attempts so
   far are `global` statements). The mixer run started on the old engine was stopped and discarded before it wrote output.
+- D12. **v2 call budget and layout (owner, 2026-12-16 evening):** `ONE_MIND_MAX_CALLS = 700` authorized for v2 in total
+  (read as 700 v2 calls; v1's 228 are not counted). v2 keeps its own call log `v2/generation/raw/calls.jsonl`, so the v1
+  raw log is not touched; the cap is checked against that log. The search may use at most 520 of the 700. v2 code is the
+  package `v2/` (engine, tape, metrics, generator, scanner); v1's binding paths (`onemind/`, `bots/P|N|C`, the run and
+  analysis scripts, `experiments/`) are not edited, so v1's guards and results stay valid.
 - D5. Engine calibration (background only, no pool bots): ZI rate 8/step, fundamental weight 0.3, ZI order lifetime 40
   steps; Avellaneda–Stoikov MM with a *known* sigma (3 ticks/step) because an estimated sigma made the MM's inventory
   skew explode into crash spirals. Bot limits: max_position 100, max_order_qty 10, 10 orders/step (fixed before generation;
@@ -219,3 +228,6 @@ uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
 ```
 
 ## Phase 0 detail
+
+## v2 (the diversity engine)
+- Phase 14 (pre-registration): in progress.
