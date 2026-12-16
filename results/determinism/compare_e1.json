@@ -1,0 +1,29 @@
+{
+ "a": "e1-main",
+ "b": "e1-rerun",
+ "files": {
+  "e1_bots.json": {
+   "identical": true
+  },
+  "e1_mids.npy": {
+   "identical": true
+  },
+  "e1_positions_C.npy": {
+   "identical": true
+  },
+  "e1_positions_N.npy": {
+   "identical": true
+  },
+  "e1_positions_P.npy": {
+   "identical": true
+  },
+  "e1_stats.json": {
+   "identical": true
+  },
+  "e1_tapes.json": {
+   "identical": true
+  }
+ },
+ "only_in_one": [],
+ "all_identical": true
+}

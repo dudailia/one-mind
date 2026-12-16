@@ -108,7 +108,7 @@ interleaved generation → C written from literature (7bac260) → validation + 
 ## Phase 4 — Primary results (run IDs e1-main, e2-main; code commit b598368; analysis guards passed)
 - E1 (open loop, 30 tapes, bin 10): N_eff/n — P 0.750 [0.741, 0.752] (n=36; 4 zero-variance), N 0.091 [0.088, 0.093]
   (n=40), C 0.365 [0.358, 0.371] (n=40). Raw N_eff: P 27.0, N 3.6, C 14.6. Shuffled null ≈ 0.997 for all pools.
-  **H1: opposite** (C − P = −0.382 [−0.389, −0.375]: persona bots are MORE diverse than classic designs).
+  **H1: opposite** (C − P = −0.385 [−0.389, −0.375]: persona bots are MORE diverse than classic designs).
   **H2: contradicted** (P − N = +0.659 [0.650, 0.662]: personas add diversity; the neutral prompt collapses).
   All four pre-registered sensitivities keep signs. No timeouts/exceptions/init failures in any pool.
   N bots are almost all passive quoters (passive share 0.995); P median bot active in only 5% of bins.
@@ -117,7 +117,14 @@ interleaved generation → C written from literature (7bac260) → validation + 
   both survive Bonferroni. Closed-loop N_eff/n: P 0.612, C 0.278, N 0.160 (same ordering as E1).
 - Open check (exploratory, post-hoc): when one book side is empty, mid = the other side's best price, which understates
   dislocation; C has more empty-bid steps (82 of 1200 in the seed-5000 window vs P 11, N 0) and fills less of the shock
-  (1572 vs P 1856, N 2000). A robustness check with alternative price measures is pending (scripts/e2_diagnostics.py).
+  (1572 vs P 1856, N 2000). Exploratory check done (`scripts/e2_diagnostics.py`, run e2-diag; paths identical to e2-main):
+  peak always on a two-sided step; P − C positive under every price measure (mid +0.142, VWAP +0.060 [0.037, 0.086], last
+  trade +0.413). Mechanism (exploratory): thin P books + synchronized stop-loss exits of a few high-risk short-horizon
+  personas (e.g. seed 5000 step 1700: P02, P07, P08 sell 211 shares in one step, bid swept to 85.52, recovers by 1710).
+- Determinism: e1-rerun, e2-rerun identical to main runs (`results/determinism/`).
+- E3 (exploratory): one hidden twin pair (P25 × P33, corr 0.98, token Jaccard 0.13: different code, same behavior);
+  code similarity barely predicts behavior similarity in P (Spearman 0.09 token, 0.12 AST); persona horizon predicts
+  activity (Spearman −0.54) and turnover (−0.59).
 - D8. Large arrays (`e1_positions_*.npy`, `e2_*.npz`, ~125 MB) are not committed; they regenerate deterministically
   (`make reproduce`), and `results/<run>/MANIFEST.sha256` pins their hashes.
 

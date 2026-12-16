@@ -35,3 +35,16 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   overflows (e.g. 1e306) raised OverflowError instead of being dropped as an invalid order. No validated bot sends such
   prices (re-validation unchanged, 120/120).
 
+## After the pre-registration lock (commit 0a1b797)
+- **Primary runs** e1-main and e2-main ran exactly as pre-registered (all guards passed; code commit b598368). The
+  determinism re-runs e1-rerun and e2-rerun are identical to the primary runs on every compared file
+  (`results/determinism/compare_e1.json`, `compare_e2.json`). No deviation.
+- **E3 (exploratory) bug fix, non-binding code.** `scripts/analyze_e3.py` crashed on a bin/return length mismatch in the
+  trend feature; fixed so that the position change in bin k is correlated with the return over bin k−1. E3 was not
+  pre-registered beyond being labelled exploratory.
+- **Post-hoc exploratory E2 diagnostics** (`scripts/e2_diagnostics.py`, run e2-diag), added after seeing the E2 result
+  because the pre-registered mid understates dislocation when one book side is empty (C had more such steps). Findings:
+  the peak always falls on a two-sided step (two-sided-only measure = primary measure for every pool); P − C stays
+  positive with the 95% CI above 0 under all alternative price measures, but its size depends on the measure (mid +0.142,
+  per-step VWAP +0.060, last trade +0.413). These diagnostics do not change H3/H3b; they qualify their magnitude.
+

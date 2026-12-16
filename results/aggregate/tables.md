@@ -1,0 +1,87 @@
+# ONE MIND — results tables
+
+Generated 2026-12-16T08:04:02+00:00 by scripts/aggregate.py. Run ids: E1 `e1-main`, E2 `e2-main`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
+
+## Pools
+
+| pool | generated | valid | failed |
+|---|---|---|---|
+| P | 40 | 40 | 0 |
+| N | 40 | 40 | 0 |
+| C | 40 | 40 | 0 |
+
+## E1 — effective number of minds (bin 10 steps, 30 tapes x 5000 steps, 10000 paired bootstrap resamples over tapes)
+
+| pool | bots included | N_eff | 95% CI | N_eff / n | 95% CI | mean pairwise corr | shuffled-null N_eff/n |
+|---|---|---|---|---|---|---|---|
+| P | 36 | 26.99 | [25.979, 27.074] | 0.750 | [0.741, 0.752] | 0.013 | 0.998 |
+| N | 40 | 3.63 | [3.537, 3.727] | 0.091 | [0.088, 0.093] | 0.490 | 0.996 |
+| C | 40 | 14.59 | [14.302, 14.849] | 0.365 | [0.358, 0.371] | 0.018 | 0.997 |
+
+| difference in N_eff/n | point | 95% CI |
+|---|---|---|
+| C-P | -0.385 | [-0.389, -0.375] |
+| P-N | 0.659 | [0.650, 0.662] |
+| C-N | 0.274 | [0.266, 0.281] |
+
+Pre-registered verdicts:
+
+- **H1**: opposite — supported if the 95% CI of (C - P) in N_eff/n lies entirely above 0; 'opposite' if entirely below 0; else 'no difference detected'; 95% CI [-0.389, -0.375]; Bonferroni (4 tests) CI [-0.391, -0.373]
+- **H2**: contradicted (direction: P more diverse than N) — equivalence form: supported if the 95% CI upper bound of (P - N) in N_eff/n is below the margin 0.05; contradicted if the lower bound is at or above 0.05; else inconclusive; 95% CI [0.650, 0.662]; Bonferroni (4 tests) CI [0.647, 0.663]
+
+Pre-registered sensitivity (bin1; does not change the verdicts): P N_eff/n 0.914 [0.911, 0.916]; N N_eff/n 0.062 [0.061, 0.062]; C N_eff/n 0.503 [0.498, 0.508]; C-P -0.412 [-0.416, -0.406]; P-N 0.853 [0.849, 0.854]; C-N 0.441 [0.436, 0.446]
+
+Pre-registered sensitivity (bin50; does not change the verdicts): P N_eff/n 0.547 [0.524, 0.556]; N N_eff/n 0.102 [0.098, 0.107]; C N_eff/n 0.213 [0.206, 0.220]; C-P -0.333 [-0.345, -0.310]; P-N 0.445 [0.420, 0.455]; C-N 0.111 [0.103, 0.119]
+
+Pre-registered sensitivity (active_only; does not change the verdicts): P N_eff/n 0.710 [0.702, 0.716]; N N_eff/n 0.091 [0.088, 0.093]; C N_eff/n 0.340 [0.333, 0.347]; C-P -0.370 [-0.376, -0.362]; P-N 0.619 [0.611, 0.626]; C-N 0.249 [0.242, 0.257]
+
+Pre-registered sensitivity (drop_mostly_disabled; does not change the verdicts): P N_eff/n 0.750 [0.741, 0.752]; N N_eff/n 0.091 [0.088, 0.093]; C N_eff/n 0.365 [0.358, 0.371]; C-P -0.385 [-0.389, -0.375]; P-N 0.659 [0.650, 0.662]; C-N 0.274 [0.266, 0.281]
+
+## E2 — crash amplification (50 paired seeds; shock {'step': 1500, 'total_qty': 2000, 'duration': 100})
+
+| market | mean max abs(mid-F)/F | median | median recovery (steps) | censored | mean excess over no-shock twin |
+|---|---|---|---|---|---|
+| P | 0.1646 | 0.1145 | 182 | 0 | 0.1481 |
+| C | 0.0230 | 0.0224 | 153 | 1 | 0.0055 |
+| N | 0.0294 | 0.0309 | 139 | 16 | 0.0068 |
+| none | 0.0148 | 0.0140 | 184 | 3 | 0.0070 |
+
+| comparison | metric | mean difference | 95% CI |
+|---|---|---|---|
+| P-C | max_dev | 0.1416 | [0.0973, 0.1905] |
+| P-C | recovery_steps | -5.1200 | [-51.8610, 31.4400] |
+| P-C | excess_max_dev | 0.1426 | [0.1002, 0.1888] |
+| N-C | max_dev | 0.0063 | [0.0047, 0.0079] |
+| N-C | recovery_steps | 250.3000 | [128.7100, 369.4460] |
+| N-C | excess_max_dev | 0.0013 | [-0.0004, 0.0031] |
+| P-N | max_dev | 0.1352 | [0.0915, 0.1835] |
+| P-N | recovery_steps | -255.4200 | [-367.2810, -147.6990] |
+| P-N | excess_max_dev | 0.1413 | [0.0987, 0.1876] |
+| P-none | max_dev | 0.1498 | [0.1057, 0.1986] |
+| P-none | recovery_steps | -75.6800 | [-143.6430, -19.8400] |
+| P-none | excess_max_dev | 0.1411 | [0.0989, 0.1871] |
+| C-none | max_dev | 0.0082 | [0.0070, 0.0094] |
+| C-none | recovery_steps | -70.5600 | [-145.2415, 1.6410] |
+| C-none | excess_max_dev | -0.0015 | [-0.0031, -0.0001] |
+
+- **H3**: supported — supported if the 95% CI of mean (P - C) in max |mid - F|/F after the shock lies entirely above 0; 'opposite' if entirely below 0; else 'no difference detected'; 95% CI [0.0973, 0.1905]; Bonferroni (4 tests) CI [0.0861, 0.2050]
+
+- **H3b**: supported — co-primary: same rule on the excess max deviation (shock run minus the same seed without the shock); 95% CI [0.1002, 0.1888]; Bonferroni (4 tests) CI [0.0897, 0.2031]
+
+- **H3 + H3b**: supported on both
+
+## E3 — exploratory
+
+Hidden twins (P pairs, behavior corr > 0.9): 1.
+- P25 × P33: corr 0.983, token Jaccard 0.13
+- Code vs behavior (P, 630 pairs): Spearman token 0.092, AST 0.125; mean token Jaccard 0.089
+- Code vs behavior (N, 780 pairs): Spearman token 0.163, AST 0.121; mean token Jaccard 0.121
+- Code vs behavior (C, 780 pairs): Spearman token 0.136, AST 0.161; mean token Jaccard 0.507
+- Trait horizon vs activity: Spearman -0.537 (n=40)
+- Trait horizon vs mean_abs_position: Spearman 0.174 (n=40)
+- Trait horizon vs turnover_per_1000: Spearman -0.594 (n=40)
+- Trait horizon vs trend_score: Spearman -0.022 (n=35)
+- Trait risk vs activity: Spearman -0.045 (n=38)
+- Trait risk vs mean_abs_position: Spearman 0.147 (n=38)
+- Trait risk vs turnover_per_1000: Spearman 0.229 (n=38)
+- Trait risk vs trend_score: Spearman 0.181 (n=35)

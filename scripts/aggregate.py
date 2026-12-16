@@ -80,6 +80,7 @@ def c_family(bid: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--e1-run")
+    ap.add_argument("--e2-diag", default="e2-diag")
     ap.add_argument("--e2-run")
     ap.add_argument("--repo-url", default="", help="public repo URL, if any (left empty until the owner sets one)")
     ap.add_argument("--site-dir", default=None, help="where to write site data (tests use a temp dir)")
@@ -175,7 +176,16 @@ def main() -> None:
                      "per_seed_recovery": [r["recovery_steps"] for r in s["per_seed"][p]]}
                  for p, v in s["aggregate"].items()}
         e2 = {"run_id": a.e2_run, "generated_at": gen_at, "n_seeds": len(m2["seeds"]), "shock": cfg["shock"],
-              "window": cfg["window"], "pools": pools, "comparisons": s["comparisons"], "verdicts": s["verdicts"]}
+              "window": cfg["window"], "pools": pools, "comparisons": s["comparisons"], "verdicts": s["verdicts"],
+              "closed_loop_neff": s.get("closed_loop_neff"),
+              "per_seed_max_dev_by_seed": {p: [[r["seed"], r["max_dev"]] for r in s["per_seed"][p]] for p in s["per_seed"]}}
+        diag_f = ROOT / "results" / a.e2_diag / "e2_diagnostics.json" if a.e2_diag else None
+        if diag_f and diag_f.exists():
+            dg = json.loads(diag_f.read_text())
+            e2["diagnostics"] = {"run_id": dg["run_id"], "exploratory": True, "post_hoc": True,
+                                 "per_pool": dg["per_pool"],
+                                 "comparisons_P_C": dg["comparisons"]["P-C"],
+                                 "price_paths_identical_to_source": dg["price_paths_identical_to_source"]}
         write("e2.json", rnd(e2, 5))
         for pool in ("P", "C", "N", "none"):
             f = d / f"e2_replay_{pool}.json"

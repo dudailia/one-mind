@@ -1,0 +1,175 @@
+{
+ "identical_paths": {
+  "P": true,
+  "C": true,
+  "N": true,
+  "none": true
+ },
+ "per_pool": {
+  "P": {
+   "max_dev_mid": 0.16461317916645796,
+   "max_dev_two_sided": 0.16461317916645796,
+   "max_dev_last_trade": 0.43626353436843957,
+   "max_dev_vwap": 0.08298971876751805,
+   "one_sided_steps_mean": 12.42,
+   "no_bid_steps_mean": 11.82,
+   "shock_filled_mean": 1856.32,
+   "taker_sell_total_mean": 2793.86,
+   "taker_buy_total_mean": 3334.96,
+   "net_change_total_mean": -11.300000000000004,
+   "top5_share_of_taker_selling": 0.5387957879063374
+  },
+  "C": {
+   "max_dev_mid": 0.02304098363882377,
+   "max_dev_two_sided": 0.02304098363882377,
+   "max_dev_last_trade": 0.023723837017876642,
+   "max_dev_vwap": 0.023217515360276653,
+   "one_sided_steps_mean": 104.82,
+   "no_bid_steps_mean": 75.42,
+   "shock_filled_mean": 1571.94,
+   "taker_sell_total_mean": 12320.76,
+   "taker_buy_total_mean": 12485.9,
+   "net_change_total_mean": 119.12,
+   "top5_share_of_taker_selling": 0.3437839873514296
+  },
+  "N": {
+   "max_dev_mid": 0.029379712041862772,
+   "max_dev_two_sided": 0.029379712041862772,
+   "max_dev_last_trade": 0.029469917556545024,
+   "max_dev_vwap": 0.02940689160262242,
+   "one_sided_steps_mean": 0.0,
+   "no_bid_steps_mean": 0.0,
+   "shock_filled_mean": 2000.0,
+   "taker_sell_total_mean": 7667.9,
+   "taker_buy_total_mean": 7239.3,
+   "net_change_total_mean": 104.42,
+   "top5_share_of_taker_selling": 0.4522255115481423
+  },
+  "none": {
+   "max_dev_mid": 0.014807388044091456,
+   "max_dev_two_sided": 0.01460102791416416,
+   "max_dev_last_trade": 0.015910637154161866,
+   "max_dev_vwap": 0.015109251720705026,
+   "one_sided_steps_mean": 30.86,
+   "no_bid_steps_mean": 30.86,
+   "shock_filled_mean": 1872.58
+  }
+ },
+ "P-C": {
+  "max_dev_mid": {
+   "point": 0.1415721955276342,
+   "ci95": [
+    0.0972665289764299,
+    0.19049007550729125
+   ],
+   "ci_bonferroni": [
+    0.08613377687114518,
+    0.20504876294955188
+   ],
+   "frac_boot_above_0": 1.0,
+   "n_pairs": 50
+  },
+  "max_dev_two_sided": {
+   "point": 0.1415721955276342,
+   "ci95": [
+    0.0972665289764299,
+    0.19049007550729125
+   ],
+   "ci_bonferroni": [
+    0.08613377687114518,
+    0.20504876294955188
+   ],
+   "frac_boot_above_0": 1.0,
+   "n_pairs": 50
+  },
+  "max_dev_last_trade": {
+   "point": 0.41253969735056295,
+   "ci95": [
+    0.3210621099843978,
+    0.5102548404467708
+   ],
+   "ci_bonferroni": [
+    0.29691658876572147,
+    0.5376318865130757
+   ],
+   "frac_boot_above_0": 1.0,
+   "n_pairs": 50
+  },
+  "max_dev_vwap": {
+   "point": 0.05977220340724141,
+   "ci95": [
+    0.036574220599846136,
+    0.08629812517558715
+   ],
+   "ci_bonferroni": [
+    0.03123251257123421,
+    0.09366123967648632
+   ],
+   "frac_boot_above_0": 1.0,
+   "n_pairs": 50
+  }
+ },
+ "P_top": [
+  {
+   "bot": "P37",
+   "taker_sell_mean": 436.38,
+   "share": 0.15619250785651392,
+   "net_change_mean": 4.0
+  },
+  {
+   "bot": "P16",
+   "taker_sell_mean": 401.62,
+   "share": 0.14375093956032156,
+   "net_change_mean": -31.56
+  },
+  {
+   "bot": "P21",
+   "taker_sell_mean": 283.68,
+   "share": 0.10153694172220512,
+   "net_change_mean": 0.3
+  },
+  {
+   "bot": "P13",
+   "taker_sell_mean": 204.08,
+   "share": 0.07304589349502123,
+   "net_change_mean": 0.86
+  },
+  {
+   "bot": "P01",
+   "taker_sell_mean": 179.56,
+   "share": 0.06426950527227564,
+   "net_change_mean": -0.66
+  },
+  {
+   "bot": "P17",
+   "taker_sell_mean": 166.8,
+   "share": 0.05970234729012907,
+   "net_change_mean": 52.4
+  },
+  {
+   "bot": "P07",
+   "taker_sell_mean": 155.68,
+   "share": 0.05572219080412046,
+   "net_change_mean": 1.76
+  },
+  {
+   "bot": "P15",
+   "taker_sell_mean": 124.42,
+   "share": 0.044533369603344475,
+   "net_change_mean": -1.12
+  },
+  {
+   "bot": "P39",
+   "taker_sell_mean": 115.04,
+   "share": 0.04117600738762858,
+   "net_change_mean": -20.5
+  },
+  {
+   "bot": "P08",
+   "taker_sell_mean": 102.92,
+   "share": 0.03683792316007244,
+   "net_change_mean": -0.24
+  }
+ ]
+}
+exit 0

@@ -81,9 +81,13 @@ def behavior_features(pos: np.ndarray, mids: np.ndarray, maxpos: int, bin_size: 
         absp.append(float(np.abs(p).mean() / maxpos))
         turn.append(float(np.abs(d).sum() / len(d) * 1000))
         b = behavior_from_positions(pos[i][:, None], bin_size)[:, 0]
-        r = np.diff(np.log(mids[i][::bin_size][: len(b) + 1]))[: len(b)]
-        if len(b) > 2 and b[1:].std() > 0 and r[:-1].std() > 0:
-            trend.append(float(np.corrcoef(b[1:], r[:-1])[0, 1]))  # position change vs previous bin's return
+        # mid at the end of each bin; r[j] = log return over bin j+1
+        m_end = mids[i][bin_size - 1::bin_size][: len(b)]
+        r = np.diff(np.log(m_end))
+        # position change in bin k vs the return over bin k-1 (k = 2 .. nb-1)
+        x, y = b[2:], r[: len(b) - 2]
+        if len(x) > 2 and x.std() > 0 and y.std() > 0:
+            trend.append(float(np.corrcoef(x, y)[0, 1]))
     return {"activity": float(np.mean(act)), "mean_abs_position": float(np.mean(absp)),
             "turnover_per_1000": float(np.mean(turn)), "trend_score": float(np.mean(trend)) if trend else float("nan")}
 
