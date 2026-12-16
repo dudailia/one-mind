@@ -1,0 +1,30 @@
+{
+ "run_id": "FIXTURE",
+ "generated_at": "2000-01-01T00:00:00Z",
+ "model": "FIXTURE-MODEL",
+ "generated_month": "FIXTURE month",
+ "calls_used": 0,
+ "call_cap": 1,
+ "prereg_commit": "FIXTURE",
+ "prereg_locked_at": "2000-01-01T00:00:00Z",
+ "pools": {
+  "P": {
+   "generated": 1,
+   "valid": 1,
+   "failed": 0
+  },
+  "N": {
+   "generated": 1,
+   "valid": 1,
+   "failed": 0
+  },
+  "C": {
+   "generated": 1,
+   "valid": 1,
+   "failed": 0
+  }
+ },
+ "repo_url": null,
+ "e1_run_id": "FIXTURE",
+ "e2_run_id": "FIXTURE"
+}

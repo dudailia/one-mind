@@ -1,0 +1,50 @@
+{
+ "run_id": "FIXTURE",
+ "generated_at": "2000-01-01T00:00:00Z",
+ "exploratory": true,
+ "twins": [
+  {
+   "a": "P01",
+   "b": "P02",
+   "corr": 1,
+   "code_similarity": 0
+  },
+  {
+   "a": "P03",
+   "b": "P04",
+   "corr": 1,
+   "code_similarity": 1
+  }
+ ],
+ "twin_threshold": 1,
+ "code_vs_behavior": {
+  "spearman": 0,
+  "n_pairs": 1,
+  "pairs": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ]
+ },
+ "traits": [
+  {
+   "trait": "horizon",
+   "feature": "FIXTURE feature",
+   "spearman": 0,
+   "n": 1
+  }
+ ]
+}

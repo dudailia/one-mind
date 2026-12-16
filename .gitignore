@@ -10,3 +10,4 @@ node_modules/
 site/dist/
 results/*/cache/
 *.egg-info/
+.playwright-mcp/

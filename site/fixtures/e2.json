@@ -1,0 +1,153 @@
+{
+ "run_id": "FIXTURE",
+ "generated_at": "2000-01-01T00:00:00Z",
+ "n_seeds": 1,
+ "shock": {
+  "step": 150,
+  "total_qty": 1,
+  "duration": 20
+ },
+ "window": 1,
+ "pools": {
+  "P": {
+   "max_dev_mean": 1,
+   "max_dev_median": 1,
+   "recovery_median": 1,
+   "recovery_censored": 0,
+   "per_seed_max_dev": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "C": {
+   "max_dev_mean": 1,
+   "max_dev_median": 0,
+   "recovery_median": 1,
+   "recovery_censored": 0,
+   "per_seed_max_dev": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "N": {
+   "max_dev_mean": 1,
+   "max_dev_median": 1,
+   "recovery_median": 1,
+   "recovery_censored": 0,
+   "per_seed_max_dev": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "none": {
+   "max_dev_mean": 1,
+   "max_dev_median": 0,
+   "recovery_median": 1,
+   "recovery_censored": 0,
+   "per_seed_max_dev": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "comparisons": {
+  "P-C": {
+   "max_dev": {
+    "point": 0,
+    "ci95": [
+     0,
+     1
+    ]
+   },
+   "recovery_steps": {
+    "point": 0,
+    "ci95": [
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "verdicts": {
+  "H3": {
+   "supported": false,
+   "ci95": [
+    0,
+    1
+   ],
+   "rule": "FIXTURE rule"
+  }
+ }
+}

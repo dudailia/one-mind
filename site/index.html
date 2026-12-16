@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#E4E8EB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A2530" media="(prefers-color-scheme: dark)" />
+    <title>ONE MIND: AI-written traders in a simulated market</title>
+    <meta
+      name="description"
+      content="We asked one AI model to write trading bots for forty different trader personas, then measured in a simulator how many independent minds they really are."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Crect width='32' height='24' rx='2' fill='%233555A3'/%3E%3Crect x='3' y='5' width='26' height='16' rx='1' fill='%23F6F7F8'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the findings</a>
+    <main id="main">
+      <header class="hero" id="hero" aria-labelledby="headline">
+        <div class="col">
+          <h1 id="headline" class="headline" aria-live="polite">One model, many personas.</h1>
+          <p class="dek" id="dek"></p>
+        </div>
+        <figure class="field-wrap">
+          <div class="field" id="field"></div>
+          <div class="field-under">
+            <p class="readout" id="readout" aria-live="polite"></p>
+            <div class="field-actions" id="field-actions"></div>
+          </div>
+          <figcaption class="cap" id="field-cap"></figcaption>
+        </figure>
+      </header>
+
+      <section class="sec" id="made" aria-labelledby="made-h">
+        <div class="col">
+          <h2 id="made-h">How they were made</h2>
+          <div class="prose" id="made-intro"></div>
+        </div>
+        <div class="made-grid" id="made-grid"></div>
+        <div class="col">
+          <h3 id="twins-h">Hidden twins</h3>
+          <div class="prose" id="twins-intro"></div>
+        </div>
+        <div class="twins" id="twins"></div>
+      </section>
+
+      <section class="sec" id="crash" aria-labelledby="crash-h">
+        <div class="col">
+          <h2 id="crash-h">The crash</h2>
+          <div class="prose" id="crash-intro"></div>
+        </div>
+        <div class="crash" id="crash-fig"></div>
+      </section>
+
+      <section class="sec" id="results" aria-labelledby="results-h">
+        <div class="col">
+          <h2 id="results-h">Results</h2>
+          <div class="prose" id="results-intro"></div>
+        </div>
+        <div id="results-body"></div>
+      </section>
+
+      <section class="sec" id="method" aria-labelledby="method-h">
+        <div class="col">
+          <h2 id="method-h">Method, limits, and how to reproduce</h2>
+          <div class="prose" id="method-body"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot" id="foot"></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

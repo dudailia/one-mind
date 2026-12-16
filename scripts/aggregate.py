@@ -145,6 +145,7 @@ def main() -> None:
     write("personas.json", {"run_id": run_id, "generated_at": gen_at, "personas": pers})
     bots = {}
     badge = {p["id"]: p["badge"] for p in personas}
+    jacket = {p["id"]: p["jacket"] for p in personas}
     for pool in ("P", "N", "C"):
         for f in sorted((ROOT / "bots" / pool).glob("*.py")):
             bid = f.stem
@@ -189,6 +190,9 @@ def main() -> None:
                 "shock_step": cfg["shock"]["step"], "shock_end": cfg["shock"]["step"] + cfg["shock"]["duration"],
                 "tick": 0.01, "t": [x["t"] for x in steps], "mid": [x["mid"] for x in steps], "f": [x["f"] for x in steps],
                 "bids": [x["bids"] for x in steps], "asks": [x["asks"] for x in steps], "bot_ids": names,
+                "price_units": "price (not ticks)",
+                "bot_badges": [badge[n] if pool == "P" else (n if pool == "N" else c_family(n)) for n in names],
+                "bot_jackets": [jacket.get(n) if pool == "P" else None for n in names],
                 "bot_dq": [[[idx[n], q] for n, q in x["bot_dq"].items()] for x in steps]})
 
     # ---- E3

@@ -1,0 +1,105 @@
+{
+ "run_id": "FIXTURE",
+ "generated_at": "2000-01-01T00:00:00Z",
+ "bin_size": 1,
+ "n_tapes": 1,
+ "steps": 1,
+ "n_boot": 1,
+ "pools": {
+  "P": {
+   "n_bots": 1,
+   "n_included": 1,
+   "neff": 1,
+   "neff_ci95": [
+    0,
+    1
+   ],
+   "neff_norm": 0,
+   "neff_norm_ci95": [
+    0,
+    1
+   ],
+   "mean_corr": 0,
+   "null_neff_norm": 1
+  },
+  "N": {
+   "n_bots": 1,
+   "n_included": 1,
+   "neff": 1,
+   "neff_ci95": [
+    0,
+    1
+   ],
+   "neff_norm": 1,
+   "neff_norm_ci95": [
+    0,
+    1
+   ],
+   "mean_corr": 0,
+   "null_neff_norm": 1
+  },
+  "C": {
+   "n_bots": 1,
+   "n_included": 1,
+   "neff": 1,
+   "neff_ci95": [
+    0,
+    1
+   ],
+   "neff_norm": 1,
+   "neff_norm_ci95": [
+    0,
+    1
+   ],
+   "mean_corr": 0,
+   "null_neff_norm": 1
+  }
+ },
+ "diffs": {
+  "C-P": {
+   "point": 1,
+   "ci95": [
+    1,
+    1
+   ]
+  },
+  "P-N": {
+   "point": 0,
+   "ci95": [
+    0,
+    1
+   ]
+  },
+  "C-N": {
+   "point": 0,
+   "ci95": [
+    0,
+    1
+   ]
+  }
+ },
+ "verdicts": {
+  "H1": {
+   "supported": true,
+   "ci95": [
+    1,
+    1
+   ],
+   "rule": "FIXTURE rule"
+  },
+  "H2": {
+   "supported": true,
+   "personas_add_diversity": false,
+   "ci95": [
+    0,
+    1
+   ],
+   "rule": "FIXTURE rule"
+  }
+ },
+ "points": [],
+ "corr_P": {
+  "ids": [],
+  "matrix": []
+ }
+}
