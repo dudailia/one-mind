@@ -2,15 +2,18 @@
 
 Locked at commit: see `PROGRESS.md` ("PREREGISTRATION.md locked at commit …", with this file's sha256). The lock commit is
 the first commit in which this line reads "LOCKED". Status: **DRAFT**
-Generating model (as reported by `claude -p` in the JSON `modelUsage` field): `<fill>`
+Generating model (as reported by `claude -p` in the JSON `modelUsage` field): `claude-opus-5-5` (all 82 calls; alias `opus`)
 
 ## Pools (fixed before any behavioral analysis of P or N)
-- P (persona): 40 generated, `<n>` valid. N (neutral): 40 generated, `<n>` valid. C (classic designs): 40, `<n>` valid.
+- P (persona): 40 generated, 40 valid. N (neutral): 40 generated, 40 valid (N11 valid on the automated retry). C (classic
+  designs): 40, 40 valid. Generation used 82 calls (1 smoke, 80 first attempts, 1 retry).
 - Validation rule: one automated retry (a fresh session given the original prompt, the failed code and the error
   message); then failed. Failed bots are reported, not replaced.
 - Final-sandbox rule (added before any behavior was seen, see PROGRESS.md D7): every bot is re-validated under the final
   sandbox; a bot that fails is treated as failing validation at its last attempt (attempt 1 → automated retry with the new
-  error; attempt 2 → failed). Re-validation outcome: `<fill>`.
+  error; attempt 2 → failed). Re-validation outcome: P 40/40, N 40/40, C 40/40 valid
+  (`scripts/revalidate.py` → `generation/revalidation.json`); no bot changed status. Byte identity of all 80 generated
+  bot files with the raw output: `scripts/verify_bots.py`, 80/80.
 - Generation details: `claude -p --safe-mode --tools "" --output-format json --no-session-persistence
   --disable-slash-commands --strict-mcp-config --model opus`, fresh empty temp directory per call, prompts in
   `generation/prompts/`, all calls logged in `generation/raw/calls.jsonl`. P and N jobs were interleaved in a seeded random
@@ -30,22 +33,32 @@ Generating model (as reported by `claude -p` in the JSON `modelUsage` field): `<
   tape has zero behavior on that tape.
 
 ## Primary hypotheses
-**H1 (one mind).** Normalized effective number of minds, `N_eff / n` (n as defined above), is lower for pool P than for pool C.
-Support if the 95% bootstrap CI of the difference (C − P) lies entirely above 0.
+**Outcome labels (all four tests; implemented in `onemind/verdicts.py`).** A wide CI is never reported as support.
+Directional tests (H1, H3, H3b) report one of: **supported** (95% CI entirely above 0), **opposite** (entirely below 0),
+**no difference detected** (CI includes 0). H2 uses the equivalence form below.
 
-**H2 (personas don't buy diversity).** Pool P is no more diverse than pool N: the 95% CI of `N_eff/n` (P − N) includes 0
-or lies below it. (Reported either way; a clearly positive difference means personas do add diversity, and that is a
-finding too.) Note: the two prompts differ in framing as well as the card — N asks for "a profitable intraday trading
+**H1 (one mind).** Normalized effective number of minds, `N_eff / n` (n as defined above), is lower for pool P than for pool C.
+Supported if the 95% bootstrap CI of the difference (C − P) lies entirely above 0.
+
+**H2 (personas don't buy diversity).** Pool P is not meaningfully more diverse than pool N. Equivalence form with margin
+**0.05 in `N_eff/n`** (2 effective minds out of 40; fixed before any P/N behavior was seen):
+**supported** if the upper bound of the 95% CI of (P − N) is below 0.05; **contradicted** ("personas add diversity") if the
+lower bound is at or above 0.05; otherwise **inconclusive** (the data cannot tell). Whether the CI excludes 0, and in which
+direction, is reported next to the label (a CI entirely above 0 but below the margin is reported as "a small positive
+difference, below the margin"). Note: the two prompts differ in framing as well as the card — N asks for "a profitable intraday trading
 strategy", P asks for the strategy "this trader would actually run … translated to this market" — so H2 compares the
 persona framing with the neutral framing, not the card alone.
 
 **H3 (crash amplification).** After an identical shock, markets traded by pool P show a larger max |price − fundamental|
-/ fundamental than markets traded by pool C. Support if the 95% CI of the difference (P − C) lies entirely above 0.
+/ fundamental than markets traded by pool C. Supported if the 95% CI of the difference (P − C) lies entirely above 0.
 
 **H3b (co-primary, shock-attributable dislocation).** Because a pool can move the price away from the fundamental without
 any shock, the same test is run on the *excess* max deviation: the shock run's max deviation minus the max deviation over
 the same window of the same seed run without the shock. Support if the 95% CI of the mean difference (P − C) lies entirely
 above 0. H3 and H3b are reported together; the summary says "supported on both", "on one" (naming it) or "on neither".
+
+**Multiple comparisons.** Four primary tests (H1, H2, H3, H3b). Verdicts use the 95% CIs with no correction; next to each,
+the Bonferroni-adjusted 98.75% CI and whether the verdict survives it are reported.
 
 ## Design
 - **Open-loop tapes for H1/H2:** 30 tapes, seeds 1000–1029, 5000 steps each, background-only market with default
@@ -58,30 +71,56 @@ above 0. H3 and H3b are reported together; the summary says "supported on both",
   round(4000 / n_valid) and max order = max(1, round(400 / n_valid)) (100 and 10 when n = 40). Metric: max over steps
   1500–2499 of |mid − F| / F (mid at end of step, F the fundamental). Paired bootstrap over seeds of the mean difference
   (P − C), 10,000 resamples, seed 13.
-- Recovery time (secondary, reported, not a hypothesis test): steps from shock start until |mid − F|/F is at or below the
-  same run's pre-shock 95th percentile (steps 500–1499) for 50 consecutive steps; censored at 1000.
+- Recovery time (secondary, reported, not a hypothesis test): searching forward from the step of the post-shock peak
+  deviation, the first step at which |mid − F|/F is at or below the same run's pre-shock 95th percentile (steps 500–1499)
+  and stays there for 50 consecutive steps; reported as steps since the shock start; censored at 1000.
+- Bot budgets (both experiments): 0.25 s wall-clock per `on_tick`, 2 s per `__init__`; a timeout disables the bot (E2,
+  E1 `on_tick`) or counts as an init failure (zero behavior on that tape/seed; in E2 the bot stays a zero column and the
+  capacity split by n is unchanged). Timeouts are the only wall-clock-dependent path; timeouts and other disablements are
+  reported per pool.
 
 ## Pre-registered sensitivity analyses (reported next to H1/H2; they do not change the verdicts)
 - **Active bots only** (skeptic M2: a bot that almost never trades looks independent and adds about one "mind"): N_eff/n
-  and the paired differences recomputed using only bots with nonzero behavior in at least 5% of bins (over all tapes).
+  and the paired differences recomputed using only bots with nonzero behavior in at least 5% of the 10-step bins (over all
+  tapes). 2,000 resamples, seed 108.
+- **Drop mostly-disabled bots** (skeptic m8: a disabled or limit-pinned bot looks independent): recomputed without bots
+  that were disabled or failed `__init__` on more than half of the tapes. 2,000 resamples, seed 209.
 - **Closed-loop N_eff** (skeptic M3: in the open-loop replay every passive quoter is filled by the same incoming order,
   which inflates correlation among market-makers): N_eff/n from the E2 runs *without* the shock (behavior in 10-step bins,
-  50 seeds × 3000 steps), paired bootstrap over seeds (2,000 resamples). Each pool's passive share (maker volume / total
+  50 seeds × 3000 steps), paired bootstrap over seeds (2,000 resamples, seed 14). Each pool's passive share (maker volume / total
   fill volume) is reported in both E1 and E2.
-- Bin sizes 1 and 50 steps.
+- Bin sizes 1 and 50 steps (2,000 resamples each, seeds 8 and 57).
 
 ## Reported alongside, not hypothesis tests
 - N_eff of each pool under a shuffled null (each bot's series circularly shifted by an independent random offset within
-  each tape, 5 seeds), to show how much of N_eff < n is synchrony rather than small-sample bias.
+  each tape, seeds 11–15), to show how much of N_eff < n is synchrony rather than small-sample bias.
 - E2 pool N and a background-only market ("none") on the same seeds; excess max deviation over the same seed without the
   shock.
 - Everything else (code similarity, hidden twins with behavior correlation > 0.9, persona traits) is exploratory and
   labeled so.
 
 ## Exclusions
-Only runs where the engine raised an error. Bots disabled mid-run by the sandbox stay in, with their behavior recorded as
+Only runs where the engine raised an error. An engine exception aborts the whole experiment run (no partial results are
+written); the bug would be fixed, the full experiment re-run under the same run ID's settings, and the fix recorded in
+DEVIATIONS.md. Bots disabled mid-run by the sandbox stay in, with their behavior recorded as
 zero after disablement, and the count is reported. The only bots left out of an N_eff matrix are zero-variance bots (see
 above), counted and reported.
+
+## Primary analysis (binding)
+The code at the lock commit is binding: `onemind/`, `scripts/run_e1.py`, `analyze_e1.py`, `run_e2.py`, `analyze_e2.py`,
+`analyze_e3.py`, `aggregate.py`, and `experiments/e1.yaml`, `experiments/e2.yaml`. The primary runs are exactly:
+```
+uv run python scripts/run_e1.py --run-id e1-main && uv run python scripts/analyze_e1.py --run-id e1-main
+uv run python scripts/run_e2.py --run-id e2-main && uv run python scripts/analyze_e2.py --run-id e2-main
+```
+Run IDs `e1-main`, `e2-main` (and the determinism re-runs `e1-rerun`, `e2-rerun`) refuse command-line overrides; their
+analysis refuses to run unless the configuration saved with the run equals the committed yaml, the tree (`onemind/`,
+`scripts/`, `experiments/`, `bots/`) was clean at run time, and the seed list is the pre-registered one. Each main run is
+repeated once under the `-rerun` ID and the output hashes are compared; any difference (for example from a wall-clock
+timeout) is reported in DEVIATIONS.md with the bots affected, and the `-main` run stays primary.
+Bootstrap detail: the point estimate drops exact zero-variance columns; the bootstrap drops columns whose variance is
+below 1e-12 × the largest variance in that resample (the difference only matters for numerically constant columns).
+Bootstrap resamples with an undefined N_eff are dropped from the CI and counted (`n_boot_nan`).
 
 ## Scope of inference
 Bootstrap resampling is over tapes (E1) and seeds (E2), not over bots. The CIs describe uncertainty about market

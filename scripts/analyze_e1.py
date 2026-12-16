@@ -25,8 +25,10 @@ from onemind.metrics import (  # noqa: E402
     neff_of_behavior,
     shuffled_null,
 )
+from onemind.verdicts import BONFERRONI_LEVEL, check_primary_meta, directional, h2_equivalence, load_meta  # noqa: E402
 
-ACTIVITY_THRESHOLD = 0.05  # pre-registered sensitivity: bots with nonzero behavior in >= 5% of bins
+ACTIVITY_THRESHOLD = 0.05  # pre-registered sensitivity: bots with nonzero behavior in >= 5% of 10-step bins
+DISABLED_THRESHOLD = 0.5  # pre-registered sensitivity: drop bots disabled (or init-failed) on > half the tapes
 
 
 def load(run_dir: Path, pools: list[str]) -> tuple[dict, dict]:
@@ -43,13 +45,15 @@ def summarize(beh: dict[str, list[np.ndarray]], n_boot: int, seed: int, pairs: l
     bs = bootstrap_neff(beh, n_boot, seed)
     out = {"pools": {}, "diffs": {}}
     for p, v in bs["point"].items():
-        out["pools"][p] = {**v, "neff_norm_ci95": ci(bs["boot_norm"][p]), "neff_ci95": ci(bs["boot_raw"][p])}
+        out["pools"][p] = {**v, "neff_norm_ci95": ci(bs["boot_norm"][p]), "neff_ci95": ci(bs["boot_raw"][p]),
+                          "n_boot_nan": int((~np.isfinite(bs["boot_norm"][p])).sum())}
     for a, b in pairs:
         if a in beh and b in beh:
             d = bs["boot_norm"][a] - bs["boot_norm"][b]
             out["diffs"][f"{a}-{b}"] = {
                 "point": bs["point"][a]["neff_norm"] - bs["point"][b]["neff_norm"],
-                "ci95": ci(d), "boot_mean": float(np.nanmean(d)),
+                "ci95": ci(d), "ci_bonferroni": ci(d, BONFERRONI_LEVEL), "boot_mean": float(np.nanmean(d)),
+                "n_boot_nan": int((~np.isfinite(d)).sum()),
                 "frac_boot_above_0": float(np.mean(d[np.isfinite(d)] > 0)),
             }
     return out
@@ -63,6 +67,12 @@ def main() -> None:
     a = ap.parse_args()
     cfg = yaml.safe_load(Path(a.config).read_text())
     run_dir = ROOT / "results" / a.run_id
+    meta = load_meta(run_dir, "e1")
+    primary_check = check_primary_meta(a.run_id, meta, cfg,
+                                       [cfg["tape_seed0"] + i for i in range(cfg["n_tapes"])])
+    if primary_check["primary"] and a.n_boot:
+        raise SystemExit("--n-boot override not allowed for a primary run")
+    cfg = meta.get("config", cfg)  # analyse with the config the run was made with
     pools = [p for p in cfg["pools"] if (run_dir / f"e1_positions_{p}.npy").exists()]
     pos, ids = load(run_dir, pools)
     n_boot = a.n_boot or cfg["n_boot"]
@@ -72,17 +82,18 @@ def main() -> None:
     beh = {p: per_tape_behavior(pos[p], primary_bin) for p in pools}
     primary = summarize(beh, n_boot, cfg["boot_seed"], pairs)
 
-    # Pre-registered decision rules
+    # Pre-registered decision rules (onemind/verdicts.py)
     verdicts = {}
     if "C-P" in primary["diffs"]:
-        lo, hi = primary["diffs"]["C-P"]["ci95"]
-        verdicts["H1"] = {"rule": "support if 95% CI of (C - P) in N_eff/n lies entirely above 0",
-                          "ci95": [lo, hi], "supported": bool(lo > 0)}
+        d = primary["diffs"]["C-P"]
+        verdicts["H1"] = {"rule": "supported if the 95% CI of (C - P) in N_eff/n lies entirely above 0; 'opposite' if "
+                                  "entirely below 0; else 'no difference detected'",
+                          **directional(d["ci95"], d["ci_bonferroni"])}
     if "P-N" in primary["diffs"]:
-        lo, hi = primary["diffs"]["P-N"]["ci95"]
-        verdicts["H2"] = {"rule": "support if 95% CI of (P - N) in N_eff/n includes 0 or lies below it",
-                          "ci95": [lo, hi], "supported": bool(lo <= 0),
-                          "personas_add_diversity": bool(lo > 0)}
+        d = primary["diffs"]["P-N"]
+        verdicts["H2"] = {"rule": "equivalence form: supported if the 95% CI upper bound of (P - N) in N_eff/n is below "
+                                  "the margin 0.05; contradicted if the lower bound is at or above 0.05; else inconclusive",
+                          **h2_equivalence(d["ci95"], d["ci_bonferroni"])}
 
     # Descriptive null: same bots, synchrony destroyed by independent circular shifts per tape
     null = {}
@@ -94,7 +105,7 @@ def main() -> None:
             vals.append(ne / k if k else np.nan)
         null[p] = {"neff_norm_mean": float(np.nanmean(vals)), "neff_norm_values": vals}
 
-    # Sensitivity (exploratory): other bin sizes
+    # Pre-registered sensitivity: other bin sizes (2000 resamples, seeds boot_seed + bin)
     sens = {}
     for b in (1, 50):
         if b == primary_bin:
@@ -102,7 +113,7 @@ def main() -> None:
         bb = {p: per_tape_behavior(pos[p], b) for p in pools}
         sens[f"bin{b}"] = summarize(bb, min(n_boot, 2000), cfg["boot_seed"] + b, pairs)
 
-    # Sensitivity (pre-registered, skeptic M2): only bots active in >= 5% of bins (all tapes)
+    # Pre-registered sensitivity (skeptic M2): only bots active in >= 5% of 10-step bins (all tapes); seed boot_seed + 101
     act_beh = {}
     act_kept = {}
     for p in pools:
@@ -116,6 +127,21 @@ def main() -> None:
 
     # Activity and disablement counts
     stats = json.loads((run_dir / "e1_stats.json").read_text())
+
+    # Pre-registered sensitivity (skeptic m8): drop bots disabled or init-failed on more than half the tapes;
+    # 2000 resamples, seed boot_seed + 202
+    def _bad(t, p, bid):
+        e = t[p].get(bid, {})
+        return e.get("disabled_at", -1) >= 0 or "init_error" in e
+    rel_beh, rel_dropped = {}, {}
+    for p in pools:
+        frac = [sum(_bad(t, p, bid) for t in stats.values()) / len(stats) for bid in ids[p]]
+        keep = np.array([f <= DISABLED_THRESHOLD for f in frac])
+        rel_dropped[p] = [ids[p][j] for j in range(len(ids[p])) if not keep[j]]
+        rel_beh[p] = [x[:, keep] for x in beh[p]]
+    sens["drop_mostly_disabled"] = summarize(rel_beh, min(n_boot, 2000), cfg["boot_seed"] + 202, pairs)
+    sens["drop_mostly_disabled"]["threshold_frac_tapes"] = DISABLED_THRESHOLD
+    sens["drop_mostly_disabled"]["dropped"] = rel_dropped
     activity = {}
     for p in pools:
         n = len(ids[p])
@@ -146,8 +172,10 @@ def main() -> None:
     (run_dir / "e1_embedding.json").write_text(json.dumps(emb, indent=1))
 
     summary = {
-        "run_id": a.run_id, "bin_size": primary_bin, "n_boot": n_boot, "primary": primary,
-        "verdicts": verdicts, "shuffled_null": null, "sensitivity": sens, "activity": activity,
+        "run_id": a.run_id, "primary_check": primary_check, "bin_size": primary_bin, "n_boot": n_boot, "primary": primary,
+        "verdicts": verdicts, "shuffled_null": null, "sensitivity": sens,
+        "sensitivity_note": "bin1, bin50, active_only, drop_mostly_disabled are pre-registered sensitivity analyses; "
+        "they are reported next to H1/H2 and do not change the verdicts.", "activity": activity,
         "labels": labels, "note": "N_eff = participation ratio of the correlation matrix of binned signed position "
         "changes, concatenated over tapes; zero-variance bots excluded (pre-registered).",
     }

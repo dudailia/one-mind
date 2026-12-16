@@ -82,6 +82,16 @@ interleaved generation → C written from literature (7bac260) → validation + 
   model `claude-opus-5-5`. Generation 05:55–07:29 UTC 2026-12-16.
 - [x] D7 re-validation under the final sandbox (`scripts/revalidate.py`, output `generation/revalidation.json`):
   P 40/40, N 40/40, C 40/40 valid. No bot changes status.
+- [x] Skeptic phase-2 review (`reviews/phase-2.md`): pass with fixes. Responses:
+  M1 three-way outcome labels for all tests, H2 equivalence margin 0.05 (`onemind/verdicts.py`, tests/test_verdicts.py);
+  M2 binding "Primary analysis" section; runners refuse overrides for e1-main/e2-main/-rerun; analyzers check saved
+  config == yaml, clean tree, seeds, and analyse with the saved config. m1 sensitivities labelled pre-registered;
+  m2 resample counts/seeds in prereg; m3 10-step bins stated; m4 recovery text matches code (search from the peak);
+  m5 E2 keeps init-failed bots as zero columns + E1 gets the 2 s init budget; also fixed: init timeouts (BotTimeout is a
+  BaseException) would have crashed instantiate_bots/E1 instead of counting; m6 budgets in prereg + determinism re-runs
+  e1-rerun/e2-rerun; m7 engine-error rule made explicit; m8 drop-mostly-disabled sensitivity added; m9 n_boot_nan
+  reported; m10 documented; m11 Bonferroni CIs reported; m12 DEVIATIONS entries; m13 lock line format below matches
+  aggregate.py; m14 dead seed line removed.
 - [x] `scripts/verify_bots.py`: 80/80 byte-identical to code extracted from raw stdout; sha256 over generated bot files
   `12bcdedcc220fa0f9af4af4ad7761d475b758c610d0222af22165299678823f8`.
 

@@ -235,9 +235,10 @@ def tables(meta, e1, e2, e3) -> None:
             L.append(f"| {k} | {v['point']:.3f} | {fmt_ci(v['ci95'])} |")
         L += ["", "Pre-registered verdicts:", ""]
         for h, v in e1["verdicts"].items():
-            L.append(f"- **{h}**: {'supported' if v['supported'] else 'not supported'} — {v['rule']}; CI {fmt_ci(v['ci95'])}")
+            L.append(f"- **{h}**: {v['outcome']} — {v['rule']}; 95% CI {fmt_ci(v['ci95'])}; "
+                     f"Bonferroni (4 tests) CI {fmt_ci(v['ci_bonferroni'])}")
         for b, sv in e1["sensitivity"].items():
-            L += ["", f"Sensitivity ({b}, exploratory): " + "; ".join(
+            L += ["", f"Pre-registered sensitivity ({b}; does not change the verdicts): " + "; ".join(
                 f"{p} N_eff/n {v['neff_norm']:.3f} {fmt_ci(v['neff_norm_ci95'])}" for p, v in sv["pools"].items())
                 + "; " + "; ".join(f"{k} {v['point']:.3f} {fmt_ci(v['ci95'])}" for k, v in sv["diffs"].items())]
     if e2:
@@ -252,8 +253,11 @@ def tables(meta, e1, e2, e3) -> None:
             for m, vv in v.items():
                 L.append(f"| {k} | {m} | {vv['point']:.4f} | [{vv['ci95'][0]:.4f}, {vv['ci95'][1]:.4f}] |")
         for h, v in e2["verdicts"].items():
-            L += ["", f"- **{h}**: {'supported' if v['supported'] else 'not supported'} — {v['rule']}; "
-                  f"CI [{v['ci95'][0]:.4f}, {v['ci95'][1]:.4f}]"]
+            if h == "H3_summary":
+                L += ["", f"- **H3 + H3b**: {v}"]
+                continue
+            L += ["", f"- **{h}**: {v['outcome']} — {v['rule']}; 95% CI [{v['ci95'][0]:.4f}, {v['ci95'][1]:.4f}]; "
+                  f"Bonferroni (4 tests) CI [{v['ci_bonferroni'][0]:.4f}, {v['ci_bonferroni'][1]:.4f}]"]
     if e3:
         L += ["", "## E3 — exploratory", "", f"Hidden twins (P pairs, behavior corr > {e3['twin_threshold']}): "
               f"{len(e3['twins'])}."]

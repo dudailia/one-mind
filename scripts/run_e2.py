@@ -12,7 +12,6 @@ import argparse
 import json
 import sys
 import time
-import zlib
 from multiprocessing import get_context
 from pathlib import Path
 
@@ -26,6 +25,7 @@ from onemind.book import BUY, SELL  # noqa: E402
 from onemind.market import Market, MarketConfig, Shock, instantiate_bots  # noqa: E402
 from onemind.pools import load_pool  # noqa: E402
 from onemind.runmeta import run_meta  # noqa: E402
+from onemind.verdicts import check_runner_args  # noqa: E402
 
 
 def pool_config(cfg_y: dict, n: int) -> MarketConfig:
@@ -39,9 +39,8 @@ def pool_config(cfg_y: dict, n: int) -> MarketConfig:
 def build_market(pool: str, seed: int, cfg_y: dict, bots_root: str, shock: Shock | None):
     classes = [] if pool == "none" else [(bid, cls) for bid, _s, cls in load_pool(pool, Path(bots_root))]
     cfg = pool_config(cfg_y, len(classes))
-    np.random.seed(int(np.random.SeedSequence([seed, zlib.crc32(pool.encode())]).generate_state(1)[0]))
     bots, init_failed = instantiate_bots(classes, cfg, seed)
-    return Market(cfg, seed, bots, shock), init_failed, cfg
+    return Market(cfg, seed, bots, shock), init_failed, cfg, [bid for bid, _ in classes]
 
 
 def _work(args):
@@ -50,8 +49,10 @@ def _work(args):
     steps = cfg_y["steps"]
     res = {}
     for label, shock in (("shock", Shock(sh["step"], sh["total_qty"], sh["duration"])), ("noshock", None)):
-        m, init_failed, cfg = build_market(pool, seed, cfg_y, bots_root, shock)
-        n = len(m.slots)
+        m, init_failed, cfg, names = build_market(pool, seed, cfg_y, bots_root, shock)
+        # Columns = every valid bot of the pool (as in E1); a bot whose __init__ failed stays a zero column.
+        n = len(names)
+        col = {s.name: names.index(s.name) for s in m.slots}
         mids = np.empty(steps, dtype=np.float64)
         fund = np.empty(steps, dtype=np.float64)
         pos = np.zeros((steps, n), dtype=np.int16)
@@ -61,15 +62,15 @@ def _work(args):
             m.step()
             mids[t] = m.mid_ticks()
             fund[t] = m.fundamental
-            for j, s in enumerate(m.slots):
-                pos[t, j] = m.shares[s.owner]
+            for s in m.slots:
+                pos[t, col[s.name]] = m.shares[s.owner]
             if rec is not None and lo <= t < hi:
                 rec.append({"t": t, "mid": round(mids[t] * cfg.tick, 4), "f": round(fund[t] * cfg.tick, 4),
                             "bids": [[round(p * cfg.tick, 2), q] for p, q in m.book.depth(BUY, 8)],
                             "asks": [[round(p * cfg.tick, 2), q] for p, q in m.book.depth(SELL, 8)]})
         res[label] = {"mids": mids, "fund": fund, "pos": pos,
                       "stats": {s.name: vars(s.stats) for s in m.slots}, "init_failed": init_failed,
-                      "bot_names": [s.name for s in m.slots], "shock_filled": -m.shares[2],
+                      "bot_names": names, "shock_filled": -m.shares[2],
                       "max_position": cfg.max_position, "max_order_qty": cfg.max_order_qty}
         if rec is not None:
             # per-step net position change of each bot in the replay window (for badge pulses)
@@ -89,6 +90,9 @@ def main() -> None:
     ap.add_argument("--pools", nargs="*")
     ap.add_argument("--n-seeds", type=int)
     a = ap.parse_args()
+    check_runner_args(a.run_id, {"pools": a.pools, "n_seeds": a.n_seeds,
+                                 "bots_root": a.bots_root if a.bots_root != str(ROOT) else None,
+                                 "config": a.config if a.config != "experiments/e2.yaml" else None})
     cfg_y = yaml.safe_load(Path(a.config).read_text())
     pools = a.pools or cfg_y["pools"]
     n_seeds = a.n_seeds or cfg_y["n_seeds"]

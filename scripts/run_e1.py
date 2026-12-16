@@ -25,7 +25,9 @@ from onemind.market import MarketConfig, bot_params  # noqa: E402
 from onemind.metrics import stylized_facts  # noqa: E402
 from onemind.pools import load_pool  # noqa: E402
 from onemind.runmeta import run_meta  # noqa: E402
+from onemind.sandbox import BotTimeout, call_with_budget  # noqa: E402
 from onemind.tape import bot_seed, make_tape, replay  # noqa: E402
+from onemind.verdicts import check_runner_args  # noqa: E402
 
 
 def _work(args):
@@ -40,8 +42,8 @@ def _work(args):
         for j, (bid, _src, cls) in enumerate(bots):
             np.random.seed(bot_seed(tape_seed, f"{pool}/{bid}"))
             try:
-                strat = cls(dict(bot_params(cfg)))
-            except Exception as e:  # noqa: BLE001 - counted: bot stays in with zero behavior
+                strat = call_with_budget(cls, cfg.init_budget_s, dict(bot_params(cfg)))
+            except (Exception, BotTimeout) as e:  # noqa: BLE001 - counted: bot stays in with zero behavior
                 st[bid] = {"init_error": f"{type(e).__name__}: {e}"[:300]}
                 continue
             pos, s = replay(strat, tape, cfg)
@@ -66,6 +68,9 @@ def main() -> None:
     ap.add_argument("--n-tapes", type=int)
     ap.add_argument("--steps", type=int)
     a = ap.parse_args()
+    check_runner_args(a.run_id, {"pools": a.pools, "n_tapes": a.n_tapes, "steps": a.steps,
+                                 "bots_root": a.bots_root if a.bots_root != str(ROOT) else None,
+                                 "config": a.config if a.config != "experiments/e1.yaml" else None})
     cfg_y = yaml.safe_load(Path(a.config).read_text())
     pools = a.pools or cfg_y["pools"]
     n_tapes = a.n_tapes or cfg_y["n_tapes"]

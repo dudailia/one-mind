@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from onemind.metrics import behavior_from_positions, bootstrap_neff, ci, crash_metrics  # noqa: E402
+from onemind.verdicts import BONFERRONI_LEVEL, check_primary_meta, directional, load_meta  # noqa: E402
 
 
 def paired_boot(a: np.ndarray, b: np.ndarray, n_boot: int, seed: int) -> dict:
@@ -26,7 +27,8 @@ def paired_boot(a: np.ndarray, b: np.ndarray, n_boot: int, seed: int) -> dict:
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(d), (n_boot, len(d)))
     bm = d[idx].mean(axis=1)
-    return {"point": float(d.mean()), "ci95": ci(bm), "frac_boot_above_0": float((bm > 0).mean()),
+    return {"point": float(d.mean()), "ci95": ci(bm), "ci_bonferroni": ci(bm, BONFERRONI_LEVEL),
+            "frac_boot_above_0": float((bm > 0).mean()),
             "n_pairs": int(len(d))}
 
 
@@ -37,6 +39,9 @@ def main() -> None:
     a = ap.parse_args()
     cfg = yaml.safe_load(Path(a.config).read_text())
     run_dir = ROOT / "results" / a.run_id
+    meta = load_meta(run_dir, "e2")
+    primary_check = check_primary_meta(a.run_id, meta, cfg, [cfg["seed0"] + i for i in range(cfg["n_seeds"])])
+    cfg = meta.get("config", cfg)  # analyse with the config the run was made with
     pools = [p for p in cfg["pools"] if (run_dir / f"e2_{p}.npz").exists()]
     sh = cfg["shock"]
     stats = json.loads((run_dir / "e2_stats.json").read_text())
@@ -81,13 +86,16 @@ def main() -> None:
             }
     verdict = {}
     if "P-C" in comps:
-        lo, hi = comps["P-C"]["max_dev"]["ci95"]
-        verdict["H3"] = {"rule": "support if 95% CI of mean (P - C) in max |mid - F|/F after the shock lies entirely above 0",
-                         "ci95": [lo, hi], "supported": bool(lo > 0)}
-        lo, hi = comps["P-C"]["excess_max_dev"]["ci95"]
-        verdict["H3b"] = {"rule": "co-primary: support if 95% CI of mean (P - C) in excess max deviation (shock run minus "
-                                  "the same seed without the shock) lies entirely above 0",
-                          "ci95": [lo, hi], "supported": bool(lo > 0)}
+        c = comps["P-C"]["max_dev"]
+        verdict["H3"] = {"rule": "supported if the 95% CI of mean (P - C) in max |mid - F|/F after the shock lies entirely "
+                                 "above 0; 'opposite' if entirely below 0; else 'no difference detected'",
+                         **directional(c["ci95"], c["ci_bonferroni"])}
+        c = comps["P-C"]["excess_max_dev"]
+        verdict["H3b"] = {"rule": "co-primary: same rule on the excess max deviation (shock run minus the same seed "
+                                  "without the shock)", **directional(c["ci95"], c["ci_bonferroni"])}
+        both = [k for k in ("H3", "H3b") if verdict[k]["supported"]]
+        verdict["H3_summary"] = ("supported on both" if len(both) == 2 else
+                                 f"supported on one ({both[0]})" if both else "supported on neither")
 
     # Closed-loop N_eff (pre-registered sensitivity, skeptic M3): behavior from the no-shock runs, where bots
     # interact (a fill taken by one bot is not available to another). Bootstrap over seeds, paired.
@@ -116,7 +124,7 @@ def main() -> None:
             tk = sum(v.get("taker_qty", 0) for sd in stats[p].values() for v in sd["noshock_stats"].values())
             mix[p] = {"maker_qty": mk, "taker_qty": tk, "passive_share": mk / (mk + tk) if mk + tk else None}
         closed["passive_mix"] = mix
-    out = {"run_id": a.run_id, "per_seed": per, "aggregate": agg, "comparisons": comps, "verdicts": verdict,
+    out = {"run_id": a.run_id, "primary_check": primary_check, "per_seed": per, "aggregate": agg, "comparisons": comps, "verdicts": verdict,
            "closed_loop_neff": closed}
     (run_dir / "e2_summary.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({"aggregate": agg, "P-C": comps.get("P-C"), "verdicts": verdict,

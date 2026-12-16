@@ -484,7 +484,7 @@ def instantiate_bots(classes: list[tuple[str, type]], cfg: MarketConfig, seed: i
         np.random.seed(init_seed(seed, name))
         try:
             out.append((name, call_with_budget(cls, cfg.init_budget_s, dict(bot_params(cfg)))))
-        except Exception as e:  # noqa: BLE001
+        except (Exception, BotTimeout) as e:  # noqa: BLE001 - init timeout is a counted failure, not a crash
             failed[name] = describe_exception(e)
     return out, failed
 
