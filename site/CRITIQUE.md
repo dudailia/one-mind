@@ -4,6 +4,208 @@ Newest round on top. Standard: `/DESIGN.md`. Honesty standard: `/CLAUDE.md` and 
 
 ---
 
+## Critique round 4 (16 December 2026): site iteration 6 (commit d6812f1). Last Phase 10 round
+
+Build: `npm run build` passes check-dist. JS is 59.2 KB gz in total: the initial chunk is 51.0 KB, the explorer chunk 6.9 KB and the mixer chunk 3.3 KB. CSS is 6.0 KB gz. The only build warning is the known empty `SITE_ORIGIN`. I served `dist/` with `vite preview` on port 4191 and stopped it afterwards. Console: 0 errors and 0 warnings across the story page, `#mixer`, `#bot/P/P40` and `#compare`, in both modes, with the replay played into the shock window.
+
+Heights:
+
+| Width | Height | Last round |
+|---|---|---|
+| 1440 | 7,197 px | 7,768 |
+| 390 | 12,112 px | 13,041 |
+| 360 | 12,712 px | n/a |
+
+Results start at y = 5,411 at 390 (was 6,726). The `#mixer` page is 1,177 px at 1440 and 1,366 at 390.
+
+Screenshots are in `site/screenshots/critique-4/`:
+- Full pages: `1440-light-full.png`, `1440-dark-full.png`, `390-light-full.png`, `390-dark-full.png`
+- Hero: `1440-light-hero.png` (end state), `1440-light-hero-mid.png` (true mid-merge), `390-light-hero.png`, `390-dark-hero.png`
+- Story sections: `1440-light-twins.png`, `1440-light-shock.png`, `1440-light-shock-playing.png`, `1440-light-shock-playing-inshock.png` (step 1546), `1440-light-h3-replicate.png`, `1440-light-replicate.png`, `1440-dark-replicate.png`, `390-light-shock.png`, `390-dark-shock.png`, `390-light-replicate.png`
+- Routes: `1440-light-mixer.png`, `390-light-mixer.png`, `1440-light-bot-P40.png`, `390-dark-bot-P40.png`, `1440-light-compare.png`
+- Focus: `1440-light-focus-play.png`
+
+### Verdict in one paragraph
+Iteration 6 did what round 3 asked. The mixer is off the story page, Method is generated from `meta.json`, the H3 exploratory rows are hollow, the phone legend no longer overlaps, and the page is 570 px shorter. All four round-3 must-fixes are resolved. What is left is smaller and more specific:
+- **One encoding clash introduced by the fixes.** The replication chart now draws the pre-registered rows hollow and the exploratory rows filled. That is the opposite of the H3 chart 60 px above it.
+- **Three copy and number slips found by checking against data:**
+  - the twins "13% of distinct tokens" is really 13% of token 4-grams;
+  - the Haiku pool's 5 silent bots are unexplained, although the field now exists;
+  - the mixer sentence counts runaways under two different definitions.
+
+None of these is a design rework. All four are under 30 minutes each.
+
+### The one memorable thing
+**It is still the grey 24-bot pile beside the coloured persona badges, and it holds up.**
+- At 1440 × 900 the headline, dek, both fields and the first line of the persona note are above the fold (`1440-light-hero.png`). At 390 × 844 the plain-prompt pile and the first persona band are visible without scrolling (`390-light-hero.png`, `390-dark-hero.png`).
+- The mid-merge frame is still the best image on the site (`1440-light-hero-mid.png`). The N badges collapse into a deck while the persona badges scatter towards their bands.
+- The badge rows in the H3 chart (SPQ, RTQ and PGX) are the device's best second use (`1440-light-h3-replicate.png`).
+- The replay strip is the worst: 29 chips in a row (see SHOULD-4).
+
+---
+
+### Round 3 must-fixes: resolved?
+
+| Round 3 item | Status | Evidence |
+|---|---|---|
+| MUST-1, mixer off the story page | **Resolved.** It is on its own lazy route `#mixer` (3.3 KB chunk), linked from one sentence under the replication module and from the footer. The recovery chart and "crash depth" are gone, and there is no Signal on it | `1440-light-mixer.png`. But the reconciliation sentence has a new definitional slip (**MUST-4**) |
+| MUST-2, Method copy and call count | **Resolved.** "82 model calls for the pre-registered pools (cap 120), then 146 exploratory calls, 228 in all (raised cap 250)". Limits names claude-opus-5-5 for the pre-registered pools and Haiku/Sonnet for the exploratory ones, both from `meta.json` | `1440-light-full.png` (Method). Wording nit in SHOULD-9 |
+| MUST-3, exploratory rows in the H3 chart | **Resolved.** Hollow dots, `--ink-2` bars, regular-weight `--ink-2` values, coloured badges, and a caption that opens "Hollow rows are exploratory and post-hoc". The heading carries "in an exploratory re-run" | `1440-light-h3-replicate.png`. The replication chart now inverts this convention (**MUST-1**) |
+| MUST-4, phone replay legend | **Resolved.** Two rows with short labels, measured before the plot. Nothing overlaps at 390 or 360 | `390-light-shock.png`, `390-dark-shock.png` |
+
+Round 3 should-fixes:
+- **Done:**
+  - classic line drawn only to the playhead (SHOULD-1, `1440-light-shock-playing-inshock.png`);
+  - phone grid drawn in row bands (SHOULD-2; checked on the replication chart, which uses the same code path);
+  - caption overhang (SHOULD-3; measured: H3 caption ends at y 5,296 and the next heading starts at 5,315; replication caption ends at 5,944 and Method starts at 6,047; no collisions);
+  - one margin voice (SHOULD-5);
+  - sandbox note in the main column (SHOULD-7);
+  - H3 points to the replication (SHOULD-8);
+  - H3 paragraph cut to 7 lines (SHOULD-9);
+  - hero dek with "(correlation 0.5 or more)" (SHOULD-10);
+  - step number on the scrubber and footer wording (NICE).
+- **Half done:** replication reference rows (SHOULD-6). They are drawn at reference weight, but with the wrong mark (MUST-1), and the Haiku n = 15 is still unexplained (MUST-3).
+- **Not done:**
+  - replay caption 450 px from the strip at 1440 (SHOULD-4);
+  - phone length (SHOULD-11, 12,112 px);
+  - twins bracket, quieter strip, Speed and Market labels (NICE).
+
+---
+
+### MUST-FIX
+
+**MUST-1. "Hollow" means pre-registered in one chart and exploratory in the chart directly above it.** (`1440-light-h3-replicate.png` then `1440-light-replicate.png`; `390-light-replicate.png`)
+- In the H3 chart, filled means pre-registered and hollow means exploratory.
+- 60 px lower, in "Does it replicate?", hollow grey means pre-registered (for reference) and filled ink with bold values means the new exploratory pools.
+- A reader who just learned the H3 key reads the replication chart backwards. A screenshot of the replication chart alone shows the exploratory pools as the bold, primary results and the pre-registered pool as faded background, which is exactly the "exploratory replaces pre-registered" look the brief forbids.
+- On top of this, the H1 chart uses hollow for "inside the shock markets (pre-registered sensitivity)", and the mixer page uses hollow for "plain-prompt bots". That is four meanings of one mark on one site.
+
+Fix (about 20 minutes, `results.ts`, `stretch.ts`):
+- Site rule: **a filled ink dot appears only for a pre-registered primary estimate; hollow always means exploratory.**
+- In the replication chart, draw the new pools as hollow dots with `--ink-2` bars. That is the same `Row.secondary` style as the H3 exploratory rows, but keep their values in `--ink`, since they are this figure's subject.
+- Draw the pre-registered reference rows as a 10 px vertical tick in `--ink`, with no dot and no bar. That is the same mark as the "shuffled" reference in H1, so tick means reference everywhere.
+- Change the caption to: "Hollow: new pools (exploratory). Tick: the pre-registered pool, for reference."
+- For H1 and the mixer, see SHOULD-1.
+
+**MUST-2. The twins sentence describes the code-overlap metric wrongly.** (`1440-light-twins.png`)
+- The page says "Of the distinct tokens in their code, 13% appear in both."
+- The 0.13 is `token_jaccard` from `scripts/analyze_e3.py`. That is the Jaccard index of **token 4-gram shingles** (`token_shingles(src, n=4)`), not of distinct tokens. Single-token overlap between two Python files that both start `import math / import numpy as np / class Strategy / def on_tick(self, obs)` would be far higher than 13%.
+- The current wording makes the two files sound more different than they are. A quant who opens `#compare` and sees the shared skeleton will catch it. `#compare` and every bot page say "their code shares 13% of its token 4-grams", which names the right unit but has the wrong denominator: Jaccard divides by the union of both files, not by one file.
+
+Fix, one sentence in `made.ts` and one in `explorer.ts`: "Of the four-token sequences in either file, 13% appear in both (Jaccard)." In the explorer, write "their code overlaps 10% (Jaccard of token 4-grams)". The E3 intro's "similar code did not mean similar behavior (0.08, 666 pairs)" is correct.
+
+**MUST-3. The Haiku row, "14.0 of 15", still hides that a quarter of the pool never traded, and the data to say so now exists.** (`1440-light-replicate.png`)
+- `stretch.json zero_variance_excluded.PH` = `{n_bots: 20, excluded_zero_variance: 5}`, added in d6812f1.
+- The page makes exactly this caveat for the main persona pool ("the three persona bots that never traded are left out; dividing by 40 gives 0.70"). It does not make it for a pool where 5 of 20 never traded, and that pool scores 0.94 minds per bot, the second-highest row in the figure.
+- Persona-card Haiku bots look almost perfectly independent largely because silent bots are dropped and the rest rarely trade (median activity 0.091).
+
+Fix:
+- Generate a clause per row from `zero_variance_excluded`: "Bots that never traded are left out of each pool: 5 of 20 Haiku bots, 3 of 40 in the pre-registered persona pool, 1 in the new sessions, 1 in each of the one-line and be-original pools; none in the others."
+- Or append "(5 never traded)" to the Haiku row's value label.
+- Remove the NEEDS-LEAD note from DESIGN_NOTES.
+
+**MUST-4. The mixer page counts runaways under two definitions in one sentence.** (`1440-light-mixer.png`)
+- "In 30 of the 180 mixed persona runs the price ran more than 50% from value; all thirty contained SPQ (P40), but the same runaway also happened in 2 of 50 markets of a prompt-variant pool with no SPQ … so it comes from the simulated market maker following orders that rest far from the price."
+- **Where the 30 comes from.** `mixer.ts runaways()` = `runaway + shock_runaway`, which is 22 shock-independent runs (before the shock or in the no-shock twin) plus 8 shock-only runs. This matches `results/aggregate/tables.md` (4/4/4/4/2/0/2/2 plus 0/0/0/1/2/1/0/4).
+- **Where the 2 comes from.** It is `e2.pools.A1.runaway.seeds_pre_or_twin_above` = [5005, 5044], the shock-independent kind only. Under the definition used for the 30, A1 is **3 of 50**: seed 5003 reached 10.2× F after the shock (`seeds_max_above`).
+- **What "so it comes from the simulated market maker…" covers.** The explanation is the DEVIATIONS.md finding about shock-independent runaways. It is applied here to all 30, but 8 of them passed the no-shock test and are therefore caused by the shock by construction.
+
+Fix (copy only, from the same fields): "In 30 of the 180 mixed persona runs the price left 50% of value: 22 before the shock or in the same seed without it, 8 only after the shock. All 30 contained SPQ (P40). A prompt-variant pool without SPQ did the same in 3 of 50 (2 and 1). The runs that left before the shock or without it come from the simulated market maker following orders that rest far from the price (paper, section 5.7)."
+
+**Launch blocker (lead, carried since round 2):** `SITE_ORIGIN` and `meta.repo_url` are still empty. The build warns that `og:image` is relative, and Method still says "paths in the project repository, not linked from this page yet". The page cannot do its second job (verify in two minutes) once deployed until these are set. This is not a designer item, but nothing should ship without it.
+
+---
+
+### SHOULD-FIX
+
+1. **Finish the mark rule from MUST-1 on the other two charts.**
+   - H1: draw "inside the shock markets (pre-registered sensitivity)" as a smaller filled dot in `--ink-2` (r 3), not hollow. It is pre-registered, so it should not wear the exploratory mark.
+   - Mixer: persona as a filled ink dot and plain prompt as a filled Slate dot, with the legend in the caption. All the mixer data is exploratory, so either mark is acceptable once the page says so, but do not reuse hollow for "plain prompt".
+2. **SPQ's own page does not say why SPQ matters.** (`1440-light-bot-P40.png`) The H3 badge rows link to `#bot/P/P40`. A reader who follows the link gets activity, a twin and a position chart, and not one word about deep bids, the best bid at the peak, or the leave-one-out result. For bots listed in `e2.peak_owners_P` or `robustness.leave_one_out_top`, add one generated sentence: "In the sell-shock test its bid was the best bid at the largest gap in 35 of 50 persona seeds; without it, persona minus classic was −0.01 points (exploratory, runs e2-peaks-fix and e2-loo-fix)." Do the same for RTQ (3 seeds, +4.30) and PGX (+4.46).
+3. **The bot and compare pages replay seed 5012, but the story page replays seed 5022.** (`1440-light-bot-P40.png`, `1440-light-compare.png`) `explorer.json crash.seed` is 5012, which was the median persona seed of the **pre-fix** run `e2-main`. After the fix, the story picked 5022 as the median. The caption is not false, but it is a stale choice that a careful reader will notice ("why a different seed?"). Lead: regenerate `explorer.json` with `crash.seed` taken from `replay_P.json`.
+4. **Replay strip: oxblood jackets and Signal "selling" outlines are indistinguishable at 33 px.** (`1440-light-shock-playing-inshock.png`, `1440-light-focus-play.png`)
+   - ANQ, GLZ, LGQ, HXQ, ARJ and HDZ are oxblood `#8C3B3B`. SPQ and BDZ selling inside the window get a 2 px `#D2342A` frame. At this size they read as the same red.
+   - Two fixes, each about 15 minutes:
+     - Show only bots that traded in the last 10 steps plus the best-bid holder, as the phone already does (`390-light-shock.png`, 4 chips at step 1559). This also quietens the device.
+     - Mark "selling" with a 3 px Signal bar under the chip, not a frame recolour.
+5. **The replay key is still 450 px below the strip at 1440** (round 3 SHOULD-4, `1440-light-shock.png`). The phone has the right solution: "Ringed: holds the best bid. Red outline: selling now", directly under the strip. Use it at 1440 too, and cut the margin caption to its source sentence.
+6. **"Neutral prompt" in the replication chart; "plain-prompt bots" everywhere else.** The caption has to translate ("'Neutral prompt' is the request with no persona (the plain-prompt bots)"). Map the `pool_labels` strings to the page's own words ("Plain prompt", "Plain prompt + 'be original'") in `stretch.ts`, and delete the translation sentence from the caption.
+7. **The H3 heading is four lines at 1440 and seven at 390.** It is a paragraph set in heading type. The badge rows and the paragraph already carry RTQ and PGX. Write: "After the same sell shock, persona-bot markets showed a larger price gap on both pre-registered measures; in an exploratory re-run without SPQ the difference disappears." That is three lines at 1440 and still names the qualifier.
+8. **The skip link on sub-routes leaves the page.** On `#mixer`, `#bot/…` and `#compare`, "Skip to the results" navigates to `#results` on the story page, and the title changes back. On routes, retarget it to the route's `h1` ("Skip to the content"), or hide it.
+9. **Method wording: "228 in all (raised cap 250)".** Who raised it, and why, is the interview question. Write: "…228 in all, after the owner raised the cap to 250 for the exploratory pools (DEVIATIONS.md, D3)."
+10. **Phone length, 12,112 px** (carried). Put the replication chart's twenty-bot group behind "Show the twenty-bot pools" below 700 px wide (about 330 px saved). The rest of the phone length is honest content.
+
+### NICE
+- The "Exploratory, post-hoc." grey run-in still opens three paragraphs (twins, H1 subsets, H3). Set it in body italic at body size, so it reads as a qualifier rather than an eyebrow.
+- Twins bracket: still an unlabelled empty U between LRQ and WMX (`1440-light-twins.png`). Delete it, because the sentence says 0.98.
+- Chart annotation "RTQ's bid sets the price, −4.0%" vs readout "−4.05%". Use the same precision in both (two decimals in the annotation).
+- `#bot` "Nearest twin: Overall and in its own pool: PNZ" reads as a template. When both are the same bot, write "Nearest twin: PNZ".
+- `#bot` shock panel: the caption sits above the summary sentence ("Over fifty seeds…"), so the body sentence comes after its caption. Swap them.
+- Speed and Market labels on the replay controls (carried).
+- E3 intro: "its risk appetite predicted almost nothing (−0.05)". Add "about how often it traded", because risk vs turnover is 0.22 (n = 38) in the same table.
+
+---
+
+### What is still generic or confusing
+1. **Mark semantics** (MUST-1, SHOULD-1): four meanings of a hollow dot. This is the most confusing thing left, and it confuses exactly the distinction the brief cares most about.
+2. **The replay strip as a 29-chip tag row** (`1440-light-shock.png`). With red frames that blend into oxblood jackets, it is wallpaper. The phone version is better than the desktop one.
+3. **The label/value readout strip** ("Price 96.57 / Gap from value −4.05% / Best bid 94.04, RTQ"). It still reads as a dashboard row. It is acceptable because it updates with the scrubber, but it is the last stat-strip on the page.
+4. **The Tufte margin.** It now works mechanically (no holes, no collisions), but it remains a recognisable research-page template. It is acceptable for this audience.
+5. **Grey run-in labels** (NICE).
+
+There are no eyebrows above headings, no "A · B · C" strings, no arrows on buttons, no gradients, no shadows, no card grid, no scroll reveals, and no monospace outside code. Signal appears only for the shock bar, the in-window sell outlines and the shock band on bot pages. The mixer's red triangles are gone. Caps appear only on badges, apart from the `<title>` "ONE MIND" (acceptable) and the code.
+
+### What to REMOVE this round (ranked)
+1. **The two diagnostic rows in the H3 chart: "Largest 5-step median gap +2.14" and "Average gap over the window −0.21"** (about 56 px at 1440, about 90 at 390). Since the H3 paragraph was cut in iteration 6, no sentence refers to them. The paragraph quotes the *without-SPQ* 5-step median (−0.60), not the +2.14 with SPQ. Two unexplained exploratory rows under three badge rows make the chart harder to read. Replace them with one caption clause: "On spike-robust measures the difference is smaller: +2.14 points on the largest 5-step median gap and −0.21 averaged over the window (exploratory, run e2-diag-fix)." The chart then shows H3, H3b, and the three bots that carry it.
+2. **The desktop replay strip down to active bots only** (SHOULD-4): from 29 chips to about 3 to 6.
+3. **The twins bracket** (NICE).
+4. **The "Neutral prompt" translation sentence** in the replication caption, once the labels match (SHOULD-6).
+5. **On phones, the twenty-bot group** behind a details element (SHOULD-10).
+
+### Number and sentence audit (against `results/aggregate/tables.md` and `site/data`)
+Every number on the story page and the three routes traces to `site/data`. I checked:
+- **Hero:** 3.6 and 6.4 of 40; 24 / 10 / 4 / 1 / 1 N piles (e1 `points` clusters 36, 33, 35); persona "3 alike" = cluster 13 {P16, P24, P39} = VGQ, RVZ, PNZ; "2 alike" = LRQ and WMX; 3 never traded; 27.9 of 37; median activity 5%.
+- **Made and twins:** E3 −0.55 (−0.549), −0.05 (−0.0453, n = 38) and 0.08 (0.083, 666 pairs); LRQ–WMX 0.98 (0.983), 0.13 Jaccard (wording wrong, MUST-2); 211 lines.
+- **Replay:** seed 5022; step 1559; RTQ 2 shares at 94.04 (6.56% below 100.64); mid 96.57; −4.05%; peak owners SPQ 35 (88.7%) and RTQ 3.
+- **H1 and H2:** −0.39 [−0.39, −0.38], Bonferroni −0.39 to −0.37; 0.75 / 0.36 / 0.09; 0.70 = 27.85/40; subsets 69% at ≥ 50%; H2 +0.66 [0.65, 0.66] and +0.47 [0.46, 0.49].
+- **H3:** 11.30% vs 2.30%; +8.99 [5.51, 12.84]; +9.38 [5.83, 13.29].
+- **Leave-one-out:** SPQ −0.01 (−0.00014); RTQ +4.30 (P28 0.04297); PGX +4.46 (P14 0.04455; tables.md rounds it to 0.0445, the site to 4.46, both correct); others +5.5 (P39 0.0549) to +13.0 (P01 0.1299); without SPQ −0.60 [−0.72, −0.48] on the 5-step median.
+- **H3 caption:** 7.8 mean steps above 5% (median 0); 75 no-bid steps; 1,572 of 2,000.
+- **Replication:** P2 0.69 (26.7 of 39); P2 − C +0.33 [0.09, 0.58], 4% of +8.99; A3 0.27 vs N[1–20] 0.18; Sonnet 15.1 of 20; Haiku 14.0 of 15; A1 13.6 of 19; A2 18.7 of 19; same-card 0.31 (median 0.17), different 0.01.
+- **Method:** 82 + 146 = 228 of 250 (DEVIATIONS D3); prereg 0a1b797faa9d; fix note 27.0 → 27.9 and +14.2 [9.7, 19.0] → +9.0 [5.5, 12.8].
+- **Mixer:** medians 2.2 → 3.1% (plain prompt) and 2.1–2.9% to 40%, then 14.7% at 90% (persona); per-share counts 4/4/4/5/4/1/2/6 = 30. Mixing definitions: MUST-4.
+- **Bot page SPQ:** 96%, 8.8 shares, 16,838 per tape, twin PNZ 0.58, 6.16 shares, 54% of seeds (from `explorer.json`; seed issue in SHOULD-3).
+
+Does exploratory work ever look like it replaces the pre-registered results?
+- **H3 chart:** no, fixed.
+- **Hero, H1 and H2:** no. Every exploratory sentence carries its label.
+- **Mixer:** no. It is off the page and labelled on its own page.
+- **Replication module:** yes, visually (MUST-1). Its copy is careful ("These pools do not replace the pre-registered results above"), but the marks contradict it.
+
+Real markets and money: nothing claims real markets, real money or live trading. "In this simulator" is in the headline, and Limits and the footer say it again. The persona cards still name historical venues ("New York stock exchange specialist post" on SPQ's card and page). That is the frozen-card issue from round 2, and it is for the lead's Limits line.
+
+### Final quality-floor checklist
+| Item | Result | Note |
+|---|---|---|
+| Responsive to 360 px, no horizontal overflow | **Pass** | scrollWidth 360 on the story page; 390 on `#mixer` and `#bot/P/P40`. Only the code block scrolls, inside its own box. No SVG text outside the viewport at 390 |
+| Visible keyboard focus | **Pass** | `:focus-visible` gives a 2 px ink outline with a 3 px offset, including on the filled "Play the shock" button (`1440-light-focus-play.png`); 80 focusable elements on the story page. Sub-route skip link target is wrong (SHOULD-8) |
+| `prefers-reduced-motion` | **Pass** | Sampled every 40 ms after "Sort by behavior": the badge transform takes 2 distinct values (grid, then sorted) with no intermediate positions, so a crossfade replaces the slide |
+| Text contrast AA | **Pass** | Scripted scan of 252 visible text nodes (HTML and SVG) in light and 252 in dark: 0 below AA. Badge letters were checked in earlier rounds and are unchanged |
+| Light and dark via `prefers-color-scheme` | **Pass** | `1440-dark-full.png`, `390-dark-full.png`, `1440-dark-replicate.png` |
+| Console errors | **Pass** | 0 errors and 0 warnings on all four routes |
+| Initial JS ≤ 200 KB gz | **Pass** | 51.0 KB initial; 59.2 KB with the lazy explorer and mixer chunks |
+| Canvas replay, SVG badges | **Pass** | |
+| No placeholder numbers; every number from `site/data` with a run ID | **Pass** | All traced (audit above) |
+| One orchestrated motion | **Pass** | Replay motion only on Play or scrub |
+| Signal only for the shock | **Pass** | It collides visually with the oxblood jacket in the strip (SHOULD-4) |
+| No monospace small labels, no caps outside badges | **Pass** | |
+| Exploratory clearly secondary to pre-registered | **Fail** | Replication chart mark inversion (MUST-1). Everything else passes |
+| Copy honest and consistent with data | **Fail (minor)** | Jaccard description (MUST-2), Haiku exclusions (MUST-3), mixer definitions (MUST-4) |
+| Verifiable from the page (repo links, og) | **Fail** | `repo_url` and `SITE_ORIGIN` empty (lead, launch blocker) |
+| Page length proportionate | **Pass (near)** | 7,197 at 1440 against about 7,000. Removal 1 plus SHOULD-7 brings it under 7,150. 12,112 at 390 |
+
+---
+
 ## Critique round 3 (16 December 2026): site iterations 5 and 5b (commit eda757c)
 
 Build: `npm run build` passes check-dist. JS is 58.6 KB gz in total (initial 50.0 KB), CSS 5.7 KB gz. I served `dist/` with `vite preview` on port 4183 and stopped it afterwards. There are 0 console errors and 0 warnings, with all four markets played and toggled. Heights: **7,768 px at 1440**, 7,707 at 1200, **13,041 at 390** and 13,715 at 360.
