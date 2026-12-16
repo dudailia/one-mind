@@ -71,3 +71,29 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
 - **Stretch (exploratory) — sensitivity (run `sensitivity`, `scripts/sensitivity.py`).** E1 across five tape regimes
   (10 tapes each) and E2 across 3 market sizes × 3 shock sizes (20 seeds each), plus P without P40. Post-hoc, not
   pre-registered; reported in `results/sensitivity/` and `docs/paper.md` §6.
+
+## Post-lock engine bug: sandbox import (found 2026-12-16 ~10:40 UTC by the test engineer; fixed, primary runs re-run)
+- **Bug.** Some ndarray methods (`.max() .min() .mean() .std() .var() .prod() .any() .all() .clip()`) make numpy's C
+  code lazily import `numpy._core._methods` through the calling frame's builtins, i.e. through the bot's restricted
+  `__import__`, which rejected it. In a fresh process these methods therefore raised `SandboxViolation` inside bot code
+  until non-sandboxed code had called them once; after that numpy's cache made them work. Bot behavior depended on
+  process history.
+- **Effect on e1-main / e2-main.** Two persona bots wrap their logic in `except Exception: return []` and so went silent
+  without any counted exception: **P04** (`pr.max() - pr.min()`) and **P35** (`.mean()`/`.std()`). In e2-main, P04
+  traded only its step-0 order and P35 nothing in every P run. In e1-main, P35 traded nothing on all 30 tapes, and P04 was
+  silent on tapes 1000–1006 (the first job of each of the 7 spawn workers, before the cache warmed) and active on the
+  rest. No N or C bot was affected. e1-rerun / e2-rerun matched byte for byte only because job scheduling repeated.
+- **Why not caught earlier.** The determinism tests ran within one process, where the cache state is constant. The bug
+  raised no engine exception, so the exclusions rule never fired.
+- **Fix** (`onemind/sandbox.py`, `_safe_import`): imports of `numpy.*` submodules (reachable only from numpy's own C
+  code; the static check still rejects every import except `math`/`numpy` and every dunder name) are performed for
+  real, and the caller still gets only the safe numpy namespace. Regression test:
+  `tests/test_sandbox_runtime.py::test_bot_behaviour_does_not_depend_on_numpy_warmup` (fails before the fix, passes
+  after); `test_ndarray_methods_work_in_a_fresh_interpreter` now passes.
+- **Decision (lead, owner asleep; simpler defensible option).** The pre-registered exclusions rule says an engine bug is
+  fixed, the full experiment re-run with the same settings, and the fix recorded here. This bug did not raise, but it is
+  an engine bug that changed what the locked bots did, so we apply the same rule: **e1-fix and e2-fix (same configs,
+  seeds and bots, fixed engine) are the primary results from now on.** e1-main / e2-main are kept, unedited, and their
+  numbers are reported next to the re-runs, so the change is visible. e1-fix-rerun / e2-fix-rerun repeat the runs with
+  a different worker count to show that results no longer depend on scheduling. Every exploratory analysis built on
+  e1-main / e2-main (e2-diag, e2-loo, e2-replay, e1-subsets, sensitivity, E3, site data) is re-run on the fixed runs.

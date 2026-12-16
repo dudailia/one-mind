@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import ast
 import builtins as _builtins
+import importlib
 import math
 import re
 import signal
@@ -196,9 +197,18 @@ def _safe_getattr(obj: Any, name: str, *default: Any) -> Any:
 
 
 def _safe_import(name: str, globals_: Any = None, locals_: Any = None, fromlist: Any = (), level: int = 0):
-    """Return the sandbox's math / safe numpy namespace for the two allowed imports."""
+    """Return the sandbox's math / safe numpy namespace for the two allowed imports.
+
+    numpy's C code lazily imports its own submodules (e.g. ndarray.max() -> numpy._core._methods) through the calling
+    frame's builtins, i.e. through this function. Those imports are performed for real so numpy works the same in a
+    fresh process as in a warmed one (bug found after the lock; see DEVIATIONS.md), but the caller still only gets the
+    safe numpy namespace back. Bot source cannot reach this path itself: the static check rejects every import other
+    than `math`/`numpy` and every dunder name."""
     if name in ALLOWED_MODULES and level == 0:
         return ALLOWED_MODULES[name]
+    if name.startswith("numpy.") and level == 0:
+        importlib.import_module(name)
+        return SAFE_NP
     raise SandboxViolation(f"import of '{name}' not allowed")
 
 

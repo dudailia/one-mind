@@ -21,7 +21,10 @@ H2_MARGIN = 0.05  # in N_eff/n; = 2 effective minds out of 40. Fixed before any 
 N_PRIMARY_TESTS = 4  # H1, H2, H3, H3b
 BONFERRONI_LEVEL = 1 - 0.05 / N_PRIMARY_TESTS  # 0.9875, reported alongside (no correction applied to verdicts)
 
-PRIMARY_RUNS = {"e1-main": "e1", "e2-main": "e2", "e1-rerun": "e1", "e2-rerun": "e2"}
+# e1-fix / e2-fix: the full primary experiments re-run after the post-lock sandbox fix (DEVIATIONS.md, "sandbox
+# import bug"), per the pre-registered exclusions rule; *-fix-rerun repeat them with a different worker count.
+PRIMARY_RUNS = {"e1-main": "e1", "e2-main": "e2", "e1-rerun": "e1", "e2-rerun": "e2",
+                "e1-fix": "e1", "e2-fix": "e2", "e1-fix-rerun": "e1", "e2-fix-rerun": "e2"}
 
 
 def directional(ci95: tuple[float, float], ci_bonf: tuple[float, float] | None = None) -> dict:
