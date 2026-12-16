@@ -28,6 +28,7 @@ e2:
 
 aggregate:
 	uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
+	uv run python scripts/explorer_data.py --e1 e1-main --e2 e2-main
 
 compare:
 	uv run python scripts/compare_runs.py e1-main $(E1)
