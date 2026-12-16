@@ -63,6 +63,21 @@ real markets.
   `.load` even on the bot's own object) and the prompt did not list every rule. They were applied identically to every
   pool at generation and at final validation; failures they caused are counted.
 
+## What the results depend on (found after the analysis; see DEVIATIONS.md)
+- **One bot drives the crash result.** H3/H3b are supported as pre-registered, but removing a single persona bot (P40)
+  removes the effect (exploratory leave-one-out). Market-level metrics over 40 bots can be dominated by one quoting rule.
+- **The mid-price rule.** The pre-registered dislocation uses the mid; with an empty bid side the mid falls back to the
+  best ask (calm-looking), and with a thin, deep bid it falls halfway to that bid (spiky). Both happen in our data, in
+  different pools. A spike-robust measure (5-step rolling median) shrinks the P − C gap from 0.142 to 0.039; the time
+  average shows no gap.
+- **Sparse bots look independent.** The median persona bot trades in 5% of 10-step bins. Rarely-moving series are
+  mechanically uncorrelated, so N_eff rewards inactivity. Activity-matched comparisons (exploratory) remove P's
+  advantage over C among bots active at least half the time.
+- **Open-loop fills inflate the similarity of market makers.** The neutral pool's N_eff is 3.6 of 40 open loop and 6.4
+  closed loop.
+- **Intraday horizon.** 5000-step tapes favour short-horizon strategies; persona bots with multi-day or multi-year
+  horizons mostly sit flat, which is part of why they look diverse.
+
 ## Statistics
 - Bootstrap CIs are percentile intervals over tapes (E1) or seeds (E2). Tapes and seeds are the resampling units; bots are
   not resampled, so CIs describe uncertainty about market conditions for *these* bots, not about what a different draw of

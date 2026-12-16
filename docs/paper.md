@@ -7,7 +7,35 @@ this repository. All numbers below are produced by `scripts/aggregate.py` from s
 > written by one Claude model (`claude-opus-5-5`) in December 2026, in this simulator.
 
 ## Abstract
-<!-- RESULTS: written after the analysis, from results/aggregate/tables.md -->
+We asked one model (`claude-opus-5-5`, December 2026) to write trading bots in 120 fresh, independent headless sessions:
+- **P:** 40 bots for 40 deliberately varied trader personas;
+- **N:** 40 bots from the same neutral request;
+- **C:** 40 classic-design bots we coded from eight literature families, as a benchmark.
+
+We measured how many effectively independent behaviors each pool contains. The measure is the participation ratio of the
+correlation matrix of binned position changes, replayed on 30 shared tapes. We also measured how far a market traded by
+each pool dislocates after an identical exogenous sell order, over 50 paired seeds. Hypotheses, measures and decision
+rules were pre-registered before any behavior of the generated pools was computed.
+
+The pre-registered "one mind" hypothesis came out **opposite**:
+- The persona bots behave like 27.0 effectively independent minds out of 36 that traded (N_eff/n 0.75). The classic
+  designs behave like 14.6 out of 40 (0.37).
+- The collapse appears where we did not pre-register it, in the neutral pool: 40 independent sessions given the same
+  plain request produced 3.6 effective minds out of 40, or 6.4 when the bots trade together in a closed market. Most of
+  these bots are the same passive market maker.
+
+Personas buy diversity (H2 contradicted), but much of it comes from persona bots that rarely trade. Among bots that trade
+most of the time, persona bots are not more diverse than classic designs.
+
+The pre-registered crash-amplification hypothesis was **supported**: mean max |mid − F|/F was 0.165 in persona markets
+against 0.023 in classic ones. Exploratory analyses show what it measured, though:
+- the effect is almost entirely one persona bot, a 1970s exchange specialist whose deep "stabilizing" bids become the
+  best bid for about one step when the shock empties the book;
+- without that bot the difference vanishes;
+- averaged over the window, persona markets are no further from the fundamental.
+
+In this simulator, what a model writes depends strongly on how it is asked. The homogeneity risk sits in the default
+answer, and a single unusual bot can dominate a market-level metric.
 
 ## 1. Question
 Retail and professional traders increasingly ask the same large language models to write their trading code. If thousands
@@ -188,7 +216,34 @@ further from the fundamental than classic ones.
   with turnover −0.59 (horizons coded from short to long). Risk appetite predicts little (|ρ| ≤ 0.23).
 
 ## 6. Discussion
-<!-- written after the analysis -->
+**The one mind is the default answer.** Forty independent sessions given the same neutral request wrote forty variations
+of one strategy. Most of them are an online-regression microprice and order-book-imbalance market maker with inventory
+skew. Their open-loop behavior is nearly one-dimensional: N_eff of 3.6 out of 40, with a mean pairwise correlation of 0.49.
+Even when they compete for fills in a closed market, the pool is worth about six independent traders. This is the
+homogeneity that the FSB (2024) and the Bank of England (2025) flag, and that earlier work found among LLM agents
+(Tabasi et al. 2026; Ross et al. 2026), and in our
+setting it comes from code written once and run deterministically, not from agents deciding at every step.
+
+**Personas move the model off its default, partly by making it trade less.** Persona prompts produced a pool more
+diverse than our classic-design benchmark, which reverses our pre-registered expectation. Much of that diversity, though,
+is bots that trade rarely or buy once and hold, as patient pension managers or dynasty investors would. In a 5000-step
+intraday session such bots are mostly flat, and flat bots are mechanically uncorrelated. Restricted to bots that trade
+at least half the time, the persona bots are not more diverse than the classic designs. The honest reading is that a
+persona changes *what kind* of trader the model writes, including whether it trades at all. It does not obviously make
+active strategies more independent of each other.
+
+**A market-level metric can be one bot.** The crash result met its pre-registered criterion and survives Bonferroni, yet
+it comes from one bot. P40's quoting rule, applied faithfully to its persona ("when nobody else will take the other side,
+I have to"), puts thin, deep bids behind its quotes. When the shock clears the bid side, those bids set the mid for about
+a step. The mid-price rule we pre-registered amplifies that spike. The same rule hides the distress of classic markets,
+whose bid side was empty for many steps, because then the mid falls back to the ask. We report H3 as supported, because
+that is what the locked rule says. We do not read it as evidence that persona bots herd into crashes: averaged over the
+post-shock window, they do not dislocate the market more.
+
+**What we would change.** We would pre-register a spike-robust dislocation measure and a rule for one-sided books. We
+would use activity-matched diversity comparisons. And we would add replication pools, so that CIs cover the draw of bots
+and not only market conditions. The stretch phase of this project adds a second persona pool from the same model and
+pools from other models.
 
 ## 7. Limitations
 See `docs/limitations.md`.

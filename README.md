@@ -9,7 +9,31 @@ produce, against 40 bots coded from classic, human-designed strategy families.
 > by `claude-opus-5-5` in December 2026, in this simulator, on the synthetic ticker FLSH.
 
 ## Findings
-<!-- RESULTS: filled from results/aggregate/tables.md after the pre-registered analysis -->
+All numbers come from `results/aggregate/tables.md` (run ids `e1-main`, `e2-main`; exploratory runs named inline). The
+pre-registration was locked at commit `0a1b797` before any behavior of the generated pools was computed.
+
+| | persona bots (P) | neutral-prompt bots (N) | classic designs (C) |
+|---|---|---|---|
+| effective number of minds, open loop (pre-registered) | **27.0** of 36 trading | **3.6** of 40 | **14.6** of 40 |
+| same, closed loop (pre-registered sensitivity) | 22.7 of 37 | 6.4 of 40 | 11.1 of 40 |
+| mean max price gap after the shock (pre-registered) | 16.5% | 2.9% | 2.3% |
+
+1. **The one mind is the default answer.** Asked the same plain question in 40 fresh sessions, the model wrote nearly the
+   same bot 40 times. Most are a passive market maker; together they behave like 3.6 independent traders (6.4 when they
+   trade together).
+2. **Personas spread the bots out, but mostly by making many of them trade rarely.** Pre-registered H1 ("persona bots are
+   less diverse than classic designs") came out **opposite**, and H2 ("personas don't buy diversity") was
+   **contradicted**. Among bots that trade at least half the time, though, persona bots are not more diverse than classic
+   ones (exploratory, `scripts/e1_subsets.py`).
+3. **The crash result is one bot.** Pre-registered H3 and H3b ("persona markets dislocate more after the same shock") were
+   **supported on both**. In exploratory analyses, almost the entire effect comes from P40, a "1970s NYSE specialist"
+   bot: when the shock empties the bid side, its deep stabilizing bids become the best bid and the quoted mid gaps down
+   for about one step. Without P40 the difference disappears (P − C +0.003). Over the whole post-shock window, persona
+   markets were no further from the fundamental than classic ones (`scripts/e2_robustness.py`).
+
+What this does and does not show: `docs/paper.md` (results and discussion) and `docs/limitations.md`. CIs are
+conditional on these 40 bots per pool. A different draw of bots from the same model could differ, and the stretch phase
+tests exactly that.
 
 ## What is in the repository
 | Path | What |

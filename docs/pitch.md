@@ -14,6 +14,13 @@ A "monoculture meter": submit a set of strategies (code or fills), get back the 
 ("hidden twins"), and a stress replay of what the cluster does after a shock. ONE MIND is a working prototype of the
 measurement on synthetic data.
 
+## What the prototype showed (in this simulator; bots written by claude-opus-5-5 in December 2026)
+- The measurement separates pools sharply: 40 bots from one neutral prompt behaved like 3.6 independent traders (6.4 when
+  trading together); 40 persona-prompted bots like 27.0 of 36; 40 classic designs like 14.6.
+- How the model is asked matters a lot: the monoculture appeared with the default request (one model tested so far). A platform whose users all type similar requests may carry far fewer strategies than it has users (hypothesis).
+- Inactivity looks like diversity, and one unusual bot can dominate a market-level stress number. A useful meter needs
+  activity-matched comparisons and a per-strategy influence (leave-one-out) view, not just one headline number.
+
 ## Who might pay (hypotheses, ranked by how directly they would feel the problem)
 1. **Bot and copy-trading platforms** — concentration risk when thousands of users run near-identical bots; marketing claims
    of "diverse strategies".
@@ -29,8 +36,8 @@ report on their existing strategies, no integration into order flow. The first d
 which is cheap to produce and easy to judge.
 
 ## Why now (hypothesis)
-Code-writing models became good enough in 2025–2026 that non-programmers can ship working bots; regulators (SEC, FSB,
-Bank of England, IMF) have publicly named AI-driven herding and model concentration as a financial-stability concern (see
+Code-writing models became good enough in 2025–2026 that non-programmers can ship working bots; regulators and
+international bodies (FSB 2024, Bank of England 2025, IMF 2024) have publicly named AI-driven herding and model concentration as a financial-stability concern (see
 `docs/related_work.md` for what we actually read). The measurement itself is cheap.
 
 ## What would kill it
