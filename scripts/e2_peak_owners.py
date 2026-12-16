@@ -2,9 +2,8 @@
 
 For every seed of a pool in an E2 run, re-runs the shock market with order-owner recording (scripts/e2_replay.py's
 `replay`, checked to reproduce the saved mids exactly), finds the step of the max |mid - F|/F in the 1000-step window,
-and records the owners of the best bid and best ask at that step, and whether the bid side has only bot orders at
-prices more than 2% below F ("deep bids"). Summaries: for how many seeds each bot owns the best bid at the peak, and
-the share of the pool's summed max deviation from those seeds.
+and records the owners of the best bid and best ask at that step. Summaries: for how many seeds each bot owns the
+largest share of the best bid at the peak, and the share of the pool's summed max deviation from those seeds.
 
 uv run python scripts/e2_peak_owners.py [--e2-run e2-fix] [--pool P] [--run-id e2-peaks-fix] [--workers 7]
 Writes results/<run_id>/peak_owners_<pool>.json.
