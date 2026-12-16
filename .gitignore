@@ -18,3 +18,4 @@ results/*/e2_*.npz
 results/*-rerun/
 results/*-repro/
 .coverage
+docs/build/
