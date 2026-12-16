@@ -15,8 +15,8 @@ behavior, cut at correlation 0.5). Site states are named by section anchor (`#he
 | 0:15–0:27 | `#hero` after the field settles: the grey badges collapse into piles; readout shows N 3.6 of 40 | "The plain-request bots mostly behave alike. Forty of them act like three and a half independent traders, about six when they trade against each other." |
 | 0:27–0:37 | `#hero` readout P 27.9 of 37 next to classic 14.6 of 40 | "Personas spread them out, more than the classic designs: the opposite of what I predicted. But many persona bots barely trade, and a bot that rarely trades looks independent." |
 | 0:37–0:50 | `#crash`: scrub the replay to the largest gap; then `#loo`, the bar for SPQ (P40) | "After the same sell shock, persona markets showed a bigger price gap, as pre-registered. But in 35 of 50 markets, one bot's deep backup bids set the price at the worst moment: a 1970s floor specialist. Remove it, and the gap disappears." |
-| 0:50–0:55 | Stretch module in `#results` ("Exploratory: does it replicate?") | "A second batch of persona bots kept the diversity, and lost the crash." |
-| 0:55–1:00 | Disclaimer card: "Simulation only. No real money. Pre-registered. A post-lock bug was fixed; both runs are public." | "In this simulator, the one mind lives in the default answer. Everything is in the repo, including the bug I found." |
+| 0:50–0:55 | Stretch module in `#results` ("Exploratory: does it replicate?") | "A second batch of persona bots kept the diversity, and the crash effect shrank to a sliver." (caption: P2 − C +0.003 [0.001, 0.006], run stretch) |
+| 0:55–1:00 | Disclaimer card: "Simulation only. No real money. Pre-registered. A post-lock bug was fixed; both runs are in the repo." | "In this simulator, the one mind lives in the default answer. Everything is in the repo, including the bug a test caught after I locked the plan." |
 
 ## Shot list
 1. **Hero, cold load** (`#hero`): record from page load for 3 s so the badges animate in. Reduced motion off.

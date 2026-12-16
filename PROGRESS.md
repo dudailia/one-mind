@@ -18,11 +18,12 @@ pitch, customer discovery, `writeup/`).
 - E2 (e2-fix): mean max |mid−F|/F P 0.113, C 0.023, N 0.029, none 0.015. H3/H3b **supported on both**
   (P − C +0.090 [0.055, 0.128]). Without P40 −0.000 [−0.003, 0.003] (e2-loo-fix); P40 owns the best bid at the peak in
   35/50 seeds, 88.7% of summed max dev (e2-peaks-fix). Window mean: P slightly closer to F (−0.002 [−0.003, −0.001]).
-- Stretch (exploratory, run `stretch`): P2 replication N_eff/n 0.686 (E1 ordering replicates), E2 does **not**
-  replicate (P2 − C +0.003 [0.001, 0.006]); PS (Sonnet) 0.754 vs P[1–20] 0.950; PH (Haiku) 0.937; A1 one-line persona
+- Stretch (exploratory, run `stretch`): P2 replication N_eff/n 0.686 (E1 ordering replicates); the large E2 effect
+  did **not** recur (P2 − C +0.003 [0.001, 0.006], ~4% of P's; the sign rule would still say "supported"); PS (Sonnet) 0.754 vs P[1–20] 0.950; PH (Haiku) 0.937; A1 one-line persona
   0.716; A2 card + "be original" 0.983; A3 neutral + "be original" 0.269 vs N[1–20] 0.177.
 - Mixer (exploratory, `mixer-twin`): N share raises median crash depth slowly (0.022 → 0.031); P cells irregular, driven
-  by P40; 22 runaway runs (price runs away before the shock or without it) + 8 shock-only, all with P40.
+  by P40; 22 runaway runs (price runs away before the shock or without it) + 8 shock-only, all with P40; but 2 of 50
+  A1 stretch markets (no P40) ran away the same way, so it is a simulator weakness (mid-following MM), not one bot.
 
 **Calls used:** 228 of 250 (82 core + 146 stretch). PF retired (Fable requests served by Opus, D10).
 
@@ -33,6 +34,10 @@ the permission rules, so the owner must do them); the A–S market maker follows
 **Next five steps:** (1) review and commit designer iteration 5 (`site/`), run design-critic round 3; (2) address
 `reviews/phase-13.md`; (3) designer → critic round 4 (Phase 10 total 3 rounds); (4) re-check video shot list anchors
 against the final site; (5) owner: push, deploy, set SITE_ORIGIN and repo_url, re-run `npm run og`.
+
+**Before posting anything (owner):** push the repo and deploy the site first (the posts point readers to them; the
+agent cannot push or deploy under the permission rules); re-read `docs/linkedin_post.md` against
+`results/aggregate/tables.md`.
 
 ## Where to pick up
 Phase 2 generation DONE (P 40/40, N 40/40 valid; 82/120 calls). Phase 1 skeptic review passed with fixes (`reviews/phase-1.md`).

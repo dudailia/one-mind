@@ -20,8 +20,10 @@ real markets.
 - **The background market maker follows the mid.** It quotes around the current mid, so a bot's far-away resting order
   that becomes the best quote in a thin book can drag the market maker, and the price, with it. This never happened in
   the primary E2 markets (no market moved more than 50% from F before the shock or in its no-shock twin), but it did in
-  22 of 220 mixed persona/classic markets of the exploratory mixer, always with bot P40 present (run `mixer-twin`), and
-  once after the shock in the A1 ablation pool. Real exchanges use price bands and reference prices that would stop it.
+  22 of 220 mixed persona/classic markets of the exploratory mixer, all with bot P40 present (run `mixer-twin`), and in
+  2 of 50 markets of the A1 ablation pool, which has no P40 (plus one A1 market that ran away after the shock). It is a
+  property of the mid-following market maker plus far-away resting orders, not of one bot. The 0.5 threshold that
+  defines a runaway was chosen after seeing the first mixer grid. Real exchanges use price bands and reference prices that would stop it.
 - **Bots dominate the closed-loop market by design.** 40 bots with 100-share limits are large relative to the background flow
   (8 zero-intelligence orders per step plus one market maker quoting 20 shares a side). E2 asks what happens when the active traders are mostly one kind of bot; it is not a realistic
   market-share scenario.
@@ -69,7 +71,8 @@ real markets.
   borderline bot could time out in one run and not another.
 - **A sandbox bug silenced two bots in the first primary runs.** numpy's own lazy imports went through the bots'
   restricted import hook in fresh worker processes and were refused; P04 and P35 swallowed the error. It was found
-  after the lock, fixed, and both experiments were re-run under the exclusions rule (`e1-fix`, `e2-fix`); the old runs
+  after the lock, fixed, and both experiments were re-run (`e1-fix`, `e2-fix`), extending the pre-registered exclusions rule, which covers engine errors, to a bug
+  that raised none (a recorded deviation); the old runs
   are kept and compared (`DEVIATIONS.md`). Validation and tests had missed it because numpy was already warm there; a
   test now checks that bot behavior does not depend on that.
 - The static rules over-block some harmless code (`global`/`nonlocal`, the name `type`, attribute names such as `.info` or
@@ -82,8 +85,9 @@ real markets.
   attributions are noisy: removing a near-silent bot (P28) also cuts it to +0.043, because a removal re-draws the call
   order and the max is path-sensitive. P40 owns the best bid at the peak in 35 of 50 seeds (run `e2-peaks-fix`).
   Market-level metrics over 40 bots can be dominated by one quoting rule.
-- **The crash result did not replicate.** A second persona pool from the same model and cards (P2, exploratory) showed
-  almost no excess (P2 − C +0.003 [0.001, 0.006]). The E1 ordering did replicate.
+- **The large crash effect did not recur.** A second persona pool from the same model and cards (P2, exploratory)
+  showed a tiny excess (P2 − C +0.003 [0.001, 0.006], about 4% of P's; the locked sign rule would still read
+  "supported"). The E1 ordering did replicate.
 - **The crash gap depends on market depth and shock size** (exploratory sensitivity, run `sensitivity-fix`). At the
   pre-registered setting it is near an edge. With a 1000-share shock or double the background liquidity, no P − C gap is
   detected (or it is slightly negative). With half the liquidity or a 4000-share shock it is several times larger. The E1 ordering
@@ -106,6 +110,6 @@ real markets.
 ## Statistics
 - Bootstrap CIs are percentile intervals over tapes (E1) or seeds (E2). Tapes and seeds are the resampling units; bots are
   not resampled, so CIs describe uncertainty about market conditions for *these* bots, not about what a different draw of
-  40 bots from the same model would give. (The exploratory replication pool P2 speaks to that question: E1 replicated, E2 did not.)
+  40 bots from the same model would give. (The exploratory replication pool P2 speaks to that question: E1 replicated; the E2 effect recurred only at about 4% of its size.)
 - Four primary tests (H1, H2, H3, H3b). Verdicts use uncorrected 95% CIs (pre-registered); Bonferroni-adjusted 98.75% CIs
   are reported next to each, and every verdict survives them.

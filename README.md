@@ -17,8 +17,8 @@ pools was computed. 95% CIs are paired bootstraps over market tapes or seeds; th
 pool.
 
 > **A bug found after the lock.** A sandbox bug silenced two persona bots (P04, P35) in the first primary runs
-> (`e1-main`, `e2-main`). We fixed it and re-ran both experiments under the pre-registered exclusions rule. No verdict
-> changed; the persona crash depth fell from 16.5% to 11.3%. Both runs are kept and compared in `DEVIATIONS.md` and
+> (`e1-main`, `e2-main`). We fixed it and re-ran both experiments, extending the pre-registered rule for engine bugs
+> (that rule covers errors, and this bug raised none: a recorded deviation). No verdict changed; the persona crash depth fell from 16.5% to 11.3%. Both runs are kept and compared in `DEVIATIONS.md` and
 > `docs/paper.md` §5.0.
 
 | | persona bots (P) | neutral-prompt bots (N) | classic designs (C) |
@@ -50,10 +50,12 @@ pool.
    [0.418, 0.521] at half the background liquidity), where the persona bots other than P40 also add a small excess
    (+0.016 [0.009, 0.025]).
 4. **Replication (exploratory, run `stretch`).** A second persona pool from the same model, same cards, 40 new sessions
-   (P2), is a little less diverse than P (N_eff/n 0.686 vs 0.753) but far above the classic designs. It did **not**
-   reproduce the crash result (P2 − C +0.003 [0.001, 0.006]). Sonnet-written persona bots trade more and are less
-   diverse; Haiku's are about as diverse as Opus's. Adding "be original, avoid common strategies" to the neutral prompt
-   raised its diversity only from 0.18 to 0.27 (20 bots each); all 20 bots still manage inventory.
+   (P2), is a little less diverse than P (N_eff/n 0.686 vs 0.753) but far above the classic designs. The large
+   crash effect did **not** recur: P2 − C was +0.003 [0.001, 0.006], about 4% of P's +0.090 (the CI is above 0, so the
+   locked sign rule would still read "supported"). Sonnet-written persona bots trade more and are less diverse;
+   Haiku's are slightly less diverse, and a quarter of them never trade. Adding "Be original: avoid common, textbook
+   strategies." to the neutral prompt raised its diversity from 0.18 to 0.27 (20 bots each), still far below any persona
+   pool; all 20 bots still manage inventory.
 
 What this does and does not show: see `docs/paper.md` ([PDF](docs/paper.pdf)) and `docs/limitations.md`.
 
@@ -88,6 +90,8 @@ make aggregate        # tables (results/aggregate/tables.md) + site/data/*.json 
 the primary runs `e1-fix` / `e2-fix` (`scripts/compare_runs.py`). The primary run IDs are guarded: they refuse to run
 unless the pre-registration is locked and the binding code is clean, and never overwrite an existing run. A full
 reproduction takes about 6 minutes on an 8-core laptop.
+`make aggregate paper` rebuilds every table, figure and `docs/paper.pdf` from saved results. The exploratory runs
+are rerun with the commands in each script's docstring; they are not chained into `make reproduce`.
 Same seed → byte-identical outputs. Regenerating the bots themselves requires a logged-in Claude Code subscription
 (`scripts/generate.py`); the new bots would differ, because model sampling is not seeded.
 

@@ -47,7 +47,14 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   the peak always falls on a two-sided step (two-sided-only measure = primary measure for every pool); P − C stays
   positive with the 95% CI above 0 under all alternative price measures, but its size depends on the measure (mid +0.142,
   per-step VWAP +0.060, last trade +0.413). These diagnostics do not change H3/H3b; they qualify their magnitude.
-- **Skeptic phase-4 review → more post-hoc exploratory analyses** (none changes a verdict; all labelled exploratory):
+- **Skeptic phase-4 review → more post-hoc exploratory analyses** (none changes a verdict; all labelled exploratory).
+  *Superseded numbers:* the values in this item and the one before it come from the pre-fix runs (e2-main, e2-loo,
+  e2-replay, e2-diag, e1-subsets) and are kept as a record. On the fixed runs (`-fix`, see "Post-lock engine bug"
+  below): P40 removal 0.113 → 0.023, P − C −0.000 [−0.003, 0.003]; other removals median 0.116 (range 0.066–0.153);
+  5-step median P − C +0.021 [0.004, 0.042]; window mean −0.002 [−0.003, −0.001]; median steps above 5%: 0; peak in the
+  shock period in 44 of 50 seeds; the median seed is 5022, whose peak bid is P28's, and P40 owns the peak bid in 35 of
+  50 seeds (`e2-peaks-fix`); activity thresholds: 5% 0.708 vs 0.486, 20% 0.621 vs 0.543 (14%), 50% 0.584 vs 0.636 (69%).
+  The quoted, current numbers are in `results/aggregate/tables.md`.
   - `scripts/e2_robustness.py` (run e2-loo): leave-one-out over every bot of P, C, N (capacity kept at the full-pool
     rule; a drop-nothing job reproduces e2-main exactly) and spike-robust dislocation measures. Removing **P40** (1970s exchange floor
     specialist) alone brings P's mean max deviation from 0.165 to 0.026 (C: 0.023); P − C becomes +0.003
@@ -70,7 +77,8 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   The 17 unused calls are not reallocated. No primary result is affected.
 - **Stretch (exploratory) — sensitivity (run `sensitivity`, `scripts/sensitivity.py`).** E1 across five tape regimes
   (10 tapes each) and E2 across 3 market sizes × 3 shock sizes (20 seeds each), plus P without P40. Post-hoc, not
-  pre-registered; reported in `results/sensitivity/` and `docs/paper.md` §6.
+  pre-registered; reported in `results/sensitivity/` (pre-fix engine; superseded by `sensitivity-fix` and
+  `sensitivity-twin`, see "Stretch phase") and `docs/paper.md` §5.5.
 
 ## Post-lock engine bug: sandbox import (found 2026-12-16 ~10:40 UTC by the test engineer; fixed, primary runs re-run)
 - **Bug.** Some ndarray methods (`.max() .min() .mean() .std() .var() .prod() .any() .all() .clip()`) make numpy's C
@@ -115,7 +123,11 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   pre-shock max, and flags runs whose |mid − F|/F exceeds 0.5 before the shock or in the twin ("runaway"). The re-run
   (`mixer-twin`) is the one quoted; site and tables report medians and runaway counts and means without runaway runs.
   The primary E2 runs were checked with the same test: no P, C, N or background-only market exceeded 0.5 before the
-  shock or in its twin.
+  shock or in its twin (one P market, seed 5041, exceeded it after the shock: 0.506). The 0.5 threshold was chosen after
+  seeing the first grid. The same shock-independent runaway also occurred in 2 of 50 markets of the A1 ablation pool
+  (seeds 5044 before the shock, 5005 in the twin), which contains no P40; so it is a property of the mid-following
+  market maker plus far-away resting orders, not of P40 alone. This was missed in the first write-up (Phase 13 skeptic,
+  M1) and corrected.
 - **Peak owners** (`scripts/e2_peak_owners.py`, run `e2-peaks-fix`, added after the fixed runs): the owner of the best
   bid at each P seed's peak. It was added because the median-seed replay of the fixed run (seed 5022) showed P28's bid,
   not P40's, at the peak, and a single seed could not say which bot drives the mean. P40 owns it in 35 of 50 seeds
@@ -123,3 +135,8 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
 - **Stretch E2 medians and runaway seeds** were added to `scripts/analyze_stretch.py` after its first output showed an
   A1 mean of 0.232 with a CI reaching 0.62: one seed (5003), in which the A1 market's mid reached about 11 times F after
   the shock. Without it the A1 mean is 0.028.
+- **Phase 13 skeptic corrections** (`reviews/phase-13.md`): "did not replicate" for P2's E2 replaced by "the large
+  effect did not recur" (P2 − C +0.003 [0.001, 0.006], which the locked sign rule would still call "supported");
+  docs now say the re-run *extends* the exclusions rule (which covers engine errors) rather than follows it; A1's two
+  shock-independent runaways reported; 20-bot pools' E2 no longer compared with the 40-bot C; `sensitivity.py` gained
+  no-shock twins and runaway counts (run `sensitivity-twin`).

@@ -2,7 +2,10 @@
 
 Three variants. Every number is from `results/aggregate/tables.md` (primary runs `e1-fix`, `e2-fix`) or the
 exploratory run named in `docs/paper.md`. Character counts of the text between each pair of markers are computed by
-`scripts/check_posts.py` and listed at the end.
+`scripts/check_posts.py`.
+
+**Before posting:** push the repository and deploy the site first; every variant points readers to them. Put the
+repository link in the first comment or below the text.
 
 ## A. Finding first
 <!-- post A -->
@@ -10,13 +13,13 @@ I asked one AI model to write 80 trading bots in 80 fresh sessions. Given the sa
 
 The setup, in a simulator: claude-opus-5-5 (December 2026) wrote 40 bots for very different trader personas and 40 from one plain request. As a benchmark I coded 40 classic strategy designs. Hypotheses were pre-registered first.
 
-1. The plain request gave near-copies: mostly the same inventory-skewed market maker. Telling the model to "be original" barely helped.
+1. The plain request gave near-copies: mostly the same inventory-skewed market maker. Adding "Be original" to the request helped a little; every bot still managed inventory.
 2. Personas spread the bots out (27.9 effective minds of 37, vs 14.6 of 40 for classic designs), the opposite of what I predicted. Much of that spread is bots that rarely trade.
-3. Persona markets showed a bigger price gap after the same shock, as pre-registered. Digging in: it was mostly one bot. A second batch of persona bots did not reproduce it.
+3. Persona markets showed a bigger price gap after the same shock, as pre-registered. Digging in: it was mostly one bot. In a second batch of persona bots the effect shrank to a sliver.
 
-I also found a bug in my own sandbox after locking the plan. I fixed it, re-ran everything, and kept both runs in the repo.
+An automated test found a bug in my sandbox after I locked the plan. I fixed it, re-ran everything, and kept both runs in the repo.
 
-Simulation only, no real money or market data. Code, raw model outputs and the messy parts are public.
+Simulation only, no real money or market data. Code, raw model outputs and the messy parts are in the repo.
 <!-- /post -->
 
 ## B. Story first
@@ -27,11 +30,11 @@ One model wrote 40 bots for 40 invented traders (a 1929 margin speculator readin
 
 The plain request produced near-copies: 3.6 effective independent traders out of 40. The personas did the opposite of what I predicted and beat the classic designs on diversity, though partly by writing bots that barely trade.
 
-The crash test was the humbling part. Persona markets fell further after the same sell shock, exactly as pre-registered. Then the replays showed it was mostly one bot: a 1970s floor specialist whose deep "stabilizing" bids became the best bid. A second batch from the same personas didn't reproduce it. And after locking the plan I found a sandbox bug that had silenced two bots. Fixed, re-ran, kept both versions.
+The crash test was the humbling part. Persona markets fell further after the same sell shock, exactly as pre-registered. Then the replays showed it was mostly one bot: a 1970s floor specialist whose deep "stabilizing" bids became the best bid. In a second batch from the same personas the effect shrank to a sliver. And after I locked the plan, an automated test found a sandbox bug that had silenced two bots. Fixed, re-ran, kept both versions.
 
 The lesson I'm keeping: a market-level number can be one bot.
 
-Simulation only. Code and every raw model output are public.
+Simulation only. Code and every raw model output are in the repo.
 <!-- /post -->
 
 ## C. Visual first (to go with the site's hero image)
@@ -43,9 +46,9 @@ Right: bots written from one plain request. They collapse into a few stacks, 3.6
 
 For scale, 40 classic strategy designs I coded score 14.6.
 
-The crash test has a twist. Persona markets dropped further after the same shock, as I had pre-registered, but one bot did most of it, and a second batch of persona bots didn't repeat it.
+The crash test has a twist. Persona markets dropped further after the same shock, as I had pre-registered, but one bot did most of it, and in a second batch of persona bots it shrank to a sliver.
 
-Pre-registered, simulation only, no real money or market data. I found and fixed a bug after locking the plan; both runs are in the repo, with every raw model output.
+Pre-registered, simulation only, no real money or market data. A test found a bug after I locked the plan; I fixed it, and both runs are in the repo, with every raw model output.
 <!-- /post -->
 
 ## Character counts

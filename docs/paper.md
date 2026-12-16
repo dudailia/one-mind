@@ -36,11 +36,14 @@ against 0.023 in classic ones. Exploratory analyses show what it measured, thoug
 - without that bot, no difference is detected (P − C goes from +0.090 to −0.000, 95% CI [−0.003, 0.003]);
 - averaged over the window, persona markets are slightly *closer* to the fundamental.
 
-A sandbox bug found after the lock silenced two persona bots in the first primary runs. We fixed it, re-ran both
-experiments under the pre-registered exclusions rule, and report both runs (§5.0). No verdict changed.
+A sandbox bug found after the lock silenced two persona bots in the first primary runs. We fixed it and re-ran both
+experiments, extending the pre-registered rule for engine bugs (a recorded deviation), and report both runs (§5.0). No
+verdict changed.
 
-In exploratory follow-ups, a second persona pool from the same model replicated the diversity ordering but not the crash
-result, and telling the model to "be original" barely moved the neutral pool off its default.
+In exploratory follow-ups, a second persona pool from the same model replicated the diversity ordering, but the large
+crash effect did not recur (a gap about 4% of the size, CI just above 0). Adding "Be original" to the neutral prompt
+raised its diversity from 0.18 to 0.27, still far below any persona pool, and every one of its bots still managed
+inventory.
 
 In this simulator, what a model writes depends strongly on how it is asked. The homogeneity risk sits in the default
 answer, and a single unusual bot can dominate a market-level metric.
@@ -131,8 +134,10 @@ caught the resulting exception and ran on as if nothing had happened, which sile
 
 No N or C bot was affected. The bug was invisible in validation and in tests, because there numpy's modules were already
 imported. The fix (commit `201fa62`) lets numpy's own submodules load and still refuses every import a bot writes. A
-regression test fails before the fix and passes after it. The pre-registered exclusions rule says that an engine bug is
-fixed and the full experiment re-run, so `e1-fix` and `e2-fix` are the primary runs. Their re-runs with a different
+regression test fails before the fix and passes after it. The pre-registered exclusions rule covers engine errors: the bug
+is fixed and the full experiment re-run. This bug raised no error, so the rule did not strictly apply. We applied it by
+extension, a deviation recorded in `DEVIATIONS.md`, and decided this before the re-runs existed: `e1-fix` and `e2-fix`
+are the primary runs. Their re-runs with a different
 worker count are identical file for file. `e1-main` and `e2-main` stay in the repository, and the table below compares
 the two (`DEVIATIONS.md`; `scripts/aggregate.py`):
 
@@ -217,7 +222,7 @@ P > C > N and the direction of H2 hold in both.
   shock-attributable excess dislocation over C (N − C excess +0.001 [−0.000, 0.003]); their raw max is slightly higher
   (+0.006 [0.005, 0.008]).
 - No P, C, N or background-only market moved more than 50% from the fundamental before the shock or in its no-shock
-  twin. The deviations measured here need the shock.
+  twin, so the deviations measured here need the shock. One P market (seed 5041) exceeded 50% after the shock (0.506).
 
 **What the H3 result rests on (exploratory, post-hoc).** The effect is mostly one bot and one measurement rule:
 - **Leave-one-out** (`scripts/e2_robustness.py`, run `e2-loo-fix`). We rebuilt every shock market with one bot removed and
@@ -310,9 +315,9 @@ None of this changes a pre-registered verdict.
 | PS (20) | `claude-sonnet-5-5` | 0.754 [0.746, 0.760] | 0.42 | 0.022 (0.022) |
 | PH (20; 15 non-flat) | `claude-haiku-5-5` | 0.937 [0.925, 0.946] | 0.09 | 0.014 (0.014) |
 | A1 (20) | persona as one line instead of the card | 0.716 [0.702, 0.721] | 0.46 | 0.232 (0.022) |
-| A2 (20) | card + "be original, avoid common strategies" | 0.983 [0.978, 0.984] | 0.03 | 0.021 (0.021) |
+| A2 (20) | card + "Be original: avoid common, textbook strategies." | 0.983 [0.978, 0.984] | 0.03 | 0.021 (0.021) |
 | N, bots 1–20 | reference for A3 | 0.177 [0.173, 0.182] | | |
-| A3 (20) | neutral + "be original, avoid common strategies" | 0.269 [0.262, 0.276] | 0.96 | 0.030 (0.031) |
+| A3 (20) | neutral + the same sentence | 0.269 [0.262, 0.276] | 0.96 | 0.030 (0.031) |
 | C (40) / N (40) | primary benchmarks | 0.365 / 0.091 | 0.45 / 0.97 | 0.023 / 0.029 |
 
 <!-- figure: fig5_stretch.svg | N_eff/n for the replication, model and ablation pools (exploratory, run stretch). -->
@@ -323,19 +328,26 @@ N_eff/n is not comparable across pool sizes (20-bot pools score higher), so each
   (P2 − P −0.067 [−0.076, −0.053]) but stays far above the classic designs (C − P2 −0.321) and the neutral pool. The same
   persona's two bots correlate at 0.31 on average (median 0.18), against 0.01 for bots of different personas. The persona
   steers the bot, but two sessions with the same card often write different strategies.
-- **The E2 reading does not replicate.** P2's markets are barely further from the fundamental than classic ones
-  (P2 − C +0.003 [0.001, 0.006]); its P40, from the same persona card, did not reproduce the crash. The pre-registered
-  crash result is a property of one generated bot, not of persona prompting.
+- **The size of the E2 effect does not replicate.** P2 − C is +0.003 [0.001, 0.006] (excess over the no-shock twin
+  +0.003 [0.0005, 0.006]). Under the locked rule that would still read "supported on both", but at about 4% of P's
+  size. P2's bot for the same P40 card did not reproduce the spike. In this one replication, the large effect looks like
+  a property of one generated bot rather than of persona prompting in general.
 - **Other models.** Sonnet's persona bots trade far more often and are less diverse than Opus's (PS − P[1–20] −0.196).
-  Haiku's are about as diverse (−0.014), but 5 of 20 never change position in a 10-step bin.
-- **Instructing originality.** Adding "be original, avoid common strategies" to the persona card raised N_eff/n a little
+  Haiku's 15 non-flat bots score slightly lower (−0.014 [−0.024, −0.001]), even though the smaller n favours them;
+  5 of 20 never change position in a 10-step bin.
+- **Instructing originality.** Adding "Be original: avoid common, textbook strategies." to the persona card raised N_eff/n a little
   (A2 − P[1–20] +0.033 [0.029, 0.037]), and its bots trade even less. Added to the neutral prompt, it raised diversity
   from 0.177 to 0.269 (+0.091 [0.086, 0.097]). All 20 of those bots still mention inventory or skew in their code
   (run `code-keywords-stretch`), and the pool stays far below every persona pool. A one-line persona bought much less diversity than the full card (A1 − P[1–20] −0.235).
 - **Activity again.** Across these pools, the ones that trade less score as more diverse (A2, PH, P) and the ones that
   trade more score lower (PS, A1). The activity confound of §5.2 applies to every comparison in this table.
 - **A1's E2 mean is one seed.** In seed 5003 the A1 market's mid ran to 11 times F after the shock (it stayed within
-  2% of F before the shock, and within 4% in the no-shock twin). Without that seed A1's mean is 0.028.
+  2% of F before the shock, and within 4% in the no-shock twin). Without that seed A1's mean is 0.028. Two other A1
+  markets ran away without the shock's help: seed 5044 reached 0.66 before the shock, and seed 5005's no-shock twin
+  reached 0.90. A1 contains no P40 (personas P01–P20 only).
+- **E2 for the 20-bot pools is not compared with C.** They run with per-bot limits of 200 shares and 20 per order and
+  have no size-matched reference. PS and PH markets fill only 1410 and 1262 of the 2000 shock shares (C: 1572), so
+  their low max deviation partly reflects steps with no bid, where the mid falls back to the ask.
 
 ### 5.7 Market mixer (exploratory; runs `mixer`, `mixer-twin`)
 Forty-bot markets in which a share of the bots (0–100% in steps of 10%) is drawn from P or N and the rest from C, 20
@@ -344,9 +356,13 @@ P cells. We traced them before using the grid. In the run we traced, P40 had sel
 order on one side of the book is gone, one of those orders becomes the best quote. The market maker quotes around the
 mid, so it follows, and the price runs away. In most of those runs this happened before the shock, and it also happened
 in the same seed without any shock, so it is not a crash response. The second grid (run `mixer-twin`) adds a no-shock
-twin per run and flags a run as a runaway if |mid − F|/F exceeds 0.5 before the shock or in the twin. All 22 flagged runs
-contain P40. Eight more runs, all with P40, exceeded 0.5 only after the shock. No P, C, N or background-only market of the
-primary E2 runs ran away.
+twin per run and flags a run as a runaway if |mid − F|/F exceeds 0.5 before the shock or in the twin. We chose the 0.5
+threshold after seeing the first grid, and several runs lie near it (flagged runs as low as 0.51, unflagged runs up to 0.40), so the means
+without runaway runs depend on it; the medians do not, and they are what we report first. All 22 flagged mixer runs
+contain P40, and eight more runs, all with P40, exceeded 0.5 only after the shock. The same shock-independent runaway
+also occurred in 2 of 50 A1 markets, which contain no P40 (§5.6). So it is a property of the mid-following market maker
+plus far-away resting orders, not of one bot. No P, C, N or background-only market of the primary E2 runs ran away
+before the shock or in its twin; one primary P market exceeded 0.5 after the shock (§5.3).
 
 <!-- figure: fig4_mixer.svg | Market mixer: median crash depth and recovery time by AI share (exploratory, run mixer-twin). -->
 
@@ -367,7 +383,7 @@ the concentration that the FSB (2024) and the Bank of England (2025) warn about,
 agents (Tabasi et al. 2026; Ross et al. 2026). In our setting it comes from code written once and run deterministically.
 In this simulator it did not produce a larger shock: markets traded by the homogeneous N pool showed no detectable
 excess dislocation over classic-design markets (N − C excess +0.001 [−0.000, 0.003]; reported alongside, not a
-pre-registered test). Sixteen of 50 N markets had not recovered within 1000 steps (C: 1). Telling the model to "be original" did not
+pre-registered test). Sixteen of 50 N markets had not recovered within 1000 steps (C: 1). Telling the model to "Be original" did not
 remove the default: all 20 bots of the A3 pool still manage inventory, and the pool scores 0.27 against the persona
 pools' 0.69–0.98 (§5.6, exploratory).
 
@@ -387,10 +403,11 @@ I have to"), puts thin, deep bids behind its quotes. When the shock clears the b
 pull the mid down (35 of 50 peaks). The mid-price rule we pre-registered amplifies that spike. The same rule hides the distress of classic markets,
 whose bid side was empty for many steps, because then the mid falls back to the ask. We report H3 as supported, because
 that is what the locked rule says. We do not read it as evidence that persona bots herd into crashes. Averaged over the post-shock
-window, persona markets were slightly closer to the fundamental. A second persona pool from the same model and the same
-cards did not reproduce the effect (P2 − C +0.003). And a sandbox bug that silenced two other persona bots had made the
-effect look larger (§5.0). The same bot also shows a weakness of our simulator: its far-away resting orders can become
-the best quote in a thin book, and the background market maker, which quotes around the mid, follows them (§5.7).
+window, persona markets were slightly closer to the fundamental. In a second persona pool from the same model and the same
+cards the large effect did not recur (P2 − C +0.003 [0.001, 0.006], about 4% of the size). And a sandbox bug that silenced two other persona bots had made the
+effect look larger (§5.0). P40, and at least one A1 bot, also expose a weakness of our simulator: far-away resting orders can
+become the best quote in a thin book, and the background market maker, which quotes around the mid, follows them
+(§5.6, §5.7).
 
 **What we would change.** We would pre-register a spike-robust dislocation measure and a rule for one-sided books. We
 would use activity-matched diversity comparisons. We would give the background market maker a reference price that a single resting order cannot move, the way

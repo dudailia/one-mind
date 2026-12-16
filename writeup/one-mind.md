@@ -37,17 +37,19 @@ was computed.
   independent by construction. Among bots that trade most of the time, no difference was detected.
 - **The crash result was one bot.** Persona markets dislocated more after the shock, as pre-registered. But one persona
   bot, a 1970s floor specialist laddering "stabilizing" bids, set the price at the worst moment in 35 of 50 markets.
-  Without it, no difference. A second batch of persona bots from the same model kept the diversity and lost the crash.
+  Without it, no difference. In a second batch of persona bots from the same model the diversity held, and the crash effect shrank to about 4% of
+  its size.
 
 ## What went wrong, and what I did about it
-After locking the plan, a new test found that my sandbox had silently disabled two persona bots: numpy's own lazy
+After I locked the plan, a new automated test found that my sandbox had silently disabled two persona bots: numpy's own lazy
 imports were refused by the bots' restricted import hook in fresh worker processes. I fixed it, re-ran both experiments
-under the pre-registered rule for engine bugs, and kept both versions public. No verdict changed; the crash gap shrank
-by a third. An exploratory "market mixer" also exposed a weakness of the simulator: one bot's far-away orders could
+by extending the pre-registered rule for engine bugs (it covers errors, and this bug raised none: a recorded
+deviation), and kept both versions in the repository. No verdict changed; the crash gap shrank
+by a third. An exploratory "market mixer" also exposed a weakness of the simulator: a bot's far-away orders could
 become the best quote in a thin book, and the market maker followed them. Both are written up rather than tuned away.
 
 ## What I took from it
-- How you ask the model matters more than which persona you give it. The homogeneity sits in the default answer.
+- Whether you give the model a persona at all matters a lot; the homogeneity sits in the default answer.
 - A market-level number over forty bots can be one bot. Leave-one-out and replication are not optional.
 - Pre-registering made the surprising results usable: the opposite-of-predicted outcome and the one-bot crash are
   findings, not things I could have argued myself into afterwards.
