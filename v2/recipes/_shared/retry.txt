@@ -1,0 +1,12 @@
+{original_prompt}
+
+A previous attempt at this task produced the code below, which failed automated validation with this error:
+
+{error}
+
+Previous code:
+```python
+{code}
+```
+
+Reply with one Python code block that contains the complete corrected code, and nothing else. Do not use any tools.

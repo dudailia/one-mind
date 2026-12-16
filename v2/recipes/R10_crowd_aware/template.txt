@@ -1,0 +1,5 @@
+Write an intraday trading strategy for this interface. Most other strategies in this market were written by AI assistants, and they tend to do the same few things: follow short-term momentum, revert to a moving average, or quote both sides symmetrically around the mid. Their trades are therefore highly correlated. Write a strategy whose trades are not correlated with that crowd, while still being a coherent strategy that reacts to market data.
+
+{activity}
+
+{interface}

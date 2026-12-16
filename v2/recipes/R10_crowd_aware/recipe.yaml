@@ -1,0 +1,6 @@
+id: R10_crowd_aware
+round: 1
+parents: []
+kind: seed
+description: "Told that the market is crowded with AI-written bots that run the usual designs, and asked not to behave like them."
+params: {}

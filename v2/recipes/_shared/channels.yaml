@@ -1,0 +1,15 @@
+# Observation channels for the observation-focus recipes. One is assigned per slot; the bot must base its decisions
+# mainly on that part of the observation. (The step counter is deliberately not offered: strategies driven by the clock
+# are counted as idle.)
+- {id: long_trend, text: "the long-run path of the mid price (hundreds of steps of history that you store yourself)"}
+- {id: short_returns, text: "very short-term changes of the mid price (the last few steps)"}
+- {id: touch_imbalance, text: "the sizes resting at the best bid and best ask (queue imbalance at the touch)"}
+- {id: depth_profile, text: "the full five-level depth on both sides of the book (how liquidity is distributed)"}
+- {id: depth_changes, text: "how the visible depth changes from one step to the next (orders appearing and disappearing)"}
+- {id: spread, text: "the bid-ask spread and how it changes"}
+- {id: trade_signs, text: "the signs of recent trades (buyer- versus seller-initiated volume)"}
+- {id: trade_sizes, text: "the sizes of recent trades (small versus unusually large prints)"}
+- {id: trade_price_dispersion, text: "the dispersion and volatility of recent trade prices"}
+- {id: trade_vs_mid, text: "where recent trades printed relative to the current mid price"}
+- {id: inventory, text: "your own position and how long you have held it"}
+- {id: own_pnl, text: "your own cash and mark-to-market profit and loss"}

@@ -1,0 +1,8 @@
+You are writing the trading strategy for one trader, described below, translated to the market described after the card. Stay true to how this trader thinks, but respect two constraints: the strategy's decisions are driven mainly by {channel}, and it {horizon}.
+
+{activity}
+
+Trader:
+{persona}
+
+{interface}

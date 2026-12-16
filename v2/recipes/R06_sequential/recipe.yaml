@@ -1,0 +1,6 @@
+id: R06_sequential
+round: 1
+parents: []
+kind: seed
+description: "Sequential: each bot is shown one-line summaries of the batch's earlier bots and asked to behave unlike all of them."
+params: {sequential: true}

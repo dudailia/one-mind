@@ -1,0 +1,6 @@
+id: R04_channel
+round: 1
+parents: []
+kind: seed
+description: "Each bot must base its decisions mainly on one assigned part of the observation."
+params: {channel: true}

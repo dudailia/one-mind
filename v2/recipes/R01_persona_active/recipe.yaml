@@ -1,0 +1,6 @@
+id: R01_persona_active
+round: 1
+parents: []
+kind: seed
+description: "v1's persona card prompt plus an explicit activity requirement (tests whether the persona bots were diverse but idle)."
+params: {persona: card}

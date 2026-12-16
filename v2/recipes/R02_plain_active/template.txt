@@ -1,0 +1,5 @@
+Write a profitable intraday trading strategy for this interface.
+
+{activity}
+
+{interface}

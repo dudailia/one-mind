@@ -1,0 +1,6 @@
+id: R05_horizon
+round: 1
+parents: []
+kind: seed
+description: "Hard constraint on holding period per bot (four buckets from a few steps to over a thousand)."
+params: {horizon: true}

@@ -1,0 +1,8 @@
+id: R07_critic
+round: 1
+parents: []
+kind: seed
+description: "Critic loop: plain prompt plus activity; each new bot is replayed on the critic tapes and revised once if it is too correlated with an earlier bot of the batch (|r| > 0.5), too inactive (< 25% of steps), noise- or clock-driven."
+params:
+  sequential: true
+  critic: {max_corr: 0.5, min_activity: 0.25, revisions: 1}

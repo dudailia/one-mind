@@ -23,7 +23,7 @@ Only new folders `v2/recipes/<new_id>/` containing `recipe.yaml` and `template.t
 existing recipes (the lead turns them into code with the shared builder; you do not write Python). Each new recipe
 must say in `recipe.yaml`: `parents` (ids it mutates or combines), `round`, `kind: mutation | combination`, a
 two-sentence `rationale` that cites the search scores it is reacting to, and `params` the builder supports
-(see `v2/recipes/README.md`). Write the number of recipes the lead asks for, no more.
+(see `v2/recipes/README.md`). Write exactly 5 new recipes per round (the pre-registered number).
 
 ## How to design
 - The score is activity-weighted N_eff / 16 on search tapes, multiplied by min(1, median activity / classic median).
@@ -32,5 +32,9 @@ two-sentence `rationale` that cites the search scores it is reacting to, and `pa
   step-number tricks.
 - Prefer changes that a reader can understand and that could plausibly generalize to fresh bots on new tapes. A score
   difference smaller than the round-1 spread between similar recipes is noise; say so in the rationale when relevant.
-- Templates must keep the `{interface}` placeholder and ask for one Python code block whose first line is a comment
-  `# Strategy: <one sentence>`.
+- Templates must keep the `{interface}` placeholder (it already asks for the `# Strategy:` first line). Outside
+  placeholders a template may contain **no digits, no code and no code fences** (content rule, checked by
+  `lint_template`): you cannot specify parameter values or code; strategy content comes only from the shared lists and
+  params. You may not add or edit shared lists.
+- The winning recipe will be run for 40 slots, not 16: lists cycle after their length and sequential recipes will see
+  up to 39 earlier bots. A recipe with a critic loop costs up to 3 calls per slot.

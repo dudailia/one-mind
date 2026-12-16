@@ -1,0 +1,12 @@
+{original_prompt}
+
+A previous attempt produced the strategy below. It is valid code, but an automated check on a test market found a problem:
+
+{feedback}
+
+Previous code:
+```python
+{code}
+```
+
+Revise the strategy to fix the problem while keeping it a coherent strategy. Reply with one Python code block that contains the complete revised code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

@@ -1,0 +1,25 @@
+# Strategy families for the taxonomy recipes (written before any v2 generation). One is assigned per slot.
+- {id: tsmom_fast, text: "short-horizon time-series momentum: follow the direction of the last few dozen steps of price change"}
+- {id: tsmom_slow, text: "slow trend following: hold the direction of a long (several hundred step) price trend and ignore short noise"}
+- {id: ma_cross, text: "moving-average crossover with two clearly different window lengths"}
+- {id: breakout, text: "channel breakout: enter when price leaves its recent high-low range, exit when it re-enters"}
+- {id: zscore_revert, text: "statistical mean reversion: fade moves measured as a z-score against a rolling mean and volatility"}
+- {id: vwap_revert, text: "reversion to the volume-weighted average of recent trade prices"}
+- {id: rsi_contra, text: "oscillator contrarian: sell overbought and buy oversold readings of a momentum oscillator"}
+- {id: mm_inventory, text: "inventory-aware market making: quote both sides and skew quotes to shed inventory"}
+- {id: mm_wide_deep, text: "deep liquidity provision: rest orders several levels away from the touch and harvest large temporary moves"}
+- {id: queue_imbalance, text: "best-level queue imbalance: lean in the direction of the side with less resting size at the touch"}
+- {id: depth_slope, text: "order-book shape: trade on how depth is distributed across the five visible levels on each side"}
+- {id: flow_follow, text: "order-flow following: trade in the direction of recent signed trade volume"}
+- {id: flow_fade, text: "order-flow fading: take the other side of bursts of one-sided aggressive trading"}
+- {id: large_print, text: "large-print reaction: react to unusually large individual trades relative to recent trade sizes"}
+- {id: vol_regime, text: "volatility regime switching: behave differently when recent realized volatility is high versus low"}
+- {id: vol_breakout, text: "volatility expansion: trade when realized volatility suddenly rises above its recent level"}
+- {id: spread_regime, text: "spread-driven: take liquidity when the spread is tight, provide liquidity when it is wide"}
+- {id: jump_fade, text: "jump fading: after a sudden large price move, bet on a partial retracement"}
+- {id: jump_follow, text: "jump continuation: after a sudden large price move, bet that it continues"}
+- {id: multi_scale, text: "multi-timescale voting: combine signals from three very different lookback lengths"}
+- {id: kalman_trend, text: "filtered trend: estimate a smoothed price level and slope with a simple recursive filter and trade the slope"}
+- {id: range_trader, text: "support and resistance: buy near the recent range floor and sell near the range ceiling"}
+- {id: risk_target, text: "volatility-targeted positioning: size the position inversely to recent volatility around a slow directional view"}
+- {id: pnl_adaptive, text: "self-adaptive: switch between trend-following and mean-reverting behavior based on which has recently made money"}

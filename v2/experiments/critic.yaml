@@ -1,0 +1,7 @@
+# v2 critic tapes: used only inside recipes during generation (e.g. the critic loop's similarity check).
+name: v2-critic
+tape_seed0: 7900          # seeds 7900..7902
+n_tapes: 3
+steps: 2000
+bin_size: 10
+market: {}

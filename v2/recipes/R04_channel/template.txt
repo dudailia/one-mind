@@ -1,0 +1,8 @@
+Write an intraday trading strategy for this interface whose decisions are driven mainly by this part of the observation:
+{channel}
+
+Other inputs may only play a supporting role (for example risk control). Choose the trading logic yourself.
+
+{activity}
+
+{interface}

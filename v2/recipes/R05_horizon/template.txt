@@ -1,0 +1,5 @@
+Write an intraday trading strategy for this interface with this holding period: it {horizon}. Design the signals, entries and exits so that the strategy genuinely operates on that timescale.
+
+{activity}
+
+{interface}

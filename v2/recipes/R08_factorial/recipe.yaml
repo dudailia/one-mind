@@ -1,0 +1,6 @@
+id: R08_factorial
+round: 1
+parents: []
+kind: seed
+description: "A factorial specification per bot: observation channel x holding period x follow-or-fade."
+params: {channel: true, horizon: true, direction: true}

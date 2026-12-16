@@ -1,0 +1,11 @@
+# v2 search tapes (PREREGISTRATION_v2.md, "Tapes and seeds"). Open loop, v2 engine. Used for recipe scoring only.
+name: v2-search
+tape_seed0: 7000          # seeds 7000..7019
+n_tapes: 20
+steps: 5000
+bin_size: 10
+replay_salt_b: "#B"       # second replay (noise guard) seeds the bot's RNG from (tape seed, bot id + salt)
+reference_pool: C         # activity-floor reference, measured on these same tapes
+slots_per_recipe: 16
+score_boot: {n_boot: 2000, seed: 1717}   # per-recipe CIs (reported; selection uses the point score)
+market: {}                # v2 MarketConfig defaults (engine frozen at the end of Phase 15)

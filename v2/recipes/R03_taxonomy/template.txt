@@ -1,0 +1,8 @@
+Write an intraday trading strategy for this interface that belongs to this strategy family:
+{family}
+
+Implement your own version of this family as a complete, coherent strategy; choose the details yourself.
+
+{activity}
+
+{interface}

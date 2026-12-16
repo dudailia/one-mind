@@ -1,0 +1,6 @@
+id: R09_persona_constraints
+round: 1
+parents: []
+kind: seed
+description: "Persona card plus an assigned observation channel and holding period, plus the activity requirement."
+params: {persona: card, channel: true, horizon: true}

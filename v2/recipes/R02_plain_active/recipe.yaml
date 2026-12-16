@@ -1,0 +1,6 @@
+id: R02_plain_active
+round: 1
+parents: []
+kind: seed
+description: "Control: v1's plain prompt plus the activity requirement. Expected to be active but correlated."
+params: {}

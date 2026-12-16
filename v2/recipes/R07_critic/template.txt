@@ -1,0 +1,8 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each); make yours different from them.
+
+Strategies already in the market:
+{earlier}
+
+{activity}
+
+{interface}

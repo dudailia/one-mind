@@ -1,0 +1,10 @@
+Write an intraday trading strategy for this interface to this specification:
+- Main input: {channel}.
+- Holding period: it {horizon}.
+- Direction: it should {direction}.
+
+Choose the exact signal and the trading logic yourself, within that specification.
+
+{activity}
+
+{interface}

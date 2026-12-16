@@ -1,0 +1,5 @@
+# Holding-period buckets for the horizon recipes. One is assigned per slot.
+- {id: h_tiny, text: "holds a position for about 1 to 10 steps", hold: "1-10"}
+- {id: h_short, text: "holds a position for about 10 to 50 steps", hold: "10-50"}
+- {id: h_mid, text: "holds a position for about 50 to 300 steps", hold: "50-300"}
+- {id: h_long, text: "holds a position for about 300 to 1500 steps, adjusting its size in small steps along the way", hold: "300-1500"}

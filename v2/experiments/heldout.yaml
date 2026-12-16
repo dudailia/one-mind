@@ -1,0 +1,26 @@
+# v2 HELD-OUT evaluation (PREREGISTRATION_v2.md). Read only by the final evaluation, after the winner is committed.
+# No search, recipe or critic code may read this file (tests/v2/test_v2_isolation.py).
+name: v2-heldout
+open_loop:
+  tape_seed0: 9000        # seeds 9000..9029
+  n_tapes: 30
+  steps: 5000
+  bin_size: 10
+  replay_salt_b: "#B"
+  pools: [W, C, P, N]     # W = fresh 40-bot pool from the winning recipe
+  n_boot: 10000
+  boot_seed: 2027
+closed_loop:
+  seed0: 9500             # seeds 9500..9549
+  n_seeds: 50
+  steps: 3000
+  shock: {step: 1500, total_qty: 2000, duration: 100}
+  window: 1000
+  sustain: 50
+  bin_size: 10
+  total_position_capacity: 4000
+  total_order_capacity: 400
+  pools: [W, C, P, N, none]
+  n_boot: 10000
+  boot_seed: 13
+market: {}

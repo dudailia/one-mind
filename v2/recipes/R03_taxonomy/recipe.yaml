@@ -1,0 +1,6 @@
+id: R03_taxonomy
+round: 1
+parents: []
+kind: seed
+description: "A strategy family assigned from a written taxonomy of distinct families, plus the activity requirement."
+params: {family: true}
