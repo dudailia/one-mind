@@ -3,7 +3,7 @@
 ## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
 **v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
 (no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
-for v2 (D12). Current v2 phase: 15 (v1 E2 re-run on the fixed engine); Phase 14 locked. Details in the "v2" section below.
+for v2 (D12). Current v2 phase: 17 (search, round 1 generating); Phases 14–16 done. Details in the "v2" section below.
 
 **Latest (pre-posting robustness check, owner request; exploratory, run `e1-activity`, commit ff2fe77):** does the
 persona-vs-plain gap survive removing or down-weighting rarely trading bots? **Per bot, yes; weighted by trading, it
@@ -237,4 +237,15 @@ uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
   recipes R01–R10. Binding paths: `v2/binding.py`. Seeds: search 7000–7019, critic 7900–7902, held-out 9000–9029,
   held-out closed loop 9500–9549. Decision: the engine fix was implemented and tested before the lock (skeptic M1) rather
   than after it, so that no v1 pool runs on the v2 engine before its parameters are frozen.
-- Phase 15: engine and tests done (in the lock). Next: exploratory re-run of v1's E2 on the v2 engine.
+- **Phase 15 DONE** (exploratory, runs `e2-v1fixed`, `e2-v1band`; seeds 5000–5049 as v1 E2). Locked v2 engine: the
+  persona pool's crash effect is gone (P − C max dev +0.0016 [−0.0028, 0.0058]; v1 +0.090) and P without P40 is the
+  same, but pool N's market becomes volatile (N max dev 0.066, 49/50 seeds > 0.05, mostly without the shock). Cause
+  (4-seed decomposition): the market-maker anchor clamp lags fast genuine moves that 40 active correlated bots exploit;
+  the band contains it. Band-only variant: C 0.023, N 0.029, none 0.015 (= v1), P 0.035, P − C +0.012 [0.009, 0.014].
+  The locked engine is kept for every pre-registered v2 analysis (open-loop primary essentially unaffected: background
+  tapes identical to v1 to 4 decimals); the closed-loop secondary will also be shown under the band-only variant,
+  labelled exploratory (v2/DEVIATIONS_v2.md).
+- Phase 16 DONE (recipes R01–R10 in the lock). Phase 17 round 1 generation running (`v2/generation/raw/run_round1.log`;
+  resume with `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase search --workers 4 --recipes R01_persona_active
+  R02_plain_active R03_taxonomy R04_channel R05_horizon R06_sequential R07_critic R08_factorial R09_persona_constraints
+  R10_crowd_aware` — completed slots are skipped). Scoring: `v2/scripts/score_search.py reference|score|leaderboard|select`.

@@ -92,16 +92,16 @@ Question: can an automated search find a way of prompting one model that yields 
 different, beating the classic pool C on activity-weighted N_eff on held-out data?
 
 ## Phase 14 — v2 pre-registration (before any v2 generation)
-- [ ] `v2/PREREGISTRATION_v2.md`. Primary metric: activity-weighted N_eff (by trades) of a fresh 40-bot pool generated with the winning recipe, on held-out tapes. Hypothesis: it exceeds pool C and pool P, by the same CI rule as v1. Activity floor: the winning pool's median activity ≥ the classic pool's median.
-- [ ] New seeds for search tapes and held-out tapes. Held-out tapes are never touched during the search. The final pool is generated fresh after the search ends; no search bot counts toward the final result.
-- [ ] Commit, record the hash.
+- [x] `v2/PREREGISTRATION_v2.md`. Primary metric: activity-weighted N_eff (by trades) of a fresh 40-bot pool generated with the winning recipe, on held-out tapes. Hypothesis: it exceeds pool C and pool P, by the same CI rule as v1. Activity floor: the winning pool's median activity ≥ the classic pool's median.
+- [x] New seeds for search tapes and held-out tapes. Held-out tapes are never touched during the search. The final pool is generated fresh after the search ends; no search bot counts toward the final result.
+- [x] Commit, record the hash. — *Locked at 3fdb76a after a skeptic pre-lock review (reviews/phase-14.md).*
 
 ## Phase 15 — Fix the simulator weakness first
-- [ ] Exchange-style price band (limit up / limit down) and a market maker that does not anchor on a single far-away order. Tests for both.
-- [ ] Re-run v1's E2 under the fixed engine as an exploratory comparison. v1's primary results stay exactly as they are.
+- [x] Exchange-style price band (limit up / limit down) and a market maker that does not anchor on a single far-away order. Tests for both.
+- [x] Re-run v1's E2 under the fixed engine as an exploratory comparison. v1's primary results stay exactly as they are. — *Runs `e2-v1fixed` (locked engine) and `e2-v1band` (band-only variant); the anchor clamp destabilizes pool N's market (v2/DEVIATIONS_v2.md).*
 
 ## Phase 16 — Recipe space
-- [ ] 8–12 reproducible generation recipes in `v2/recipes/`, each as code plus template (persona + activity requirement; taxonomy draw; observation focus; sequential "unlike these"; critic loop; horizon / holding-period constraints; …).
+- [x] 8–12 reproducible generation recipes in `v2/recipes/`, each as code plus template (persona + activity requirement; taxonomy draw; observation focus; sequential "unlike these"; critic loop; horizon / holding-period constraints; …).
 
 ## Phase 17 — Search
 - [ ] Round 1: 16 bots per recipe on search tapes. Score: activity-weighted N_eff/n with the activity floor.
