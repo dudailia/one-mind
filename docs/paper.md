@@ -42,7 +42,9 @@ answer, and a single unusual bot can dominate a market-level metric.
 ## 1. Question
 Retail and professional traders increasingly ask the same large language models to write their trading code. If thousands
 of traders with different backgrounds get their strategies from one model, the market may contain fewer independent
-decision rules than it has traders. We test a narrow, measurable version of this worry: when one model writes forty bots
+decision rules than it has traders. Crowded quantitative strategies have unwound together before (Khandani and Lo
+2007), and algorithmic monoculture can lower overall decision quality even when the shared algorithm is more accurate
+(Kleinberg and Raghavan 2021). We test a narrow, measurable version of this worry: when one model writes forty bots
 for forty very different trader personas, in forty independent sessions, how many effectively independent behaviors do
 those bots produce, compared with forty bots written with no persona at all and with forty bots coded from classic,
 human-designed strategy families? And does a market traded by the persona bots dislocate more after an identical
@@ -60,9 +62,9 @@ analysis.
   tests for share and cash conservation, no crossed book, FIFO, and engine-enforced limits (273 tests in the full suite, including sandbox, tape and determinism tests).
 - **Fundamental.** Geometric Brownian motion with Poisson jumps (per-step σ = 0.0003, jump rate 0.0005, jump s.d. 1%).
   Bots never observe it.
-- **Background liquidity.** Zero-intelligence traders (Poisson, 8 arrivals per step; 15% market orders; limit prices
+- **Background liquidity.** Zero-intelligence traders (Gode and Sunder 1993; Poisson, 8 arrivals per step; 15% market orders; limit prices
   around a noisy belief anchored 30% to the fundamental and 70% to the mid; orders expire after a geometric lifetime of
-  mean 40 steps) and an Avellaneda–Stoikov market maker with a known σ, quoting 20 shares a side every step.
+  mean 40 steps) and an Avellaneda–Stoikov (2008) market maker with a known σ, quoting 20 shares a side every step.
 - **One step.** Fundamental update → expiries, and every bot's resting orders from the previous step are cancelled →
   market maker requotes → snapshot → every bot decides on the same snapshot (5-level depth, best quotes, mid, spread,
   last 50 trades with signed volumes, own position and cash), orders executed in a fresh random permutation → background
@@ -283,6 +285,22 @@ pools from other models.
 
 ## 7. Limitations
 See `docs/limitations.md`.
+
+## References
+Only sources we opened are cited; notes on each are in `docs/related_work.md`.
+
+- Avellaneda, M., Stoikov, S. (2008). High-frequency trading in a limit order book. *Quantitative Finance* 8(3), 217–224.
+- Bank of England, Financial Policy Committee (2025). Financial Stability in Focus: Artificial intelligence in the
+  financial system. April 2025.
+- Financial Stability Board (2024). The Financial Stability Implications of Artificial Intelligence. 14 November 2024.
+- Gode, D. K., Sunder, S. (1993). Allocative efficiency of markets with zero-intelligence traders. *Journal of Political
+  Economy* 101(1), 119–137.
+- Khandani, A. E., Lo, A. W. (2007). What happened to the quants in August 2007? Working paper, MIT / SSRN 1015987.
+- Kleinberg, J., Raghavan, M. (2021). Algorithmic monoculture and social welfare. *PNAS* 118(22). arXiv:2101.05853.
+- Ross, So, De Simone, Pozniak, Lo (2026). Why better models can create riskier systems: evidence from LLM agents in
+  financial markets. arXiv:2609.04373.
+- Tabasi, Gupta, Vaidya, Rana (2026). A thousand agents, one opinion: effective population collapse in LLM-based
+  artificial markets. SSRN preprint, doi:10.2139/ssrn.7416358.
 
 ## Appendix A — background market
 Background-only market (ZI flow + market maker, no pool bots), 10 seeds × 10,000 steps, run id `bg-facts`
