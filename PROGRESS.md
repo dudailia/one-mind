@@ -12,8 +12,9 @@ diagnostics, aggregated site data (`site/data/`), tables (`results/aggregate/tab
   H1 "one mind" (P less diverse than C): **opposite**. H2 "personas don't buy diversity": **contradicted**.
   The "one mind" shows up in the NEUTRAL pool: almost every neutral bot is the same passive market maker.
 - E2 crash test: mean max |mid−F|/F after the identical shock: P 0.165, C 0.023, N 0.029, background only 0.015.
-  H3 and H3b: **supported on both** (P − C +0.142 [0.097, 0.191]). Magnitude depends on the price measure (exploratory:
-  VWAP +0.060, last trade +0.413); mechanism (exploratory): thin books + synchronized stop-loss exits of a few personas.
+  H3 and H3b: **supported on both** (P − C +0.142 [0.097, 0.191]) — but (exploratory) almost all of it is one persona bot,
+  P40, whose deep bids become the best bid for ~1 step when the shock empties the book; without P40, P − C = +0.003.
+  E1 caveats: P's diversity rests on rarely-trading bots; N's collapse is 6.4 of 40 in the closed loop.
 
 **Calls used:** 82 of 120 (core). Stretch cap 250 authorized (D3), not yet used.
 
@@ -143,8 +144,13 @@ interleaved generation → C written from literature (7bac260) → validation + 
   dislocation; C has more empty-bid steps (82 of 1200 in the seed-5000 window vs P 11, N 0) and fills less of the shock
   (1572 vs P 1856, N 2000). Exploratory check done (`scripts/e2_diagnostics.py`, run e2-diag; paths identical to e2-main):
   peak always on a two-sided step; P − C positive under every price measure (mid +0.142, VWAP +0.060 [0.037, 0.086], last
-  trade +0.413). Mechanism (exploratory): thin P books + synchronized stop-loss exits of a few high-risk short-horizon
-  personas (e.g. seed 5000 step 1700: P02, P07, P08 sell 211 shares in one step, bid swept to 85.52, recovers by 1710).
+  trade +0.413).
+- Skeptic phase-4 (`reviews/phase-4.md`): pass with fixes. M1: the E2 effect is almost entirely one bot, P40 (1970s NYSE
+  specialist): without it P − C = +0.003 [0.0001, 0.0067] (`scripts/e2_robustness.py`, run e2-loo); the spike lasts ~1
+  step (median steps >5%: 1); spike-robust P − C +0.039 (5-step median), time-average −0.001. Mechanism: P40's deep
+  volatility-spaced bids become the best bid when the shock empties the book (`scripts/e2_replay.py`, run e2-replay,
+  typical seed 5012). The stop-loss reading is withdrawn. M2: H1 gap rests on rarely-trading P bots (e1-subsets). M3: N's
+  collapse is smaller in the closed loop (N_eff 6.4 of 40). All in DEVIATIONS.md and tables.md.
 - Determinism: e1-rerun, e2-rerun identical to main runs (`results/determinism/`).
 - E3 (exploratory): one hidden twin pair (P25 × P33, corr 0.98, token Jaccard 0.13: different code, same behavior);
   code similarity barely predicts behavior similarity in P (Spearman 0.09 token, 0.12 AST); persona horizon predicts

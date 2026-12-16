@@ -47,4 +47,21 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   the peak always falls on a two-sided step (two-sided-only measure = primary measure for every pool); P − C stays
   positive with the 95% CI above 0 under all alternative price measures, but its size depends on the measure (mid +0.142,
   per-step VWAP +0.060, last trade +0.413). These diagnostics do not change H3/H3b; they qualify their magnitude.
+- **Skeptic phase-4 review → more post-hoc exploratory analyses** (none changes a verdict; all labelled exploratory):
+  - `scripts/e2_robustness.py` (run e2-loo): leave-one-out over every bot of P, C, N (capacity kept at the full-pool
+    rule; a drop-nothing job reproduces e2-main exactly) and spike-robust dislocation measures. Removing **P40** ("1970s
+    NYSE specialist") alone brings P's mean max deviation from 0.165 to 0.026 (C: 0.023); P − C becomes +0.003
+    [0.0001, 0.0067]. No other single removal comes close (median over the other 39: 0.135; range 0.051–0.196, the
+    max measure is path-sensitive). Spike-robust measures shrink P − C: max of the 5-step rolling median +0.039
+    [0.018, 0.065]; mean deviation over the window −0.001 [−0.002, 0.000]. Median steps above 5% per P seed: 1. The P
+    peak falls inside the 100-step shock period in 49 of 50 seeds.
+  - Mechanism (from `scripts/e2_replay.py`, run e2-replay, with order owners): when the shock empties the bid side,
+    P40's deep "stabilizing" bids, spaced by its own volatility estimate, become the best bid, so the mid jumps down for
+    about a step. In the typical seed (5012, median P max deviation) the only bids at the peak are P40's 1-share bids at
+    78.05 and 67.25. **The earlier "synchronized stop-loss exits" reading (seed 5000, step 1700) was wrong as a general
+    mechanism**: that seed is atypical, and at its peak the bids swept to are also P40's.
+  - The mid-fallback rule also hides distress in C: C markets have no bid on 75 of 1000 window steps per seed on
+    average and fill 1572 of 2000 shock shares; those steps score as calm.
+  - `scripts/e1_subsets.py` (run e1-subsets): P's diversity advantage over size-matched C subsets holds at activity
+    thresholds of 0–5% of bins, weakens at 20% (16% of C subsets reach P), and disappears at 50% (6 P bots; 69% reach P).
 

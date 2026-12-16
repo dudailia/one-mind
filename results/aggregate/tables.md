@@ -1,6 +1,6 @@
 # ONE MIND — results tables
 
-Generated 2026-12-16T09:12:36+00:00 by scripts/aggregate.py. Run ids: E1 `e1-main`, E2 `e2-main`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
+Generated 2026-12-16T10:03:40+00:00 by scripts/aggregate.py. Run ids: E1 `e1-main`, E2 `e2-main`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
 
 ## Pools
 
@@ -95,6 +95,33 @@ C within-family mean correlation: BRK 0.09, MAX 0.09, MMK 0.29, MOM 0.03, MRV 0.
 | none | 0.0148 | 0.0146 | 0.0159 | 0.0151 | 30.9 | 30.9 | 1873 |
 
 P − C by measure: max_dev_mid +0.1416 [0.0973, 0.1905]; max_dev_two_sided +0.1416 [0.0973, 0.1905]; max_dev_last_trade +0.4125 [0.3211, 0.5103]; max_dev_vwap +0.0598 [0.0366, 0.0863]
+
+## E2 — exploratory, post-hoc: spike-robust measures and leave-one-out (run `e2-loo`)
+
+| measure | P | C | N | none | P − C [95% CI] | N − C [95% CI] |
+|---|---|---|---|---|---|---|
+| max | 0.1646 | 0.0230 | 0.0294 | 0.0148 | +0.1416 [0.0973, 0.1905] | +0.0063 [0.0047, 0.0079] |
+| max_median5 | 0.0617 | 0.0223 | 0.0289 | 0.0138 | +0.0394 [0.0182, 0.0648] | +0.0066 [0.0049, 0.0082] |
+| max_mean10 | 0.0647 | 0.0219 | 0.0285 | 0.0133 | +0.0429 [0.0226, 0.0669] | +0.0067 [0.0050, 0.0083] |
+| p99 | 0.0464 | 0.0215 | 0.0282 | 0.0129 | +0.0249 [0.0086, 0.0443] | +0.0067 [0.0050, 0.0083] |
+| p95 | 0.0271 | 0.0173 | 0.0252 | 0.0103 | +0.0098 [0.0010, 0.0206] | +0.0079 [0.0064, 0.0093] |
+| mean | 0.0051 | 0.0062 | 0.0116 | 0.0026 | -0.0011 [-0.0021, 0.0001] | +0.0054 [0.0048, 0.0060] |
+| steps_above_5pct | 14.6600 | 0.0000 | 0.0000 | 0.0000 | +14.6600 [6.4400, 24.3410] | +0.0000 [0.0000, 0.0000] |
+
+Peak inside the shock period (steps 1500–1599), seeds out of 50: {'P': 49, 'C': 23, 'N': 29, 'none': 26}
+Leave-one-out sanity (drop nothing reproduces the primary run): {'P': True}
+
+| pool | bot removed | pool mean max dev without it | change | P − C without it [95% CI] |
+|---|---|---|---|---|
+| P | P40 | 0.0264 | -0.1382 | +0.0034 [0.0001, 0.0067] |
+| P | P28 | 0.0513 | -0.1133 | +0.0282 [0.0106, 0.0492] |
+| P | P37 | 0.0842 | -0.0805 | +0.0611 [0.0328, 0.0936] |
+| C | C02 | 0.0218 | -0.0012 |  |
+| C | C32 | 0.0218 | -0.0012 |  |
+| C | C04 | 0.0220 | -0.0010 |  |
+| N | N13 | 0.0283 | -0.0011 |  |
+| N | N19 | 0.0284 | -0.0010 |  |
+| N | N07 | 0.0286 | -0.0008 |  |
 
 ## E3 — exploratory
 

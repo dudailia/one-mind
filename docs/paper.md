@@ -111,7 +111,7 @@ synchrony, not finite-sample bias.
 **What the H1 result rests on (exploratory, post-hoc; `scripts/e1_subsets.py`, run `e1-subsets`).** P's diversity
 comes largely from bots that rarely trade. The median P bot changes position in 5% of 10-step bins, against 45% for C
 and 97% for N. Four P bots behave like buy-once-and-hold strategies. The "hidden twin" pair P25 × P33 (correlation
-0.98, token overlap 13%) consists of two such bots: both buy (nearly) their full 100-share limit within the first 20 steps of every tape and then hold. These personas are a retail investor fleeing a collapsing currency and a speculator during hyperinflation; their code shares 13% of its tokens. When P is
+0.98) consists of two such bots: both buy (nearly) their full 100-share limit within the first 20 steps of every tape and then hold. These personas are a retail investor fleeing a collapsing currency and a speculator during hyperinflation; their code shares 13% of its tokens. When P is
 restricted to bots above an activity threshold and compared with random size-matched subsets of C above the same
 threshold, the outcome depends on the threshold:
 - **5% activity:** P is clearly more diverse (0.710 vs a C median of 0.485; no C subset reaches P).
@@ -141,7 +141,51 @@ P > C > N and the direction of H2 hold in both.
 - Recovery time does not differ between P and C (−5 steps [−52, 31]). N markets recover more slowly (16 of 50 runs are
   censored at 1000 steps).
 
-<!-- E2-ROBUSTNESS: filled from results/e2-loo/e2_robustness.json -->
+**What the H3 result rests on (exploratory, post-hoc).** The effect is almost entirely one bot and one measurement rule:
+- **Leave-one-out** (`scripts/e2_robustness.py`, run `e2-loo`). We rebuilt every shock market with one bot removed and
+  capacity unchanged; a drop-nothing job reproduces `e2-main` exactly.
+  - Removing **P40**, the "1970s NYSE specialist", brings P's mean max deviation from 0.165 to 0.026 (C: 0.023), and
+    P − C becomes +0.003 [0.0001, 0.0067].
+  - Removing any other single P bot leaves a large gap: median 0.135 over the other 39. The range is 0.05 to 0.20,
+    because the max of a spiky series depends on the exact path.
+  - No single C or N bot moves its pool's value by more than 0.002.
+- **Mechanism** (`scripts/e2_replay.py`, run `e2-replay`, which records who owns each resting order). P40 does what its
+  persona says, keeping two-sided quotes and laddering "stabilizing" bids behind them, but it spaces that ladder by its
+  own estimate of recent volatility. When the shock clears the bid side, P40's deep bids become the best bid, and the
+  mid falls halfway to them for about one step. In the typical seed (5012, the median P max deviation), the only bids
+  at the peak step are P40's 1-share bids at 78.05 and 67.25 against an ask of 98.12. In 49 of 50 P seeds the peak falls
+  inside the 100-step shock period.
+- **Spike-robust measures** shrink the gap but leave it positive:
+  - the max of the 5-step rolling median, P − C = +0.039 [0.018, 0.065];
+  - the 99th percentile over the window, +0.025 [0.009, 0.044].
+  
+  The time-averaged deviation over the window shows no difference: −0.001 [−0.002, 0.000]. P markets spend a median of
+  one step above 5% deviation per seed; C and N markets never reach 5%.
+- **Price-measure diagnostics** (`scripts/e2_diagnostics.py`, run `e2-diag`). The peak always falls on a step with a
+  two-sided book. P − C is positive under the per-step VWAP (+0.060 [0.037, 0.086]) and the last trade price (+0.41).
+  The last-trade number comes from a few 1-share prints against P40's deep bids, and we do not lean on it.
+- **The pre-registered metric also understates distress in C.** C markets have no bid on 75 of the 1000 window steps per
+  seed on average and fill only 1572 of the 2000 shock shares. On those steps the mid falls back to the best ask, so they
+  count as calm.
+
+So H3 is supported as pre-registered, but what it measured is not herding. A single persona bot, through its quoting
+rule and the way we defined the price, produced a brief gap in the quoted mid. Across the window, persona markets were no
+further from the fundamental than classic ones.
+
+### 5.4 E3: exploratory
+- **Hidden twins.** One pair of persona bots has behavior correlation above 0.9: P25 × P33 (0.98), described above.
+- **Code vs behavior.** Code similarity barely predicts behavior similarity. Spearman correlation between pairwise code
+  similarity and pairwise behavior correlation:
+
+  | pool | token 4-gram | AST 4-gram |
+  |---|---|---|
+  | P | 0.09 | 0.12 |
+  | N | 0.16 | 0.12 |
+  | C | 0.14 | 0.16 |
+
+  The N bots share more code with one another (mean token Jaccard 0.12 vs 0.09 in P) and far more behavior.
+- **Persona traits.** A persona's stated horizon predicts how often its bot trades. Spearman with activity is −0.54 and
+  with turnover −0.59 (horizons coded from short to long). Risk appetite predicts little (|ρ| ≤ 0.23).
 
 ## 6. Discussion
 <!-- written after the analysis -->
