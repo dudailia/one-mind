@@ -50,6 +50,11 @@ Subagents never run `claude -p` and never touch `generation/raw/` or `bots/`.
   general-purpose subagent told to read and follow its definition file (write scope restated in the prompt; tool restriction
   is therefore by instruction, not enforced). A resumed or new session loads them natively.
 
+- D9. Stretch generation budget (250-call cap, 82 used by core → 168 left): P2 replication 40 bots (all personas); model
+  pools PS (claude-sonnet-5-5), PH (claude-haiku-5-5), PF (claude-fable-5-2) at 20 bots each on personas P01–P20 (the same
+  20 the ablations use), compared with P and P2 restricted to P01–P20; ablations A1–A3 20 each. Planned 160 calls + up to
+  8 retries; if the cap is reached, the remaining jobs are reported as not generated. Full model names, not aliases.
+  Stretch generation validates with the final sandbox (fresh process). Everything stretch is exploratory/replication.
 - D5. Engine calibration (background only, no pool bots): ZI rate 8/step, fundamental weight 0.3, ZI order lifetime 40
   steps; Avellaneda–Stoikov MM with a *known* sigma (3 ticks/step) because an estimated sigma made the MM's inventory
   skew explode into crash spirals. Bot limits: max_position 100, max_order_qty 10, 10 orders/step (fixed before generation;

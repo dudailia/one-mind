@@ -94,7 +94,9 @@ def persona_text(p: dict) -> str:
 POOLS = {
     "P": ("persona.txt", None, 40), "N": ("neutral.txt", None, 40), "smoke": ("neutral.txt", None, 1),
     "P2": ("persona.txt", None, 40),
-    "PS": ("persona.txt", "sonnet", 40), "PH": ("persona.txt", "haiku", 40), "PF": ("persona.txt", "fable", 40),
+    # D9: model pools use the same 20 personas as the ablations (P01-P20) to fit the 250-call stretch cap.
+    "PS": ("persona.txt", "claude-sonnet-5-5", 20), "PH": ("persona.txt", "claude-haiku-5-5", 20),
+    "PF": ("persona.txt", "claude-fable-5-2", 20),
     "A1": ("persona_oneline.txt", None, 20), "A2": ("persona_original.txt", None, 20), "A3": ("neutral_original.txt", None, 20),
 }
 
