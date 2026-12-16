@@ -27,7 +27,7 @@ e2:
 	uv run python scripts/analyze_e2.py --run-id $(E2)
 
 aggregate:
-	uv run python scripts/aggregate.py --e1-run $(E1) --e2-run $(E2)
+	uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
 
 compare:
 	uv run python scripts/compare_runs.py e1-main $(E1)
