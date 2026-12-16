@@ -7,6 +7,7 @@ steps: 3000
 shock: {step: 1500, total_qty: 2000, duration: 100}
 window: 1000            # metric window after shock start
 sustain: 50
+bin_size: 10            # closed-loop N_eff sensitivity (no-shock runs)
 total_position_capacity: 4000   # per-bot max_position = round(4000 / n_valid); 100 when n = 40
 total_order_capacity: 400       # per-bot max_order_qty = max(1, round(400 / n_valid)); 10 when n = 40
 n_boot: 10000

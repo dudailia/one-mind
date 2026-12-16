@@ -58,7 +58,19 @@ sandbox (`sandbox.py`), open-loop tapes (`tape.py`), metrics (`metrics.py`).
   Return autocorrelation: positive and rising with horizon (+0.06 / +0.11 / +0.31 at 1 / 10 / 50-step sampling) — NOT
   realistic; prices lag a diffusing fundamental, so trend-following is favored in this simulator. Goes in limitations.
 - [x] Speed: 10k steps 0.56 s background-only; 4.9 s with 40 pool-C bots.
-- [ ] Skeptic review → `reviews/phase-1.md`, findings addressed.
+- [x] Skeptic review → `reviews/phase-1.md` (pass with fixes). Responses:
+  - M1 normalizer: one definition everywhere (n = valid bots with nonzero behavior variance); prereg + code agree.
+  - M2 sparse bots: pre-registered "active bots only" (>= 5% active bins) sensitivity; activity per bot reported.
+  - M3 open-loop MM correlation: pre-registered closed-loop N_eff from E2 no-shock runs; maker/taker volumes recorded
+    (BotStats.maker_qty/taker_qty) and passive share reported per pool in E1 and E2.
+  - M4 H3 confound: H3b (excess over same-seed no-shock twin) added as co-primary.
+  - M5 framing: disclosed in prereg and limitations (H2 compares persona framing vs neutral framing).
+  - M6 tests for tape/metrics: test-engineer second pass running.
+  - M7 scope: prereg "Scope of inference" section.
+  - m1 C design leans against H1: disclosed in prereg. m3 ZI random stream now independent of book state (fixed; bg-facts
+    re-run, shock re-checked: 95% filled, -1.3%). m4 capacity rounding: disclosed, totals reported. m5 over-blocking: static
+    rules kept as at generation, disclosed. m6 laddered under-fill: disclosed. m7 bg-facts re-run from committed code.
+    m8 docstring fixed; CI never run (no remote; push denied) — noted.
 
 ## Phase 2 — Strategy pools
 Plan: personas (persona-writer, committed ec455a8 before generation) → prompts committed (894e96e) → smoke call → P+N

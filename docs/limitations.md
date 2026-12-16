@@ -9,11 +9,13 @@ real markets.
 - **Not a real market.** One synthetic asset, a jump-diffusion fundamental, zero-intelligence background flow anchored
   partly to the fundamental, and one Avellaneda–Stoikov market maker with a known volatility parameter. Parameters were
   calibrated on the background-only market so that it is stable and roughly two-sided; they were not fitted to data.
-- **Stylized facts are partial** (`results/bg-facts/facts.json`): fat tails yes (mostly from the fundamental's jumps);
-  volatility clustering only at short lags; returns are *positively* autocorrelated and more so at longer horizons,
+- **Stylized facts are partial** (`results/bg-facts/facts.json`, 10 seeds): fat tails yes but uneven across seeds (median
+  excess kurtosis 2.7 / 4.4 / 12.8 at 1 / 10 / 50-step sampling; means are higher, driven by seeds with large fundamental
+  jumps); volatility clustering only at short lags; returns are *positively* autocorrelated (median +0.10 / +0.08 / +0.30)
+  and more so at longer horizons,
   because prices lag the diffusing fundamental. Real equity returns are close to uncorrelated. Trend-following is
   therefore easier to profit from here than in most real markets, which can shape what bots do in the closed loop.
-- **Large shocks empty the book.** At 2000 shares over 100 steps, about 7% of the shock goes unfilled with background
+- **Large shocks empty the book.** At 2000 shares over 100 steps, about 5% of the shock goes unfilled with background
   liquidity alone; larger shocks saturate (the dislocation stops growing because the bid side is empty).
 - **Bots dominate the closed-loop market by design.** 40 bots with 100-share limits are large relative to the ZI flow
   (~64 shares per step). E2 asks what happens when the active traders are mostly one kind of bot; it is not a realistic
@@ -23,6 +25,10 @@ real markets.
 - **Shadow fills.** Bots are replayed alone against a recorded tape, and their orders do not move the market. Fills come
   from a queue-position-aware model against recorded depth and arrivals; it is an approximation (it ignores, for example,
   that a bot's resting order changes who trades with whom). Every pool sees the same tapes and the same fill model.
+- **Passive quoters look more alike in the open loop.** Every bot is replayed alone, so every resting quote at a price is
+  filled by the same incoming order, which inflates correlation among market-makers (skeptic review M3). The pre-registered
+  closed-loop N_eff (from E2 runs without the shock, where bots compete for fills) and each pool's passive share are
+  reported next to the open-loop result. The shadow-fill model also under-fills deeper laddered quotes.
 - **What "behavior" means.** Signed position changes in 10-step bins. Two bots that trade the same direction at different
   moments within a bin look alike; two bots that do the same thing a few bins apart look different. Bins of 1 and 50 steps
   are reported as sensitivity analyses.
@@ -44,11 +50,18 @@ real markets.
 - **Validation selects.** Failed bots are excluded from behavior (and reported). If failures are not random, the valid
   pool is a selected sample.
 
+- **H2 compares framings, not only cards.** The neutral prompt asks for "a profitable intraday trading strategy"; the persona
+  prompt asks what the trader "would actually run". Both contain the same interface text.
+
 ## The sandbox
 - The sandbox (AST allow-list, a numpy namespace without module objects, restricted builtins, a wall-clock budget) is a
   defence against accidental misuse by generated code, not a security boundary against a determined adversary. Bots ran
   on the author's machine.
-- Timeouts are the one wall-clock-dependent path; every timeout is counted and reported per run.
+- Timeouts are the one wall-clock-dependent path; every timeout is counted and reported per run. Under heavy parallel load a
+  borderline bot could time out in one run and not another.
+- The static rules over-block some harmless code (`global`/`nonlocal`, the name `type`, attribute names such as `.info` or
+  `.load` even on the bot's own object) and the prompt did not list every rule. They were applied identically to every
+  pool at generation and at final validation; failures they caused are counted.
 
 ## Statistics
 - Bootstrap CIs are percentile intervals over tapes (E1) or seeds (E2). Tapes and seeds are the resampling units; bots are
