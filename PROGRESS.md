@@ -3,8 +3,8 @@
 ## Where to pick up
 Phase 2 generation DONE (P 40/40, N 40/40 valid; 82/120 calls). Phase 1 skeptic review passed with fixes (`reviews/phase-1.md`).
 Site iteration 1 committed.
-Next: when generation finishes → re-validate all bots under final sandbox (D7) → fill pool counts in PREREGISTRATION.md →
-mark LOCKED → commit → record hash here → run E1/E2/E3 (commands in Phase 4 section).
+Pre-registration LOCKED (Phase 3 below). Next: Phase 4 primary runs (commands in Phase 4 section), then -rerun determinism
+checks, then aggregate → designer iteration 2.
 
 ## Team (`.claude/agents/`)
 researcher · persona-writer · test-engineer · designer · skeptic · design-critic.
@@ -101,10 +101,15 @@ interleaved generation → C written from literature (7bac260) → validation + 
 - [x] `scripts/verify_bots.py`: 80/80 byte-identical to code extracted from raw stdout; sha256 over generated bot files
   `12bcdedcc220fa0f9af4af4ad7761d475b758c610d0222af22165299678823f8`.
 
+## Phase 3 — Pre-registration
+- [x] PREREGISTRATION.md locked at commit `0a1b797faa9dec5c411a07f1c2e87adf88909f78` (2026-12-16) with sha256 `6c78c8d0b5704cdea43580cdf33ac9b885573fa4a2d949ad1bfa32977e01d80b`.
+  Locked before any primary run; no behavior of pools P or N had been computed.
+
 ## Phase 4 commands (after the lock)
 ```
 uv run python scripts/run_e1.py --run-id e1-main && uv run python scripts/analyze_e1.py --run-id e1-main
 uv run python scripts/analyze_e3.py --e1-run e1-main
+# do NOT commit binding files (onemind/, run_e*/analyze_e*, experiments/, bots/, PREREGISTRATION.md) while a primary run is going
 uv run python scripts/run_e2.py --run-id e2-main && uv run python scripts/analyze_e2.py --run-id e2-main
 uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
 ```
