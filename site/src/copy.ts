@@ -1,7 +1,20 @@
 // Every sentence that states a result is composed here from site/data/*.json.
 // Nothing in this file contains a result number; numbers arrive as arguments.
 
-import { isCI, isNum, type CI, type Diff, type E1, type E2, type Meta, type Verdict } from './data';
+import {
+  isCI,
+  isNum,
+  type CI,
+  type Diff,
+  type DirectionalOutcome,
+  type E1,
+  type E2,
+  type H2Outcome,
+  type H3Summary,
+  type Meta,
+  type Verdict,
+  type VerdictH2,
+} from './data';
 
 const WORDS = [
   'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
@@ -71,12 +84,47 @@ export function modelPhrase(meta: Meta | null): string {
   return `bots written by one Claude model in ${esc(month)} (the exact model name is not available yet)`;
 }
 
-type Direction = 'above' | 'below' | 'spans';
-export function direction(ci: CI | undefined): Direction | null {
-  if (!isCI(ci)) return null;
-  if (ci[0] > 0) return 'above';
-  if (ci[1] < 0) return 'below';
-  return 'spans';
+// ---------------------------------------------------------------- verdicts
+// Every verdict sentence is chosen by the `outcome` label written by onemind/verdicts.py.
+// The site never re-derives a verdict from a CI; a missing or unknown label renders as "not available".
+
+const DIRECTIONAL = ['supported', 'opposite', 'no difference detected'] as const;
+const H2_OUTCOMES = ['supported', 'contradicted', 'inconclusive'] as const;
+const H3_SUMMARIES = ['supported on both', 'supported on one (H3)', 'supported on one (H3b)', 'supported on neither'] as const;
+
+export function directionalOutcome(v: Verdict | undefined): DirectionalOutcome | null {
+  const o = v?.outcome;
+  return o && (DIRECTIONAL as readonly string[]).includes(o) ? o : null;
+}
+export function h2Outcome(v: VerdictH2 | undefined): H2Outcome | null {
+  const o = v?.outcome;
+  return o && (H2_OUTCOMES as readonly string[]).includes(o) ? o : null;
+}
+export function h3Summary(e2: E2 | null): H3Summary | null {
+  const o = e2?.verdicts?.H3_summary;
+  return o && (H3_SUMMARIES as readonly string[]).includes(o) ? o : null;
+}
+
+/** "95% CI a to b" with an optional scale (e.g. 100 for percentage points). */
+function ciScaled(ci: CI | undefined, scale = 1, d = 2, unit = '', level = '95%'): string {
+  if (!isCI(ci)) return `${level} CI not available`;
+  return `${level} CI ${fmt(ci[0] * scale, d)}${unit} to ${fmt(ci[1] * scale, d)}${unit}`;
+}
+
+/** The pre-registered label, verbatim, with its CI. Same markup for every outcome. */
+function verdictLine(h: string, outcome: string, ci: CI | undefined, scale = 1, unit = ''): string {
+  return `Pre-registered verdict for ${esc(h)}: <strong class="outcome">${esc(outcome)}</strong> (${ciScaled(ci, scale, 2, unit)}).`;
+}
+
+function bonferroni(outcome: string, ci: CI | undefined, survives: boolean | null | undefined, scale = 1, unit = ''): string {
+  if (!isCI(ci)) return '';
+  const tail =
+    outcome === 'supported' && typeof survives === 'boolean'
+      ? survives
+        ? ' The verdict survives that adjustment.'
+        : ' The verdict does not survive that adjustment.'
+      : '';
+  return `Adjusted for four primary tests (Bonferroni), the interval is ${ciScaled(ci, scale, 2, unit, '98.75%')}.${tail}`;
 }
 
 // ---------------------------------------------------------------- hero
@@ -92,10 +140,9 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
   const by = modelPhrase(meta);
   const P = e1?.pools?.P;
   const C = e1?.pools?.C;
-  const v1 = e1?.verdicts?.H1;
-  const d1 = direction(e1?.diffs?.['C-P']?.ci95 ?? v1?.ci95);
+  const o1 = directionalOutcome(e1?.verdicts?.H1);
 
-  if (!e1 || !isNum(P?.neff) || d1 === null) {
+  if (!e1 || !isNum(P?.neff) || o1 === null) {
     return {
       h1: `${N}, one model. How many minds?`,
       dek: `We gave ${n ? words(n) : ''} invented trader personas to the same AI model and asked it, in separate sessions, for each one's trading bot. How many independent minds those bots add up to in this simulator is not measured yet: experiment E1 has not written its results.`.replace('  ', ' '),
@@ -112,10 +159,10 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
 
   let h1: string;
   let first: string;
-  if (d1 === 'above' && v1?.supported !== false) {
+  if (o1 === 'supported') {
     h1 = `${N}, ${about(neffP)} independent ${Math.round(neffP) === 1 ? 'mind' : 'minds'}.`;
     first = `In this simulator, ${by} for ${words(n ?? 0)} different personas behave like ${fmt(neffP, 1)} independent traders${ciP}.`;
-  } else if (d1 === 'spans') {
+  } else if (o1 === 'no difference detected') {
     h1 = `${n ? cap1(words(n)) : 'The'} AI-written traders were no less independent than ${NC} classic strategies.`;
     first = `In this simulator, ${by} behave like ${about(neffP)} independent traders (${fmt(neffP, 1)}${ciP ? `, ${ciP.slice(2, -1)}` : ''}). No difference from classic designs was detected.`;
   } else {
@@ -123,15 +170,21 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
     first = `In this simulator, ${by} behave like ${about(neffP)} independent traders (${fmt(neffP, 1)}${ciP ? `, ${ciP.slice(2, -1)}` : ''}).`;
   }
 
-  return { h1, dek: `${first} ${cPart} ${h2Clause(e1.verdicts?.H2, e1.diffs?.['P-N'])}` };
+  return { h1, dek: `${first} ${cPart} ${h2Clause(e1.verdicts?.H2)}` };
 }
 
-function h2Clause(v: Verdict | undefined, d: Diff | undefined): string {
-  const dir = direction(d?.ci95 ?? v?.ci95);
-  if (!v || dir === null) return 'Whether the personas added any diversity over a plain prompt is not measured yet.';
-  if (v.personas_add_diversity === true || dir === 'above')
-    return 'Bots from a plain prompt with no persona were less varied, so the personas did add some diversity.';
-  return 'A plain prompt with no persona gave bots just as varied: the personas added no detectable diversity.';
+function h2Clause(v: VerdictH2 | undefined): string {
+  const o = h2Outcome(v);
+  if (o === null) return 'Whether the personas added any diversity over a plain prompt is not measured yet.';
+  if (o === 'contradicted')
+    return 'Bots from a plain prompt with no persona were less varied: the personas added at least the pre-registered margin of diversity.';
+  if (o === 'inconclusive')
+    return 'Whether the personas added meaningful diversity over a plain prompt is inconclusive: the data cannot tell.';
+  if (v?.direction === 'P more diverse than N')
+    return 'A plain prompt with no persona gave bots almost as varied: the personas added a small amount of diversity, below the pre-registered margin.';
+  if (v?.direction === 'P less diverse than N')
+    return 'A plain prompt with no persona gave bots that were more varied than the persona bots.';
+  return 'A plain prompt with no persona gave bots just as varied: the personas added no meaningful diversity.';
 }
 
 // ---------------------------------------------------------------- results
@@ -140,90 +193,115 @@ export interface ResultCopy {
   sentence: string; // h3, plain text
   lede: string; // html
   status: 'supported' | 'null' | 'reverse' | 'missing';
+  outcome?: string; // verbatim label from onemind/verdicts.py
 }
 
+const STATUS: Record<string, ResultCopy['status']> = {
+  supported: 'supported',
+  'no difference detected': 'null',
+  inconclusive: 'null',
+  opposite: 'reverse',
+  contradicted: 'reverse',
+};
+
+const diffText = (d: Diff | undefined, scale = 1, unit = ''): string =>
+  isNum(d?.point) ? `${signed(d!.point! * scale)}${unit}` : 'n/a';
+
 export function h1Copy(e1: E1 | null): ResultCopy {
-  const d = e1?.diffs?.['C-P'];
-  const ci = d?.ci95 ?? e1?.verdicts?.H1?.ci95;
-  const dir = direction(ci);
-  if (!e1 || dir === null) {
+  const v = e1?.verdicts?.H1;
+  const o = directionalOutcome(v);
+  if (!e1 || o === null) {
     return { status: 'missing', sentence: 'Are persona bots less independent than classic strategy designs?', lede: '' };
   }
+  const d = e1.diffs?.['C-P'];
   const P = e1.pools?.P;
   const C = e1.pools?.C;
-  const nums = `Minds per bot: persona bots ${fmt(P?.neff_norm)}, classic designs ${fmt(C?.neff_norm)}. Difference (classic minus persona) ${isNum(d?.point) ? signed(d!.point!) : 'n/a'}, ${ciText(ci!)}.`;
-  if (dir === 'above')
-    return {
-      status: 'supported',
-      sentence: 'Persona bots behaved less independently than classic strategy designs.',
-      lede: `${nums} The interval lies entirely above zero, which is the pre-registered test for H1.`,
-    };
-  if (dir === 'spans')
-    return {
-      status: 'null',
-      sentence: 'No effect detected in this simulator: persona bots were not measurably less independent than classic designs.',
-      lede: `${nums} The interval includes zero, so H1 is not supported.`,
-    };
-  return {
-    status: 'reverse',
-    sentence: 'Persona bots were more independent than classic strategy designs, the opposite of H1.',
-    lede: `${nums} The interval lies entirely below zero.`,
-  };
+  const head = verdictLine('H1', o, v!.ci95 ?? d?.ci95);
+  const nums = `Minds per bot: persona bots ${fmt(P?.neff_norm)}, classic designs ${fmt(C?.neff_norm)}; difference (classic minus persona) ${diffText(d)}.`;
+  const bonf = bonferroni(o, v!.ci_bonferroni ?? d?.ci_bonferroni, v!.supported_bonferroni);
+  const sentence = {
+    supported: 'Persona bots behaved less independently than classic strategy designs.',
+    'no difference detected': 'No difference detected in this simulator: persona bots were not measurably less independent than classic designs.',
+    opposite: 'Persona bots were more independent than classic strategy designs, the opposite of H1.',
+  }[o];
+  return { status: STATUS[o], outcome: o, sentence, lede: `${head} ${nums} ${bonf}` };
 }
 
 export function h2Copy(e1: E1 | null): ResultCopy {
-  const d = e1?.diffs?.['P-N'];
   const v = e1?.verdicts?.H2;
-  const ci = d?.ci95 ?? v?.ci95;
-  const dir = direction(ci);
-  if (!e1 || dir === null) {
+  const o = h2Outcome(v);
+  if (!e1 || o === null) {
     return { status: 'missing', sentence: 'Do personas buy diversity over a plain prompt?', lede: '' };
   }
+  const d = e1.diffs?.['P-N'];
   const P = e1.pools?.P;
   const N = e1.pools?.N;
-  const nums = `Minds per bot: persona bots ${fmt(P?.neff_norm)}, plain-prompt bots ${fmt(N?.neff_norm)}. Difference (persona minus plain) ${isNum(d?.point) ? signed(d!.point!) : 'n/a'}, ${ciText(ci!)}.`;
-  if (v?.personas_add_diversity === true || dir === 'above')
-    return {
-      status: 'reverse',
-      sentence: 'Personas did buy some diversity: persona bots were more varied than plain-prompt bots.',
-      lede: `${nums} The interval lies above zero, so H2 ("personas don't buy diversity") is not supported. That is a finding too.`,
-    };
-  return {
-    status: 'supported',
-    sentence:
-      dir === 'spans'
-        ? 'Personas did not buy detectable diversity: persona bots were no more varied than bots from a plain prompt.'
-        : 'Personas made the bots less varied than a plain prompt did.',
-    lede: `${nums} The interval ${dir === 'spans' ? 'includes zero' : 'lies below zero'}, which is the pre-registered support rule for H2.`,
-  };
+  const m = isNum(v!.margin) ? v!.margin! : null;
+  const mText = m === null ? 'the pre-registered margin' : `${fmt(m)} minds per bot (${words(Math.round(m * 40))} minds in forty)`;
+  const smallPositive = o === 'supported' && (v!.direction === 'P more diverse than N' || (isCI(v!.ci95) && v!.ci95[0] > 0));
+  const head =
+    verdictLine('H2', o, v!.ci95 ?? d?.ci95).replace(/\.$/, '') + (smallPositive ? ', a small positive difference, below the margin.' : '.');
+  const rule = `This test has a margin: it is supported if persona bots are not more diverse than plain-prompt bots by more than ${mText}, contradicted if personas add at least that much, and inconclusive if the data cannot tell.`;
+  const nums = `Minds per bot: persona bots ${fmt(P?.neff_norm)}, plain-prompt bots ${fmt(N?.neff_norm)}; difference (persona minus plain) ${diffText(d)}.`;
+  const dir =
+    v!.direction && o !== 'supported'
+      ? ` Direction of the difference: ${esc(v!.direction === 'none detected' ? 'none detected (the interval includes zero)' : v!.direction.replace(/\bP\b/, 'persona bots').replace(/\bN$/, 'plain-prompt bots'))}.`
+      : '';
+  const bonf = bonferroni(o, v!.ci_bonferroni ?? d?.ci_bonferroni, v!.supported_bonferroni);
+  let sentence: string;
+  if (o === 'contradicted') sentence = 'Personas did buy diversity: persona bots were more varied than plain-prompt bots, by at least the pre-registered margin.';
+  else if (o === 'inconclusive') sentence = 'Inconclusive in this simulator: the data cannot tell whether personas buy meaningful diversity over a plain prompt.';
+  else if (smallPositive) sentence = 'Personas bought a little diversity over a plain prompt, less than the pre-registered margin.';
+  else if (v!.direction === 'P less diverse than N') sentence = 'Personas made the bots less varied than a plain prompt did.';
+  else sentence = 'Personas did not buy meaningful diversity: persona bots were no more varied than bots from a plain prompt.';
+  return { status: STATUS[o], outcome: o, sentence, lede: `${head} ${rule} ${nums}${dir} ${bonf}` };
 }
 
-export function h3Copy(e2: E2 | null): ResultCopy {
-  const d = e2?.comparisons?.['P-C']?.max_dev;
-  const ci = d?.ci95 ?? e2?.verdicts?.H3?.ci95;
-  const dir = direction(ci);
-  if (!e2 || dir === null) {
-    return { status: 'missing', sentence: 'Does a market of persona bots crash harder?', lede: '' };
+function crashCopy(e2: E2 | null, h: 'H3' | 'H3b'): ResultCopy {
+  const v = e2?.verdicts?.[h];
+  const o = directionalOutcome(v);
+  const excess = h === 'H3b';
+  if (!e2 || o === null) {
+    return {
+      status: 'missing',
+      sentence: excess ? 'H3b: is the extra dislocation caused by the shock larger?' : 'H3: is the largest price gap after the shock larger?',
+      lede: '',
+    };
   }
+  const d = e2.comparisons?.['P-C']?.[excess ? 'excess_max_dev' : 'max_dev'];
   const P = e2.pools?.P;
   const C = e2.pools?.C;
-  const nums = `Median largest gap between price and fundamental value after the shock: persona-bot markets ${pct(P?.max_dev_median, 2)}, classic-design markets ${pct(C?.max_dev_median, 2)}. Difference (persona minus classic) ${isNum(d?.point) ? signed(d!.point! * 100, 2) + ' points' : 'n/a'}, ${ciText([ci![0] * 100, ci![1] * 100], 2, ' pts')}.`;
-  if (dir === 'above')
-    return {
-      status: 'supported',
-      sentence: 'After the same sell shock, markets of persona bots moved further from fundamental value than markets of classic designs.',
-      lede: `${nums} The interval lies entirely above zero, the pre-registered test for H3.`,
-    };
-  if (dir === 'spans')
-    return {
-      status: 'null',
-      sentence: 'No effect detected in this simulator: persona-bot markets did not crash measurably harder than classic-design markets.',
-      lede: `${nums} The interval includes zero, so H3 is not supported.`,
-    };
+  const head = verdictLine(h, o, v!.ci95 ?? d?.ci95, 100, ' pts');
+  const key = excess ? 'excess_max_dev_mean' : 'max_dev_mean';
+  const nums = excess
+    ? `Mean excess gap (shock run minus the same seed without the shock): persona-bot markets ${pct(P?.[key], 2)}, classic-design markets ${pct(C?.[key], 2)}; difference ${diffText(d, 100, ' points')}.`
+    : `Mean largest gap between price and fundamental value after the shock: persona-bot markets ${pct(P?.[key], 2)}, classic-design markets ${pct(C?.[key], 2)}; difference ${diffText(d, 100, ' points')}.`;
+  const bonf = bonferroni(o, v!.ci_bonferroni ?? d?.ci_bonferroni, v!.supported_bonferroni, 100, ' pts');
+  const what = excess ? 'the dislocation attributable to the shock' : 'the largest gap from fundamental value';
+  const sentence = {
+    supported: `${h}: persona-bot markets showed a larger ${excess ? 'shock-attributable dislocation' : 'gap from fundamental value'} than classic-design markets.`,
+    'no difference detected': `${h}: no difference detected in ${what}.`,
+    opposite: `${h}: persona-bot markets showed a smaller ${excess ? 'shock-attributable dislocation' : 'gap from fundamental value'} than classic-design markets, the opposite of the hypothesis.`,
+  }[o];
+  return { status: STATUS[o], outcome: o, sentence, lede: `${head} ${nums} ${bonf}` };
+}
+
+export const h3Copy = (e2: E2 | null): ResultCopy => crashCopy(e2, 'H3');
+export const h3bCopy = (e2: E2 | null): ResultCopy => crashCopy(e2, 'H3b');
+
+/** Heading for the H3 + H3b pair, chosen by the H3_summary label. */
+export function h3PairCopy(e2: E2 | null): { sentence: string; summary: string | null } {
+  const s = h3Summary(e2);
+  if (s === null) return { sentence: 'Does a market of persona bots crash harder?', summary: null };
+  const sentence = {
+    'supported on both': 'After the same sell shock, markets of persona bots crashed harder than markets of classic designs, on both pre-registered measures.',
+    'supported on one (H3)': 'After the same sell shock, persona-bot markets moved further from fundamental value, but the extra move attributable to the shock was not measurably larger.',
+    'supported on one (H3b)': 'After the same sell shock, the extra move attributable to the shock was larger in persona-bot markets, but the largest gap overall was not measurably larger.',
+    'supported on neither': 'No effect detected in this simulator: persona-bot markets did not crash measurably harder than classic-design markets on either pre-registered measure.',
+  }[s];
   return {
-    status: 'reverse',
-    sentence: 'Persona-bot markets moved less far from fundamental value than classic-design markets, the opposite of H3.',
-    lede: `${nums} The interval lies entirely below zero.`,
+    sentence,
+    summary: `H3 and H3b are co-primary and reported together. Pre-registered summary: <strong class="outcome">${esc(s)}</strong>.`,
   };
 }
 

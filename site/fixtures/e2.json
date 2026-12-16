@@ -10,8 +10,9 @@
  "window": 1,
  "pools": {
   "P": {
-   "max_dev_mean": 1,
+   "max_dev_mean": 0.0125,
    "max_dev_median": 1,
+   "excess_max_dev_mean": 0.0055,
    "recovery_median": 1,
    "recovery_censored": 0,
    "per_seed_max_dev": [
@@ -35,11 +36,16 @@
     1,
     0,
     1
-   ]
+   ],
+   "bots_disabled_total": 0,
+   "bot_timeouts_total": 0,
+   "bot_exceptions_total": 1,
+   "bots_init_failed_total": 0
   },
   "C": {
-   "max_dev_mean": 1,
+   "max_dev_mean": 0.01,
    "max_dev_median": 0,
+   "excess_max_dev_mean": 0.005,
    "recovery_median": 1,
    "recovery_censored": 0,
    "per_seed_max_dev": [
@@ -63,11 +69,16 @@
     1,
     0,
     1
-   ]
+   ],
+   "bots_disabled_total": 0,
+   "bot_timeouts_total": 0,
+   "bot_exceptions_total": 1,
+   "bots_init_failed_total": 0
   },
   "N": {
-   "max_dev_mean": 1,
+   "max_dev_mean": 0.01,
    "max_dev_median": 1,
+   "excess_max_dev_mean": 0.005,
    "recovery_median": 1,
    "recovery_censored": 0,
    "per_seed_max_dev": [
@@ -91,11 +102,16 @@
     1,
     0,
     1
-   ]
+   ],
+   "bots_disabled_total": 0,
+   "bot_timeouts_total": 0,
+   "bot_exceptions_total": 1,
+   "bots_init_failed_total": 0
   },
   "none": {
-   "max_dev_mean": 1,
+   "max_dev_mean": 0.01,
    "max_dev_median": 0,
+   "excess_max_dev_mean": 0.005,
    "recovery_median": 1,
    "recovery_censored": 0,
    "per_seed_max_dev": [
@@ -119,35 +135,79 @@
     0,
     0,
     0
-   ]
+   ],
+   "bots_disabled_total": 0,
+   "bot_timeouts_total": 0,
+   "bot_exceptions_total": 0,
+   "bots_init_failed_total": 0
   }
  },
  "comparisons": {
   "P-C": {
    "max_dev": {
-    "point": 0,
+    "point": 0.0025,
     "ci95": [
-     0,
-     1
+     0.001,
+     0.004
+    ],
+    "ci_bonferroni": [
+     -0.0002,
+     0.0052
     ]
    },
    "recovery_steps": {
-    "point": 0,
+    "point": 0.5,
     "ci95": [
      0,
      1
+    ],
+    "ci_bonferroni": [
+     -0.4,
+     1.4
+    ]
+   },
+   "excess_max_dev": {
+    "point": 0.0005,
+    "ci95": [
+     -0.001,
+     0.002
+    ],
+    "ci_bonferroni": [
+     -0.0022,
+     0.0032
     ]
    }
   }
  },
  "verdicts": {
   "H3": {
-   "supported": false,
+   "rule": "FIXTURE rule (H3)",
    "ci95": [
-    0,
-    1
+    0.001,
+    0.004
    ],
-   "rule": "FIXTURE rule"
-  }
+   "outcome": "supported",
+   "supported": true,
+   "ci_bonferroni": [
+    -0.0002,
+    0.0052
+   ],
+   "supported_bonferroni": false
+  },
+  "H3b": {
+   "rule": "FIXTURE rule (H3b, co-primary)",
+   "ci95": [
+    -0.001,
+    0.002
+   ],
+   "outcome": "no difference detected",
+   "supported": false,
+   "ci_bonferroni": [
+    -0.0022,
+    0.0032
+   ],
+   "supported_bonferroni": false
+  },
+  "H3_summary": "supported on one (H3)"
  }
 }

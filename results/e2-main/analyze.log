@@ -1,0 +1,181 @@
+{
+ "aggregate": {
+  "P": {
+   "max_dev_mean": 0.16461317916645796,
+   "max_dev_median": 0.11451135382485791,
+   "recovery_mean": 185.54,
+   "recovery_median": 182.0,
+   "recovery_censored": 0,
+   "excess_max_dev_mean": 0.14806959436793066,
+   "pre_shock_max_dev_mean": 0.01903887210849365,
+   "shock_filled_mean": 1856.32,
+   "bots_disabled_total": 0,
+   "bot_timeouts_total": 0,
+   "bot_exceptions_total": 0,
+   "bots_init_failed_total": 0,
+   "n_seeds": 50
+  },
+  "C": {
+   "max_dev_mean": 0.02304098363882377,
+   "max_dev_median": 0.02243004127076481,
+   "recovery_mean": 190.66,
+   "recovery_median": 153.0,
+   "recovery_censored": 1,
+   "excess_max_dev_mean": 0.005474246515766053,
+   "pre_shock_max_dev_mean": 0.016579485844111973,
+   "shock_filled_mean": 1571.94,
+   "bots_disabled_total": 0,
+   "bot_timeouts_total": 0,
+   "bot_exceptions_total": 0,
+   "bots_init_failed_total": 0,
+   "n_seeds": 50
+  },
+  "N": {
+   "max_dev_mean": 0.029379712041862772,
+   "max_dev_median": 0.030912534185190677,
+   "recovery_mean": 440.96,
+   "recovery_median": 139.0,
+   "recovery_censored": 16,
+   "excess_max_dev_mean": 0.006801710172672741,
+   "pre_shock_max_dev_mean": 0.01853772196570489,
+   "shock_filled_mean": 2000.0,
+   "bots_disabled_total": 0,
+   "bot_timeouts_total": 0,
+   "bot_exceptions_total": 0,
+   "bots_init_failed_total": 0,
+   "n_seeds": 50
+  },
+  "none": {
+   "max_dev_mean": 0.014807388044091456,
+   "max_dev_median": 0.014035340346600315,
+   "recovery_mean": 261.22,
+   "recovery_median": 183.5,
+   "recovery_censored": 3,
+   "excess_max_dev_mean": 0.006984682839697445,
+   "pre_shock_max_dev_mean": 0.007993926378043803,
+   "shock_filled_mean": 1872.58,
+   "bots_disabled_total": 0,
+   "bot_timeouts_total": 0,
+   "bot_exceptions_total": 0,
+   "bots_init_failed_total": 0,
+   "n_seeds": 50
+  }
+ },
+ "P-C": {
+  "max_dev": {
+   "point": 0.1415721955276342,
+   "ci95": [
+    0.0972665289764299,
+    0.19049007550729125
+   ],
+   "ci_bonferroni": [
+    0.08613377687114518,
+    0.20504876294955188
+   ],
+   "frac_boot_above_0": 1.0,
+   "n_pairs": 50
+  },
+  "recovery_steps": {
+   "point": -5.12,
+   "ci95": [
+    -51.86099999999999,
+    31.44
+   ],
+   "ci_bonferroni": [
+    -67.22100000000003,
+    38.210125000000005
+   ],
+   "frac_boot_above_0": 0.4319,
+   "n_pairs": 50
+  },
+  "excess_max_dev": {
+   "point": 0.14259534785216463,
+   "ci95": [
+    0.10015070605958985,
+    0.18878754649907567
+   ],
+   "ci_bonferroni": [
+    0.08966972907927384,
+    0.20310289456878677
+   ],
+   "frac_boot_above_0": 1.0,
+   "n_pairs": 50
+  }
+ },
+ "verdicts": {
+  "H3": {
+   "rule": "supported if the 95% CI of mean (P - C) in max |mid - F|/F after the shock lies entirely above 0; 'opposite' if entirely below 0; else 'no difference detected'",
+   "ci95": [
+    0.0972665289764299,
+    0.19049007550729125
+   ],
+   "outcome": "supported",
+   "supported": true,
+   "ci_bonferroni": [
+    0.08613377687114518,
+    0.20504876294955188
+   ],
+   "supported_bonferroni": true
+  },
+  "H3b": {
+   "rule": "co-primary: same rule on the excess max deviation (shock run minus the same seed without the shock)",
+   "ci95": [
+    0.10015070605958985,
+    0.18878754649907567
+   ],
+   "outcome": "supported",
+   "supported": true,
+   "ci_bonferroni": [
+    0.08966972907927384,
+    0.20310289456878677
+   ],
+   "supported_bonferroni": true
+  },
+  "H3_summary": "supported on both"
+ },
+ "closed_loop_neff": {
+  "diffs": {
+   "C-P": {
+    "point": -0.33388221947804947,
+    "ci95": [
+     -0.3424514455807486,
+     -0.3231361542367966
+    ],
+    "n_boot_nan": 0
+   },
+   "P-N": {
+    "point": 0.45213176453335974,
+    "ci95": [
+     0.4387112490702249,
+     0.46226211691066127
+    ],
+    "n_boot_nan": 0
+   },
+   "C-N": {
+    "point": 0.11824954505531027,
+    "ci95": [
+     0.10960326620613126,
+     0.12531491780124168
+    ],
+    "n_boot_nan": 0
+   }
+  },
+  "passive_mix": {
+   "P": {
+    "maker_qty": 3150259,
+    "taker_qty": 2677128,
+    "passive_share": 0.5405954675740602
+   },
+   "C": {
+    "maker_qty": 9413797,
+    "taker_qty": 14605495,
+    "passive_share": 0.3919264980832907
+   },
+   "N": {
+    "maker_qty": 6743229,
+    "taker_qty": 5971016,
+    "passive_share": 0.5303680242122124
+   }
+  }
+ }
+}

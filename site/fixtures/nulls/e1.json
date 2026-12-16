@@ -1,0 +1,414 @@
+{
+ "run_id": "FIXTURE",
+ "generated_at": "2000-01-01T00:00:00Z",
+ "bin_size": 1,
+ "n_tapes": 1,
+ "steps": 1,
+ "n_boot": 1,
+ "pools": {
+  "P": {
+   "n_bots": 1,
+   "n_included": 1,
+   "neff": 1,
+   "neff_ci95": [
+    0,
+    1
+   ],
+   "mean_corr": 0,
+   "null_neff_norm": 1,
+   "n_boot_nan": 0,
+   "neff_norm": 0.4,
+   "neff_norm_ci95": [
+    0.35000000000000003,
+    0.45
+   ]
+  },
+  "N": {
+   "n_bots": 1,
+   "n_included": 1,
+   "neff": 1,
+   "neff_ci95": [
+    0,
+    1
+   ],
+   "mean_corr": 0,
+   "null_neff_norm": 1,
+   "n_boot_nan": 0,
+   "neff_norm": 0.34,
+   "neff_norm_ci95": [
+    0.29000000000000004,
+    0.39
+   ]
+  },
+  "C": {
+   "n_bots": 1,
+   "n_included": 1,
+   "neff": 1,
+   "neff_ci95": [
+    0,
+    1
+   ],
+   "mean_corr": 0,
+   "null_neff_norm": 1,
+   "n_boot_nan": 0,
+   "neff_norm": 0.425,
+   "neff_norm_ci95": [
+    0.375,
+    0.475
+   ]
+  }
+ },
+ "diffs": {
+  "C-P": {
+   "point": 0.025,
+   "ci95": [
+    -0.05,
+    0.1
+   ],
+   "ci_bonferroni": [
+    -0.11,
+    0.16
+   ]
+  },
+  "P-N": {
+   "point": 0.06,
+   "ci95": [
+    0,
+    0.12
+   ],
+   "ci_bonferroni": [
+    -0.048,
+    0.168
+   ]
+  },
+  "C-N": {
+   "point": 0.5,
+   "ci95": [
+    0,
+    1
+   ],
+   "ci_bonferroni": [
+    -0.4,
+    1.4
+   ]
+  }
+ },
+ "verdicts": {
+  "H1": {
+   "rule": "FIXTURE rule (H1)",
+   "ci95": [
+    -0.05,
+    0.1
+   ],
+   "outcome": "no difference detected",
+   "supported": false,
+   "ci_bonferroni": [
+    -0.11,
+    0.16
+   ],
+   "supported_bonferroni": false
+  },
+  "H2": {
+   "rule": "FIXTURE rule (H2, equivalence form)",
+   "ci95": [
+    0,
+    0.12
+   ],
+   "margin": 0.05,
+   "outcome": "inconclusive",
+   "supported": false,
+   "ci_excludes_0": false,
+   "direction": "none detected",
+   "ci_bonferroni": [
+    -0.048,
+    0.168
+   ],
+   "supported_bonferroni": false
+  }
+ },
+ "sensitivity": {
+  "bin1": {
+   "pools": {
+    "P": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.4,
+     "neff_norm_ci95": [
+      0.35000000000000003,
+      0.45
+     ]
+    },
+    "N": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.34,
+     "neff_norm_ci95": [
+      0.29000000000000004,
+      0.39
+     ]
+    },
+    "C": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.425,
+     "neff_norm_ci95": [
+      0.375,
+      0.475
+     ]
+    }
+   },
+   "diffs": {
+    "C-P": {
+     "point": 0.035,
+     "ci95": [
+      -0.04,
+      0.11
+     ],
+     "ci_bonferroni": [
+      -0.1,
+      0.17
+     ]
+    },
+    "P-N": {
+     "point": 0.05,
+     "ci95": [
+      -0.01,
+      0.11
+     ],
+     "ci_bonferroni": [
+      -0.058,
+      0.158
+     ]
+    }
+   }
+  },
+  "bin50": {
+   "pools": {
+    "P": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.4,
+     "neff_norm_ci95": [
+      0.35000000000000003,
+      0.45
+     ]
+    },
+    "N": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.34,
+     "neff_norm_ci95": [
+      0.29000000000000004,
+      0.39
+     ]
+    },
+    "C": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.425,
+     "neff_norm_ci95": [
+      0.375,
+      0.475
+     ]
+    }
+   },
+   "diffs": {
+    "C-P": {
+     "point": 0.015,
+     "ci95": [
+      -0.06,
+      0.09
+     ],
+     "ci_bonferroni": [
+      -0.12,
+      0.15
+     ]
+    },
+    "P-N": {
+     "point": 0.07,
+     "ci95": [
+      0.01,
+      0.13
+     ],
+     "ci_bonferroni": [
+      -0.038,
+      0.178
+     ]
+    }
+   }
+  },
+  "active_only": {
+   "pools": {
+    "P": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.4,
+     "neff_norm_ci95": [
+      0.35000000000000003,
+      0.45
+     ]
+    },
+    "N": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.34,
+     "neff_norm_ci95": [
+      0.29000000000000004,
+      0.39
+     ]
+    },
+    "C": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.425,
+     "neff_norm_ci95": [
+      0.375,
+      0.475
+     ]
+    }
+   },
+   "diffs": {
+    "C-P": {
+     "point": 0.045,
+     "ci95": [
+      -0.03,
+      0.12
+     ],
+     "ci_bonferroni": [
+      -0.09,
+      0.18
+     ]
+    },
+    "P-N": {
+     "point": 0.04,
+     "ci95": [
+      -0.02,
+      0.1
+     ],
+     "ci_bonferroni": [
+      -0.068,
+      0.148
+     ]
+    }
+   },
+   "threshold_frac_bins": 0.05,
+   "kept": {
+    "P": [
+     "P01"
+    ],
+    "N": [
+     "N01"
+    ],
+    "C": [
+     "C01"
+    ]
+   }
+  }
+ },
+ "activity": {
+  "P": {
+   "n_bots": 1,
+   "zero_variance_bots": [],
+   "bots_disabled_on_any_tape": [],
+   "timeouts_total": 0,
+   "exceptions_total": 1,
+   "init_failures_total": 0,
+   "passive_share": 0
+  },
+  "N": {
+   "n_bots": 1,
+   "zero_variance_bots": [],
+   "bots_disabled_on_any_tape": [],
+   "timeouts_total": 0,
+   "exceptions_total": 1,
+   "init_failures_total": 0,
+   "passive_share": 0
+  },
+  "C": {
+   "n_bots": 1,
+   "zero_variance_bots": [],
+   "bots_disabled_on_any_tape": [],
+   "timeouts_total": 0,
+   "exceptions_total": 1,
+   "init_failures_total": 0,
+   "passive_share": 0
+  }
+ },
+ "points": [],
+ "corr_P": {
+  "ids": [],
+  "matrix": []
+ }
+}

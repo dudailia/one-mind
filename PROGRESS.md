@@ -3,8 +3,8 @@
 ## Where to pick up
 Phase 2 generation DONE (P 40/40, N 40/40 valid; 82/120 calls). Phase 1 skeptic review passed with fixes (`reviews/phase-1.md`).
 Site iteration 1 committed.
-Pre-registration LOCKED (Phase 3 below). Next: Phase 4 primary runs (commands in Phase 4 section), then -rerun determinism
-checks, then aggregate → designer iteration 2.
+Pre-registration LOCKED; primary runs e1-main/e2-main DONE (results in Phase 4 section). Next: rerun determinism
+comparison → analyze_e3 → exploratory E2 diagnostics → aggregate → skeptic phase 4 → designer iteration 2.
 
 ## Team (`.claude/agents/`)
 researcher · persona-writer · test-engineer · designer · skeptic · design-critic.
@@ -104,6 +104,22 @@ interleaved generation → C written from literature (7bac260) → validation + 
 ## Phase 3 — Pre-registration
 - [x] PREREGISTRATION.md locked at commit `0a1b797faa9dec5c411a07f1c2e87adf88909f78` (2026-12-16) with sha256 `6c78c8d0b5704cdea43580cdf33ac9b885573fa4a2d949ad1bfa32977e01d80b`.
   Locked before any primary run; no behavior of pools P or N had been computed.
+
+## Phase 4 — Primary results (run IDs e1-main, e2-main; code commit b598368; analysis guards passed)
+- E1 (open loop, 30 tapes, bin 10): N_eff/n — P 0.750 [0.741, 0.752] (n=36; 4 zero-variance), N 0.091 [0.088, 0.093]
+  (n=40), C 0.365 [0.358, 0.371] (n=40). Raw N_eff: P 27.0, N 3.6, C 14.6. Shuffled null ≈ 0.997 for all pools.
+  **H1: opposite** (C − P = −0.382 [−0.389, −0.375]: persona bots are MORE diverse than classic designs).
+  **H2: contradicted** (P − N = +0.659 [0.650, 0.662]: personas add diversity; the neutral prompt collapses).
+  All four pre-registered sensitivities keep signs. No timeouts/exceptions/init failures in any pool.
+  N bots are almost all passive quoters (passive share 0.995); P median bot active in only 5% of bins.
+- E2 (closed loop, 50 seeds): mean max |mid−F|/F — P 0.165, C 0.023, N 0.029, none 0.015.
+  **H3: supported** (P − C = +0.142 [0.097, 0.191]); **H3b: supported** (+0.143 [0.100, 0.189]); "supported on both";
+  both survive Bonferroni. Closed-loop N_eff/n: P 0.612, C 0.278, N 0.160 (same ordering as E1).
+- Open check (exploratory, post-hoc): when one book side is empty, mid = the other side's best price, which understates
+  dislocation; C has more empty-bid steps (82 of 1200 in the seed-5000 window vs P 11, N 0) and fills less of the shock
+  (1572 vs P 1856, N 2000). A robustness check with alternative price measures is pending (scripts/e2_diagnostics.py).
+- D8. Large arrays (`e1_positions_*.npy`, `e2_*.npz`, ~125 MB) are not committed; they regenerate deterministically
+  (`make reproduce`), and `results/<run>/MANIFEST.sha256` pins their hashes.
 
 ## Phase 4 commands (after the lock)
 ```

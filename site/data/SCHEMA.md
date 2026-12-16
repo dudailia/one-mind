@@ -40,24 +40,66 @@ Bots of pools N and C get synthetic badges in `bots.json` (N01..N40 → "N01", C
 { "run_id": "...", "bin_size": 10, "n_tapes": 30, "steps": 5000, "n_boot": 10000,
   "pools": { "P": { "n_bots": 39, "n_included": 38, "neff": 6.1, "neff_ci95": [5.2, 7.0],
                     "neff_norm": 0.16, "neff_norm_ci95": [0.14, 0.18], "mean_corr": 0.21,
-                    "null_neff_norm": 0.93 }, "N": {...}, "C": {...} },
-  "diffs": { "C-P": {"point": 0.17, "ci95": [0.1, 0.24]}, "P-N": {...}, "C-N": {...} },
-  "verdicts": { "H1": {"supported": true, "ci95": [..], "rule": "..."},
-                "H2": {"supported": true, "personas_add_diversity": false, "ci95": [..], "rule": "..."} },
-  "sensitivity": { "bin1": {...same shape as pools/diffs...}, "bin50": {...} },
+                    "null_neff_norm": 0.93, "n_boot_nan": 0 }, "N": {...}, "C": {...} },
+  "diffs": { "C-P": {"point": 0.17, "ci95": [0.1, 0.24], "ci_bonferroni": [0.08, 0.26]}, "P-N": {...}, "C-N": {...} },
+  "verdicts": {
+    "H1": { "rule": "...", "ci95": [lo, hi],
+            "outcome": "supported" | "opposite" | "no difference detected",
+            "supported": true, "ci_bonferroni": [lo, hi], "supported_bonferroni": true },
+    "H2": { "rule": "...", "ci95": [lo, hi], "margin": 0.05,
+            "outcome": "supported" | "contradicted" | "inconclusive",
+            "supported": true, "ci_excludes_0": false,
+            "direction": "P more diverse than N" | "P less diverse than N" | "none detected",
+            "ci_bonferroni": [lo, hi], "supported_bonferroni": true } },
+  "sensitivity": {                       // all pre-registered; shown next to H1/H2, never called exploratory
+    "bin1": { "pools": {...same shape as pools...}, "diffs": {...same shape as diffs...} },
+    "bin50": {...},
+    "active_only": { "pools": {...}, "diffs": {...}, "threshold_frac_bins": 0.05, "kept": {"P": ["P01", ...]} },
+    "drop_mostly_disabled": { "pools": {...}, "diffs": {...}, "threshold_frac_tapes": 0.5, "dropped": {"P": [...]} } },
+  "activity": { "P": { "n_bots": 40, "timeouts_total": 0, "exceptions_total": 3, "init_failures_total": 0,
+                       "zero_variance_bots": [...], "bots_disabled_on_any_tape": [...], "passive_share": 0.4, ... },
+                "N": {...}, "C": {...} },
   "points": [ {"id": "P/P01", "pool": "P", "x": 0.1, "y": 0.2, "cluster": 3} ],   // all bots, MDS
   "corr_P": { "ids": ["P01", ...], "matrix": [[1, 0.3, ...], ...] }               // rounded to 3 dp
 }
 ```
 
+### How the site uses the verdicts
+- Labels come from `onemind/verdicts.py`. The site shows `outcome` (and `H3_summary`) **verbatim** with `ci95`, and
+  picks its sentence from the label. It never re-derives a verdict from a CI. A missing or unknown `outcome` renders the
+  hypothesis as "not available yet".
+- H2 only: the sentence also reads `direction` (or, if absent, `ci95[0] > 0`) to say "a small positive difference,
+  below the margin" when `outcome` is "supported". `margin` is printed in the rule sentence and drawn on the chart.
+- `ci_bonferroni` is shown as the 98.75% interval (four primary tests); "survives / does not survive" is printed only
+  when `outcome` is "supported", from `supported_bonferroni`.
+- The chart intervals come from `diffs` (`comparisons` for E2); the verdict line uses `verdicts.*.ci95`, falling
+  back to the matching diff. The two are expected to be identical.
+
 ## e2.json — crash amplification (closed loop)
 ```json
 { "run_id": "...", "n_seeds": 50, "shock": {"step": 1500, "total_qty": 2000, "duration": 100}, "window": 1000,
-  "pools": { "P": {"max_dev_mean": 0.031, "max_dev_median": ..., "recovery_median": 210, "recovery_censored": 2,
+  "pools": { "P": {"max_dev_mean": 0.031, "max_dev_median": ..., "excess_max_dev_mean": 0.012,
+                   "recovery_median": 210, "recovery_censored": 2,
+                   "bots_disabled_total": 4, "bot_timeouts_total": 0, "bot_exceptions_total": 4, "bots_init_failed_total": 0,
                    "per_seed_max_dev": [0.03, ...]}, "C": {...}, "N": {...}, "none": {...} },
-  "comparisons": { "P-C": { "max_dev": {"point": .., "ci95": [..]}, "recovery_steps": {...} }, ... },
-  "verdicts": { "H3": {"supported": false, "ci95": [..], "rule": "..."} } }
+  "comparisons": { "P-C": { "max_dev": {"point": .., "ci95": [..], "ci_bonferroni": [..]},
+                            "excess_max_dev": {...},              // H3b: shock run minus same seed without the shock
+                            "recovery_steps": {...} }, ... },
+  "verdicts": {
+    "H3":  { "rule": "...", "ci95": [..], "outcome": "supported" | "opposite" | "no difference detected",
+             "supported": false, "ci_bonferroni": [..], "supported_bonferroni": false },
+    "H3b": { ...same shape as H3... },
+    "H3_summary": "supported on both" | "supported on one (H3)" | "supported on one (H3b)" | "supported on neither" } }
 ```
+H3 and H3b are rendered side by side under one heading chosen by `H3_summary`; the H3b line uses
+`comparisons["P-C"].excess_max_dev` and `pools.*.excess_max_dev_mean`. Percent values are fractions (0.031 = 3.1%).
+
+## Dev fixtures
+`npm run fixtures` writes `site/fixtures/` (dev only; `?fixtures` in the dev server). Verdict-outcome variants swap in
+`e1.json`/`e2.json` from a subfolder: `?fixtures` (H1 supported but not after Bonferroni, H2 supported with a small
+positive difference, H3 supported / H3b no difference), `?fixtures=nulls` (H1 no difference detected, H2 inconclusive,
+H3/H3b no difference, one sensitivity analysis missing), `?fixtures=reverse` (H1 opposite, H2 contradicted, H3 opposite,
+H3b supported), `?fixtures=both` (H2 supported with P less diverse, H3 and H3b supported, no sensitivity block).
 
 ## replay_P.json, replay_C.json, replay_N.json — one seed of E2, for the canvas crash replay
 ```json

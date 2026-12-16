@@ -167,3 +167,22 @@ Self-critique, iteration 1:
   set, links are relative (`../PREREGISTRATION.md`), which work only when browsing the repo.
 - The method section says "rebuild every number ... with scripts/aggregate.py"; please confirm
   the exact command once it exists so the page can show it.
+
+## Iteration 2a: locked verdict schema (skeptic R8)
+- Every verdict sentence (results and hero dek) is now chosen by the `outcome` label from
+  `onemind/verdicts.py`, and the label is printed word for word in bold with its 95% CI. The page no
+  longer works a verdict out from a CI. A missing or unknown label shows as "not available yet".
+  Every outcome gets the same markup (`strong.outcome`, same weight, no color), so "no difference
+  detected", "inconclusive" and "supported" look equally prominent. Signal red is not used.
+- H2: one plain sentence explains the margin rule, and the margin is drawn as a solid line on the
+  chart. When the outcome is "supported" and the CI sits above 0, the line adds "a small positive
+  difference, below the margin".
+- H3 and H3b sit side by side under one heading chosen by `H3_summary`, and the summary label is
+  printed word for word. One difference chart has two rows (largest gap, excess over the no-shock run).
+- Next to each verdict: the Bonferroni 98.75% CI. "Survives / does not survive" is printed only for
+  "supported".
+- New compact table of the four pre-registered sensitivity analyses next to H1/H2, never called
+  exploratory. The table does not use tabular figures (Schibsted's tnum spaces out the decimal point).
+- Captions show timeouts, exceptions and init failures per pool (E1 `activity`, E2 `pools`).
+- Fixture variants: `?fixtures`, `?fixtures=nulls`, `?fixtures=reverse`, `?fixtures=both`
+  (see `data/SCHEMA.md`). Screenshots: `screenshots/iter2-verdicts/`.

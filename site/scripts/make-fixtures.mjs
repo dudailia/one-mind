@@ -1,5 +1,8 @@
-// Writes dev-only layout fixtures to site/fixtures/. Values are deliberately synthetic:
-// every number is 0 or 1 (or an index), every label says FIXTURE. Never copied to dist.
+// Writes dev-only layout fixtures to site/fixtures/. Values are deliberately synthetic and every
+// label says FIXTURE. Never copied to dist. Layout values are 0 or 1 (or an index); the verdict CIs
+// are small made-up numbers chosen so that each outcome label of onemind/verdicts.py renders, and the
+// labels are computed here with the same rules so a fixture is never internally inconsistent.
+// Variants (load with ?fixtures=<name>; only e1/e2 differ): see VARIANTS below.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
@@ -45,23 +48,101 @@ const bots = {};
 for (const id of ids) bots[`P/${id}`] = { pool: 'P', id, badge: 'FIXTURE', valid: true, code, prompt: 'FIXTURE prompt text.\n'.repeat(12), family: null };
 w('bots', { bots });
 
-const pool = { n_bots: 1, n_included: 1, neff: 1, neff_ci95: [0, 1], neff_norm: 1, neff_norm_ci95: [0, 1], mean_corr: 0, null_neff_norm: 1 };
-w('e1', {
-  bin_size: 1, n_tapes: 1, steps: 1, n_boot: 1,
-  pools: { P: { ...pool, neff_norm: 0 }, N: pool, C: pool },
-  diffs: { 'C-P': { point: 1, ci95: [1, 1] }, 'P-N': { point: 0, ci95: [0, 1] }, 'C-N': { point: 0, ci95: [0, 1] } },
-  verdicts: { H1: { supported: true, ci95: [1, 1], rule: 'FIXTURE rule' }, H2: { supported: true, personas_add_diversity: false, ci95: [0, 1], rule: 'FIXTURE rule' } },
-  points: [], corr_P: { ids: [], matrix: [] },
-});
+// ---- verdict rules, mirrored from onemind/verdicts.py (fixtures only; the site never re-derives)
+const MARGIN = 0.05;
+const directional = (ci, bonf) => {
+  const outcome = ci[0] > 0 ? 'supported' : ci[1] < 0 ? 'opposite' : 'no difference detected';
+  return { ci95: ci, outcome, supported: outcome === 'supported', ci_bonferroni: bonf, supported_bonferroni: bonf[0] > 0 };
+};
+const h2eq = (ci, bonf) => {
+  const outcome = ci[1] < MARGIN ? 'supported' : ci[0] >= MARGIN ? 'contradicted' : 'inconclusive';
+  return {
+    ci95: ci, margin: MARGIN, outcome, supported: outcome === 'supported', ci_excludes_0: ci[0] > 0 || ci[1] < 0,
+    direction: ci[0] > 0 ? 'P more diverse than N' : ci[1] < 0 ? 'P less diverse than N' : 'none detected',
+    ci_bonferroni: bonf, supported_bonferroni: bonf[1] < MARGIN,
+  };
+};
+const widen = (ci, k = 0.4) => [+(ci[0] - (ci[1] - ci[0]) * k).toFixed(5), +(ci[1] + (ci[1] - ci[0]) * k).toFixed(5)];
+const mid = (ci) => +((ci[0] + ci[1]) / 2).toFixed(5);
+const diff = (ci) => ({ point: mid(ci), ci95: ci, ci_bonferroni: widen(ci) });
 
-const seeds = Array.from({ length: 20 }, (_, i) => i % 2);
-const p2 = { max_dev_mean: 1, max_dev_median: 1, recovery_median: 1, recovery_censored: 0, per_seed_max_dev: seeds };
-w('e2', {
-  n_seeds: 1, shock: { step: 150, total_qty: 1, duration: 20 }, window: 1,
-  pools: { P: p2, C: { ...p2, max_dev_median: 0 }, N: p2, none: { ...p2, max_dev_median: 0, per_seed_max_dev: seeds.map(() => 0) } },
-  comparisons: { 'P-C': { max_dev: { point: 0, ci95: [0, 1] }, recovery_steps: { point: 0, ci95: [0, 1] } } },
-  verdicts: { H3: { supported: false, ci95: [0, 1], rule: 'FIXTURE rule' } },
-});
+// Each variant: CIs of C-P (H1), P-N (H2), P-C max_dev (H3), P-C excess_max_dev (H3b).
+const VARIANTS = {
+  // base: H1 supported (not surviving Bonferroni), H2 supported with a small positive difference,
+  // H3 supported, H3b no difference -> "supported on one (H3)"
+  base: { h1: [0.02, 0.3], h2: [0.01, 0.03], h3: [0.001, 0.004], h3b: [-0.001, 0.002], sens: 'full' },
+  // nulls: H1 no difference detected, H2 inconclusive, H3 and H3b no difference -> "supported on neither"
+  nulls: { h1: [-0.05, 0.1], h2: [0.0, 0.12], h3: [-0.002, 0.003], h3b: [-0.001, 0.002], sens: 'partial' },
+  // reverse: H1 opposite, H2 contradicted, H3 opposite, H3b supported -> "supported on one (H3b)"
+  reverse: { h1: [-0.3, -0.1], h2: [0.06, 0.2], h3: [-0.004, -0.001], h3b: [0.001, 0.003], sens: 'full' },
+  // both: H1 supported, H2 supported with P less diverse, H3 and H3b supported -> "supported on both"
+  both: { h1: [0.1, 0.3], h2: [-0.1, -0.02], h3: [0.001, 0.004], h3b: [0.0005, 0.003], sens: 'none' },
+};
+
+function e1For(v) {
+  const pool = { n_bots: 1, n_included: 1, neff: 1, neff_ci95: [0, 1], mean_corr: 0, null_neff_norm: 1, n_boot_nan: 0 };
+  const P = 0.4;
+  const C = +(P + mid(v.h1)).toFixed(5);
+  const N = +(P - mid(v.h2)).toFixed(5);
+  const pools = {
+    P: { ...pool, neff_norm: P, neff_norm_ci95: [P - 0.05, P + 0.05] },
+    N: { ...pool, neff_norm: N, neff_norm_ci95: [N - 0.05, N + 0.05] },
+    C: { ...pool, neff_norm: C, neff_norm_ci95: [C - 0.05, C + 0.05] },
+  };
+  const diffs = { 'C-P': diff(v.h1), 'P-N': diff(v.h2), 'C-N': diff([0, 1]) };
+  const shifted = (k) => ({ pools, diffs: { 'C-P': diff(v.h1.map((x) => +(x + k).toFixed(5))), 'P-N': diff(v.h2.map((x) => +(x - k).toFixed(5))) } });
+  const sensitivity =
+    v.sens === 'none'
+      ? undefined
+      : {
+          bin1: shifted(0.01),
+          bin50: shifted(-0.01),
+          active_only: { ...shifted(0.02), threshold_frac_bins: 0.05, kept: { P: ['P01'], N: ['N01'], C: ['C01'] } },
+          ...(v.sens === 'full'
+            ? { drop_mostly_disabled: { ...shifted(0), threshold_frac_tapes: 0.5, dropped: { P: [], N: [], C: [] } } }
+            : {}),
+        };
+  const act = { n_bots: 1, zero_variance_bots: [], bots_disabled_on_any_tape: [], timeouts_total: 0, exceptions_total: 1, init_failures_total: 0, passive_share: 0 };
+  return {
+    bin_size: 1, n_tapes: 1, steps: 1, n_boot: 1,
+    pools, diffs,
+    verdicts: {
+      H1: { rule: 'FIXTURE rule (H1)', ...directional(v.h1, widen(v.h1)) },
+      H2: { rule: 'FIXTURE rule (H2, equivalence form)', ...h2eq(v.h2, widen(v.h2)) },
+    },
+    ...(sensitivity ? { sensitivity } : {}),
+    activity: { P: act, N: act, C: act },
+    points: [], corr_P: { ids: [], matrix: [] },
+  };
+}
+
+function e2For(v) {
+  const seeds = Array.from({ length: 20 }, (_, i) => i % 2);
+  const p2 = {
+    max_dev_mean: 0.01, max_dev_median: 1, excess_max_dev_mean: 0.005, recovery_median: 1, recovery_censored: 0,
+    per_seed_max_dev: seeds, bots_disabled_total: 0, bot_timeouts_total: 0, bot_exceptions_total: 1, bots_init_failed_total: 0,
+  };
+  const P = { ...p2, max_dev_mean: +(0.01 + mid(v.h3)).toFixed(5), excess_max_dev_mean: +(0.005 + mid(v.h3b)).toFixed(5) };
+  const H3 = { rule: 'FIXTURE rule (H3)', ...directional(v.h3, widen(v.h3)) };
+  const H3b = { rule: 'FIXTURE rule (H3b, co-primary)', ...directional(v.h3b, widen(v.h3b)) };
+  const both = [['H3', H3], ['H3b', H3b]].filter(([, x]) => x.supported).map(([k]) => k);
+  const H3_summary = both.length === 2 ? 'supported on both' : both.length ? `supported on one (${both[0]})` : 'supported on neither';
+  return {
+    n_seeds: 1, shock: { step: 150, total_qty: 1, duration: 20 }, window: 1,
+    pools: { P, C: { ...p2, max_dev_median: 0 }, N: p2, none: { ...p2, max_dev_median: 0, per_seed_max_dev: seeds.map(() => 0), bot_exceptions_total: 0 } },
+    comparisons: { 'P-C': { max_dev: diff(v.h3), recovery_steps: diff([0, 1]), excess_max_dev: diff(v.h3b) } },
+    verdicts: { H3, H3b, H3_summary },
+  };
+}
+
+w('e1', e1For(VARIANTS.base));
+w('e2', e2For(VARIANTS.base));
+for (const [name, v] of Object.entries(VARIANTS)) {
+  if (name === 'base') continue;
+  mkdirSync(resolve(out, name), { recursive: true });
+  w(`${name}/e1`, e1For(v));
+  w(`${name}/e2`, e2For(v));
+}
 
 function replay(poolName, botIds) {
   const T = 400;

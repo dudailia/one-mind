@@ -14,13 +14,14 @@
     0,
     1
    ],
-   "neff_norm": 0,
-   "neff_norm_ci95": [
-    0,
-    1
-   ],
    "mean_corr": 0,
-   "null_neff_norm": 1
+   "null_neff_norm": 1,
+   "n_boot_nan": 0,
+   "neff_norm": 0.4,
+   "neff_norm_ci95": [
+    0.35000000000000003,
+    0.45
+   ]
   },
   "N": {
    "n_bots": 1,
@@ -30,13 +31,14 @@
     0,
     1
    ],
-   "neff_norm": 1,
-   "neff_norm_ci95": [
-    0,
-    1
-   ],
    "mean_corr": 0,
-   "null_neff_norm": 1
+   "null_neff_norm": 1,
+   "n_boot_nan": 0,
+   "neff_norm": 0.38,
+   "neff_norm_ci95": [
+    0.33,
+    0.43
+   ]
   },
   "C": {
    "n_bots": 1,
@@ -46,55 +48,447 @@
     0,
     1
    ],
-   "neff_norm": 1,
-   "neff_norm_ci95": [
-    0,
-    1
-   ],
    "mean_corr": 0,
-   "null_neff_norm": 1
+   "null_neff_norm": 1,
+   "n_boot_nan": 0,
+   "neff_norm": 0.56,
+   "neff_norm_ci95": [
+    0.51,
+    0.6100000000000001
+   ]
   }
  },
  "diffs": {
   "C-P": {
-   "point": 1,
+   "point": 0.16,
    "ci95": [
-    1,
-    1
+    0.02,
+    0.3
+   ],
+   "ci_bonferroni": [
+    -0.092,
+    0.412
    ]
   },
   "P-N": {
-   "point": 0,
+   "point": 0.02,
    "ci95": [
-    0,
-    1
+    0.01,
+    0.03
+   ],
+   "ci_bonferroni": [
+    0.002,
+    0.038
    ]
   },
   "C-N": {
-   "point": 0,
+   "point": 0.5,
    "ci95": [
     0,
     1
+   ],
+   "ci_bonferroni": [
+    -0.4,
+    1.4
    ]
   }
  },
  "verdicts": {
   "H1": {
-   "supported": true,
+   "rule": "FIXTURE rule (H1)",
    "ci95": [
-    1,
-    1
+    0.02,
+    0.3
    ],
-   "rule": "FIXTURE rule"
+   "outcome": "supported",
+   "supported": true,
+   "ci_bonferroni": [
+    -0.092,
+    0.412
+   ],
+   "supported_bonferroni": false
   },
   "H2": {
-   "supported": true,
-   "personas_add_diversity": false,
+   "rule": "FIXTURE rule (H2, equivalence form)",
    "ci95": [
-    0,
-    1
+    0.01,
+    0.03
    ],
-   "rule": "FIXTURE rule"
+   "margin": 0.05,
+   "outcome": "supported",
+   "supported": true,
+   "ci_excludes_0": true,
+   "direction": "P more diverse than N",
+   "ci_bonferroni": [
+    0.002,
+    0.038
+   ],
+   "supported_bonferroni": true
+  }
+ },
+ "sensitivity": {
+  "bin1": {
+   "pools": {
+    "P": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.4,
+     "neff_norm_ci95": [
+      0.35000000000000003,
+      0.45
+     ]
+    },
+    "N": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.38,
+     "neff_norm_ci95": [
+      0.33,
+      0.43
+     ]
+    },
+    "C": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.56,
+     "neff_norm_ci95": [
+      0.51,
+      0.6100000000000001
+     ]
+    }
+   },
+   "diffs": {
+    "C-P": {
+     "point": 0.17,
+     "ci95": [
+      0.03,
+      0.31
+     ],
+     "ci_bonferroni": [
+      -0.082,
+      0.422
+     ]
+    },
+    "P-N": {
+     "point": 0.01,
+     "ci95": [
+      0,
+      0.02
+     ],
+     "ci_bonferroni": [
+      -0.008,
+      0.028
+     ]
+    }
+   }
+  },
+  "bin50": {
+   "pools": {
+    "P": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.4,
+     "neff_norm_ci95": [
+      0.35000000000000003,
+      0.45
+     ]
+    },
+    "N": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.38,
+     "neff_norm_ci95": [
+      0.33,
+      0.43
+     ]
+    },
+    "C": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.56,
+     "neff_norm_ci95": [
+      0.51,
+      0.6100000000000001
+     ]
+    }
+   },
+   "diffs": {
+    "C-P": {
+     "point": 0.15,
+     "ci95": [
+      0.01,
+      0.29
+     ],
+     "ci_bonferroni": [
+      -0.102,
+      0.402
+     ]
+    },
+    "P-N": {
+     "point": 0.03,
+     "ci95": [
+      0.02,
+      0.04
+     ],
+     "ci_bonferroni": [
+      0.012,
+      0.048
+     ]
+    }
+   }
+  },
+  "active_only": {
+   "pools": {
+    "P": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.4,
+     "neff_norm_ci95": [
+      0.35000000000000003,
+      0.45
+     ]
+    },
+    "N": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.38,
+     "neff_norm_ci95": [
+      0.33,
+      0.43
+     ]
+    },
+    "C": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.56,
+     "neff_norm_ci95": [
+      0.51,
+      0.6100000000000001
+     ]
+    }
+   },
+   "diffs": {
+    "C-P": {
+     "point": 0.18,
+     "ci95": [
+      0.04,
+      0.32
+     ],
+     "ci_bonferroni": [
+      -0.072,
+      0.432
+     ]
+    },
+    "P-N": {
+     "point": 0,
+     "ci95": [
+      -0.01,
+      0.01
+     ],
+     "ci_bonferroni": [
+      -0.018,
+      0.018
+     ]
+    }
+   },
+   "threshold_frac_bins": 0.05,
+   "kept": {
+    "P": [
+     "P01"
+    ],
+    "N": [
+     "N01"
+    ],
+    "C": [
+     "C01"
+    ]
+   }
+  },
+  "drop_mostly_disabled": {
+   "pools": {
+    "P": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.4,
+     "neff_norm_ci95": [
+      0.35000000000000003,
+      0.45
+     ]
+    },
+    "N": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.38,
+     "neff_norm_ci95": [
+      0.33,
+      0.43
+     ]
+    },
+    "C": {
+     "n_bots": 1,
+     "n_included": 1,
+     "neff": 1,
+     "neff_ci95": [
+      0,
+      1
+     ],
+     "mean_corr": 0,
+     "null_neff_norm": 1,
+     "n_boot_nan": 0,
+     "neff_norm": 0.56,
+     "neff_norm_ci95": [
+      0.51,
+      0.6100000000000001
+     ]
+    }
+   },
+   "diffs": {
+    "C-P": {
+     "point": 0.16,
+     "ci95": [
+      0.02,
+      0.3
+     ],
+     "ci_bonferroni": [
+      -0.092,
+      0.412
+     ]
+    },
+    "P-N": {
+     "point": 0.02,
+     "ci95": [
+      0.01,
+      0.03
+     ],
+     "ci_bonferroni": [
+      0.002,
+      0.038
+     ]
+    }
+   },
+   "threshold_frac_tapes": 0.5,
+   "dropped": {
+    "P": [],
+    "N": [],
+    "C": []
+   }
+  }
+ },
+ "activity": {
+  "P": {
+   "n_bots": 1,
+   "zero_variance_bots": [],
+   "bots_disabled_on_any_tape": [],
+   "timeouts_total": 0,
+   "exceptions_total": 1,
+   "init_failures_total": 0,
+   "passive_share": 0
+  },
+  "N": {
+   "n_bots": 1,
+   "zero_variance_bots": [],
+   "bots_disabled_on_any_tape": [],
+   "timeouts_total": 0,
+   "exceptions_total": 1,
+   "init_failures_total": 0,
+   "passive_share": 0
+  },
+  "C": {
+   "n_bots": 1,
+   "zero_variance_bots": [],
+   "bots_disabled_on_any_tape": [],
+   "timeouts_total": 0,
+   "exceptions_total": 1,
+   "init_failures_total": 0,
+   "passive_share": 0
   }
  },
  "points": [],

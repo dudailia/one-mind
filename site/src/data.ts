@@ -65,16 +65,59 @@ export interface PoolE1 {
   neff_norm_ci95?: CI;
   mean_corr?: number;
   null_neff_norm?: number;
+  n_boot_nan?: number;
 }
 export interface Diff {
   point?: number;
   ci95?: CI;
+  ci_bonferroni?: CI;
+  n_boot_nan?: number;
 }
+
+// Outcome labels of onemind/verdicts.py. The site shows them verbatim and never re-derives them.
+export type DirectionalOutcome = 'supported' | 'opposite' | 'no difference detected';
+export type H2Outcome = 'supported' | 'contradicted' | 'inconclusive';
+export type H3Summary = 'supported on both' | 'supported on one (H3)' | 'supported on one (H3b)' | 'supported on neither';
+
+/** H1, H3, H3b. */
 export interface Verdict {
-  supported?: boolean | null;
-  personas_add_diversity?: boolean | null;
-  ci95?: CI;
   rule?: string;
+  ci95?: CI;
+  outcome?: DirectionalOutcome;
+  supported?: boolean | null;
+  ci_bonferroni?: CI;
+  supported_bonferroni?: boolean | null;
+}
+/** H2, equivalence form with a margin in N_eff/n. */
+export interface VerdictH2 {
+  rule?: string;
+  ci95?: CI;
+  margin?: number;
+  outcome?: H2Outcome;
+  supported?: boolean | null;
+  ci_excludes_0?: boolean | null;
+  direction?: 'P more diverse than N' | 'P less diverse than N' | 'none detected';
+  ci_bonferroni?: CI;
+  supported_bonferroni?: boolean | null;
+}
+
+/** One pre-registered sensitivity analysis: same shape as the primary pools/diffs. */
+export interface Sensitivity {
+  pools?: Partial<Record<Pool, PoolE1>>;
+  diffs?: Partial<Record<'C-P' | 'P-N' | 'C-N', Diff>>;
+  threshold_frac_bins?: number;
+  threshold_frac_tapes?: number;
+  kept?: Partial<Record<Pool, string[]>>;
+  dropped?: Partial<Record<Pool, string[]>>;
+}
+export interface ActivityE1 {
+  n_bots?: number;
+  zero_variance_bots?: string[];
+  bots_disabled_on_any_tape?: string[];
+  timeouts_total?: number;
+  exceptions_total?: number;
+  init_failures_total?: number;
+  passive_share?: number | null;
 }
 export interface E1 extends Stamped {
   bin_size?: number;
@@ -83,23 +126,30 @@ export interface E1 extends Stamped {
   n_boot?: number;
   pools?: Partial<Record<Pool, PoolE1>>;
   diffs?: Partial<Record<'C-P' | 'P-N' | 'C-N', Diff>>;
-  verdicts?: { H1?: Verdict; H2?: Verdict };
+  verdicts?: { H1?: Verdict; H2?: VerdictH2 };
+  sensitivity?: Partial<Record<'bin1' | 'bin50' | 'active_only' | 'drop_mostly_disabled', Sensitivity>>;
+  activity?: Partial<Record<Pool, ActivityE1>>;
 }
 
 export interface PoolE2 {
   max_dev_mean?: number;
   max_dev_median?: number;
+  excess_max_dev_mean?: number;
   recovery_median?: number;
   recovery_censored?: number;
   per_seed_max_dev?: number[];
+  bots_disabled_total?: number;
+  bot_timeouts_total?: number;
+  bot_exceptions_total?: number;
+  bots_init_failed_total?: number;
 }
 export interface E2 extends Stamped {
   n_seeds?: number;
   shock?: { step?: number; total_qty?: number; duration?: number };
   window?: number;
   pools?: Partial<Record<Pool | 'none', PoolE2>>;
-  comparisons?: Record<string, { max_dev?: Diff; recovery_steps?: Diff }>;
-  verdicts?: { H3?: Verdict };
+  comparisons?: Record<string, { max_dev?: Diff; recovery_steps?: Diff; excess_max_dev?: Diff }>;
+  verdicts?: { H3?: Verdict; H3b?: Verdict; H3_summary?: H3Summary };
 }
 
 export interface Replay extends Stamped {
@@ -137,7 +187,13 @@ export const FIXTURES: boolean =
   import.meta.env.DEV && new URLSearchParams(window.location.search).has('fixtures');
 
 function url(name: string): string {
-  if (import.meta.env.DEV && FIXTURES) return `/fixtures/${name}.json`;
+  if (import.meta.env.DEV && FIXTURES) {
+    // ?fixtures=<variant> swaps in e1/e2 from site/fixtures/<variant>/ (verdict-outcome variants);
+    // everything else comes from the base fixture set.
+    const v = new URLSearchParams(window.location.search).get('fixtures');
+    if (v && /^[a-z0-9-]+$/.test(v) && (name === 'e1' || name === 'e2')) return `/fixtures/${v}/${name}.json`;
+    return `/fixtures/${name}.json`;
+  }
   return `${import.meta.env.BASE_URL}data/${name}.json`;
 }
 

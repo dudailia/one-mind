@@ -12,3 +12,8 @@ results/*/cache/
 *.egg-info/
 .playwright-mcp/
 results/_test_*/
+# Large primary-run arrays: regenerate with `make reproduce` (deterministic); hashes in results/<run>/MANIFEST.sha256
+results/*/e1_positions_*.npy
+results/*/e2_*.npz
+results/*-rerun/
+results/*-repro/
