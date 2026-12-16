@@ -52,6 +52,7 @@ def _work(args):
     facts = {f"every{k}": stylized_facts(tape.mids, k) for k in (1, 10)}
     dev = np.abs(tape.mids - tape.fundamental) / tape.fundamental
     facts["mean_abs_dev_from_fundamental"] = float(dev.mean())
+    facts["_mids"] = tape.mids.tolist()
     return tape_seed, out, stats, facts
 
 
@@ -84,6 +85,7 @@ def main() -> None:
         np.save(out_dir / f"e1_positions_{p}.npy", arr)
     (out_dir / "e1_bots.json").write_text(json.dumps(ids, indent=1))
     (out_dir / "e1_stats.json").write_text(json.dumps({str(r[0]): r[2] for r in res}, sort_keys=True))
+    np.save(out_dir / "e1_mids.npy", np.stack([np.array(r[3].pop("_mids")) for r in res]))
     (out_dir / "e1_tapes.json").write_text(json.dumps({str(r[0]): r[3] for r in res}, indent=1, sort_keys=True))
     meta = run_meta(a.run_id, "e1", cfg_y, pools, bots_root, extra={"seeds": seeds, "steps": steps,
                                                                       "elapsed_s": round(time.time() - t0, 1)})

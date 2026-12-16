@@ -1,0 +1,267 @@
+"""Aggregate saved results into tables (results/aggregate/tables.md) and site data (site/data/*.json).
+
+uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
+Every number on the site, README, paper and post comes from the files this script writes; each file
+carries the run id it was computed from.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+SITE = ROOT / "site" / "data"
+AGG = ROOT / "results" / "aggregate"
+FAMILY_OF_C = {}  # filled from bot docstrings
+
+
+def now() -> str:
+    return dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+
+
+def rnd(x, k=4):
+    if x is None:
+        return None
+    if isinstance(x, float):
+        return None if not np.isfinite(x) else round(x, k)
+    if isinstance(x, (list, tuple)):
+        return [rnd(v, k) for v in x]
+    if isinstance(x, dict):
+        return {kk: rnd(v, k) for kk, v in x.items()}
+    return x
+
+
+def write(name: str, obj: dict) -> None:
+    SITE.mkdir(parents=True, exist_ok=True)
+    (SITE / name).write_text(json.dumps(obj, indent=None, separators=(",", ":")) + "\n")
+
+
+def gen_status() -> dict:
+    p = ROOT / "generation" / "raw" / "status.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def calls() -> list[dict]:
+    p = ROOT / "generation" / "raw" / "calls.jsonl"
+    return [json.loads(line) for line in p.read_text().splitlines() if line.strip()] if p.exists() else []
+
+
+def prereg_info() -> dict:
+    prog = (ROOT / "PROGRESS.md").read_text()
+    import re
+
+    m = re.search(r"PREREGISTRATION\.md locked at commit `([0-9a-f]{7,40})`.*?sha256 `([0-9a-f]{64})`", prog, re.S)
+    info = {"prereg_commit": m.group(1) if m else None, "prereg_sha256": m.group(2) if m else None}
+    if info["prereg_commit"]:
+        r = subprocess.run(["git", "show", "-s", "--format=%cI", info["prereg_commit"]], cwd=ROOT,
+                           capture_output=True, text=True)
+        info["prereg_locked_at"] = r.stdout.strip() or None
+    return info
+
+
+def c_family(bid: str) -> str:
+    src = (ROOT / "bots" / "C" / f"{bid}.py").read_text()
+    import re
+
+    m = re.search(r"family (\w+)\.", src)
+    return m.group(1) if m else "C"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--e1-run")
+    ap.add_argument("--e2-run")
+    ap.add_argument("--repo-url", default="", help="public repo URL, if any (left empty until the owner sets one)")
+    ap.add_argument("--site-dir", default=None, help="where to write site data (tests use a temp dir)")
+    ap.add_argument("--agg-dir", default=None)
+    a = ap.parse_args()
+    global SITE, AGG
+    SITE = Path(a.site_dir) if a.site_dir else SITE
+    AGG = Path(a.agg_dir) if a.agg_dir else AGG
+    gen_at = now()
+    st = gen_status()
+    cl = calls()
+    models = sorted({m for c in cl for m in c.get("models_reported", [])})
+    personas = yaml.safe_load((ROOT / "generation" / "personas.yaml").read_text())
+
+    def pool_counts(pool: str) -> dict:
+        if pool == "C":
+            n = len(list((ROOT / "bots" / "C").glob("*.py")))
+            return {"generated": n, "valid": n, "failed": 0}
+        vs = [v for v in st.values() if v["pool"] == pool and v.get("final")]
+        return {"generated": len(vs), "valid": sum(bool(v.get("valid")) for v in vs),
+                "failed": sum(not v.get("valid") for v in vs),
+                "valid_first_try": sum(bool(v.get("valid")) and len(v["attempts"]) == 1 for v in vs)}
+
+    run_id = f"agg:{a.e1_run}+{a.e2_run}"
+    meta = {"run_id": run_id, "generated_at": gen_at, "model": models[0] if len(models) == 1 else models,
+            "generated_month": "December 2026", "calls_used": len(cl),
+            "call_cap": 120, "pools": {p: pool_counts(p) for p in ("P", "N", "C")},
+            "repo_url": a.repo_url, "e1_run_id": a.e1_run, "e2_run_id": a.e2_run, **prereg_info()}
+    write("meta.json", meta)
+
+    # ---- E1
+    e1 = None
+    emb_by_id = {}
+    if a.e1_run:
+        d = ROOT / "results" / a.e1_run
+        s = json.loads((d / "e1_summary.json").read_text())
+        emb = json.loads((d / "e1_embedding.json").read_text())
+        cfg = json.loads((d / "e1_meta.json").read_text())
+        emb_by_id = {p["id"]: p for p in emb["points"]}
+        pools = {}
+        for p, v in s["primary"]["pools"].items():
+            pools[p] = {**v, "null_neff_norm": s["shuffled_null"][p]["neff_norm_mean"]}
+        corr = np.load(d / "e1_corr_all.npy")
+        pl = [i for i, lab in enumerate(s["labels"]) if lab.startswith("P/")]
+        e1 = {"run_id": a.e1_run, "generated_at": gen_at, "bin_size": s["bin_size"], "n_boot": s["n_boot"],
+              "n_tapes": len(cfg["seeds"]), "steps": cfg["steps"], "pools": pools, "diffs": s["primary"]["diffs"],
+              "verdicts": s["verdicts"], "sensitivity": s["sensitivity"], "activity": s["activity"],
+              "points": [{**p, "pool": p["id"].split("/")[0]} for p in emb["points"]], "embedding_method": emb["method"],
+              "corr_P": {"ids": [s["labels"][i].split("/")[1] for i in pl],
+                         "matrix": [[None if not np.isfinite(corr[i, j]) else round(float(corr[i, j]), 3) for j in pl]
+                                    for i in pl]}}
+        write("e1.json", rnd(e1, 5))
+
+    # ---- personas + bots
+    valid_p = {k.split("/")[1]: v.get("valid", False) for k, v in st.items() if v["pool"] == "P"}
+    pers = []
+    for p in personas:
+        e = emb_by_id.get(f"P/{p['id']}", {})
+        pers.append({**{k: p[k] for k in ("id", "badge", "jacket", "archetype", "era", "venue", "horizon",
+                                          "risk_appetite", "beliefs", "voice")},
+                     "valid": bool(valid_p.get(p["id"], False)), "cluster": e.get("cluster"),
+                     "x": rnd(e.get("x")), "y": rnd(e.get("y"))})
+    write("personas.json", {"run_id": run_id, "generated_at": gen_at, "personas": pers})
+    bots = {}
+    badge = {p["id"]: p["badge"] for p in personas}
+    for pool in ("P", "N", "C"):
+        for f in sorted((ROOT / "bots" / pool).glob("*.py")):
+            bid = f.stem
+            key = f"{pool}/{bid}"
+            entry = st.get(key, {})
+            prompt = None
+            if entry.get("attempts"):
+                call_no = entry["attempts"][0]["call"]
+                rec = next((c for c in cl if c["call"] == call_no), None)
+                if rec:
+                    prompt = (ROOT / rec["prompt_file"]).read_text()
+            bdg = badge[bid] if pool == "P" else (bid if pool == "N" else c_family(bid))
+            bots[key] = {"pool": pool, "id": bid, "badge": bdg,
+                         "family": c_family(bid) if pool == "C" else None, "valid": True,
+                         "attempts": len(entry.get("attempts", [])) or None,
+                         "code": f.read_text(), "prompt": prompt}
+    write("bots.json", {"run_id": run_id, "generated_at": gen_at, "bots": bots})
+
+    # ---- E2
+    e2 = None
+    if a.e2_run:
+        d = ROOT / "results" / a.e2_run
+        s = json.loads((d / "e2_summary.json").read_text())
+        m2 = json.loads((d / "e2_meta.json").read_text())
+        cfg = m2["config"]
+        pools = {p: {**v, "per_seed_max_dev": [r["max_dev"] for r in s["per_seed"][p]],
+                     "per_seed_recovery": [r["recovery_steps"] for r in s["per_seed"][p]]}
+                 for p, v in s["aggregate"].items()}
+        e2 = {"run_id": a.e2_run, "generated_at": gen_at, "n_seeds": len(m2["seeds"]), "shock": cfg["shock"],
+              "window": cfg["window"], "pools": pools, "comparisons": s["comparisons"], "verdicts": s["verdicts"]}
+        write("e2.json", rnd(e2, 5))
+        for pool in ("P", "C", "N", "none"):
+            f = d / f"e2_replay_{pool}.json"
+            if not f.exists():
+                continue
+            r = json.loads(f.read_text())
+            steps = r["steps"]
+            names = sorted({n for x in steps for n in x["bot_dq"]})
+            idx = {n: i for i, n in enumerate(names)}
+            write(f"replay_{pool}.json", {
+                "run_id": a.e2_run, "generated_at": gen_at, "seed": r["seed"], "pool": pool,
+                "shock_step": cfg["shock"]["step"], "shock_end": cfg["shock"]["step"] + cfg["shock"]["duration"],
+                "tick": 0.01, "t": [x["t"] for x in steps], "mid": [x["mid"] for x in steps], "f": [x["f"] for x in steps],
+                "bids": [x["bids"] for x in steps], "asks": [x["asks"] for x in steps], "bot_ids": names,
+                "bot_dq": [[[idx[n], q] for n, q in x["bot_dq"].items()] for x in steps]})
+
+    # ---- E3
+    e3 = None
+    if a.e1_run and (ROOT / "results" / a.e1_run / "e3_summary.json").exists():
+        s = json.loads((ROOT / "results" / a.e1_run / "e3_summary.json").read_text())
+        e3 = {"run_id": a.e1_run, "generated_at": gen_at, "exploratory": True, "twin_threshold": s["twin_threshold"],
+              "twins": s["twins"], "top_pairs_P": s["top_pairs_P"],
+              "nearest_neutral_for_each_persona": s["nearest_neutral_for_each_persona"],
+              "code_vs_behavior": {k: {kk: vv for kk, vv in v.items()} for k, v in s["code_vs_behavior"].items()},
+              "traits": s["traits"], "trait_coding": s["trait_coding"]}
+        write("e3.json", rnd(e3, 4))
+
+    tables(meta, e1, e2, e3)
+    print("wrote", sorted(p.name for p in SITE.glob("*.json")))
+
+
+def fmt_ci(c) -> str:
+    return f"[{c[0]:.3f}, {c[1]:.3f}]"
+
+
+def tables(meta, e1, e2, e3) -> None:
+    AGG.mkdir(parents=True, exist_ok=True)
+    L = ["# ONE MIND — results tables", "", f"Generated {meta['generated_at']} by scripts/aggregate.py. "
+         f"Run ids: E1 `{meta['e1_run_id']}`, E2 `{meta['e2_run_id']}`. Model: `{meta['model']}`. "
+         f"Pre-registration commit: `{meta.get('prereg_commit')}`.", "", "## Pools", "",
+         "| pool | generated | valid | failed |", "|---|---|---|---|"]
+    for p, v in meta["pools"].items():
+        L.append(f"| {p} | {v['generated']} | {v['valid']} | {v['failed']} |")
+    if e1:
+        L += ["", f"## E1 — effective number of minds (bin {e1['bin_size']} steps, {e1['n_tapes']} tapes x "
+              f"{e1['steps']} steps, {e1['n_boot']} paired bootstrap resamples over tapes)", "",
+              "| pool | bots included | N_eff | 95% CI | N_eff / n | 95% CI | mean pairwise corr | shuffled-null N_eff/n |",
+              "|---|---|---|---|---|---|---|---|"]
+        for p, v in e1["pools"].items():
+            L.append(f"| {p} | {v['n_included']} | {v['neff']:.2f} | {fmt_ci(v['neff_ci95'])} | {v['neff_norm']:.3f} | "
+                     f"{fmt_ci(v['neff_norm_ci95'])} | {v['mean_corr']:.3f} | {v['null_neff_norm']:.3f} |")
+        L += ["", "| difference in N_eff/n | point | 95% CI |", "|---|---|---|"]
+        for k, v in e1["diffs"].items():
+            L.append(f"| {k} | {v['point']:.3f} | {fmt_ci(v['ci95'])} |")
+        L += ["", "Pre-registered verdicts:", ""]
+        for h, v in e1["verdicts"].items():
+            L.append(f"- **{h}**: {'supported' if v['supported'] else 'not supported'} — {v['rule']}; CI {fmt_ci(v['ci95'])}")
+        for b, sv in e1["sensitivity"].items():
+            L += ["", f"Sensitivity ({b}, exploratory): " + "; ".join(
+                f"{p} N_eff/n {v['neff_norm']:.3f} {fmt_ci(v['neff_norm_ci95'])}" for p, v in sv["pools"].items())
+                + "; " + "; ".join(f"{k} {v['point']:.3f} {fmt_ci(v['ci95'])}" for k, v in sv["diffs"].items())]
+    if e2:
+        L += ["", f"## E2 — crash amplification ({e2['n_seeds']} paired seeds; shock {e2['shock']})", "",
+              "| market | mean max abs(mid-F)/F | median | median recovery (steps) | censored | mean excess over no-shock twin |",
+              "|---|---|---|---|---|---|"]
+        for p, v in e2["pools"].items():
+            L.append(f"| {p} | {v['max_dev_mean']:.4f} | {v['max_dev_median']:.4f} | {v['recovery_median']:.0f} | "
+                     f"{v['recovery_censored']} | {v['excess_max_dev_mean']:.4f} |")
+        L += ["", "| comparison | metric | mean difference | 95% CI |", "|---|---|---|---|"]
+        for k, v in e2["comparisons"].items():
+            for m, vv in v.items():
+                L.append(f"| {k} | {m} | {vv['point']:.4f} | [{vv['ci95'][0]:.4f}, {vv['ci95'][1]:.4f}] |")
+        for h, v in e2["verdicts"].items():
+            L += ["", f"- **{h}**: {'supported' if v['supported'] else 'not supported'} — {v['rule']}; "
+                  f"CI [{v['ci95'][0]:.4f}, {v['ci95'][1]:.4f}]"]
+    if e3:
+        L += ["", "## E3 — exploratory", "", f"Hidden twins (P pairs, behavior corr > {e3['twin_threshold']}): "
+              f"{len(e3['twins'])}."]
+        for t in e3["twins"][:10]:
+            L.append(f"- {t['a']} × {t['b']}: corr {t['corr']:.3f}, token Jaccard {t['token_jaccard']:.2f}")
+        for p, v in e3["code_vs_behavior"].items():
+            L.append(f"- Code vs behavior ({p}, {v['n_pairs']} pairs): Spearman token {v['spearman_token_vs_behavior']:.3f}, "
+                     f"AST {v['spearman_ast_vs_behavior']:.3f}; mean token Jaccard {v['mean_token_jaccard']:.3f}")
+        for t in e3["traits"]:
+            L.append(f"- Trait {t['trait']} vs {t['feature']}: Spearman {t['spearman']:.3f} (n={t['n']})")
+    (AGG / "tables.md").write_text("\n".join(L) + "\n")
+
+
+if __name__ == "__main__":
+    main()
