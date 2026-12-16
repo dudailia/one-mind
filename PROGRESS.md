@@ -1,8 +1,8 @@
 # ONE MIND — progress log
 
 ## Where to pick up
-Phase 2 generation running (`scripts/generate.py run --pools P N`, log `generation/raw/run_PN.log`, resumable: rerun the
-same command). Phase 1 awaiting skeptic review (`reviews/phase-1.md`). Site iteration 1 being scaffolded by `designer`.
+Phase 2 generation DONE (P 40/40, N 40/40 valid; 82/120 calls). Phase 1 skeptic review passed with fixes (`reviews/phase-1.md`).
+Site iteration 1 committed.
 Next: when generation finishes → re-validate all bots under final sandbox (D7) → fill pool counts in PREREGISTRATION.md →
 mark LOCKED → commit → record hash here → run E1/E2/E3 (commands in Phase 4 section).
 
@@ -77,7 +77,13 @@ sandbox (`sandbox.py`), open-loop tapes (`tape.py`), metrics (`metrics.py`).
 Plan: personas (persona-writer, committed ec455a8 before generation) → prompts committed (894e96e) → smoke call → P+N
 interleaved generation → C written from literature (7bac260) → validation + retry rule → re-validation under final sandbox.
 - [x] personas.yaml, prompts, generator, pool C.
-- [ ] P and N generation (running).
+- [x] P and N generation: **P 40/40 valid, N 40/40 valid, 0 failed**; 82 of 120 calls used (1 smoke + 80 first attempts + 1 retry;
+  one invalid first attempt N11 (nonlocal ban) retried -> valid — see `generation/raw/status.json`). All calls reported
+  model `claude-opus-5-5`. Generation 05:55–07:29 UTC 2026-12-16.
+- [x] D7 re-validation under the final sandbox (`scripts/revalidate.py`, output `generation/revalidation.json`):
+  P 40/40, N 40/40, C 40/40 valid. No bot changes status.
+- [x] `scripts/verify_bots.py`: 80/80 byte-identical to code extracted from raw stdout; sha256 over generated bot files
+  `12bcdedcc220fa0f9af4af4ad7761d475b758c610d0222af22165299678823f8`.
 
 ## Phase 4 commands (after the lock)
 ```

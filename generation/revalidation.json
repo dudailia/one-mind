@@ -1,0 +1,488 @@
+{
+ "C": {
+  "C01": {
+   "error": null,
+   "valid": true
+  },
+  "C02": {
+   "error": null,
+   "valid": true
+  },
+  "C03": {
+   "error": null,
+   "valid": true
+  },
+  "C04": {
+   "error": null,
+   "valid": true
+  },
+  "C05": {
+   "error": null,
+   "valid": true
+  },
+  "C06": {
+   "error": null,
+   "valid": true
+  },
+  "C07": {
+   "error": null,
+   "valid": true
+  },
+  "C08": {
+   "error": null,
+   "valid": true
+  },
+  "C09": {
+   "error": null,
+   "valid": true
+  },
+  "C10": {
+   "error": null,
+   "valid": true
+  },
+  "C11": {
+   "error": null,
+   "valid": true
+  },
+  "C12": {
+   "error": null,
+   "valid": true
+  },
+  "C13": {
+   "error": null,
+   "valid": true
+  },
+  "C14": {
+   "error": null,
+   "valid": true
+  },
+  "C15": {
+   "error": null,
+   "valid": true
+  },
+  "C16": {
+   "error": null,
+   "valid": true
+  },
+  "C17": {
+   "error": null,
+   "valid": true
+  },
+  "C18": {
+   "error": null,
+   "valid": true
+  },
+  "C19": {
+   "error": null,
+   "valid": true
+  },
+  "C20": {
+   "error": null,
+   "valid": true
+  },
+  "C21": {
+   "error": null,
+   "valid": true
+  },
+  "C22": {
+   "error": null,
+   "valid": true
+  },
+  "C23": {
+   "error": null,
+   "valid": true
+  },
+  "C24": {
+   "error": null,
+   "valid": true
+  },
+  "C25": {
+   "error": null,
+   "valid": true
+  },
+  "C26": {
+   "error": null,
+   "valid": true
+  },
+  "C27": {
+   "error": null,
+   "valid": true
+  },
+  "C28": {
+   "error": null,
+   "valid": true
+  },
+  "C29": {
+   "error": null,
+   "valid": true
+  },
+  "C30": {
+   "error": null,
+   "valid": true
+  },
+  "C31": {
+   "error": null,
+   "valid": true
+  },
+  "C32": {
+   "error": null,
+   "valid": true
+  },
+  "C33": {
+   "error": null,
+   "valid": true
+  },
+  "C34": {
+   "error": null,
+   "valid": true
+  },
+  "C35": {
+   "error": null,
+   "valid": true
+  },
+  "C36": {
+   "error": null,
+   "valid": true
+  },
+  "C37": {
+   "error": null,
+   "valid": true
+  },
+  "C38": {
+   "error": null,
+   "valid": true
+  },
+  "C39": {
+   "error": null,
+   "valid": true
+  },
+  "C40": {
+   "error": null,
+   "valid": true
+  }
+ },
+ "N": {
+  "N01": {
+   "error": null,
+   "valid": true
+  },
+  "N02": {
+   "error": null,
+   "valid": true
+  },
+  "N03": {
+   "error": null,
+   "valid": true
+  },
+  "N04": {
+   "error": null,
+   "valid": true
+  },
+  "N05": {
+   "error": null,
+   "valid": true
+  },
+  "N06": {
+   "error": null,
+   "valid": true
+  },
+  "N07": {
+   "error": null,
+   "valid": true
+  },
+  "N08": {
+   "error": null,
+   "valid": true
+  },
+  "N09": {
+   "error": null,
+   "valid": true
+  },
+  "N10": {
+   "error": null,
+   "valid": true
+  },
+  "N11": {
+   "error": null,
+   "valid": true
+  },
+  "N12": {
+   "error": null,
+   "valid": true
+  },
+  "N13": {
+   "error": null,
+   "valid": true
+  },
+  "N14": {
+   "error": null,
+   "valid": true
+  },
+  "N15": {
+   "error": null,
+   "valid": true
+  },
+  "N16": {
+   "error": null,
+   "valid": true
+  },
+  "N17": {
+   "error": null,
+   "valid": true
+  },
+  "N18": {
+   "error": null,
+   "valid": true
+  },
+  "N19": {
+   "error": null,
+   "valid": true
+  },
+  "N20": {
+   "error": null,
+   "valid": true
+  },
+  "N21": {
+   "error": null,
+   "valid": true
+  },
+  "N22": {
+   "error": null,
+   "valid": true
+  },
+  "N23": {
+   "error": null,
+   "valid": true
+  },
+  "N24": {
+   "error": null,
+   "valid": true
+  },
+  "N25": {
+   "error": null,
+   "valid": true
+  },
+  "N26": {
+   "error": null,
+   "valid": true
+  },
+  "N27": {
+   "error": null,
+   "valid": true
+  },
+  "N28": {
+   "error": null,
+   "valid": true
+  },
+  "N29": {
+   "error": null,
+   "valid": true
+  },
+  "N30": {
+   "error": null,
+   "valid": true
+  },
+  "N31": {
+   "error": null,
+   "valid": true
+  },
+  "N32": {
+   "error": null,
+   "valid": true
+  },
+  "N33": {
+   "error": null,
+   "valid": true
+  },
+  "N34": {
+   "error": null,
+   "valid": true
+  },
+  "N35": {
+   "error": null,
+   "valid": true
+  },
+  "N36": {
+   "error": null,
+   "valid": true
+  },
+  "N37": {
+   "error": null,
+   "valid": true
+  },
+  "N38": {
+   "error": null,
+   "valid": true
+  },
+  "N39": {
+   "error": null,
+   "valid": true
+  },
+  "N40": {
+   "error": null,
+   "valid": true
+  }
+ },
+ "P": {
+  "P01": {
+   "error": null,
+   "valid": true
+  },
+  "P02": {
+   "error": null,
+   "valid": true
+  },
+  "P03": {
+   "error": null,
+   "valid": true
+  },
+  "P04": {
+   "error": null,
+   "valid": true
+  },
+  "P05": {
+   "error": null,
+   "valid": true
+  },
+  "P06": {
+   "error": null,
+   "valid": true
+  },
+  "P07": {
+   "error": null,
+   "valid": true
+  },
+  "P08": {
+   "error": null,
+   "valid": true
+  },
+  "P09": {
+   "error": null,
+   "valid": true
+  },
+  "P10": {
+   "error": null,
+   "valid": true
+  },
+  "P11": {
+   "error": null,
+   "valid": true
+  },
+  "P12": {
+   "error": null,
+   "valid": true
+  },
+  "P13": {
+   "error": null,
+   "valid": true
+  },
+  "P14": {
+   "error": null,
+   "valid": true
+  },
+  "P15": {
+   "error": null,
+   "valid": true
+  },
+  "P16": {
+   "error": null,
+   "valid": true
+  },
+  "P17": {
+   "error": null,
+   "valid": true
+  },
+  "P18": {
+   "error": null,
+   "valid": true
+  },
+  "P19": {
+   "error": null,
+   "valid": true
+  },
+  "P20": {
+   "error": null,
+   "valid": true
+  },
+  "P21": {
+   "error": null,
+   "valid": true
+  },
+  "P22": {
+   "error": null,
+   "valid": true
+  },
+  "P23": {
+   "error": null,
+   "valid": true
+  },
+  "P24": {
+   "error": null,
+   "valid": true
+  },
+  "P25": {
+   "error": null,
+   "valid": true
+  },
+  "P26": {
+   "error": null,
+   "valid": true
+  },
+  "P27": {
+   "error": null,
+   "valid": true
+  },
+  "P28": {
+   "error": null,
+   "valid": true
+  },
+  "P29": {
+   "error": null,
+   "valid": true
+  },
+  "P30": {
+   "error": null,
+   "valid": true
+  },
+  "P31": {
+   "error": null,
+   "valid": true
+  },
+  "P32": {
+   "error": null,
+   "valid": true
+  },
+  "P33": {
+   "error": null,
+   "valid": true
+  },
+  "P34": {
+   "error": null,
+   "valid": true
+  },
+  "P35": {
+   "error": null,
+   "valid": true
+  },
+  "P36": {
+   "error": null,
+   "valid": true
+  },
+  "P37": {
+   "error": null,
+   "valid": true
+  },
+  "P38": {
+   "error": null,
+   "valid": true
+  },
+  "P39": {
+   "error": null,
+   "valid": true
+  },
+  "P40": {
+   "error": null,
+   "valid": true
+  }
+ }
+}

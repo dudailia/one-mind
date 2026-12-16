@@ -1,0 +1,1692 @@
+{
+  "N/N01": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 67,
+        "code_file": "generation/raw/N/N01_a1_call067.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N01.py",
+    "bot_id": "N01",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N01_a1_call067.code.py",
+    "valid": true
+  },
+  "N/N02": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 65,
+        "code_file": "generation/raw/N/N02_a1_call065.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N02.py",
+    "bot_id": "N02",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N02_a1_call065.code.py",
+    "valid": true
+  },
+  "N/N03": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 64,
+        "code_file": "generation/raw/N/N03_a1_call064.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N03.py",
+    "bot_id": "N03",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N03_a1_call064.code.py",
+    "valid": true
+  },
+  "N/N04": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 13,
+        "code_file": "generation/raw/N/N04_a1_call013.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N04.py",
+    "bot_id": "N04",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N04_a1_call013.code.py",
+    "valid": true
+  },
+  "N/N05": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 49,
+        "code_file": "generation/raw/N/N05_a1_call049.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N05.py",
+    "bot_id": "N05",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N05_a1_call049.code.py",
+    "valid": true
+  },
+  "N/N06": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 48,
+        "code_file": "generation/raw/N/N06_a1_call048.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N06.py",
+    "bot_id": "N06",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N06_a1_call048.code.py",
+    "valid": true
+  },
+  "N/N07": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 26,
+        "code_file": "generation/raw/N/N07_a1_call026.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N07.py",
+    "bot_id": "N07",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N07_a1_call026.code.py",
+    "valid": true
+  },
+  "N/N08": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 12,
+        "code_file": "generation/raw/N/N08_a1_call012.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N08.py",
+    "bot_id": "N08",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N08_a1_call012.code.py",
+    "valid": true
+  },
+  "N/N09": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 15,
+        "code_file": "generation/raw/N/N09_a1_call015.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N09.py",
+    "bot_id": "N09",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N09_a1_call015.code.py",
+    "valid": true
+  },
+  "N/N10": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 17,
+        "code_file": "generation/raw/N/N10_a1_call017.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N10.py",
+    "bot_id": "N10",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N10_a1_call017.code.py",
+    "valid": true
+  },
+  "N/N11": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 7,
+        "code_file": "generation/raw/N/N11_a1_call007.code.py",
+        "error": "Sandbox rule violated: line 223: global/nonlocal not allowed",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": false
+      },
+      {
+        "attempt": 2,
+        "call": 8,
+        "code_file": "generation/raw/N/N11_a2_call008.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N11.py",
+    "bot_id": "N11",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N11_a2_call008.code.py",
+    "valid": true
+  },
+  "N/N12": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 27,
+        "code_file": "generation/raw/N/N12_a1_call027.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N12.py",
+    "bot_id": "N12",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N12_a1_call027.code.py",
+    "valid": true
+  },
+  "N/N13": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 68,
+        "code_file": "generation/raw/N/N13_a1_call068.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N13.py",
+    "bot_id": "N13",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N13_a1_call068.code.py",
+    "valid": true
+  },
+  "N/N14": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 58,
+        "code_file": "generation/raw/N/N14_a1_call058.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N14.py",
+    "bot_id": "N14",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N14_a1_call058.code.py",
+    "valid": true
+  },
+  "N/N15": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 30,
+        "code_file": "generation/raw/N/N15_a1_call030.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N15.py",
+    "bot_id": "N15",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N15_a1_call030.code.py",
+    "valid": true
+  },
+  "N/N16": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 22,
+        "code_file": "generation/raw/N/N16_a1_call022.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N16.py",
+    "bot_id": "N16",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N16_a1_call022.code.py",
+    "valid": true
+  },
+  "N/N17": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 81,
+        "code_file": "generation/raw/N/N17_a1_call081.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N17.py",
+    "bot_id": "N17",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N17_a1_call081.code.py",
+    "valid": true
+  },
+  "N/N18": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 18,
+        "code_file": "generation/raw/N/N18_a1_call018.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N18.py",
+    "bot_id": "N18",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N18_a1_call018.code.py",
+    "valid": true
+  },
+  "N/N19": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 47,
+        "code_file": "generation/raw/N/N19_a1_call047.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N19.py",
+    "bot_id": "N19",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N19_a1_call047.code.py",
+    "valid": true
+  },
+  "N/N20": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 71,
+        "code_file": "generation/raw/N/N20_a1_call071.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N20.py",
+    "bot_id": "N20",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N20_a1_call071.code.py",
+    "valid": true
+  },
+  "N/N21": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 76,
+        "code_file": "generation/raw/N/N21_a1_call076.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N21.py",
+    "bot_id": "N21",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N21_a1_call076.code.py",
+    "valid": true
+  },
+  "N/N22": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 10,
+        "code_file": "generation/raw/N/N22_a1_call010.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N22.py",
+    "bot_id": "N22",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N22_a1_call010.code.py",
+    "valid": true
+  },
+  "N/N23": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 16,
+        "code_file": "generation/raw/N/N23_a1_call016.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N23.py",
+    "bot_id": "N23",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N23_a1_call016.code.py",
+    "valid": true
+  },
+  "N/N24": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 77,
+        "code_file": "generation/raw/N/N24_a1_call077.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N24.py",
+    "bot_id": "N24",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N24_a1_call077.code.py",
+    "valid": true
+  },
+  "N/N25": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 70,
+        "code_file": "generation/raw/N/N25_a1_call070.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N25.py",
+    "bot_id": "N25",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N25_a1_call070.code.py",
+    "valid": true
+  },
+  "N/N26": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 63,
+        "code_file": "generation/raw/N/N26_a1_call063.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N26.py",
+    "bot_id": "N26",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N26_a1_call063.code.py",
+    "valid": true
+  },
+  "N/N27": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 4,
+        "code_file": "generation/raw/N/N27_a1_call004.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N27.py",
+    "bot_id": "N27",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N27_a1_call004.code.py",
+    "valid": true
+  },
+  "N/N28": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 78,
+        "code_file": "generation/raw/N/N28_a1_call078.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N28.py",
+    "bot_id": "N28",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N28_a1_call078.code.py",
+    "valid": true
+  },
+  "N/N29": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 60,
+        "code_file": "generation/raw/N/N29_a1_call060.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N29.py",
+    "bot_id": "N29",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N29_a1_call060.code.py",
+    "valid": true
+  },
+  "N/N30": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 43,
+        "code_file": "generation/raw/N/N30_a1_call043.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N30.py",
+    "bot_id": "N30",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N30_a1_call043.code.py",
+    "valid": true
+  },
+  "N/N31": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 79,
+        "code_file": "generation/raw/N/N31_a1_call079.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N31.py",
+    "bot_id": "N31",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N31_a1_call079.code.py",
+    "valid": true
+  },
+  "N/N32": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 34,
+        "code_file": "generation/raw/N/N32_a1_call034.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N32.py",
+    "bot_id": "N32",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N32_a1_call034.code.py",
+    "valid": true
+  },
+  "N/N33": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 6,
+        "code_file": "generation/raw/N/N33_a1_call006.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N33.py",
+    "bot_id": "N33",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N33_a1_call006.code.py",
+    "valid": true
+  },
+  "N/N34": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 11,
+        "code_file": "generation/raw/N/N34_a1_call011.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N34.py",
+    "bot_id": "N34",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N34_a1_call011.code.py",
+    "valid": true
+  },
+  "N/N35": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 24,
+        "code_file": "generation/raw/N/N35_a1_call024.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N35.py",
+    "bot_id": "N35",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N35_a1_call024.code.py",
+    "valid": true
+  },
+  "N/N36": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 37,
+        "code_file": "generation/raw/N/N36_a1_call037.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N36.py",
+    "bot_id": "N36",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N36_a1_call037.code.py",
+    "valid": true
+  },
+  "N/N37": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 44,
+        "code_file": "generation/raw/N/N37_a1_call044.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N37.py",
+    "bot_id": "N37",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N37_a1_call044.code.py",
+    "valid": true
+  },
+  "N/N38": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 46,
+        "code_file": "generation/raw/N/N38_a1_call046.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N38.py",
+    "bot_id": "N38",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N38_a1_call046.code.py",
+    "valid": true
+  },
+  "N/N39": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 55,
+        "code_file": "generation/raw/N/N39_a1_call055.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N39.py",
+    "bot_id": "N39",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N39_a1_call055.code.py",
+    "valid": true
+  },
+  "N/N40": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 54,
+        "code_file": "generation/raw/N/N40_a1_call054.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/N/N40.py",
+    "bot_id": "N40",
+    "final": true,
+    "persona_id": null,
+    "pool": "N",
+    "source_code_file": "generation/raw/N/N40_a1_call054.code.py",
+    "valid": true
+  },
+  "P/P01": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 23,
+        "code_file": "generation/raw/P/P01_a1_call023.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P01.py",
+    "bot_id": "P01",
+    "final": true,
+    "persona_id": "P01",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P01_a1_call023.code.py",
+    "valid": true
+  },
+  "P/P02": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 32,
+        "code_file": "generation/raw/P/P02_a1_call032.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P02.py",
+    "bot_id": "P02",
+    "final": true,
+    "persona_id": "P02",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P02_a1_call032.code.py",
+    "valid": true
+  },
+  "P/P03": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 35,
+        "code_file": "generation/raw/P/P03_a1_call035.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P03.py",
+    "bot_id": "P03",
+    "final": true,
+    "persona_id": "P03",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P03_a1_call035.code.py",
+    "valid": true
+  },
+  "P/P04": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 45,
+        "code_file": "generation/raw/P/P04_a1_call045.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P04.py",
+    "bot_id": "P04",
+    "final": true,
+    "persona_id": "P04",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P04_a1_call045.code.py",
+    "valid": true
+  },
+  "P/P05": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 66,
+        "code_file": "generation/raw/P/P05_a1_call066.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P05.py",
+    "bot_id": "P05",
+    "final": true,
+    "persona_id": "P05",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P05_a1_call066.code.py",
+    "valid": true
+  },
+  "P/P06": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 28,
+        "code_file": "generation/raw/P/P06_a1_call028.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P06.py",
+    "bot_id": "P06",
+    "final": true,
+    "persona_id": "P06",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P06_a1_call028.code.py",
+    "valid": true
+  },
+  "P/P07": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 72,
+        "code_file": "generation/raw/P/P07_a1_call072.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P07.py",
+    "bot_id": "P07",
+    "final": true,
+    "persona_id": "P07",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P07_a1_call072.code.py",
+    "valid": true
+  },
+  "P/P08": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 73,
+        "code_file": "generation/raw/P/P08_a1_call073.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P08.py",
+    "bot_id": "P08",
+    "final": true,
+    "persona_id": "P08",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P08_a1_call073.code.py",
+    "valid": true
+  },
+  "P/P09": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 59,
+        "code_file": "generation/raw/P/P09_a1_call059.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P09.py",
+    "bot_id": "P09",
+    "final": true,
+    "persona_id": "P09",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P09_a1_call059.code.py",
+    "valid": true
+  },
+  "P/P10": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 82,
+        "code_file": "generation/raw/P/P10_a1_call082.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P10.py",
+    "bot_id": "P10",
+    "final": true,
+    "persona_id": "P10",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P10_a1_call082.code.py",
+    "valid": true
+  },
+  "P/P11": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 3,
+        "code_file": "generation/raw/P/P11_a1_call003.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P11.py",
+    "bot_id": "P11",
+    "final": true,
+    "persona_id": "P11",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P11_a1_call003.code.py",
+    "valid": true
+  },
+  "P/P12": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 25,
+        "code_file": "generation/raw/P/P12_a1_call025.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P12.py",
+    "bot_id": "P12",
+    "final": true,
+    "persona_id": "P12",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P12_a1_call025.code.py",
+    "valid": true
+  },
+  "P/P13": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 51,
+        "code_file": "generation/raw/P/P13_a1_call051.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P13.py",
+    "bot_id": "P13",
+    "final": true,
+    "persona_id": "P13",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P13_a1_call051.code.py",
+    "valid": true
+  },
+  "P/P14": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 40,
+        "code_file": "generation/raw/P/P14_a1_call040.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P14.py",
+    "bot_id": "P14",
+    "final": true,
+    "persona_id": "P14",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P14_a1_call040.code.py",
+    "valid": true
+  },
+  "P/P15": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 41,
+        "code_file": "generation/raw/P/P15_a1_call041.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P15.py",
+    "bot_id": "P15",
+    "final": true,
+    "persona_id": "P15",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P15_a1_call041.code.py",
+    "valid": true
+  },
+  "P/P16": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 2,
+        "code_file": "generation/raw/P/P16_a1_call002.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P16.py",
+    "bot_id": "P16",
+    "final": true,
+    "persona_id": "P16",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P16_a1_call002.code.py",
+    "valid": true
+  },
+  "P/P17": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 14,
+        "code_file": "generation/raw/P/P17_a1_call014.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P17.py",
+    "bot_id": "P17",
+    "final": true,
+    "persona_id": "P17",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P17_a1_call014.code.py",
+    "valid": true
+  },
+  "P/P18": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 9,
+        "code_file": "generation/raw/P/P18_a1_call009.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P18.py",
+    "bot_id": "P18",
+    "final": true,
+    "persona_id": "P18",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P18_a1_call009.code.py",
+    "valid": true
+  },
+  "P/P19": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 33,
+        "code_file": "generation/raw/P/P19_a1_call033.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P19.py",
+    "bot_id": "P19",
+    "final": true,
+    "persona_id": "P19",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P19_a1_call033.code.py",
+    "valid": true
+  },
+  "P/P20": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 29,
+        "code_file": "generation/raw/P/P20_a1_call029.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P20.py",
+    "bot_id": "P20",
+    "final": true,
+    "persona_id": "P20",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P20_a1_call029.code.py",
+    "valid": true
+  },
+  "P/P21": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 75,
+        "code_file": "generation/raw/P/P21_a1_call075.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P21.py",
+    "bot_id": "P21",
+    "final": true,
+    "persona_id": "P21",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P21_a1_call075.code.py",
+    "valid": true
+  },
+  "P/P22": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 20,
+        "code_file": "generation/raw/P/P22_a1_call020.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P22.py",
+    "bot_id": "P22",
+    "final": true,
+    "persona_id": "P22",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P22_a1_call020.code.py",
+    "valid": true
+  },
+  "P/P23": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 56,
+        "code_file": "generation/raw/P/P23_a1_call056.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P23.py",
+    "bot_id": "P23",
+    "final": true,
+    "persona_id": "P23",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P23_a1_call056.code.py",
+    "valid": true
+  },
+  "P/P24": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 36,
+        "code_file": "generation/raw/P/P24_a1_call036.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P24.py",
+    "bot_id": "P24",
+    "final": true,
+    "persona_id": "P24",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P24_a1_call036.code.py",
+    "valid": true
+  },
+  "P/P25": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 38,
+        "code_file": "generation/raw/P/P25_a1_call038.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P25.py",
+    "bot_id": "P25",
+    "final": true,
+    "persona_id": "P25",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P25_a1_call038.code.py",
+    "valid": true
+  },
+  "P/P26": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 21,
+        "code_file": "generation/raw/P/P26_a1_call021.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P26.py",
+    "bot_id": "P26",
+    "final": true,
+    "persona_id": "P26",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P26_a1_call021.code.py",
+    "valid": true
+  },
+  "P/P27": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 80,
+        "code_file": "generation/raw/P/P27_a1_call080.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P27.py",
+    "bot_id": "P27",
+    "final": true,
+    "persona_id": "P27",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P27_a1_call080.code.py",
+    "valid": true
+  },
+  "P/P28": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 62,
+        "code_file": "generation/raw/P/P28_a1_call062.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P28.py",
+    "bot_id": "P28",
+    "final": true,
+    "persona_id": "P28",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P28_a1_call062.code.py",
+    "valid": true
+  },
+  "P/P29": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 53,
+        "code_file": "generation/raw/P/P29_a1_call053.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P29.py",
+    "bot_id": "P29",
+    "final": true,
+    "persona_id": "P29",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P29_a1_call053.code.py",
+    "valid": true
+  },
+  "P/P30": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 42,
+        "code_file": "generation/raw/P/P30_a1_call042.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P30.py",
+    "bot_id": "P30",
+    "final": true,
+    "persona_id": "P30",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P30_a1_call042.code.py",
+    "valid": true
+  },
+  "P/P31": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 5,
+        "code_file": "generation/raw/P/P31_a1_call005.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P31.py",
+    "bot_id": "P31",
+    "final": true,
+    "persona_id": "P31",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P31_a1_call005.code.py",
+    "valid": true
+  },
+  "P/P32": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 52,
+        "code_file": "generation/raw/P/P32_a1_call052.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P32.py",
+    "bot_id": "P32",
+    "final": true,
+    "persona_id": "P32",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P32_a1_call052.code.py",
+    "valid": true
+  },
+  "P/P33": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 74,
+        "code_file": "generation/raw/P/P33_a1_call074.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P33.py",
+    "bot_id": "P33",
+    "final": true,
+    "persona_id": "P33",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P33_a1_call074.code.py",
+    "valid": true
+  },
+  "P/P34": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 39,
+        "code_file": "generation/raw/P/P34_a1_call039.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P34.py",
+    "bot_id": "P34",
+    "final": true,
+    "persona_id": "P34",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P34_a1_call039.code.py",
+    "valid": true
+  },
+  "P/P35": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 50,
+        "code_file": "generation/raw/P/P35_a1_call050.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P35.py",
+    "bot_id": "P35",
+    "final": true,
+    "persona_id": "P35",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P35_a1_call050.code.py",
+    "valid": true
+  },
+  "P/P36": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 31,
+        "code_file": "generation/raw/P/P36_a1_call031.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P36.py",
+    "bot_id": "P36",
+    "final": true,
+    "persona_id": "P36",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P36_a1_call031.code.py",
+    "valid": true
+  },
+  "P/P37": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 61,
+        "code_file": "generation/raw/P/P37_a1_call061.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P37.py",
+    "bot_id": "P37",
+    "final": true,
+    "persona_id": "P37",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P37_a1_call061.code.py",
+    "valid": true
+  },
+  "P/P38": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 19,
+        "code_file": "generation/raw/P/P38_a1_call019.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P38.py",
+    "bot_id": "P38",
+    "final": true,
+    "persona_id": "P38",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P38_a1_call019.code.py",
+    "valid": true
+  },
+  "P/P39": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 57,
+        "code_file": "generation/raw/P/P39_a1_call057.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P39.py",
+    "bot_id": "P39",
+    "final": true,
+    "persona_id": "P39",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P39_a1_call057.code.py",
+    "valid": true
+  },
+  "P/P40": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "call": 69,
+        "code_file": "generation/raw/P/P40_a1_call069.code.py",
+        "error": "",
+        "models_reported": [
+          "claude-opus-5-5"
+        ],
+        "valid": true
+      }
+    ],
+    "bot_file": "bots/P/P40.py",
+    "bot_id": "P40",
+    "final": true,
+    "persona_id": "P40",
+    "pool": "P",
+    "source_code_file": "generation/raw/P/P40_a1_call069.code.py",
+    "valid": true
+  }
+}

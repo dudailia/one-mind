@@ -11,3 +11,4 @@ site/dist/
 results/*/cache/
 *.egg-info/
 .playwright-mcp/
+results/_test_*/
