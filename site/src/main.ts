@@ -14,7 +14,7 @@ async function main(): Promise<void> {
     document.body.appendChild(b);
   }
 
-  const [meta, personas, e1, e2, e3, rP, rC, rN] = await Promise.all([
+  const [meta, personas, e1, e2, e3, rP, rC, rN, rNone] = await Promise.all([
     load<Meta>('meta'),
     load<Personas>('personas'),
     load<E1>('e1'),
@@ -23,12 +23,17 @@ async function main(): Promise<void> {
     load<Replay>('replay_P'),
     load<Replay>('replay_C'),
     load<Replay>('replay_N'),
+    load<Replay>('replay_none'),
   ]);
   const list = personas?.personas ?? [];
 
-  const made = initMade(personas, e3, meta);
-  initHero(personas, e1, meta, (id) => made.showPersona(id, true));
-  initCrash({ P: rP, C: rC, N: rN }, e2, list);
+  const plainIds = (e1?.points ?? [])
+    .filter((p) => p.pool === 'N')
+    .map((p) => p.id.replace(/^N\//, ''))
+    .sort();
+  const made = initMade(personas, e3, meta, plainIds);
+  initHero(personas, e1, e2, meta, (key) => made.showPersona(key, true));
+  initCrash({ P: rP, C: rC, N: rN, none: rNone }, e2, list);
   initResults(e1, e2, e3, meta);
   initMethod(meta, list.length || null);
 }

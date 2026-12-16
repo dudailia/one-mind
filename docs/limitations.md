@@ -67,4 +67,5 @@ real markets.
 - Bootstrap CIs are percentile intervals over tapes (E1) or seeds (E2). Tapes and seeds are the resampling units; bots are
   not resampled, so CIs describe uncertainty about market conditions for *these* bots, not about what a different draw of
   40 bots from the same model would give. (The stretch phase includes a replication pool for that question.)
-- Three primary hypotheses, no multiplicity correction (pre-registered as three separate questions).
+- Four primary tests (H1, H2, H3, H3b). Verdicts use uncorrected 95% CIs (pre-registered); Bonferroni-adjusted 98.75% CIs
+  are reported next to each, and every verdict survives them.

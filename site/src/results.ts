@@ -3,7 +3,7 @@
 
 import { scaleLinear } from 'd3-scale';
 import { cap1, esc, fmt, h1Copy, h2Copy, h3bCopy, h3Copy, h3PairCopy, missing, pct, POOL_NAME, signed, source, words, type ResultCopy } from './copy';
-import { isCI, isNum, type CI, type Diff, type E1, type E2, type E3, type Meta, type Pool } from './data';
+import { isCI, isNum, type CI, type CodeVsBehavior, type Diff, type E1, type E2, type E3, type Meta, type Pool } from './data';
 
 interface Row {
   label: string;
@@ -101,8 +101,9 @@ function scatter(el: HTMLElement, pairs: [number, number][], aria: string): void
   for (const t of y.ticks(4)) s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/><text x="${m.l - 8}" y="${y(t)}" text-anchor="end" dominant-baseline="middle">${fmt(t, 1)}</text>`;
   for (const [a, b] of pairs) s += `<circle class="seed" cx="${x(a).toFixed(1)}" cy="${y(b).toFixed(1)}" r="2.2" opacity="0.35"/>`;
   s += `<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/>`;
-  for (const t of x.ticks(5)) s += `<text x="${x(t)}" y="${H - m.b + 16}" text-anchor="middle">${fmt(t, 1)}</text>`;
-  s += `</svg><p class="axis-note" style="margin-left:${m.l}px">Code similarity (across) against behavior correlation (up), one dot per pair of persona bots.</p>`;
+  const xd = x.domain()[1] - x.domain()[0] < 1 ? 2 : 1;
+  for (const t of x.ticks(5)) s += `<text x="${x(t)}" y="${H - m.b + 16}" text-anchor="middle">${fmt(t, xd)}</text>`;
+  s += `</svg><p class="axis-note" style="margin-left:${m.l}px">Share of code tokens in common (across) against behavior correlation (up), one dot per pair of persona bots.</p>`;
   el.innerHTML = s;
 }
 
@@ -197,6 +198,7 @@ export function initResults(e1: E1 | null, e2: E2 | null, e3: E3 | null, meta: M
 
   // ---- pre-registered sensitivity analyses (next to H1/H2; they do not change the verdicts)
   sensitivityBlock(body, e1);
+  closedLoopBlock(body, e1, e2, renders);
 
   // ---- H3 + H3b (co-primary, reported together)
   const pair = h3PairCopy(e2);
@@ -249,28 +251,38 @@ export function initResults(e1: E1 | null, e2: E2 | null, e3: E3 | null, meta: M
   cap3.className = 'cap';
   cap3.innerHTML = `Pre-registered as H3; rule: ${esc(rule3)}. Co-primary H3b; rule: ${esc(rule3b)}.${isNum(e2?.n_seeds) ? ` ${e2!.n_seeds} seeds per market.` : ''} "No active bots" is the same market with background liquidity only.${e2Disablements(e2)} ${source('e2.json', e2)}`;
   wrap3.appendChild(cap3);
+  diagnosticsBlock(body, e2, renders);
 
   // ---- exploratory
   const ex = document.createElement('div');
   ex.className = 'result';
   body.appendChild(ex);
-  const cvb = e3?.code_vs_behavior;
+  const cvbAny = e3?.code_vs_behavior as Record<string, unknown> | undefined;
+  const perPool = cvbAny && ('P' in cvbAny || 'N' in cvbAny || 'C' in cvbAny);
+  const cvbOf = (k: Pool): CodeVsBehavior | undefined => (perPool ? (cvbAny as Partial<Record<Pool, CodeVsBehavior>>)[k] : k === 'P' ? (cvbAny as CodeVsBehavior | undefined) : undefined);
+  const cvb = cvbOf('P');
   if (!e3) {
     ex.innerHTML = `<div class="col"><h3>Exploratory: does similar code mean similar behavior?</h3>${missing('This exploratory analysis', 'e3.json', 'experiment E3')}</div>`;
   } else {
-    const rho = cvb?.spearman;
-    const tail = `(Spearman ${isNum(rho) ? fmt(rho) : 'n/a'} across ${cvb?.n_pairs ?? 'n/a'} pairs)`;
+    const rho = cvb?.spearman_token_vs_behavior ?? cvb?.spearman;
+    const rhoAst = cvb?.spearman_ast_vs_behavior;
+    const tail = `Rank correlation between how much code two persona bots share and how alike they trade: Spearman ${isNum(rho) ? fmt(rho) : 'n/a'} on shared tokens${isNum(rhoAst) ? `, ${fmt(rhoAst)} on syntax-tree shapes` : ''}, across ${cvb?.n_pairs ?? 'n/a'} pairs.`;
     const sentence = !isNum(rho)
       ? 'Exploratory: the code-versus-behavior comparison is not available yet.'
       : strength(rho) === 'negligible'
-        ? `Exploratory: similar code did not mean similar behavior ${tail}.`
-        : `Exploratory: bots with more similar code ${rho > 0 ? 'behaved more alike' : 'behaved less alike'}, a ${strength(rho)} rank correlation ${tail}.`;
-    ex.innerHTML = `<div class="col"><h3>${esc(sentence)}</h3><p class="lede">Not pre-registered. Shown because it says whether reading the code would have revealed the shared mind.</p></div>`;
-    if (cvb?.pairs?.length) {
+        ? 'Exploratory: similar code did not mean similar behavior.'
+        : `Exploratory: persona bots with more similar code ${rho > 0 ? 'behaved more alike' : 'behaved less alike'}, but the link is ${strength(rho)}.`;
+    const means = (['P', 'N', 'C'] as const).filter((k) => isNum(cvbOf(k)?.mean_token_jaccard));
+    const meanLine = means.length
+      ? ` Average share of tokens two bots' code has in common: ${means.map((k) => `${POOL_SHORT[k]} ${fmt(cvbOf(k)!.mean_token_jaccard)}`).join(', ')}.`
+      : '';
+    ex.innerHTML = `<div class="col"><h3>${esc(sentence)}</h3><p class="lede">Not pre-registered. Shown because it says whether reading the code would have revealed which bots behave alike. ${isNum(rho) ? esc(tail) : ''}${meanLine}</p></div>`;
+    const pairs = (cvb?.pairs ?? []).filter((q) => q.length >= 2).map((q) => [q[0], q[q.length - 1]] as [number, number]);
+    if (pairs.length) {
       const sc = document.createElement('div');
       sc.className = 'chart';
       ex.appendChild(sc);
-      renders.push(() => scatter(sc, cvb.pairs!, `Scatter of code similarity against behavior correlation, ${cvb.pairs!.length} pairs.`));
+      renders.push(() => scatter(sc, pairs, `Scatter of code token overlap against behavior correlation, ${pairs.length} pairs of persona bots.`));
     }
     if (e3.traits?.length) {
       ex.insertAdjacentHTML(
@@ -372,4 +384,131 @@ function sensitivityBlock(body: HTMLElement, e1: E1 | null): void {
   <div class="table-scroll"><table class="traits sens-table"><thead><tr><th scope="col">Analysis</th><th scope="col">Classic minus persona (H1), 95% CI</th><th scope="col">Persona minus plain (H2), 95% CI</th></tr></thead><tbody>${rows}</tbody></table></div>
   <p class="cap">Differences in minds per bot. ${source('e1.json', e1)}</p>`;
   body.appendChild(wrap);
+}
+
+const ORDER_NAME: Record<string, string> = { P: 'persona bots', N: 'plain-prompt bots', C: 'classic designs' };
+
+/** Pre-registered sensitivity: N_eff measured inside the E2 crash markets (closed loop). Never called exploratory. */
+function closedLoopBlock(body: HTMLElement, e1: E1 | null, e2: E2 | null, renders: (() => void)[]): void {
+  const cl = e2?.closed_loop_neff?.pools;
+  const wrap = document.createElement('div');
+  wrap.className = 'result';
+  body.appendChild(wrap);
+  const ks = (['P', 'C', 'N'] as const).filter((k) => isNum(cl?.[k]?.neff_norm));
+  if (!e2 || ks.length < 3) {
+    wrap.innerHTML = `<div class="col"><h3>Inside the crash markets, does the ordering hold?</h3>${missing('The closed-loop count of minds', 'e2.json (closed_loop_neff)', 'experiment E2')}</div>`;
+    return;
+  }
+  const rank = (get: (k: Pool) => number | undefined): string =>
+    (['P', 'C', 'N'] as const)
+      .filter((k) => isNum(get(k)))
+      .sort((a, b) => get(b)! - get(a)!)
+      .join('>');
+  const closedOrder = rank((k) => cl![k]?.neff_norm);
+  const openOrder = rank((k) => e1?.pools?.[k]?.neff_norm);
+  const list = closedOrder
+    .split('>')
+    .map((k) => `${ORDER_NAME[k]} ${fmt(cl![k as Pool]!.neff_norm)}`)
+    .join(', ');
+  const sentence =
+    openOrder && openOrder === closedOrder
+      ? `Inside the crash markets the ordering held: ${list} minds per bot.`
+      : `Inside the crash markets the ordering was ${list} minds per bot${openOrder ? ', different from the test tapes' : ''}.`;
+  wrap.innerHTML = `<div class="col"><h3>${esc(sentence)}</h3><p class="lede">Pre-registered sensitivity analysis. The same count of minds, computed from the bots' trading in the crash markets themselves, where they react to each other and to the shock, instead of on fixed test tapes. It does not change the H1 and H2 verdicts.</p></div>`;
+  const ch = document.createElement('div');
+  ch.className = 'chart';
+  wrap.appendChild(ch);
+  const cap = document.createElement('p');
+  cap.className = 'cap';
+  cap.innerHTML = `Minds per bot in the E2 crash-test markets${isNum(e2.n_seeds) ? `, ${e2.n_seeds} seeds per market` : ''}. ${source('e2.json', e2)}`;
+  wrap.appendChild(cap);
+  renders.push(() => {
+    const rows = (['P', 'N', 'C'] as const).map((k) => {
+      const p = cl![k];
+      return {
+        label: POOL_NAME[k],
+        point: p?.neff_norm,
+        ci: p?.neff_norm_ci95,
+        value: isNum(p?.neff) ? `${fmt(p!.neff!, 1)} minds of ${p!.n_included ?? p!.n_bots ?? '?'}` : 'n/a',
+      };
+    });
+    intervalChart(ch, rows, {
+      domain: [0, 1],
+      tick: (v) => fmt(v, 1),
+      axis: 'Minds per bot inside the crash markets, 95% CI',
+      aria: `Closed-loop minds per bot. ${rows.map((r) => `${r.label} ${fmt(r.point)}`).join(', ')}.`,
+    });
+  });
+}
+
+/** Exploratory, post-hoc crash diagnostics (e2.json diagnostics). Labelled as such in the heading. */
+function diagnosticsBlock(body: HTMLElement, e2: E2 | null, renders: (() => void)[]): void {
+  const d = e2?.diagnostics;
+  const c = d?.comparisons_P_C;
+  const wrap = document.createElement('div');
+  wrap.className = 'result';
+  body.appendChild(wrap);
+  const measures = [
+    ['max_dev_mid', 'Midpoint, pre-registered'],
+    ['max_dev_vwap', 'Volume-weighted price'],
+    ['max_dev_last_trade', 'Last trade price'],
+  ] as const;
+  const have = measures.filter(([k]) => isNum(c?.[k]?.point));
+  if (!d || !have.length) {
+    wrap.innerHTML = `<div class="col"><h3>Exploratory, post-hoc: why the persona markets fell further</h3>${missing('The post-hoc crash diagnostics', 'e2.json (diagnostics)', 'the E2 diagnostics script')}</div>`;
+    return;
+  }
+  const allAbove = have.every(([k]) => isCI(c![k]!.ci95) && c![k]!.ci95![0] > 0);
+  const pts = (k: (typeof measures)[number][0]): string => `${signed(c![k]!.point! * 100, 1)} points`;
+  const sentence = allAbove
+    ? 'Exploratory, post-hoc: persona-bot markets fell further under every price measure we tried, but how much further depends on the measure.'
+    : 'Exploratory, post-hoc: whether persona-bot markets fell further depends on how the price is measured.';
+  const LONG: Record<string, string> = {
+    max_dev_mid: 'midpoint of best bid and ask (the pre-registered measure)',
+    max_dev_vwap: 'volume-weighted average trade price',
+    max_dev_last_trade: 'last trade price',
+  };
+  const byMeasure = have.map(([k]) => `${LONG[k]} ${pts(k)}`).join(', ');
+  const pp = d.per_pool;
+  const conc = (['P', 'C', 'N'] as const).filter((k) => isNum(pp?.[k]?.top5_share_of_taker_selling));
+  const ADJ: Record<string, string> = { P: 'persona-bot', C: 'classic-design', N: 'plain-prompt' };
+  const share = (k: Pool): string => pct(pp![k]!.top5_share_of_taker_selling, 0);
+  const others = conc.filter((k) => k !== 'P');
+  const concLine =
+    conc.includes('P') && others.length
+      ? ` Selling was also more concentrated: the five bots that sold most aggressively (taking liquidity) made ${share('P')} of all bot selling of that kind in persona-bot markets, against ${others.map((k) => `${share(k)} in ${ADJ[k]} markets`).join(' and ')}.`
+      : '';
+  const os = (k: Pool | 'none'): number | undefined => pp?.[k]?.one_sided_steps_mean;
+  const against =
+    isNum(os('P')) && isNum(os('C')) && os('C')! > os('P')!
+      ? ` One check cuts the other way: steps with one side of the book empty were more frequent in classic-design markets (${fmt(os('C'), 1)} per seed on average) than in persona-bot markets (${fmt(os('P'), 1)}), so an empty book side alone does not explain the difference.`
+      : '';
+  wrap.innerHTML = `<div class="col"><h3>${esc(sentence)}</h3><p class="lede">These diagnostics were not pre-registered and were run after the primary results were seen. Persona minus classic, mean largest gap after the shock: ${byMeasure}. The midpoint reacts when one side of the book empties even if little trades; the volume-weighted price moves only with real trades.${concLine} Our reading, also exploratory: a few bots selling at once into a thin bid side, as in the replay above, does much of the damage.${against} None of this is a tested mechanism; it describes this simulator only.</p></div>`;
+  const ch = document.createElement('div');
+  ch.className = 'chart';
+  wrap.appendChild(ch);
+  const cap = document.createElement('p');
+  cap.className = 'cap';
+  const nPairs = c?.max_dev_mid?.n_pairs;
+  cap.innerHTML = `Exploratory, post-hoc.${isNum(nPairs) ? ` ${nPairs} paired seeds.` : ''} ${source('e2.json (diagnostics)', d)}`;
+  wrap.appendChild(cap);
+  renders.push(() => {
+    const rows: Row[] = have.map(([k, label]) => {
+      const x = c![k]!;
+      return {
+        label,
+        point: x.point! * 100,
+        ci: isCI(x.ci95) ? [x.ci95[0] * 100, x.ci95[1] * 100] : undefined,
+        value: `${fmt(x.point! * 100, 1)} pts`,
+      };
+    });
+    const vals = rows.flatMap((r) => [...(isCI(r.ci) ? r.ci : []), ...(isNum(r.point) ? [r.point] : [])]);
+    intervalChart(ch, rows, {
+      domain: span(undefined, undefined, ...vals),
+      zero: true,
+      tick: (v) => fmt(v, 0),
+      axis: 'Persona minus classic, mean largest gap after the shock, percentage points, 95% CI; dashed line = no difference',
+      aria: `Persona minus classic by price measure: ${rows.map((r) => `${r.label} ${fmt(r.point, 1)} points`).join(', ')}.`,
+    });
+  });
 }

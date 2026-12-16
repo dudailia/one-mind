@@ -134,13 +134,15 @@ export interface Headline {
   dek: string; // html
 }
 
-export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta | null): Headline {
+export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta | null, e2: E2 | null = null): Headline {
   const n = nPersonas ?? null;
   const N = n ? `${cap1(words(n))} trader personas` : 'Trader personas';
   const by = modelPhrase(meta);
   const P = e1?.pools?.P;
   const C = e1?.pools?.C;
+  const NP = e1?.pools?.N;
   const o1 = directionalOutcome(e1?.verdicts?.H1);
+  const o2 = h2Outcome(e1?.verdicts?.H2);
 
   if (!e1 || !isNum(P?.neff) || o1 === null) {
     return {
@@ -149,9 +151,38 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
     };
   }
 
-  const nC = C?.n_bots ?? C?.n_included;
+  const nC = C?.n_included ?? C?.n_bots;
   const NC = isNum(nC) ? words(nC) : 'the same number of';
   const neffP = P!.neff!;
+
+  // The one-mind finding sits in the plain-prompt pool: lead with it when the pre-registered H2
+  // verdict says personas added diversity (contradicted, P more diverse than N).
+  const plainCollapsed =
+    o2 === 'contradicted' && e1.verdicts?.H2?.direction !== 'P less diverse than N' && isNum(NP?.neff) && isNum(P?.n_included);
+  if (plainCollapsed) {
+    const nN = NP!.n_included ?? NP!.n_bots;
+    const r = Math.round(NP!.neff!);
+    const h1 = `Without a persona, ${isNum(nN) ? words(nN) : 'the'} AI-written trading bots behaved like ${about(NP!.neff!)} ${r === 1 ? 'mind' : 'minds'}.`;
+    const vsC = isNum(C?.neff)
+      ? {
+          opposite: `, more than ${NC} classic hand-built strategies (${fmt(C!.neff!, 1)}). We had pre-registered the opposite.`,
+          supported: `, fewer than ${NC} classic hand-built strategies (${fmt(C!.neff!, 1)}), as pre-registered.`,
+          'no difference detected': `; ${NC} classic hand-built strategies scored ${fmt(C!.neff!, 1)}, and no difference per bot was detected.`,
+        }[o1]
+      : '.';
+    const s3 = h3Summary(e2);
+    const crash = s3
+      ? {
+          'supported on both': ' Markets full of persona bots also fell further from fair value after the same sell shock.',
+          'supported on one (H3)': ' After the same sell shock, persona-bot markets fell further on one of the two pre-registered measures.',
+          'supported on one (H3b)': ' After the same sell shock, persona-bot markets fell further on one of the two pre-registered measures.',
+          'supported on neither': ' After the same sell shock, markets of persona bots did not fall measurably further.',
+        }[s3]
+      : '';
+    const dek = `In this simulator, bots written for ${n ? words(n) : 'the'} different personas spread out: the ${P!.n_included} that traded behaved like ${fmt(neffP, 1)} independent minds${vsC}${crash}`;
+    return { h1, dek };
+  }
+
   const ciP = isCI(P?.neff_ci95) ? ` (${ciText(P!.neff_ci95!, 1)})` : '';
   const cPart = isNum(C?.neff)
     ? `${cap1(NC)} classic, hand-designed strategies run on the same market tapes behave like ${about(C!.neff!)} (${fmt(C!.neff!, 1)}).`

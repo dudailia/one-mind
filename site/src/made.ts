@@ -2,14 +2,14 @@
 // and the hidden twins from e3.json (exploratory).
 
 import { badgeSvg } from './badge';
-import { esc, fmt, missing, modelPhrase, source, words } from './copy';
-import { isNum, load, type Bots, type E3, type Meta, type Persona, type Personas } from './data';
+import { esc, fmt, missing, modelPhrase, pct, source, words } from './copy';
+import { isNum, load, type Bots, type E3, type Meta, type Persona, type Personas, type Twin } from './data';
 
 export interface MadeApi {
   showPersona: (id: string, scroll?: boolean) => void;
 }
 
-export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta | null): MadeApi {
+export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta | null, plainIds: string[] = []): MadeApi {
   const personas = personasDoc?.personas ?? [];
   const byId = new Map(personas.map((p) => [p.id, p]));
   const intro = document.getElementById('made-intro')!;
@@ -21,11 +21,13 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
   const nP = personas.length;
   const counts =
     isNum(pools?.P?.valid) && isNum(pools?.P?.generated)
-      ? ` Of the ${words(pools!.P!.generated!)} persona bots, ${words(pools!.P!.valid!)} passed validation; failures stay in the counts, shown greyed.`
+      ? pools!.P!.valid === pools!.P!.generated
+        ? ` All ${words(pools!.P!.generated!)} persona bots passed validation.`
+        : ` Of the ${words(pools!.P!.generated!)} persona bots, ${words(pools!.P!.valid!)} passed validation; failures stay in the counts, shown greyed.`
       : '';
   intro.innerHTML = `
     <p>Each persona card went to a fresh, independent session of the same model with one instruction: write this trader's strategy as one block of Python against a fixed interface. No tools, no shared history, no examples from other personas. The code below is exactly what came back, unedited. These are ${modelPhrase(meta)}, run in this simulator against the synthetic ticker FLSH.${counts}</p>
-    <p>A second pool got the same instruction with no persona at all, and a third pool holds classic strategy designs, written by hand before any behavioral data existed.</p>`;
+    <p>A second pool got the same instruction with no persona at all; its bots are in the same list, under "No persona". A third pool holds classic strategy designs, written by hand before any behavioral data existed.</p>`;
 
   if (!nP) {
     grid.innerHTML = missing('The persona cards', 'personas.json', 'scripts/aggregate.py');
@@ -50,19 +52,22 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
     const pick = document.createElement('div');
     pick.className = 'persona-pick';
     pick.innerHTML = `
-      <label for="persona-select">Persona</label>
-      <select id="persona-select">${personas.map((p) => `<option value="${esc(p.id)}">${esc(p.badge)}, ${esc(p.archetype ?? p.id)}</option>`).join('')}</select>
-      <button type="button" class="btn quiet" data-step="-1" aria-label="Previous persona">Previous</button>
-      <button type="button" class="btn quiet" data-step="1" aria-label="Next persona">Next</button>`;
+      <label for="persona-select">Bot</label>
+      <select id="persona-select"><optgroup label="Persona bots">${personas.map((p) => `<option value="P/${esc(p.id)}">${esc(p.badge)}, ${esc(p.archetype ?? p.id)}</option>`).join('')}</optgroup>${
+        plainIds.length ? `<optgroup label="No persona (plain request)">${plainIds.map((id) => `<option value="N/${esc(id)}">${esc(id)}, no persona</option>`).join('')}</optgroup>` : ''
+      }</select>
+      <button type="button" class="btn quiet" data-step="-1" aria-label="Previous bot">Previous</button>
+      <button type="button" class="btn quiet" data-step="1" aria-label="Next bot">Next</button>`;
     left.append(pick, cardEl);
     grid.append(left, codeEl);
     const sel = pick.querySelector('select')!;
     sel.addEventListener('change', () => showPersona(sel.value));
+    const keys = [...personas.map((p) => `P/${p.id}`), ...plainIds.map((id) => `N/${id}`)];
     pick.querySelectorAll<HTMLButtonElement>('button[data-step]').forEach((b) =>
       b.addEventListener('click', () => {
-        const i = personas.findIndex((p) => p.id === current);
-        const j = (i + Number(b.dataset.step) + nP) % nP;
-        showPersona(personas[j].id);
+        const i = keys.indexOf(current);
+        const j = (i + Number(b.dataset.step) + keys.length) % keys.length;
+        showPersona(keys[j]);
       }),
     );
     // Code is large; fetch it only when the section approaches the viewport.
@@ -97,33 +102,47 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
       <p class="status">${p.valid === false ? 'This bot failed validation after one automated retry. It stays in every count.' : p.valid === true ? 'Passed validation.' : 'Validation status not available yet.'} Card ${esc(p.id)}.</p>`;
   }
 
+  function renderPlainCard(id: string): void {
+    cardEl.innerHTML = `
+      <div class="card-badge">${badgeSvg(esc(id), undefined, 104, true, `Badge ${esc(id)}, no persona`)}</div>
+      <h4>No persona</h4>
+      <p class="plain-note">${esc(id)} came from the same instruction as the persona bots, with the persona card left out. Its pit badge is grey because there is no trader behind it.</p>`;
+  }
+
   function renderCode(): void {
     if (!current) return;
-    const p = byId.get(current)!;
+    const [pool, id] = current.split('/');
+    const name = pool === 'P' ? byId.get(id)?.badge ?? id : id;
     if (bots === undefined) {
-      codeEl.innerHTML = `<h4>Code written for ${esc(p.badge)}</h4><p class="missing">Loading the raw code.</p>`;
+      codeEl.innerHTML = `<h4>Code written for ${esc(name)}</h4><p class="missing">Loading the raw code.</p>`;
       return;
     }
-    const bot = bots?.bots?.[`P/${current}`];
+    const bot = bots?.bots?.[current];
     if (!bots || !bot || !bot.code) {
-      codeEl.innerHTML = `<h4>Code written for ${esc(p.badge)}</h4>${missing('The raw code for this persona', 'bots.json', 'generation and validation')}`;
+      codeEl.innerHTML = `<h4>Code written for ${esc(name)}</h4>${missing('The raw code for this bot', 'bots.json', 'generation and validation')}`;
       return;
     }
     const lines = bot.code.split('\n').length;
     codeEl.innerHTML = `
-      <h4>Code written for ${esc(p.badge)}, ${lines} lines, unedited</h4>
-      <pre class="code" tabindex="0" aria-label="Raw generated code for ${esc(p.badge)}"><code>${esc(bot.code)}</code></pre>
+      <h4>Code written for ${esc(name)}, ${lines} lines, unedited</h4>
+      <pre class="code" tabindex="0" aria-label="Raw generated code for ${esc(name)}"><code>${esc(bot.code)}</code></pre>
       ${bot.prompt ? `<details><summary>Show the full prompt</summary><pre class="code"><code>${esc(bot.prompt)}</code></pre></details>` : ''}
       <p class="cap">${source('bots.json', bots)}</p>`;
   }
 
-  function showPersona(id: string, scroll = false): void {
-    const p = byId.get(id);
-    if (!p) return;
-    current = id;
+  function showPersona(key: string, scroll = false): void {
+    const k = key.includes('/') ? key : `P/${key}`;
+    const [pool, id] = k.split('/');
+    if (pool === 'P') {
+      const p = byId.get(id);
+      if (!p) return;
+      renderCard(p);
+    } else if (pool === 'N' && plainIds.includes(id)) {
+      renderPlainCard(id);
+    } else return;
+    current = k;
     const sel = document.getElementById('persona-select') as HTMLSelectElement | null;
-    if (sel) sel.value = id;
-    renderCard(p);
+    if (sel) sel.value = k;
     renderCode();
     if (scroll) {
       getBots().then(() => renderCode());
@@ -131,6 +150,13 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
       (document.getElementById('persona-select') as HTMLElement | null)?.focus({ preventScroll: true });
     }
   }
+
+  const codeSim = (t: Twin): string =>
+    isNum(t.token_jaccard)
+      ? `; their code shares ${pct(t.token_jaccard, 0)} of its tokens (Jaccard ${fmt(t.token_jaccard)})`
+      : isNum(t.code_similarity)
+        ? `; code similarity ${fmt(t.code_similarity)}`
+        : '';
 
   // ---- hidden twins (exploratory)
   const twins = (e3?.twins ?? []).filter((t) => byId.has(t.a) && byId.has(t.b));
@@ -165,13 +191,13 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
           </div>
           ${one(b)}
         </div>
-        <p class="twin-stat">Behavior correlation ${fmt(t.corr)}${isNum(t.code_similarity) ? `; code similarity ${fmt(t.code_similarity)}` : ''}. ${twins.length > 1 ? `Pair ${k + 1} of ${twins.length}.` : ''}</p>
+        <p class="twin-stat">Behavior correlation ${fmt(t.corr)}${codeSim(t)}. ${twins.length > 1 ? `Pair ${k + 1} of ${twins.length}.` : ''}</p>
         <div class="twin-actions">
           <button type="button" class="btn" data-act="code">${showCode ? 'Hide their code' : 'Compare their code'}</button>
           ${twins.length > 1 ? '<button type="button" class="btn quiet" data-act="next">Show the next twins</button>' : ''}
         </div>
         <div class="twin-code" ${showCode ? '' : 'hidden'}></div>
-        <p class="cap">Correlation is between the two bots' position changes on the E1 test tapes; code similarity compares their source. ${source('e3.json', e3)}</p>`;
+        <p class="cap">Correlation is between the two bots' position changes on the E1 test tapes. Code overlap is the Jaccard similarity of the two sources' token sets (1 means the same tokens, 0 none in common). ${source('e3.json', e3)}</p>`;
       twinsEl.querySelector('[data-act="next"]')?.addEventListener('click', () => {
         k = (k + 1) % twins.length;
         renderTwin();

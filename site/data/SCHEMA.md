@@ -118,3 +118,16 @@ H3b supported), `?fixtures=both` (H2 supported with P less diverse, H3 and H3b s
   "code_vs_behavior": { "spearman": 0.32, "n_pairs": 741, "pairs": [[code_sim, behav_corr], ...] },
   "traits": [ {"trait": "horizon", "feature": "turnover", "spearman": -0.1, "n": 39} ] }
 ```
+
+## Fields the site reads since iteration 2 (all present in the e1-main / e2-main aggregate)
+- `e1.json` `points[]` (pool N rows drive the plain-prompt badge field; P rows override `personas.json` cluster),
+  `embedding_method` (the clustering threshold is parsed from "corr 0.5" for the caption),
+  `activity.P.zero_variance_bots` (those badges are dimmed and piled as "never traded").
+- `e2.json` `closed_loop_neff.pools.*.{neff, neff_norm, neff_norm_ci95, n_included}` (pre-registered sensitivity chart),
+  `per_seed_max_dev_by_seed.<pool>` (rank of the replayed seed among all seeds),
+  `diagnostics` (`run_id`, `comparisons_P_C.{max_dev_mid, max_dev_vwap, max_dev_last_trade}`,
+  `per_pool.*.{top5_share_of_taker_selling, one_sided_steps_mean}`), shown only as "exploratory, post-hoc".
+- `replay_*.json` `bot_badges`, `bot_jackets` (null jacket = grey "no persona" badge); `replay_none.json` is the
+  "Background only" market.
+- `e3.json` `code_vs_behavior.<pool>.{spearman_token_vs_behavior, spearman_ast_vs_behavior, mean_token_jaccard, pairs}`
+  (`pairs` rows are `[token_jaccard, ast_jaccard, behavior_corr]`), `twins[].token_jaccard`.

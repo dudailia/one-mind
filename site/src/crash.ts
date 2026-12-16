@@ -2,12 +2,15 @@
 // badges, which flash Signal red when they sell. Motion here only answers the user.
 
 import { scaleLinear } from 'd3-scale';
-import { esc, fmt, missing, pct, POOL_NAME, source, words } from './copy';
+import { cap1, esc, fmt, missing, pct, source, words } from './copy';
 import { isNum, type E2, type Persona, type Pool, type Replay } from './data';
+
+type Market = Pool | 'none';
+const MARKET_LABEL: Record<Market, string> = { P: 'Persona bots', C: 'Classic designs', N: 'Plain-prompt bots', none: 'Background only' };
 
 interface Prepared {
   r: Replay;
-  pool: Pool;
+  pool: Market;
   n: number;
   sells: number[][]; // per step: bot indices that sold
   buys: number[][];
@@ -16,12 +19,16 @@ interface Prepared {
   worst: number; // step index of largest |mid - f| / f
   worstDev: number;
   labels: { text: string; jacket: string | null }[];
+  burst: number; // step index of the largest one-step burst of bot selling in the ten steps up to `worst`, -1 if none
+  burstQty: number;
+  burstWho: string[];
 }
 
 const SPEEDS = [1, 4, 16];
+const listNames = (w: string[]): string => (w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}` : (w[0] ?? ''));
 const BASE_RATE = 24; // steps per second at 1x
 
-function prepare(r: Replay | null, pool: Pool, personas: Map<string, Persona>): Prepared | null {
+function prepare(r: Replay | null, pool: Market, personas: Map<string, Persona>): Prepared | null {
   if (!r || !Array.isArray(r.t) || !Array.isArray(r.mid) || !Array.isArray(r.f)) return null;
   const n = Math.min(r.t.length, r.mid.length, r.f.length);
   if (n < 2) return null;
@@ -47,23 +54,35 @@ function prepare(r: Replay | null, pool: Pool, personas: Map<string, Persona>): 
       worst = i;
     }
   }
-  const labels = (r.bot_ids ?? []).map((id) => {
+  const labels = (r.bot_ids ?? []).map((id, i) => {
     const p = personas.get(id);
-    return p ? { text: p.badge, jacket: p.jacket } : { text: id, jacket: null };
+    const text = r.bot_badges?.[i] ?? p?.badge ?? id;
+    const jacket = r.bot_jackets?.[i] ?? p?.jacket ?? null;
+    return { text, jacket };
   });
-  return { r, pool, n, sells, buys, maxQty, priceScale, worst, worstDev, labels };
+  let burst = -1;
+  let burstQty = 0;
+  for (let k = Math.max(0, worst - 10); k <= worst; k++) {
+    const q = (r.bot_dq?.[k] ?? []).reduce((s, d) => s + (d[1] < 0 ? -d[1] : 0), 0);
+    if (q > burstQty) {
+      burstQty = q;
+      burst = k;
+    }
+  }
+  const burstWho = burst >= 0 ? (r.bot_dq?.[burst] ?? []).filter((d) => d[1] < 0).map((d) => labels[d[0]]?.text ?? String(d[0])) : [];
+  return { r, pool, n, sells, buys, maxQty, priceScale, worst, worstDev, labels, burst, burstQty, burstWho };
 }
 
 export function initCrash(
-  replays: Partial<Record<Pool, Replay | null>>,
+  replays: Partial<Record<Market, Replay | null>>,
   e2: E2 | null,
   personaList: Persona[],
 ): void {
   const intro = document.getElementById('crash-intro')!;
   const fig = document.getElementById('crash-fig')!;
   const personas = new Map(personaList.map((p) => [p.id, p]));
-  const order: Pool[] = ['P', 'C', 'N'];
-  const prepared = new Map<Pool, Prepared>();
+  const order: Market[] = ['P', 'C', 'N', 'none'];
+  const prepared = new Map<Market, Prepared>();
   for (const k of order) {
     const p = prepare(replays[k] ?? null, k, personas);
     if (p) prepared.set(k, p);
@@ -77,7 +96,7 @@ export function initCrash(
     ? `At step ${shockStep}, a large sell order${isNum(qty) ? ` of ${qty.toLocaleString('en-US')} shares` : ''} hits FLSH${isNum(dur) ? ` over ${dur} steps` : ''}, identical in every market.`
     : 'Partway through, an identical large sell order hits FLSH in every market.';
   const seeds = isNum(e2?.n_seeds) ? ` The replay shows one seed; the results below use all ${words(e2!.n_seeds!)} seeds per market.` : '';
-  intro.innerHTML = `<p>Each simulated market starts calm, with the same background liquidity. ${shockText} The only thing that differs is who the active traders are: persona bots in one market, classic strategy designs in the other.${seeds}</p>`;
+  intro.innerHTML = `<p>Each simulated market starts calm, with the same background liquidity. ${shockText} The only thing that differs is who the active traders are: the persona bots, the classic strategy designs, the plain-prompt bots, or nobody but the background liquidity.${seeds}</p>`;
 
   if (!any) {
     fig.innerHTML = missing('The crash replay', 'replay_P.json and replay_C.json', 'experiment E2');
@@ -89,10 +108,11 @@ export function initCrash(
     <canvas role="img"></canvas>
     <div class="crash-controls">
       <button type="button" class="btn" data-act="play">Play the crash</button>
+      <button type="button" class="btn quiet" data-act="zoom" aria-pressed="false">Zoom to the drop</button>
       <fieldset class="seg" data-g="speed"><legend>Playback speed</legend>${SPEEDS.map((s, i) => `<label><input type="radio" name="speed" value="${s}" ${i === 0 ? 'checked' : ''}><span>${s}×</span></label>`).join('')}</fieldset>
       <fieldset class="seg" data-g="pool"><legend>Market</legend>${order
         .filter((k) => prepared.has(k))
-        .map((k, i) => `<label><input type="radio" name="pool" value="${k}" ${i === 0 ? 'checked' : ''}><span>${POOL_NAME[k]}</span></label>`)
+        .map((k, i) => `<label><input type="radio" name="pool" value="${k}" ${i === 0 ? 'checked' : ''}><span>${MARKET_LABEL[k]}</span></label>`)
         .join('')}</fieldset>
       <div class="scrub"><label for="scrub">Step</label><input id="scrub" type="range" min="0" step="1" /></div>
     </div>
@@ -102,17 +122,19 @@ export function initCrash(
       <div><dt>Fundamental value</dt><dd data-k="f"></dd></div>
       <div><dt>Gap</dt><dd data-k="gap"></dd></div>
     </dl>
+    <p class="crash-event" data-k="event"></p>
     <p class="cap" data-k="cap"></p>`;
   const canvas = fig.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
   const playBtn = fig.querySelector<HTMLButtonElement>('[data-act="play"]')!;
+  const zoomBtn = fig.querySelector<HTMLButtonElement>('[data-act="zoom"]')!;
   const scrub = fig.querySelector<HTMLInputElement>('#scrub')!;
   const out = (k: string): HTMLElement => fig.querySelector(`[data-k="${k}"]`)!;
-  const missingPools = order.filter((k) => k !== 'N' && !prepared.has(k));
+  const missingPools = order.filter((k) => !prepared.has(k));
   if (missingPools.length) {
     fig.insertAdjacentHTML(
       'beforeend',
-      missing(`The ${missingPools.map((k) => POOL_NAME[k].toLowerCase()).join(' and ')} replay`, missingPools.map((k) => `replay_${k}.json`).join(', '), 'experiment E2'),
+      missing(`The ${missingPools.map((k) => MARKET_LABEL[k].toLowerCase()).join(' and ')} replay`, missingPools.map((k) => `replay_${k}.json`).join(', '), 'experiment E2'),
     );
   }
 
@@ -134,12 +156,20 @@ export function initCrash(
   let last = 0;
   let acc = 0;
   let started = false; // until the user plays or scrubs, the playhead rests at the largest gap
+  let zoom = false; // zoomed onto the steps around the largest gap
+  let zoomT: [number, number] | null = null; // zoom window in simulated steps, kept across markets
+  const zoomRange = (): [number, number] => [Math.max(0, cur.worst - 14), Math.min(cur.n - 1, cur.worst + 26)];
+  const tIndex = (t: number): number => {
+    const j = cur.r.t.findIndex((v) => v >= t);
+    return j < 0 ? cur.n - 1 : j;
+  };
+  const visible = (): [number, number] => (zoom && zoomT ? [tIndex(zoomT[0]), tIndex(zoomT[1])] : [0, cur.n - 1]);
 
   let C: Record<string, string> = {};
   const readColors = (): void => {
     const cs = getComputedStyle(document.documentElement);
     C = {};
-    for (const k of ['ground', 'ink', 'ink-2', 'rule', 'rule-soft', 'plate', 'signal', 'mustard', 'oxblood', 'pine', 'cobalt', 'plum']) {
+    for (const k of ['ground', 'ink', 'ink-2', 'rule', 'rule-soft', 'plate', 'signal', 'plain', 'mustard', 'oxblood', 'pine', 'cobalt', 'plum']) {
       C[k] = cs.getPropertyValue(`--${k}`).trim();
     }
   };
@@ -158,9 +188,10 @@ export function initCrash(
     W = fig.clientWidth;
     wide = W >= 760;
     const n = cur.labels.length;
-    perRow = Math.max(1, Math.min(n, Math.floor((W + 4) / ((wide ? 44 : 34) + 4))));
-    stripRows = Math.ceil(n / perRow);
-    const stripH = stripRows * ((wide ? 30 : 26) + 6);
+    perRow = Math.max(1, Math.min(n, Math.floor((W + 4) / ((wide ? 44 : 40) + 4))));
+    // Phones show one row: only the bots that sold in the last few steps (the full strip was four rows).
+    stripRows = n === 0 ? 0 : wide ? Math.ceil(n / perRow) : 1;
+    const stripH = n === 0 ? 0 : wide ? stripRows * 36 : 22 + 32;
     H = wide ? 318 + stripH : 232 + 168 + 14 + stripH;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * dpr);
@@ -182,7 +213,8 @@ export function initCrash(
 
     // --- price chart
     const m = { l: 52, r: 10, t: wide ? 30 : 46, b: 26 };
-    const x = scaleLinear().domain([r.t[0], r.t[cur.n - 1]]).range([chart.x + m.l, chart.x + chart.w - m.r]);
+    const [va, vb] = visible();
+    const x = scaleLinear().domain([r.t[va], r.t[vb]]).range([chart.x + m.l, chart.x + chart.w - m.r]);
     const y = scaleLinear().domain([lo - padY, hi + padY]).nice().range([chart.y + chart.h - m.b, chart.y + m.t]);
 
     ctx.font = font(12);
@@ -201,7 +233,11 @@ export function initCrash(
     }
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    for (const tv of x.ticks(wide ? 6 : 3)) ctx.fillText(String(tv), x(tv), chart.y + chart.h - m.b + 8);
+    for (const tv of x.ticks(wide ? 6 : 3)) if (Number.isInteger(tv)) ctx.fillText(String(tv), x(tv), chart.y + chart.h - m.b + 8);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(chart.x + m.l, chart.y, chart.w - m.l - m.r, chart.h);
+    ctx.clip();
 
     // shock window
     if (isNum(r.shock_step) && isNum(r.shock_end)) {
@@ -215,11 +251,14 @@ export function initCrash(
     // deviation wedge between price and fundamental, up to the playhead (the crash itself)
     ctx.fillStyle = C.signal;
     ctx.globalAlpha = 0.22;
-    ctx.beginPath();
-    for (let i = 0; i <= idx; i++) ctx.lineTo(x(r.t[i]), y(r.mid[i]));
-    for (let i = idx; i >= 0; i--) ctx.lineTo(x(r.t[i]), y(r.f[i]));
-    ctx.closePath();
-    ctx.fill();
+    const hi_ = Math.min(idx, vb);
+    if (hi_ >= va) {
+      ctx.beginPath();
+      for (let i = va; i <= hi_; i++) ctx.lineTo(x(r.t[i]), y(r.mid[i]));
+      for (let i = hi_; i >= va; i--) ctx.lineTo(x(r.t[i]), y(r.f[i]));
+      ctx.closePath();
+      ctx.fill();
+    }
     ctx.globalAlpha = 1;
 
     // fundamental
@@ -227,7 +266,7 @@ export function initCrash(
     ctx.setLineDash([5, 4]);
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    for (let i = 0; i < cur.n; i++) ctx.lineTo(x(r.t[i]), y(r.f[i]));
+    for (let i = va; i <= vb; i++) ctx.lineTo(x(r.t[i]), y(r.f[i]));
     ctx.stroke();
     ctx.setLineDash([]);
 
@@ -235,14 +274,50 @@ export function initCrash(
     ctx.strokeStyle = C['rule'];
     ctx.lineWidth = 1;
     ctx.beginPath();
-    for (let i = idx; i < cur.n; i++) ctx.lineTo(x(r.t[i]), y(r.mid[i]));
+    for (let i = Math.max(idx, va); i <= vb; i++) ctx.lineTo(x(r.t[i]), y(r.mid[i]));
     ctx.stroke();
     ctx.strokeStyle = C.ink;
     ctx.lineWidth = 2;
     ctx.lineJoin = 'round';
     ctx.beginPath();
-    for (let i = 0; i <= idx; i++) ctx.lineTo(x(r.t[i]), y(r.mid[i]));
+    for (let i = va; i <= hi_; i++) ctx.lineTo(x(r.t[i]), y(r.mid[i]));
     ctx.stroke();
+    if (zoom) {
+      // At this scale each step is wide enough to mark: one dot per recorded midpoint.
+      ctx.fillStyle = C.ink;
+      for (let i = va; i <= hi_; i++) {
+        ctx.beginPath();
+        ctx.arc(x(r.t[i]), y(r.mid[i]), 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // zoomed: name the burst of selling and the largest gap on the chart itself
+    if (zoom) {
+      ctx.font = font(12, 500);
+      ctx.textBaseline = 'middle';
+      const note = (i: number, text: string, row: number): void => {
+        if (i < va || i > vb) return;
+        const xx = Math.round(x(r.t[i])) + 0.5;
+        const yy = chart.y + m.t + 8 + row * 18;
+        ctx.strokeStyle = C['ink-2'];
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.moveTo(xx, yy + 8);
+        ctx.lineTo(xx, y(r.mid[i]) - 6);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const tw = ctx.measureText(text).width;
+        const right = xx + 6 + tw > chart.x + chart.w - m.r;
+        ctx.textAlign = right ? 'right' : 'left';
+        ctx.fillStyle = C.ink;
+        ctx.fillText(text, right ? xx - 6 : xx + 6, yy);
+      };
+      if (cur.burst >= 0 && cur.burstWho.length && cur.burst !== cur.worst)
+        note(cur.burst, `${listNames(cur.burstWho)} sell ${cur.burstQty}`, 0);
+      note(cur.worst, `largest gap, ${pct((r.mid[cur.worst] - r.f[cur.worst]) / r.f[cur.worst], 1)}`, cur.burst >= 0 && cur.burst !== cur.worst ? 1 : 0);
+    }
 
     // playhead
     const px = Math.round(x(r.t[idx])) + 0.5;
@@ -256,6 +331,7 @@ export function initCrash(
     ctx.beginPath();
     ctx.arc(px, y(r.mid[idx]), 4, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
 
     // legend (direct, top-left)
     ctx.textAlign = 'left';
@@ -401,20 +477,35 @@ export function initCrash(
     const n = labels.length;
     if (!n) return;
     const gap = 4;
-    const bw = Math.min(44, (box.w - gap * (perRow - 1)) / perRow);
-    const bh = Math.min(wide ? 30 : 26, bw * 0.75);
     // Pulse: a sell at step k glows with decay over the next few steps.
     const glow = new Float32Array(n);
     for (let k = Math.max(0, idx - 8); k <= idx; k++) {
       const a = Math.pow(0.72, idx - k);
       for (const b of cur.sells[k]) if (b < n) glow[b] = Math.max(glow[b], a);
     }
-    labels.forEach((lab, i) => {
-      const row = Math.floor(i / perRow);
-      const col = i % perRow;
+    let shown = labels.map((_, i) => i);
+    let top = box.y;
+    if (!wide) {
+      // Phone: one row, only the bots that sold in the last few steps, most recent first.
+      shown = shown.filter((i) => glow[i] > 0.05).sort((p, q) => glow[q] - glow[p]);
+      ctx.font = font(12, 500);
+      ctx.fillStyle = C['ink-2'];
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const more = shown.length > perRow ? `, ${shown.length - perRow} more not shown` : '';
+      ctx.fillText(shown.length ? `Bots that sold in the last few steps${more}` : 'No bot sold in the last few steps', box.x, box.y + 8);
+      shown = shown.slice(0, perRow);
+      top = box.y + 22;
+    }
+    const bw = Math.min(wide ? 44 : 40, (box.w - gap * (perRow - 1)) / perRow);
+    const bh = Math.min(wide ? 30 : 28, bw * 0.75);
+    shown.forEach((i, slot) => {
+      const lab = labels[i];
+      const row = Math.floor(slot / perRow);
+      const col = slot % perRow;
       const bx = box.x + col * (bw + gap);
-      const by = box.y + row * (bh + 6);
-      ctx.fillStyle = lab.jacket ? C[lab.jacket] : C['rule'];
+      const by = top + row * (bh + 6);
+      ctx.fillStyle = lab.jacket && C[lab.jacket] ? C[lab.jacket] : C.plain;
       ctx.fillRect(bx, by, bw, bh);
       const ins = Math.max(2, bw * 0.08);
       const topIns = Math.max(3, bh * 0.22);
@@ -436,20 +527,78 @@ export function initCrash(
     });
   }
 
+  /** One paragraph describing the largest gap in the replayed seed, written from the replay itself. */
+  function eventText(): string {
+    const r = cur.r;
+    const w = cur.worst;
+    const gap = r.f[w] ? (r.mid[w] - r.f[w]) / r.f[w] : NaN;
+    const bids = (r.bids?.[w] ?? []).map((l) => l[0] * cur.priceScale);
+    const asks = (r.asks?.[w] ?? []).map((l) => l[0] * cur.priceScale);
+    const bb = bids.length ? Math.max(...bids) : NaN;
+    const ba = asks.length ? Math.min(...asks) : NaN;
+    const parts: string[] = [];
+    parts.push(
+      `Largest gap in this seed: step ${r.t[w]}, when the midpoint price was ${fmt(r.mid[w])} against a fundamental value of ${fmt(r.f[w])} (${pct(gap, 2)}).`,
+    );
+    if (isNum(bb) && isNum(ba)) {
+      parts.push(
+        `At that step the best bid was ${fmt(bb)} and the best ask ${fmt(ba)}. The midpoint sits halfway between them, so a bid side that empties for a moment pulls it down even when few shares trade.`,
+      );
+    }
+    const { burst, burstQty, burstWho: who } = cur;
+    if (burst >= 0 && who.length) {
+      const names = listNames(who);
+      const bbB = (r.bids?.[burst] ?? []).map((l) => l[0] * cur.priceScale);
+      const when = burst === w ? 'At the same step' : `${cap1(words(w - burst))} ${w - burst === 1 ? 'step' : 'steps'} earlier, at step ${r.t[burst]}`;
+      parts.push(
+        `${when}, ${who.length === 1 ? `${names} sold ${burstQty} shares` : `${names} sold ${burstQty} shares between them`} in one step${bbB.length ? ` and the best bid fell to ${fmt(Math.max(...bbB))}` : ''}.`,
+      );
+    }
+    let back = -1;
+    for (let k = w + 1; k < cur.n; k++) {
+      const g = r.f[k] ? Math.abs(r.mid[k] - r.f[k]) / r.f[k] : 0;
+      if (g < cur.worstDev / 2) {
+        back = k - w;
+        break;
+      }
+    }
+    if (back > 0) parts.push(`The gap was back under half that size ${back === 1 ? 'one step' : `${words(back)} steps`} later.`);
+    // Where this seed sits among all seeds of the same market (e2.json).
+    const all = e2?.per_seed_max_dev_by_seed?.[cur.pool];
+    const mine = all?.find((d) => d[0] === r.seed)?.[1];
+    if (all && isNum(mine)) {
+      const larger = all.filter((d) => d[1] > mine).length;
+      parts.push(
+        `Across all ${words(all.length)} seeds of this market, ${larger === 0 ? 'none had' : `${larger} had`} a larger post-shock gap than this one (${pct(mine, 2)}; ${esc(e2?.run_id ?? 'run id missing')}).`,
+      );
+    }
+    return parts.join(' ');
+  }
+
   function setCaption(): void {
     const r = cur.r;
-    const name = POOL_NAME[cur.pool].toLowerCase();
+    const name = MARKET_LABEL[cur.pool].toLowerCase();
     canvas.setAttribute(
       'aria-label',
       `Replay of the ${name} market${isNum(r.seed) ? `, seed ${r.seed}` : ''}. The largest gap between price and fundamental value is ${pct(cur.worstDev, 2)}, at step ${r.t[cur.worst]}.`,
     );
-    out('cap').innerHTML = `${POOL_NAME[cur.pool]} market${isNum(r.seed) ? `, seed ${r.seed}` : ''}. Largest gap from fundamental value in this seed: ${pct(cur.worstDev, 2)} at step ${r.t[cur.worst]}. Badges along the bottom are the active bots; one flashes red when it sells. The playhead starts at the largest gap. ${source(`replay_${esc(cur.pool)}.json`, r)}`;
+    out('event').innerHTML = eventText();
+    const strip = cur.labels.length
+      ? wide
+        ? 'Badges along the bottom are the active bots; one flashes red when it sells.'
+        : 'Below the order book, the bots that just sold flash red.'
+      : 'This market has no active bots, only the background liquidity.';
+    out('cap').innerHTML = `${MARKET_LABEL[cur.pool]} market${isNum(r.seed) ? `, seed ${r.seed}` : ''}. ${strip} The playhead starts at the largest gap. ${source(`replay_${esc(cur.pool)}.json`, r)}`;
     scrub.max = String(cur.n - 1);
+  }
+
+  function end(): number {
+    return zoom ? visible()[1] : cur.n - 1;
   }
 
   function setPlaying(v: boolean): void {
     playing = v;
-    playBtn.textContent = v ? 'Pause' : idx >= cur.n - 1 ? 'Play the crash again' : 'Play the crash';
+    playBtn.textContent = v ? 'Pause' : idx >= end() ? 'Play the crash again' : 'Play the crash';
     if (v) {
       last = performance.now();
       acc = 0;
@@ -459,15 +608,16 @@ export function initCrash(
 
   function tick(now: number): void {
     if (!playing) return;
-    acc += ((now - last) / 1000) * BASE_RATE * speed;
+    // Zoomed in, playback slows to a few steps per second so each step can be read.
+    acc += ((now - last) / 1000) * (zoom ? 4 : BASE_RATE) * speed;
     last = now;
     const step = Math.floor(acc);
     if (step > 0) {
       acc -= step;
-      idx = Math.min(cur.n - 1, idx + step);
+      idx = Math.min(end(), idx + step);
       draw();
     }
-    if (idx >= cur.n - 1) {
+    if (idx >= end()) {
       setPlaying(false);
       return;
     }
@@ -476,14 +626,34 @@ export function initCrash(
 
   playBtn.addEventListener('click', () => {
     if (playing) return setPlaying(false);
-    if (!started || idx >= cur.n - 1) idx = 0;
+    if (!started || idx >= end()) idx = visible()[0];
     started = true;
     setPlaying(true);
+  });
+  zoomBtn.addEventListener('click', () => {
+    if (playing) setPlaying(false);
+    zoom = !zoom;
+    if (zoom) {
+      const [a, b] = zoomRange();
+      zoomT = [cur.r.t[a], cur.r.t[b]];
+      idx = Math.max(a, cur.worst - 8);
+      started = true;
+    } else {
+      zoomT = null;
+    }
+    zoomBtn.textContent = zoom ? 'Show all steps' : 'Zoom to the drop';
+    zoomBtn.setAttribute('aria-pressed', String(zoom));
+    setPlaying(false);
+    draw();
   });
   scrub.addEventListener('input', () => {
     idx = Number(scrub.value);
     started = true;
     if (playing) setPlaying(false);
+    if (zoom) {
+      const [a, b] = visible();
+      if (idx < a || idx > b) zoomBtn.click();
+    }
     draw();
   });
   fig.querySelectorAll<HTMLInputElement>('input[name="speed"]').forEach((el) =>
@@ -493,16 +663,16 @@ export function initCrash(
   );
   fig.querySelectorAll<HTMLInputElement>('input[name="pool"]').forEach((el) =>
     el.addEventListener('change', () => {
-      const next = prepared.get(el.value as Pool);
+      const next = prepared.get(el.value as Market);
       if (!next) return;
       const t = cur.r.t[idx];
       cur = next;
-      // keep the same simulated step when switching markets
+      // keep the same simulated step (and the same zoom window) when switching markets
       let j = cur.r.t.findIndex((v) => v >= t);
       if (j < 0) j = cur.n - 1;
       idx = j;
-      setCaption();
       size();
+      setCaption();
       draw();
     }),
   );
@@ -515,6 +685,7 @@ export function initCrash(
     if (fig.clientWidth === lastW) return;
     lastW = fig.clientWidth;
     size();
+    setCaption();
     draw();
   }).observe(fig);
 }

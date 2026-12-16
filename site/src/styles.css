@@ -13,6 +13,7 @@
   --pine: #2f6b57;
   --cobalt: #3555a3;
   --plum: #6c4a7e;
+  --plain: #6b7782; /* jacket of a badge with no persona: 3.7:1 on Fog */
 
   --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -33,6 +34,7 @@
     --rule-soft: #2c3a47;
     --plate: #e4e8eb;
     --code-ground: #15202a;
+    --plain: #8a96a1; /* 5.1:1 on Night */
   }
 }
 
@@ -278,35 +280,76 @@ select option {
 }
 
 /* ---------- hero ---------- */
+/* Iteration 2: headline, dek and both badge fields fit above the fold at 1440x900 and 390x844. */
 .hero {
-  padding-top: clamp(48px, 9vw, 120px);
+  padding-top: clamp(24px, 4.2vw, 56px);
 }
 
 .headline {
-  font-size: clamp(2.4rem, 5.6vw, 4.25rem);
-  line-height: 1.04;
+  font-size: clamp(1.875rem, 3.5vw, 3.25rem);
+  line-height: 1.06;
   letter-spacing: -0.022em;
   font-weight: 650;
-  margin: 0 0 0.45em;
-  max-width: 17ch;
+  margin: 0 0 0.4em;
+  max-width: 26ch;
   text-wrap: balance;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .dek {
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
   line-height: 1.5;
-  max-width: 58ch;
+  max-width: 62ch;
   margin: 0;
   text-wrap: pretty;
 }
 @media (max-width: 640px) {
   .dek {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
+    line-height: 1.48;
   }
 }
 
+.hero .col {
+  max-width: none; /* the headline sets its own measure; the dek keeps 62ch */
+}
+
 .field-wrap {
-  margin: clamp(36px, 5vw, 64px) 0 0;
+  margin: clamp(20px, 3vw, 40px) 0 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 clamp(32px, 4.5vw, 72px);
+}
+@media (max-width: 760px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+.field-title {
+  font: 600 1rem/1.3 var(--sans);
+  margin: 0 0 4px;
+}
+.field-sum {
+  font: 400 0.875rem/1.4 var(--sans);
+  color: var(--ink-2);
+  margin: 0;
+  max-width: 52ch;
+}
+@media (max-width: 640px) {
+  .field-title {
+    font-size: 0.9375rem;
+    margin: 0;
+  }
+  .field-sum {
+    font-size: 0.8125rem;
+  }
 }
 
 .field {
@@ -342,8 +385,12 @@ select option {
   fill: #1b2733;
   letter-spacing: 0.04em;
 }
-.badge.invalid .letters {
+.badge.invalid .letters,
+.badge.silent .letters {
   fill: #55626e;
+}
+.badge.silent > rect:nth-child(2) {
+  opacity: 0.45;
 }
 
 .cluster-label {
@@ -355,10 +402,10 @@ select option {
 .field-under {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 32px;
+  gap: 12px 32px;
   align-items: flex-start;
   justify-content: space-between;
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .readout {
@@ -366,7 +413,7 @@ select option {
   line-height: 1.5;
   margin: 0;
   max-width: 64ch;
-  min-height: 4.5em;
+  min-height: 3em;
   flex: 1 1 360px;
 }
 .readout b {
@@ -378,6 +425,7 @@ select option {
   font-style: italic;
 }
 .readout .hint {
+  display: block;
   color: var(--ink-2);
   font-family: var(--sans);
   font-size: 0.9375rem;
@@ -474,6 +522,11 @@ select option {
   line-height: 1.45;
   font-style: italic;
   max-width: 34ch;
+}
+.persona-card .plain-note {
+  font-size: 1.0625rem;
+  max-width: 38ch;
+  margin: 0;
 }
 .persona-card .status {
   font-family: var(--sans);
@@ -673,6 +726,13 @@ input[type='range']::-moz-range-thumb {
   margin: 0;
   font-weight: 600;
   min-width: 5ch;
+}
+
+.crash-event {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  max-width: var(--measure);
+  margin: 18px 0 0;
 }
 
 /* ---------- results ---------- */
@@ -877,5 +937,42 @@ table.traits td.num {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- iteration 2 fixes ---------- */
+/* Long commit hashes must not widen the page on phones. */
+.prose code,
+.lede code,
+.cap code {
+  overflow-wrap: anywhere;
+}
+/* Row labels sit above the dashed zero line in stacked (phone) charts: give them a ground-colored halo. */
+.chart text.row-label,
+.chart text.row-label .val {
+  paint-order: stroke;
+  stroke: var(--ground);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+@media (max-width: 640px) {
+  .seg[data-g='pool'] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .seg[data-g='pool'] span {
+    justify-content: center;
+    text-align: center;
+    padding: 0 0.5em;
+  }
+  table.sens-table th[scope='row'] {
+    min-width: 10.5rem;
+  }
+  table.sens-table .ci-cell {
+    display: block;
+  }
+  table.sens-table td.num {
+    white-space: normal;
   }
 }

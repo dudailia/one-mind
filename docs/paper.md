@@ -27,7 +27,7 @@ analysis.
 
 ## 2. Simulator
 - **Order book.** Own implementation, integer ticks (0.01), price-time priority, trades at the resting price; property
-  tests for share and cash conservation, no crossed book, FIFO, and engine-enforced limits (180 tests).
+  tests for share and cash conservation, no crossed book, FIFO, and engine-enforced limits (273 tests in the full suite, including sandbox, tape and determinism tests).
 - **Fundamental.** Geometric Brownian motion with Poisson jumps (per-step σ = 0.0003, jump rate 0.0005, jump s.d. 1%).
   Bots never observe it.
 - **Background liquidity.** Zero-intelligence traders (Poisson, 8 arrivals per step; 15% market orders; limit prices
@@ -85,4 +85,17 @@ analysis.
 See `docs/limitations.md`.
 
 ## Appendix A — background market
-<!-- from results/bg-facts/facts.json -->
+Background-only market (ZI flow + market maker, no pool bots), 10 seeds × 10,000 steps, run id `bg-facts`
+(`scripts/background_facts.py`; the run's metadata flags an uncommitted change elsewhere in the tree at run time).
+Median over seeds (mean in parentheses):
+
+| sampling | excess kurtosis of returns | lag-1 autocorr. of returns | lag-1 autocorr. of abs. returns |
+|---|---|---|---|
+| every step | 2.7 (12.2) | +0.10 (+0.09) | +0.01 (+0.06) |
+| every 10 steps | 4.4 (18.0) | +0.08 (+0.12) | +0.20 (+0.24) |
+| every 50 steps | 12.8 (20.0) | +0.30 (+0.29) | +0.19 (+0.18) |
+
+Mean |mid − F|/F: 0.0014. Returns are fat-tailed and show volatility clustering at 10-step sampling. Returns are
+positively autocorrelated, because the background traders anchor only 30% to the fundamental, so prices drift toward it
+with a lag. We chose this calibration for a stable book, not for realism, and we disclose it rather than tune it away.
+Speed: 10,000 steps take 0.56 s with background only and 4.7 s with the 40 bots of pool C.

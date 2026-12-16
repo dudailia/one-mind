@@ -186,3 +186,88 @@ Self-critique, iteration 1:
 - Captions show timeouts, exceptions and init failures per pool (E1 `activity`, E2 `pools`).
 - Fixture variants: `?fixtures`, `?fixtures=nulls`, `?fixtures=reverse`, `?fixtures=both`
   (see `data/SCHEMA.md`). Screenshots: `screenshots/iter2-verdicts/`.
+
+## Iteration 2b: real data (e1-main, e2-main, e2-diag; 16 Dec 2026)
+
+### What the data said, and what that did to the design
+The pre-registered story was "persona bots secretly share one mind". The data reversed it: persona bots
+were the *most* independent pool (27.0 minds among the 36 that traded; H1 opposite), classic designs 14.6 of
+40, and the plain-prompt pool collapsed to 3.6 of 40 (H2 contradicted). Persona-bot markets also fell much
+further after the same shock (H3 and H3b supported). The one mind is real, but it is what the model writes
+when it is given *no* persona. The hero was rebuilt around that, with the same prominence a confirmation
+would have had.
+
+### Hero (token plan revision)
+- **Two badge fields side by side** (one above the other on phones): the forty persona bots, and forty grey
+  badges for the plain-prompt bots (grey = no trader behind it, a new `--plain` jacket token: `#6B7782`
+  light, 3.7:1 on Fog; `#8A96A1` dark, 5.1:1 on Night). With one field, the real clusters (33 groups among
+  36 trading persona bots) made the merge look like nothing happened.
+- **The merge is now a pile-up.** Badges whose trading correlates above the clustering threshold slide onto
+  one diagonal stack, so a 24-bot cluster reads as a thick deck of identical badges. Persona badges barely
+  move: lone bots straighten into rows, the twins (2) and one trio pile at the bottom, the four bots that
+  never traded are dimmed and piled as "never traded". Same single orchestrated motion, played once;
+  reduced motion gets the crossfade.
+- **Headline from verdicts**: when H2 is "contradicted" with P more diverse, the h1 leads with the
+  plain-prompt collapse ("Without a persona, forty AI-written trading bots behaved like about four minds.")
+  and the dek states the H1 reversal ("We had pre-registered the opposite.") and the H3 summary. Other
+  outcome combinations fall back to the iteration-1 templates. No number is in the source; all from e1/e2.
+- **Above the fold**: headline 3 lines at 1440 (own 26ch measure; the 66ch text column was squeezing it to
+  4), top padding cut, headline `clamp(1.875rem, 3.5vw, 3.25rem)`. Headline, dek, both fields and their
+  summaries fit in 1440x900; headline, dek and both fields fit in 390x844.
+- Each field has one plain sentence under it ("36 of 40 traded on the test tapes and behave like 27.0
+  independent minds (95% CI ...)"), small sans, not a stat card. Caption names e1.json and personas.json
+  runs and says the piles illustrate clusters while the count of minds comes from the eigenvalues.
+- Tapping a grey badge offers "Read N07's code"; the code viewer now lists plain-prompt bots under
+  "No persona" so readers can see what the one mind wrote.
+
+### The crash
+- Default view unchanged (persona market, seed 5000, playhead at the largest gap). New **"Zoom to the drop"**
+  narrows the chart to 40 steps around the largest gap, marks each step, slows playback to 4 steps/s and
+  labels the chart itself: "ANQ, GLZ and RNJ sell 211" at step 1700 and "largest gap, −11.8%" at 1705.
+  The zoom window is kept in simulated steps when switching markets, so the same steps can be compared.
+- A paragraph under the readout is written from the replay itself: largest gap, best bid and ask at that
+  step (why the midpoint falls when the bid side empties), the largest one-step burst of bot selling in the
+  ten steps before it, how fast the gap halved, and where this seed ranks among all 50 (22 had a larger
+  gap; from e2.json `per_seed_max_dev_by_seed`).
+- Fourth market: "Background only" (replay_none.json).
+- **Phone badge strip**: one row of only the bots that sold in the last few steps ("... 5 more not shown"),
+  instead of four rows of every bot. Desktop keeps the full strip (DESIGN.md: badges pulse when they sell).
+- Market toggle is a 2x2 grid on phones (it wrapped "Plain-prompt bots" onto three lines).
+
+### Results
+- New pre-registered sensitivity block (never called exploratory): closed-loop minds per bot inside the
+  crash markets, heading written from the ordering ("the ordering held: persona bots 0.61, classic designs
+  0.28, plain-prompt bots 0.16"), interval chart, e2.json run id.
+- New block headed "Exploratory, post-hoc: ..." from e2.json `diagnostics` (run e2-diag): P−C by price
+  measure (midpoint 14.2, VWAP 6.0, last trade 41.3 points) as an interval chart; selling concentration
+  (top-5 share 54% vs 34% classic, 45% plain); and the counter-evidence printed next to the reading
+  (one-sided-book steps were *more* frequent in classic markets, 104.8 vs 12.4), ending "None of this is a
+  tested mechanism; it describes this simulator only."
+- E3 block fixed for the per-pool `code_vs_behavior` schema (it said "not available" before); heading is
+  now a short sentence, statistics moved to the lede; scatter axis shows two decimals.
+- Twins caption uses `token_jaccard` ("their code shares 13% of its tokens").
+
+### Self-critique against DESIGN.md, and fixes made in this pass
+| Check | Finding | Fix |
+|---|---|---|
+| One memorable thing | The 24-badge grey pile next to forty scattered colored badges. It carries the finding alone. | Kept everything else quiet. |
+| Stat-card hero | Field summaries could drift into big-number cards. | Kept as 14px sentences under each field. |
+| Eyebrow labels | Field titles above badges | Sentence case, normal tracking, they name the figure; acceptable. |
+| Signal red | Used for shock window, deviation wedge, sell pulses, twin bracket only. | No change. |
+| 360 px | Pre-registration hash widened the page to 419 px. | `overflow-wrap: anywhere` on code in prose; page is 390 wide. |
+| Pile labels on phone | "2 alike / 3 alike / never traded" collided. | Piles take two cells on narrow fields. |
+| Chart labels | Long measure names ran into the plot; stacked labels crossed the dashed zero line. | Shorter labels; ground-colored halo on row labels. |
+| Copy | "Of the forty persona bots, forty passed validation" | "All forty persona bots passed validation." |
+| Concentration sentence | Repeated "of all bot taker selling in ... markets" three times. | One sentence with "against ... and ...". |
+
+Build: JS 41.4 KB gzipped, CSS 3.7 KB gzipped; check-dist passes (no fixture text in dist).
+Screenshots: `screenshots/iter2/` (1440/390 x light/dark, viewport hero shots and full pages, plus zoomed
+crash at step 1700 for 1440 and 390; `before-1440-light.png` is the iteration-1 build on real data).
+
+### Open
+- `meta.json` `repo_url` is empty, so repo links are relative (`../PREREGISTRATION.md`).
+- Page is long (about 11,400 px at 1440). Candidates to cut or fold: the trait table, the H3 rule text in
+  captions, the sensitivity table's "bots in the matrix" lines.
+- The top-5 seller share wording assumes `taker_sell_total_mean` counts bot taker selling only; the lead
+  should confirm.
+- Hero motion waits for web fonts (capped at 1.5 s) plus 0.9 s.

@@ -129,6 +129,8 @@ export interface E1 extends Stamped {
   verdicts?: { H1?: Verdict; H2?: VerdictH2 };
   sensitivity?: Partial<Record<'bin1' | 'bin50' | 'active_only' | 'drop_mostly_disabled', Sensitivity>>;
   activity?: Partial<Record<Pool, ActivityE1>>;
+  points?: { id: string; pool: Pool; x?: number | null; y?: number | null; cluster?: number | null }[];
+  embedding_method?: string;
 }
 
 export interface PoolE2 {
@@ -150,6 +152,34 @@ export interface E2 extends Stamped {
   pools?: Partial<Record<Pool | 'none', PoolE2>>;
   comparisons?: Record<string, { max_dev?: Diff; recovery_steps?: Diff; excess_max_dev?: Diff }>;
   verdicts?: { H3?: Verdict; H3b?: Verdict; H3_summary?: H3Summary };
+  /** Pre-registered sensitivity: N_eff measured inside the E2 crash markets themselves. */
+  closed_loop_neff?: {
+    pools?: Partial<Record<Pool, PoolE1>>;
+    diffs?: Partial<Record<'C-P' | 'P-N' | 'C-N', Diff>>;
+    passive_mix?: Partial<Record<Pool, { maker_qty?: number; taker_qty?: number; passive_share?: number }>>;
+  };
+  per_seed_max_dev_by_seed?: Partial<Record<Pool | 'none', [number, number][]>>;
+  /** Exploratory, post-hoc diagnostics (labelled so on the site). */
+  diagnostics?: Diagnostics;
+}
+
+export interface DiagPool {
+  max_dev_mid?: number;
+  max_dev_two_sided?: number;
+  max_dev_last_trade?: number;
+  max_dev_vwap?: number;
+  one_sided_steps_mean?: number;
+  no_bid_steps_mean?: number;
+  shock_filled_mean?: number;
+  taker_sell_total_mean?: number;
+  top_taker_sellers?: { bot: string; taker_sell_mean?: number; share?: number; net_change_mean?: number }[];
+  top5_share_of_taker_selling?: number;
+}
+export interface Diagnostics extends Stamped {
+  exploratory?: boolean;
+  post_hoc?: boolean;
+  per_pool?: Partial<Record<Pool | 'none', DiagPool>>;
+  comparisons_P_C?: Partial<Record<'max_dev_mid' | 'max_dev_two_sided' | 'max_dev_last_trade' | 'max_dev_vwap', Diff & { n_pairs?: number }>>;
 }
 
 export interface Replay extends Stamped {
@@ -164,6 +194,9 @@ export interface Replay extends Stamped {
   bids?: [number, number][][];
   asks?: [number, number][][];
   bot_ids?: string[];
+  bot_badges?: string[];
+  bot_jackets?: (string | null)[];
+  price_units?: string;
   bot_dq?: [number, number][][];
 }
 
@@ -172,12 +205,24 @@ export interface Twin {
   b: string;
   corr?: number;
   code_similarity?: number;
+  token_jaccard?: number;
+  ast_jaccard?: number;
+}
+export interface CodeVsBehavior {
+  n_pairs?: number;
+  spearman?: number;
+  spearman_token_vs_behavior?: number;
+  spearman_ast_vs_behavior?: number;
+  mean_token_jaccard?: number;
+  mean_ast_jaccard?: number;
+  /** [token_jaccard, ast_jaccard, behavior_corr] (current) or [code_sim, behavior_corr] (older schema). */
+  pairs?: number[][];
 }
 export interface E3 extends Stamped {
   exploratory?: boolean;
   twins?: Twin[];
   twin_threshold?: number;
-  code_vs_behavior?: { spearman?: number; n_pairs?: number; pairs?: [number, number][] };
+  code_vs_behavior?: CodeVsBehavior | Partial<Record<Pool, CodeVsBehavior>>;
   traits?: { trait: string; feature: string; spearman?: number; n?: number }[];
 }
 
