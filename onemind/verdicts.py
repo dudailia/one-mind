@@ -10,7 +10,12 @@ Every primary test reports one of three outcomes, so that a wide CI is never rep
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
+
+from onemind.runmeta import binding_unchanged_since, git_commit, tree_state
+
+ROOT = Path(__file__).resolve().parents[1]
 
 H2_MARGIN = 0.05  # in N_eff/n; = 2 effective minds out of 40. Fixed before any P/N behavior was seen.
 N_PRIMARY_TESTS = 4  # H1, H2, H3, H3b
@@ -59,21 +64,56 @@ def check_runner_args(run_id: str, overrides: dict) -> None:
             raise PrimaryRunError(f"run id {run_id!r} is a pre-registered primary run; overrides not allowed: {sorted(used)}")
 
 
-def check_primary_meta(run_id: str, meta: dict, cfg_yaml: dict, expected_seeds: list[int]) -> dict:
-    """For a primary run: saved config == committed yaml, clean tree at run time, full seed list. Returns a report
-    (also stored in the summary). Raises PrimaryRunError on any failure."""
+def prereg_locked(root: Path = ROOT) -> bool:
+    return bool(re.search(r"Status: \*\*LOCKED\*\*", (root / "PREREGISTRATION.md").read_text()))
+
+
+def check_runner_start(run_id: str, out_dir: Path, kind: str, root: Path = ROOT) -> dict:
+    """Before a primary run: the pre-registration must be LOCKED and committed, binding files clean, and the run must
+    not already exist (no silent overwrite). Returns the tree state at start (always)."""
+    state = tree_state(root)
+    if run_id in PRIMARY_RUNS:
+        problems = []
+        if not prereg_locked(root):
+            problems.append("PREREGISTRATION.md is not LOCKED")
+        if state["git_dirty"]:
+            problems.append("binding files have uncommitted changes")
+        if (out_dir / f"{kind}_meta.json").exists():
+            problems.append(f"{out_dir.name} already exists; primary runs are never overwritten")
+        if problems:
+            raise PrimaryRunError(f"{run_id}: " + "; ".join(problems))
+    return state
+
+
+def check_runner_end(run_id: str, start: dict, root: Path = ROOT) -> None:
+    if run_id in PRIMARY_RUNS and (tree_state(root)["git_dirty"] or not binding_unchanged_since(root, start["git_commit"])):
+        raise PrimaryRunError(f"{run_id}: binding files changed during the run (start {start})")
+
+
+def check_primary_meta(run_id: str, meta: dict, cfg_yaml: dict, expected_seeds: list[int],
+                       root: Path = ROOT, check_tree: bool = True) -> dict:
+    """For a primary run: saved config == committed yaml, clean tree at run time, full seed list; and at analysis time
+    a clean tree whose binding files equal those of the run's commit. Returns a report (stored in the summary,
+    including the analysis commit). Raises PrimaryRunError on any failure."""
     if run_id not in PRIMARY_RUNS:
-        return {"primary": False}
+        return {"primary": False, "analysis_commit": git_commit(root)}
     problems = []
+    if check_tree:
+        now = tree_state(root)
+        if now["git_dirty"]:
+            problems.append("binding files have uncommitted changes at analysis time")
+        if not meta.get("git_commit") or not binding_unchanged_since(root, meta["git_commit"]):
+            problems.append("binding files differ between the run's commit and HEAD")
     if meta.get("config") != cfg_yaml:
         problems.append("saved config differs from the committed yaml")
     if meta.get("git_dirty", True):
-        problems.append("working tree (onemind/ scripts/ experiments/ bots/) was dirty at run time")
+        problems.append("binding files were dirty (or changed) during the run")
     if list(meta.get("seeds", [])) != list(expected_seeds):
         problems.append("seed list differs from the pre-registered seeds")
     if problems:
         raise PrimaryRunError(f"{run_id}: " + "; ".join(problems))
-    return {"primary": True, "git_commit": meta.get("git_commit"), "checks": "config == yaml, clean tree, seeds"}
+    return {"primary": True, "run_commit": meta.get("git_commit"), "analysis_commit": git_commit(root),
+            "checks": "config == yaml; clean binding files during the run; seeds; analysis code == run code"}
 
 
 def load_meta(run_dir: Path, kind: str) -> dict:

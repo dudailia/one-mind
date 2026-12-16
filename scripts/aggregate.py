@@ -235,7 +235,13 @@ def tables(meta, e1, e2, e3) -> None:
             L.append(f"| {k} | {v['point']:.3f} | {fmt_ci(v['ci95'])} |")
         L += ["", "Pre-registered verdicts:", ""]
         for h, v in e1["verdicts"].items():
-            L.append(f"- **{h}**: {v['outcome']} — {v['rule']}; 95% CI {fmt_ci(v['ci95'])}; "
+            extra = ""
+            if h == "H2":
+                extra = f" (direction: {v['direction']}"
+                if v["outcome"] == "supported" and v["ci95"][0] > 0:
+                    extra += "; a small positive difference, below the margin"
+                extra += ")"
+            L.append(f"- **{h}**: {v['outcome']}{extra} — {v['rule']}; 95% CI {fmt_ci(v['ci95'])}; "
                      f"Bonferroni (4 tests) CI {fmt_ci(v['ci_bonferroni'])}")
         for b, sv in e1["sensitivity"].items():
             L += ["", f"Pre-registered sensitivity ({b}; does not change the verdicts): " + "; ".join(

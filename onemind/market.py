@@ -167,6 +167,8 @@ def normalize_order(o: Any, tick: float) -> tuple[int, int | None, int] | None:
     if not math.isfinite(pf) or pf <= 0:
         return None
     pt = pf / tick
+    if not math.isfinite(pt) or pt > 10**9:  # absurd price (e.g. 1e306 overflows to inf in ticks): drop, count invalid
+        return None
     pt_i = math.floor(pt + 1e-9) if side == BUY else math.ceil(pt - 1e-9)
     if pt_i <= 0 or pt_i > 10**9:
         return None

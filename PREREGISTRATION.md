@@ -107,17 +107,25 @@ zero after disablement, and the count is reported. The only bots left out of an 
 above), counted and reported.
 
 ## Primary analysis (binding)
-The code at the lock commit is binding: `onemind/`, `scripts/run_e1.py`, `analyze_e1.py`, `run_e2.py`, `analyze_e2.py`,
-`analyze_e3.py`, `aggregate.py`, and `experiments/e1.yaml`, `experiments/e2.yaml`. The primary runs are exactly:
+The files at the lock commit are binding (`BINDING_PATHS` in `onemind/runmeta.py`): this file, `onemind/`,
+`scripts/run_e1.py`, `scripts/analyze_e1.py`, `scripts/run_e2.py`, `scripts/analyze_e2.py`, `experiments/e1.yaml`,
+`experiments/e2.yaml`, and `bots/P`, `bots/N`, `bots/C`. Presentation code (`scripts/aggregate.py`, `scripts/analyze_e3.py`,
+`site/`) is not binding, but it must show the outcome labels of `onemind/verdicts.py` verbatim with their CIs.
+The primary runs are exactly:
 ```
 uv run python scripts/run_e1.py --run-id e1-main && uv run python scripts/analyze_e1.py --run-id e1-main
 uv run python scripts/run_e2.py --run-id e2-main && uv run python scripts/analyze_e2.py --run-id e2-main
 ```
-Run IDs `e1-main`, `e2-main` (and the determinism re-runs `e1-rerun`, `e2-rerun`) refuse command-line overrides; their
-analysis refuses to run unless the configuration saved with the run equals the committed yaml, the tree (`onemind/`,
-`scripts/`, `experiments/`, `bots/`) was clean at run time, and the seed list is the pre-registered one. Each main run is
-repeated once under the `-rerun` ID and the output hashes are compared; any difference (for example from a wall-clock
-timeout) is reported in DEVIATIONS.md with the bots affected, and the `-main` run stays primary.
+Guards for run IDs `e1-main`, `e2-main` and the determinism re-runs `e1-rerun`, `e2-rerun` (`onemind/verdicts.py`):
+the runner refuses command-line overrides, refuses to start unless this file reads LOCKED and the binding files are
+clean, refuses to overwrite an existing run, and records the commit and tree state at the start and at the end (a run
+during which binding files changed is marked dirty). The analysis refuses to run unless the configuration saved with the
+run equals the committed yaml, the run was clean, the seed list is the pre-registered one, the binding files are clean
+now and identical to those of the run's commit; it records the analysis commit. Each main run is repeated once under the
+`-rerun` ID and compared with `scripts/compare_runs.py` (array contents of the position, mid and price arrays; bytes of the
+stats, tape-facts and replay files; meta and summary files are not compared because they hold run IDs and wall-clock
+times). Any difference (for example from a wall-clock timeout) is reported in DEVIATIONS.md with the bots affected, and the
+`-main` run stays primary.
 Bootstrap detail: the point estimate drops exact zero-variance columns; the bootstrap drops columns whose variance is
 below 1e-12 × the largest variance in that resample (the difference only matters for numerically constant columns).
 Bootstrap resamples with an undefined N_eff are dropped from the CI and counted (`n_boot_nan`).

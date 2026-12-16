@@ -92,6 +92,12 @@ interleaved generation → C written from literature (7bac260) → validation + 
   e1-rerun/e2-rerun; m7 engine-error rule made explicit; m8 drop-mostly-disabled sensitivity added; m9 n_boot_nan
   reported; m10 documented; m11 Bonferroni CIs reported; m12 DEVIATIONS entries; m13 lock line format below matches
   aggregate.py; m14 dead seed line removed.
+- [x] Skeptic re-check (pre-lock, `reviews/phase-2.md`): "fix first" with R1–R7; all fixed (see DEVIATIONS.md,
+  second pre-lock round): analysis-time tree guard + analysis commit recorded (R1); runner refuses unless LOCKED/clean,
+  never overwrites (R2); tree state at start and end (R3); ci() NaN-safe (R4); lock line below (R5); per-pool timeout
+  counts, closed-loop n_boot_nan, H2 "small positive difference" phrase, presentation code declared non-binding (R6);
+  `scripts/compare_runs.py` + `make compare` (R7). R8 (site copy uses the old H2 rule; H3b missing on the site) is assigned
+  to designer iteration 2. Also found by the test suite: price overflow bug, fixed.
 - [x] `scripts/verify_bots.py`: 80/80 byte-identical to code extracted from raw stdout; sha256 over generated bot files
   `12bcdedcc220fa0f9af4af4ad7761d475b758c610d0222af22165299678823f8`.
 

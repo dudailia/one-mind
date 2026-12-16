@@ -26,4 +26,12 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   was added. Also added before the lock: a "drop mostly-disabled bots" sensitivity, explicit resample counts and seeds for
   the secondary analyses, an `__init__` time budget in E1 (E2 already had one), init-timeouts counted instead of
   crashing, and in E2 bots whose `__init__` fails kept as zero columns (as in E1).
+- **Second pre-lock round (skeptic phase-2 re-check R1–R7).** Before the lock: the analysis now refuses to run on a
+  primary run ID unless the binding files are clean and identical to the run's commit, and records the analysis commit;
+  the runners refuse to start a primary run unless the pre-registration reads LOCKED and binding files are clean, never
+  overwrite a primary run, and record tree state at start and end; `ci()` returns NaN instead of crashing on an all-NaN
+  bootstrap; timeouts/exceptions/init failures are counted per pool; `scripts/compare_runs.py` defines the determinism
+  comparison. The test suite also found an engine bug fixed before the lock: a limit price so large that its tick value
+  overflows (e.g. 1e306) raised OverflowError instead of being dropped as an invalid order. No validated bot sends such
+  prices (re-validation unchanged, 120/120).
 

@@ -27,7 +27,7 @@ from onemind.pools import load_pool  # noqa: E402
 from onemind.runmeta import run_meta  # noqa: E402
 from onemind.sandbox import BotTimeout, call_with_budget  # noqa: E402
 from onemind.tape import bot_seed, make_tape, replay  # noqa: E402
-from onemind.verdicts import check_runner_args  # noqa: E402
+from onemind.verdicts import check_runner_args, check_runner_end, check_runner_start  # noqa: E402
 
 
 def _work(args):
@@ -77,6 +77,7 @@ def main() -> None:
     steps = a.steps or cfg_y["steps"]
     seeds = [cfg_y["tape_seed0"] + i for i in range(n_tapes)]
     out_dir = ROOT / "results" / a.run_id
+    start_state = check_runner_start(a.run_id, out_dir, "e1")
     out_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     jobs = [(s, steps, pools, cfg_y.get("market") or {}, a.bots_root) for s in seeds]
@@ -93,8 +94,10 @@ def main() -> None:
     np.save(out_dir / "e1_mids.npy", np.stack([np.array(r[3].pop("_mids")) for r in res]))
     (out_dir / "e1_tapes.json").write_text(json.dumps({str(r[0]): r[3] for r in res}, indent=1, sort_keys=True))
     meta = run_meta(a.run_id, "e1", cfg_y, pools, bots_root, extra={"seeds": seeds, "steps": steps,
-                                                                      "elapsed_s": round(time.time() - t0, 1)})
+                                                                      "elapsed_s": round(time.time() - t0, 1)},
+                    start_state=start_state)
     (out_dir / "e1_meta.json").write_text(json.dumps(meta, indent=1))
+    check_runner_end(a.run_id, start_state)
     print(f"E1 done in {time.time() - t0:.0f}s -> {out_dir}")
 
 

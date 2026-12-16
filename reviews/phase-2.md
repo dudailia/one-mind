@@ -162,3 +162,82 @@ Phase 3
 - Committed and hash recorded in PROGRESS.md: **not met** (still DRAFT; do after M1/M2)
 - Analysis fully determined by doc and committed code: **not met** (M1, M2, m2–m7)
 - No primary analysis before the lock: **met so far** (no `e1-main`/`e2-main`; `_test_*` used dummy pools A/B only)
+
+## Re-check (pre-lock)
+
+Reviewer: skeptic. HEAD `76fdf96`, tree clean. `uv run pytest -q`: 272 passed; `ruff check`: clean. No primary run
+made, nothing run on bots/P or bots/N. Disclosure: a numpy-npz determinism probe I ran with the repo as cwd wrote
+`x1.npz`/`x2.npz` to the repo root; I deleted them and `git status --untracked-files=all` is empty again. (Side result:
+numpy 2.5.5 `savez_compressed` is byte-stable across runs, and untracked files at the repo root do not trip `git_dirty`.)
+
+### Verified fixed
+- **M1**: `onemind/verdicts.py` gives three-way directional labels and the H2 equivalence rule (margin 0.05; supported if
+  hi < 0.05, contradicted if lo >= 0.05, else inconclusive). `analyze_e1/e2` and `aggregate.py` print `outcome`, and
+  tests cover the edges. The margin is coherent: a one-sided non-superiority test read off a two-sided 95% CI, which is
+  conservative compared with TOST at 90%. The same number appears in the prereg and the code, and no P/N data exists
+  anywhere: the only result dirs are `_test_*` (pools A/B) and `bg-facts`, and there are no `e1_positions_{P,N}` or
+  `e2_{P,N}` files. The summary records `margin`, so a later change would show.
+- **M2 (partly, see R1 and R2)**: the binding section is in the prereg. Overrides are refused for all four IDs. The
+  analyzers refuse a primary run if the saved config differs from the yaml, if `git_dirty` was set, or if the seeds
+  differ. I checked that the guard will *not* wrongly block the real run: the JSON round-trip of both yamls equals
+  `yaml.safe_load`, the seed lists match, and `results/` is outside the checked paths. The Makefile does not pass
+  `--config`.
+- **m2 (seeds equal code)**: bin1/bin50 = 7+1/7+50 = 8/57. active_only = 7+101 = 108. drop_mostly_disabled = 7+202 = 209.
+  Closed-loop = 13+1 = 14. Null = 11+range(5) = 11–15. Primary: 10,000 resamples with seed 7 (E1), 10,000 with seed 13
+  (E2). All match.
+- **m1, m3, m7, m8, m10, m11, m12, m14**: fixed as described.
+- **m4**: `crash_metrics` searches from `peak_i`, reports steps since the shock, is censored at 1000, and uses the
+  pre-shock window 500–1499.
+- **m5**: E2 columns are fixed per bot id via `names.index`. Capacity uses `len(classes)`. E1 init now goes through
+  `call_with_budget`. `BotTimeout` is caught in both experiments.
+- **m6**: budgets now in the text.
+- **m9**: done for E1 (E2: see R6).
+
+### Remaining (all in binding files, so fix in the lock commit)
+- **R1 (major) The analysis-time code state is neither guarded nor recorded.** `scripts/analyze_e1.py:70-75`,
+  `scripts/analyze_e2.py:42-44`, `onemind/verdicts.py:60-77`. `check_primary_meta` only checks the *run-time*
+  `meta["git_dirty"]`. After a clean `e1-main` run, you can edit `H2_MARGIN`, `ACTIVITY_THRESHOLD` or a seed offset with
+  a dirty tree and re-run `analyze_e1 --run-id e1-main`. It passes, and `primary_check.git_commit` then reports the
+  *run* commit as if it were the analysis code. Fix: for primary IDs, call `runmeta.git_dirty(ROOT)` at analysis time and
+  refuse if it is dirty. Record the analysis `git_commit` in the summary. Require
+  `git diff --quiet <meta.git_commit> HEAD -- onemind scripts experiments bots`.
+- **R2 (major, cheap) Nothing enforces "after the lock", and primary results can be overwritten.**
+  `verdicts.py:52-57`, `run_e1.py:71,80`, `run_e2.py:93,101`. At `76fdf96` (clean tree, prereg DRAFT),
+  `run_e1.py --run-id e1-main` followed by its analysis would pass every guard. `mkdir(exist_ok=True)` silently
+  overwrites an earlier `e1-main`, together with its meta and commit. Fix: for primary IDs, refuse unless
+  `PREREGISTRATION.md` contains `Status: **LOCKED**` and the tree is clean at *start*, and refuse if
+  `results/<id>/*_meta.json` already exists.
+- **R3 (minor) `git_commit` and `git_dirty` are read only at the end of the run** (`run_meta` is called after
+  `pool.map`, `run_e1.py:95`, `run_e2.py:128`). A commit by another agent during a long run gets recorded with a clean
+  tree, even though different code ran. Capture both at start and at end, and refuse on mismatch. (An edit during the run
+  correctly blocks; that only costs a re-run.)
+- **R4 (minor) `ci()` crashes on all-NaN input**: `onemind/metrics.py:103-107` raises `IndexError` when it gets an
+  all-NaN array. A pool reduced to ≤1 bot gives an all-NaN bootstrap (reproduced on synthetic data), so if
+  `active_only` or `drop_mostly_disabled` leaves a pool with ≤1 bot, `analyze_e1` dies before it writes
+  `e1_summary.json`. Unlikely, but this is the binding code. Return `(nan, nan)`.
+- **R5 (minor) m13 not actually done.** PROGRESS.md has no lock line ("format below" points at nothing). At lock, write
+  exactly ``PREREGISTRATION.md locked at commit `<hex>` … sha256 `<64hex>` `` (the regex in `aggregate.py:63`).
+- **R6 (minor) Some promised reports are not produced by any script.** Per-pool *timeout* counts (prereg "Bot
+  budgets") are lumped into disablement: `analyze_e1.py:148`, `analyze_e2.py:61`; add `timeouts_total` per pool. The E2
+  closed-loop summary lacks `n_boot_nan` (`analyze_e2.py:114`). The phrase "a small positive difference, below the
+  margin" is not emitted anywhere (`aggregate.py:238` prints only `outcome`); `aggregate.py` is on the binding list, so
+  emit it now or treat presentation text as non-binding.
+- **R7 (minor) The re-run comparison is unspecified** (`PREREGISTRATION.md:118-120`). `*_meta.json` always differs
+  (`created_at`, `elapsed_s`) and summaries contain `run_id`. State which files are compared: the array contents of
+  `e1_positions_*`, `e1_mids`, `e2_*.npz`, plus `e1_stats`, `e1_tapes`, `e2_stats` and `e2_replay_*` JSON. Better,
+  commit a small `scripts/compare_runs.py`.
+- **R8 (major for publication, not lock-blocking; `site/` is not binding) The site still uses the old H2 rule.**
+  `site/src/copy.ts:174-197`: a CI spanning 0 gets status `supported` and the text "which is the pre-registered support
+  rule for H2"; a CI of (0.01, 0.04) gets "H2 … not supported". Both contradict the locked rule.
+  `site/src/results.ts:176` has the old rule as fallback text. `h1Copy`/`h3Copy` derive their status from the CI instead
+  of `verdicts.*.outcome`, the `Verdict` type in `data.ts:74` has no `outcome`, and H3b is absent. Fix before any
+  publication.
+- Cosmetic: the `crash_metrics` docstring (`metrics.py:127-129`) still says the search starts "from the shock start".
+
+### Verdict: **fix first**
+R1 and R2 are about 15 lines in `verdicts.py`, `run_e*.py` and `analyze_e*.py`, all binding files. Afterwards they would
+be deviations. Put R3–R7 in the same commit. After that: ready to lock. R8 can follow the lock.
+
+Phase 3 checklist update: blanks filled from counts only: **met**. Analysis determined by doc + committed code: **met
+after R1/R2/R4/R7**. Committed + hash in PROGRESS: **not met** (pending; mind R5). No primary analysis before the lock:
+**met** (verified: no P/N outputs exist).

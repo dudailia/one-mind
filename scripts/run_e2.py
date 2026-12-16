@@ -25,7 +25,7 @@ from onemind.book import BUY, SELL  # noqa: E402
 from onemind.market import Market, MarketConfig, Shock, instantiate_bots  # noqa: E402
 from onemind.pools import load_pool  # noqa: E402
 from onemind.runmeta import run_meta  # noqa: E402
-from onemind.verdicts import check_runner_args  # noqa: E402
+from onemind.verdicts import check_runner_args, check_runner_end, check_runner_start  # noqa: E402
 
 
 def pool_config(cfg_y: dict, n: int) -> MarketConfig:
@@ -98,6 +98,7 @@ def main() -> None:
     n_seeds = a.n_seeds or cfg_y["n_seeds"]
     seeds = [cfg_y["seed0"] + i for i in range(n_seeds)]
     out_dir = ROOT / "results" / a.run_id
+    start_state = check_runner_start(a.run_id, out_dir, "e2")
     out_dir.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     jobs = [(p, s, cfg_y, a.bots_root, s == seeds[0]) for p in pools for s in seeds]
@@ -126,8 +127,10 @@ def main() -> None:
             (out_dir / f"e2_replay_{p}.json").write_text(json.dumps({"seed": rows[0][0], "steps": rep}))
     (out_dir / "e2_stats.json").write_text(json.dumps(stats, sort_keys=True))
     meta = run_meta(a.run_id, "e2", cfg_y, pools, Path(a.bots_root),
-                    extra={"seeds": seeds, "elapsed_s": round(time.time() - t0, 1)})
+                    extra={"seeds": seeds, "elapsed_s": round(time.time() - t0, 1)},
+                    start_state=start_state)
     (out_dir / "e2_meta.json").write_text(json.dumps(meta, indent=1))
+    check_runner_end(a.run_id, start_state)
     print(f"E2 done in {time.time() - t0:.0f}s -> {out_dir}")
 
 

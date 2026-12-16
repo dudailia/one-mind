@@ -7,6 +7,7 @@ from onemind.verdicts import (
     PrimaryRunError,
     check_primary_meta,
     check_runner_args,
+    check_runner_start,
     directional,
     h2_equivalence,
 )
@@ -52,8 +53,21 @@ def test_runner_guard():
 def test_meta_guard():
     cfg = {"a": 1}
     good = {"config": cfg, "git_dirty": False, "seeds": [1, 2], "git_commit": "abc"}
-    assert check_primary_meta("e1-main", good, cfg, [1, 2])["primary"]
-    assert check_primary_meta("scratch", {}, cfg, [1, 2]) == {"primary": False}
+    assert check_primary_meta("e1-main", good, cfg, [1, 2], check_tree=False)["primary"]
+    assert not check_primary_meta("scratch", {}, cfg, [1, 2])["primary"]
     for bad in ({**good, "git_dirty": True}, {**good, "config": {"a": 2}}, {**good, "seeds": [1]}, {}):
         with pytest.raises(PrimaryRunError):
-            check_primary_meta("e1-main", bad, cfg, [1, 2])
+            check_primary_meta("e1-main", bad, cfg, [1, 2], check_tree=False)
+
+
+def test_runner_start_guard(tmp_path):
+    out = tmp_path / "results" / "e1-main"
+    (tmp_path / "PREREGISTRATION.md").write_text("Status: **DRAFT**")
+    check_runner_start("scratch", out, "e1", root=tmp_path)  # non-primary: never blocked
+    with pytest.raises(PrimaryRunError, match="not LOCKED"):
+        check_runner_start("e1-main", out, "e1", root=tmp_path)
+    (tmp_path / "PREREGISTRATION.md").write_text("Status: **LOCKED**")
+    out.mkdir(parents=True)
+    (out / "e1_meta.json").write_text("{}")
+    with pytest.raises(PrimaryRunError, match="already exists"):  # tmp_path is not a git repo -> also 'uncommitted'
+        check_runner_start("e1-main", out, "e1", root=tmp_path)

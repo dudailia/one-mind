@@ -103,6 +103,8 @@ def bootstrap_neff(pools: dict[str, list[np.ndarray]], n_boot: int, seed: int) -
 def ci(x: np.ndarray, level: float = 0.95) -> tuple[float, float]:
     x = np.asarray(x, dtype=float)
     x = x[np.isfinite(x)]
+    if x.size == 0:
+        return float("nan"), float("nan")
     lo, hi = np.percentile(x, [100 * (1 - level) / 2, 100 * (1 + level) / 2])
     return float(lo), float(hi)
 
@@ -124,9 +126,9 @@ def shuffled_null(per_tape: list[np.ndarray], seed: int) -> list[np.ndarray]:
 # ---------------------------------------------------------------------------- crash metrics
 def crash_metrics(mids: np.ndarray, fund: np.ndarray, shock_step: int, window: int,
                   sustain: int = 50) -> dict:
-    """Max |mid - F| / F over [shock_step, shock_step + window), and recovery time: steps from the
-    shock start until the deviation is back at or below the run's own pre-shock 95th percentile
-    and stays there for `sustain` steps (censored at the window end, flagged)."""
+    """Max |mid - F| / F over [shock_step, shock_step + window), and recovery time: searching forward from the
+    post-shock peak, the first step at which the deviation is at or below the run's own pre-shock 95th percentile
+    and stays there for `sustain` steps, counted from the shock start (censored at the window end, flagged)."""
     dev = np.abs(mids - fund) / fund
     pre = dev[max(0, shock_step - 1000):shock_step]
     thr = float(np.percentile(pre, 95)) if len(pre) else 0.0

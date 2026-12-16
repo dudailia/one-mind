@@ -59,6 +59,8 @@ def main() -> None:
                                                           / z["fund"][i][: sh["step"]])),
                          "shock_filled": st["shock_filled"],
                          "bots_disabled": sum(1 for v in st["stats"].values() if v["disabled_at"] >= 0),
+                         "bot_timeouts": sum(v.get("timeouts", 0) for v in st["stats"].values()),
+                         "bot_exceptions": sum(v.get("exceptions", 0) for v in st["stats"].values()),
                          "bots_init_failed": len(st["init_failed"])})
         per[p] = rows
     agg = {}
@@ -72,6 +74,9 @@ def main() -> None:
                   "pre_shock_max_dev_mean": float(np.mean([r["pre_shock_max_dev"] for r in rows])),
                   "shock_filled_mean": float(np.mean([r["shock_filled"] for r in rows])),
                   "bots_disabled_total": int(sum(r["bots_disabled"] for r in rows)),
+                  "bot_timeouts_total": int(sum(r["bot_timeouts"] for r in rows)),
+                  "bot_exceptions_total": int(sum(r["bot_exceptions"] for r in rows)),
+                  "bots_init_failed_total": int(sum(r["bots_init_failed"] for r in rows)),
                   "n_seeds": len(rows)}
     comps = {}
     for x, y in (("P", "C"), ("N", "C"), ("P", "N"), ("P", "none"), ("C", "none")):
@@ -111,13 +116,14 @@ def main() -> None:
                   for i in range(z["pos_noshock"].shape[0])]
     if beh:
         bs = bootstrap_neff(beh, min(cfg["n_boot"], 2000), cfg["boot_seed"] + 1)
-        closed["pools"] = {p: {**v, "neff_norm_ci95": ci(bs["boot_norm"][p])} for p, v in bs["point"].items()}
+        closed["pools"] = {p: {**v, "neff_norm_ci95": ci(bs["boot_norm"][p]),
+                               "n_boot_nan": int((~np.isfinite(bs["boot_norm"][p])).sum())} for p, v in bs["point"].items()}
         closed["diffs"] = {}
         for x, y in (("C", "P"), ("P", "N"), ("C", "N")):
             if x in beh and y in beh:
                 d = bs["boot_norm"][x] - bs["boot_norm"][y]
                 closed["diffs"][f"{x}-{y}"] = {"point": bs["point"][x]["neff_norm"] - bs["point"][y]["neff_norm"],
-                                               "ci95": ci(d)}
+                                               "ci95": ci(d), "n_boot_nan": int((~np.isfinite(d)).sum())}
         mix = {}
         for p in beh:
             mk = sum(v.get("maker_qty", 0) for sd in stats[p].values() for v in sd["noshock_stats"].values())
