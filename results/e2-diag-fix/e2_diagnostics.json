@@ -1,0 +1,2524 @@
+{
+ "run_id": "e2-diag-fix",
+ "exploratory": true,
+ "post_hoc": true,
+ "source_run": "e2-fix",
+ "window_attribution": [
+  1500,
+  1800
+ ],
+ "price_paths_identical_to_source": {
+  "P": true,
+  "C": true,
+  "N": true,
+  "none": true
+ },
+ "per_pool": {
+  "P": {
+   "max_dev_mid": 0.11298266501117935,
+   "max_dev_two_sided": 0.11284455453254053,
+   "max_dev_last_trade": 0.3294305893512652,
+   "max_dev_vwap": 0.060545009512769504,
+   "one_sided_steps_mean": 9.06,
+   "no_bid_steps_mean": 8.76,
+   "shock_filled_mean": 1895.24,
+   "taker_sell_total_mean": 2834.8199999999997,
+   "taker_buy_total_mean": 3389.24,
+   "net_change_total_mean": -5.6800000000000015,
+   "top_taker_sellers": [
+    {
+     "bot": "P37",
+     "taker_sell_mean": 446.14,
+     "share": 0.15737859899393966,
+     "net_change_mean": 12.0
+    },
+    {
+     "bot": "P16",
+     "taker_sell_mean": 403.28,
+     "share": 0.14225947326461647,
+     "net_change_mean": -22.52
+    },
+    {
+     "bot": "P21",
+     "taker_sell_mean": 295.28,
+     "share": 0.10416181627052158,
+     "net_change_mean": 1.66
+    },
+    {
+     "bot": "P13",
+     "taker_sell_mean": 221.76,
+     "share": 0.07822718902787479,
+     "net_change_mean": 3.74
+    },
+    {
+     "bot": "P17",
+     "taker_sell_mean": 184.78,
+     "share": 0.06518226906823009,
+     "net_change_mean": 26.72
+    },
+    {
+     "bot": "P01",
+     "taker_sell_mean": 161.48,
+     "share": 0.056963052327837396,
+     "net_change_mean": -1.1
+    },
+    {
+     "bot": "P07",
+     "taker_sell_mean": 150.5,
+     "share": 0.05308979053343776,
+     "net_change_mean": 0.6
+    },
+    {
+     "bot": "P15",
+     "taker_sell_mean": 119.46,
+     "share": 0.042140241708468265,
+     "net_change_mean": -0.08
+    },
+    {
+     "bot": "P39",
+     "taker_sell_mean": 117.0,
+     "share": 0.04127246174360277,
+     "net_change_mean": -15.48
+    },
+    {
+     "bot": "P08",
+     "taker_sell_mean": 97.6,
+     "share": 0.03442899372799684,
+     "net_change_mean": -3.22
+    }
+   ],
+   "top5_share_of_taker_selling": 0.5472093466251826
+  },
+  "C": {
+   "max_dev_mid": 0.02304098363882377,
+   "max_dev_two_sided": 0.02304098363882377,
+   "max_dev_last_trade": 0.023723837017876642,
+   "max_dev_vwap": 0.023217515360276653,
+   "one_sided_steps_mean": 104.82,
+   "no_bid_steps_mean": 75.42,
+   "shock_filled_mean": 1571.94,
+   "taker_sell_total_mean": 12320.76,
+   "taker_buy_total_mean": 12485.9,
+   "net_change_total_mean": 119.12,
+   "top_taker_sellers": [
+    {
+     "bot": "C38",
+     "taker_sell_mean": 1010.78,
+     "share": 0.08203877033559617,
+     "net_change_mean": 0.26
+    },
+    {
+     "bot": "C36",
+     "taker_sell_mean": 1008.82,
+     "share": 0.08187968923994948,
+     "net_change_mean": -5.52
+    },
+    {
+     "bot": "C37",
+     "taker_sell_mean": 969.54,
+     "share": 0.07869157422107077,
+     "net_change_mean": -0.86
+    },
+    {
+     "bot": "C16",
+     "taker_sell_mean": 715.72,
+     "share": 0.0580905723348235,
+     "net_change_mean": 3.16
+    },
+    {
+     "bot": "C21",
+     "taker_sell_mean": 530.82,
+     "share": 0.043083381219989676,
+     "net_change_mean": -5.6
+    },
+    {
+     "bot": "C39",
+     "taker_sell_mean": 503.26,
+     "share": 0.04084650622201877,
+     "net_change_mean": -7.12
+    },
+    {
+     "bot": "C06",
+     "taker_sell_mean": 461.86,
+     "share": 0.03748632389560384,
+     "net_change_mean": -6.22
+    },
+    {
+     "bot": "C26",
+     "taker_sell_mean": 459.86,
+     "share": 0.037323996246984764,
+     "net_change_mean": -45.76
+    },
+    {
+     "bot": "C01",
+     "taker_sell_mean": 458.72,
+     "share": 0.03723146948727189,
+     "net_change_mean": -3.8
+    },
+    {
+     "bot": "C27",
+     "taker_sell_mean": 451.76,
+     "share": 0.03666656927007749,
+     "net_change_mean": -24.48
+    }
+   ],
+   "top5_share_of_taker_selling": 0.3437839873514296
+  },
+  "N": {
+   "max_dev_mid": 0.029379712041862772,
+   "max_dev_two_sided": 0.029379712041862772,
+   "max_dev_last_trade": 0.029469917556545024,
+   "max_dev_vwap": 0.02940689160262242,
+   "one_sided_steps_mean": 0.0,
+   "no_bid_steps_mean": 0.0,
+   "shock_filled_mean": 2000.0,
+   "taker_sell_total_mean": 7667.9,
+   "taker_buy_total_mean": 7239.3,
+   "net_change_total_mean": 104.42,
+   "top_taker_sellers": [
+    {
+     "bot": "N36",
+     "taker_sell_mean": 1036.1,
+     "share": 0.1351217412850976,
+     "net_change_mean": 0.5
+    },
+    {
+     "bot": "N32",
+     "taker_sell_mean": 685.82,
+     "share": 0.08944039437134027,
+     "net_change_mean": -0.34
+    },
+    {
+     "bot": "N03",
+     "taker_sell_mean": 660.56,
+     "share": 0.08614614170763833,
+     "net_change_mean": 2.2
+    },
+    {
+     "bot": "N07",
+     "taker_sell_mean": 593.32,
+     "share": 0.07737711759412617,
+     "net_change_mean": -2.16
+    },
+    {
+     "bot": "N09",
+     "taker_sell_mean": 491.82,
+     "share": 0.06414011658993989,
+     "net_change_mean": 2.46
+    },
+    {
+     "bot": "N05",
+     "taker_sell_mean": 491.64,
+     "share": 0.06411664210540044,
+     "net_change_mean": 3.56
+    },
+    {
+     "bot": "N19",
+     "taker_sell_mean": 446.76,
+     "share": 0.058263670626899154,
+     "net_change_mean": -4.12
+    },
+    {
+     "bot": "N29",
+     "taker_sell_mean": 422.06,
+     "share": 0.0550424496928755,
+     "net_change_mean": -14.4
+    },
+    {
+     "bot": "N27",
+     "taker_sell_mean": 281.14,
+     "share": 0.03666453657455105,
+     "net_change_mean": 0.46
+    },
+    {
+     "bot": "N38",
+     "taker_sell_mean": 280.14,
+     "share": 0.03653412277155414,
+     "net_change_mean": 18.1
+    }
+   ],
+   "top5_share_of_taker_selling": 0.4522255115481423
+  },
+  "none": {
+   "max_dev_mid": 0.014807388044091456,
+   "max_dev_two_sided": 0.01460102791416416,
+   "max_dev_last_trade": 0.015910637154161866,
+   "max_dev_vwap": 0.015109251720705026,
+   "one_sided_steps_mean": 30.86,
+   "no_bid_steps_mean": 30.86,
+   "shock_filled_mean": 1872.58
+  }
+ },
+ "comparisons": {
+  "P-C": {
+   "max_dev_mid": {
+    "point": 0.08994168137235559,
+    "ci95": [
+     0.05506972333854555,
+     0.1284175592480805
+    ],
+    "ci_bonferroni": [
+     0.047298229314344874,
+     0.13952732101492255
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   },
+   "max_dev_two_sided": {
+    "point": 0.08980357089371677,
+    "ci95": [
+     0.05484388628661973,
+     0.12838465728278656
+    ],
+    "ci_bonferroni": [
+     0.04703356998034638,
+     0.13945018441207815
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   },
+   "max_dev_last_trade": {
+    "point": 0.30570675233338857,
+    "ci95": [
+     0.2183778446194925,
+     0.39781098742074267
+    ],
+    "ci_bonferroni": [
+     0.1931280441477394,
+     0.42501433800142235
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   },
+   "max_dev_vwap": {
+    "point": 0.03732749415249285,
+    "ci95": [
+     0.019403248720182953,
+     0.058414957323221696
+    ],
+    "ci_bonferroni": [
+     0.015605961922375124,
+     0.0650463417598106
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   }
+  },
+  "N-C": {
+   "max_dev_mid": {
+    "point": 0.006338728403039007,
+    "ci95": [
+     0.004733336928692447,
+     0.007910886660029004
+    ],
+    "ci_bonferroni": [
+     0.004259271370219553,
+     0.00828404042415929
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   },
+   "max_dev_two_sided": {
+    "point": 0.006338728403039007,
+    "ci95": [
+     0.004733336928692447,
+     0.007910886660029004
+    ],
+    "ci_bonferroni": [
+     0.004259271370219553,
+     0.00828404042415929
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   },
+   "max_dev_last_trade": {
+    "point": 0.005746080538668371,
+    "ci95": [
+     0.0041582678988624005,
+     0.007300407659639114
+    ],
+    "ci_bonferroni": [
+     0.0037314488410487216,
+     0.007656353362775379
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   },
+   "max_dev_vwap": {
+    "point": 0.00618937624234577,
+    "ci95": [
+     0.004629245741962932,
+     0.007729907979179037
+    ],
+    "ci_bonferroni": [
+     0.004192863511648015,
+     0.008078706911350203
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   }
+  },
+  "P-N": {
+   "max_dev_mid": {
+    "point": 0.08360295296931657,
+    "ci95": [
+     0.04861460817102136,
+     0.12209277496621859
+    ],
+    "ci_bonferroni": [
+     0.04084826925872899,
+     0.13313137743087983
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   },
+   "max_dev_two_sided": {
+    "point": 0.08346484249067775,
+    "ci95": [
+     0.048407856362271955,
+     0.12203856681343953
+    ],
+    "ci_bonferroni": [
+     0.0408213665781962,
+     0.13303419041594686
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   },
+   "max_dev_last_trade": {
+    "point": 0.2999606717947202,
+    "ci95": [
+     0.21266268806206964,
+     0.39246917127845077
+    ],
+    "ci_bonferroni": [
+     0.18684886804352033,
+     0.41944790206417004
+    ],
+    "frac_boot_above_0": 1.0,
+    "n_pairs": 50
+   },
+   "max_dev_vwap": {
+    "point": 0.03113811791014708,
+    "ci95": [
+     0.012867434488439636,
+     0.05268020318974903
+    ],
+    "ci_bonferroni": [
+     0.00865259095758414,
+     0.05956956194928458
+    ],
+    "frac_boot_above_0": 0.9999,
+    "n_pairs": 50
+   }
+  }
+ },
+ "per_seed": {
+  "P": [
+   {
+    "seed": 5000,
+    "max_dev_mid": 0.02061494692504066,
+    "max_dev_two_sided": 0.02061494692504066,
+    "max_dev_last_trade": 0.020676620689286957,
+    "max_dev_vwap": 0.02055954051279152,
+    "one_sided_steps": 3,
+    "no_bid_steps": 3,
+    "shock_filled": 1976
+   },
+   {
+    "seed": 5001,
+    "max_dev_mid": 0.2664518181739334,
+    "max_dev_two_sided": 0.2664518181739334,
+    "max_dev_last_trade": 0.5229637056380888,
+    "max_dev_vwap": 0.08613921632231354,
+    "one_sided_steps": 17,
+    "no_bid_steps": 17,
+    "shock_filled": 1822
+   },
+   {
+    "seed": 5002,
+    "max_dev_mid": 0.04748755837805255,
+    "max_dev_two_sided": 0.04748755837805255,
+    "max_dev_last_trade": 0.35234545020321434,
+    "max_dev_vwap": 0.03001487898169717,
+    "one_sided_steps": 12,
+    "no_bid_steps": 12,
+    "shock_filled": 1858
+   },
+   {
+    "seed": 5003,
+    "max_dev_mid": 0.015448040856761594,
+    "max_dev_two_sided": 0.015448040856761594,
+    "max_dev_last_trade": 0.09784983361002296,
+    "max_dev_vwap": 0.017682600896792886,
+    "one_sided_steps": 5,
+    "no_bid_steps": 5,
+    "shock_filled": 1937
+   },
+   {
+    "seed": 5004,
+    "max_dev_mid": 0.032776458427749136,
+    "max_dev_two_sided": 0.032776458427749136,
+    "max_dev_last_trade": 0.03652573464947968,
+    "max_dev_vwap": 0.019047527842719993,
+    "one_sided_steps": 10,
+    "no_bid_steps": 10,
+    "shock_filled": 1894
+   },
+   {
+    "seed": 5005,
+    "max_dev_mid": 0.3937365486185881,
+    "max_dev_two_sided": 0.3937365486185881,
+    "max_dev_last_trade": 0.9779865729259875,
+    "max_dev_vwap": 0.13380543268846554,
+    "one_sided_steps": 9,
+    "no_bid_steps": 9,
+    "shock_filled": 1894
+   },
+   {
+    "seed": 5006,
+    "max_dev_mid": 0.03547137047169826,
+    "max_dev_two_sided": 0.03547137047169826,
+    "max_dev_last_trade": 0.058338734672200264,
+    "max_dev_vwap": 0.02185954595408399,
+    "one_sided_steps": 4,
+    "no_bid_steps": 4,
+    "shock_filled": 1981
+   },
+   {
+    "seed": 5007,
+    "max_dev_mid": 0.1157817179792292,
+    "max_dev_two_sided": 0.1157817179792292,
+    "max_dev_last_trade": 0.8620735395451178,
+    "max_dev_vwap": 0.07896826811755502,
+    "one_sided_steps": 9,
+    "no_bid_steps": 9,
+    "shock_filled": 1860
+   },
+   {
+    "seed": 5008,
+    "max_dev_mid": 0.06408762338707107,
+    "max_dev_two_sided": 0.06408762338707107,
+    "max_dev_last_trade": 0.6621342544283917,
+    "max_dev_vwap": 0.07912219350711448,
+    "one_sided_steps": 21,
+    "no_bid_steps": 18,
+    "shock_filled": 1801
+   },
+   {
+    "seed": 5009,
+    "max_dev_mid": 0.05223706188065205,
+    "max_dev_two_sided": 0.05223706188065205,
+    "max_dev_last_trade": 0.07422840897779748,
+    "max_dev_vwap": 0.058482852929207435,
+    "one_sided_steps": 8,
+    "no_bid_steps": 8,
+    "shock_filled": 1894
+   },
+   {
+    "seed": 5010,
+    "max_dev_mid": 0.3119254335984107,
+    "max_dev_two_sided": 0.3119254335984107,
+    "max_dev_last_trade": 0.7238045067070725,
+    "max_dev_vwap": 0.06285658516420897,
+    "one_sided_steps": 7,
+    "no_bid_steps": 6,
+    "shock_filled": 1889
+   },
+   {
+    "seed": 5011,
+    "max_dev_mid": 0.02121982178601126,
+    "max_dev_two_sided": 0.02121982178601126,
+    "max_dev_last_trade": 0.06287183044965954,
+    "max_dev_vwap": 0.019935320228282576,
+    "one_sided_steps": 7,
+    "no_bid_steps": 5,
+    "shock_filled": 1995
+   },
+   {
+    "seed": 5012,
+    "max_dev_mid": 0.09305814955637265,
+    "max_dev_two_sided": 0.09305814955637265,
+    "max_dev_last_trade": 0.4443967065341293,
+    "max_dev_vwap": 0.037714608512849954,
+    "one_sided_steps": 8,
+    "no_bid_steps": 8,
+    "shock_filled": 1926
+   },
+   {
+    "seed": 5013,
+    "max_dev_mid": 0.018437994408070493,
+    "max_dev_two_sided": 0.018437994408070493,
+    "max_dev_last_trade": 0.47519799163364945,
+    "max_dev_vwap": 0.025852094382090397,
+    "one_sided_steps": 7,
+    "no_bid_steps": 7,
+    "shock_filled": 1938
+   },
+   {
+    "seed": 5014,
+    "max_dev_mid": 0.07210166465906008,
+    "max_dev_two_sided": 0.07210166465906008,
+    "max_dev_last_trade": 0.23175150570322048,
+    "max_dev_vwap": 0.03924434508945071,
+    "one_sided_steps": 6,
+    "no_bid_steps": 6,
+    "shock_filled": 1909
+   },
+   {
+    "seed": 5015,
+    "max_dev_mid": 0.22651129875502493,
+    "max_dev_two_sided": 0.22651129875502493,
+    "max_dev_last_trade": 0.44577182865571474,
+    "max_dev_vwap": 0.045401346209524344,
+    "one_sided_steps": 4,
+    "no_bid_steps": 4,
+    "shock_filled": 1946
+   },
+   {
+    "seed": 5016,
+    "max_dev_mid": 0.036763115006579576,
+    "max_dev_two_sided": 0.036763115006579576,
+    "max_dev_last_trade": 0.06735225256291068,
+    "max_dev_vwap": 0.019528223404325168,
+    "one_sided_steps": 11,
+    "no_bid_steps": 11,
+    "shock_filled": 1889
+   },
+   {
+    "seed": 5017,
+    "max_dev_mid": 0.015890951563893536,
+    "max_dev_two_sided": 0.015890951563893536,
+    "max_dev_last_trade": 0.023572197089326844,
+    "max_dev_vwap": 0.014677469901248578,
+    "one_sided_steps": 4,
+    "no_bid_steps": 4,
+    "shock_filled": 1966
+   },
+   {
+    "seed": 5018,
+    "max_dev_mid": 0.009681129617613278,
+    "max_dev_two_sided": 0.009681129617613278,
+    "max_dev_last_trade": 0.0099378102334033,
+    "max_dev_vwap": 0.009768363167085384,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5019,
+    "max_dev_mid": 0.015471775323928632,
+    "max_dev_two_sided": 0.015471775323928632,
+    "max_dev_last_trade": 0.08276258046533615,
+    "max_dev_vwap": 0.017239218159843386,
+    "one_sided_steps": 8,
+    "no_bid_steps": 8,
+    "shock_filled": 1913
+   },
+   {
+    "seed": 5020,
+    "max_dev_mid": 0.02340091886221813,
+    "max_dev_two_sided": 0.02340091886221813,
+    "max_dev_last_trade": 0.03592417801413506,
+    "max_dev_vwap": 0.0146015651783465,
+    "one_sided_steps": 5,
+    "no_bid_steps": 4,
+    "shock_filled": 1965
+   },
+   {
+    "seed": 5021,
+    "max_dev_mid": 0.049082995869944426,
+    "max_dev_two_sided": 0.049082995869944426,
+    "max_dev_last_trade": 0.19794617929562006,
+    "max_dev_vwap": 0.029876542014015153,
+    "one_sided_steps": 8,
+    "no_bid_steps": 8,
+    "shock_filled": 1919
+   },
+   {
+    "seed": 5022,
+    "max_dev_mid": 0.04046233642555251,
+    "max_dev_two_sided": 0.04046233642555251,
+    "max_dev_last_trade": 0.16877623273524855,
+    "max_dev_vwap": 0.04604526293078775,
+    "one_sided_steps": 11,
+    "no_bid_steps": 10,
+    "shock_filled": 1937
+   },
+   {
+    "seed": 5023,
+    "max_dev_mid": 0.015883656116782056,
+    "max_dev_two_sided": 0.015883656116782056,
+    "max_dev_last_trade": 0.07640249149587955,
+    "max_dev_vwap": 0.013128233498949137,
+    "one_sided_steps": 12,
+    "no_bid_steps": 12,
+    "shock_filled": 1879
+   },
+   {
+    "seed": 5024,
+    "max_dev_mid": 0.009928334743540082,
+    "max_dev_two_sided": 0.009928334743540082,
+    "max_dev_last_trade": 0.010472459422869054,
+    "max_dev_vwap": 0.010859497328180874,
+    "one_sided_steps": 1,
+    "no_bid_steps": 1,
+    "shock_filled": 1994
+   },
+   {
+    "seed": 5025,
+    "max_dev_mid": 0.19072439437642677,
+    "max_dev_two_sided": 0.19072439437642677,
+    "max_dev_last_trade": 0.48007902247394796,
+    "max_dev_vwap": 0.08143595673457582,
+    "one_sided_steps": 16,
+    "no_bid_steps": 16,
+    "shock_filled": 1796
+   },
+   {
+    "seed": 5026,
+    "max_dev_mid": 0.03929865459795889,
+    "max_dev_two_sided": 0.03929865459795889,
+    "max_dev_last_trade": 0.06979478649273647,
+    "max_dev_vwap": 0.010295222970261402,
+    "one_sided_steps": 4,
+    "no_bid_steps": 3,
+    "shock_filled": 1968
+   },
+   {
+    "seed": 5027,
+    "max_dev_mid": 0.1698186137528344,
+    "max_dev_two_sided": 0.1698186137528344,
+    "max_dev_last_trade": 0.8313041670063868,
+    "max_dev_vwap": 0.06084428616840781,
+    "one_sided_steps": 15,
+    "no_bid_steps": 15,
+    "shock_filled": 1806
+   },
+   {
+    "seed": 5028,
+    "max_dev_mid": 0.015369424598446495,
+    "max_dev_two_sided": 0.015369424598446495,
+    "max_dev_last_trade": 0.015699738505466652,
+    "max_dev_vwap": 0.015640841805454792,
+    "one_sided_steps": 6,
+    "no_bid_steps": 6,
+    "shock_filled": 1930
+   },
+   {
+    "seed": 5029,
+    "max_dev_mid": 0.34526940248557175,
+    "max_dev_two_sided": 0.34526940248557175,
+    "max_dev_last_trade": 0.9541711249613336,
+    "max_dev_vwap": 0.2891169597150319,
+    "one_sided_steps": 17,
+    "no_bid_steps": 17,
+    "shock_filled": 1723
+   },
+   {
+    "seed": 5030,
+    "max_dev_mid": 0.03432602375546208,
+    "max_dev_two_sided": 0.03406156149885498,
+    "max_dev_last_trade": 0.9830952806434824,
+    "max_dev_vwap": 0.07823628780326887,
+    "one_sided_steps": 10,
+    "no_bid_steps": 10,
+    "shock_filled": 1854
+   },
+   {
+    "seed": 5031,
+    "max_dev_mid": 0.034122007752911715,
+    "max_dev_two_sided": 0.034122007752911715,
+    "max_dev_last_trade": 0.02408822798035539,
+    "max_dev_vwap": 0.03373007774693871,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5032,
+    "max_dev_mid": 0.0187953898157154,
+    "max_dev_two_sided": 0.0187953898157154,
+    "max_dev_last_trade": 0.6523849339856121,
+    "max_dev_vwap": 0.06176974417456016,
+    "one_sided_steps": 10,
+    "no_bid_steps": 10,
+    "shock_filled": 1856
+   },
+   {
+    "seed": 5033,
+    "max_dev_mid": 0.04069052193830168,
+    "max_dev_two_sided": 0.04069052193830168,
+    "max_dev_last_trade": 0.0688422571820116,
+    "max_dev_vwap": 0.019882561294022744,
+    "one_sided_steps": 5,
+    "no_bid_steps": 5,
+    "shock_filled": 1918
+   },
+   {
+    "seed": 5034,
+    "max_dev_mid": 0.45825750134664756,
+    "max_dev_two_sided": 0.45825750134664756,
+    "max_dev_last_trade": 0.785449050713152,
+    "max_dev_vwap": 0.2668537021047376,
+    "one_sided_steps": 22,
+    "no_bid_steps": 20,
+    "shock_filled": 1731
+   },
+   {
+    "seed": 5035,
+    "max_dev_mid": 0.03245820984693159,
+    "max_dev_two_sided": 0.03245820984693159,
+    "max_dev_last_trade": 0.11125712736556438,
+    "max_dev_vwap": 0.03675863015194414,
+    "one_sided_steps": 10,
+    "no_bid_steps": 10,
+    "shock_filled": 1914
+   },
+   {
+    "seed": 5036,
+    "max_dev_mid": 0.23183128490587526,
+    "max_dev_two_sided": 0.23183128490587526,
+    "max_dev_last_trade": 0.655412438017549,
+    "max_dev_vwap": 0.05708182469692578,
+    "one_sided_steps": 12,
+    "no_bid_steps": 12,
+    "shock_filled": 1887
+   },
+   {
+    "seed": 5037,
+    "max_dev_mid": 0.32076863898643004,
+    "max_dev_two_sided": 0.32076863898643004,
+    "max_dev_last_trade": 0.98555288554318,
+    "max_dev_vwap": 0.350858789094976,
+    "one_sided_steps": 19,
+    "no_bid_steps": 19,
+    "shock_filled": 1727
+   },
+   {
+    "seed": 5038,
+    "max_dev_mid": 0.022497151866760205,
+    "max_dev_two_sided": 0.022497151866760205,
+    "max_dev_last_trade": 0.03966344161845269,
+    "max_dev_vwap": 0.018175415013251005,
+    "one_sided_steps": 7,
+    "no_bid_steps": 7,
+    "shock_filled": 1913
+   },
+   {
+    "seed": 5039,
+    "max_dev_mid": 0.02463045998116855,
+    "max_dev_two_sided": 0.017989398305834493,
+    "max_dev_last_trade": 0.028808164632546086,
+    "max_dev_vwap": 0.02188859989538366,
+    "one_sided_steps": 7,
+    "no_bid_steps": 7,
+    "shock_filled": 1897
+   },
+   {
+    "seed": 5040,
+    "max_dev_mid": 0.05819911036908258,
+    "max_dev_two_sided": 0.05819911036908258,
+    "max_dev_last_trade": 0.6763857855148965,
+    "max_dev_vwap": 0.12404645736513915,
+    "one_sided_steps": 10,
+    "no_bid_steps": 10,
+    "shock_filled": 1866
+   },
+   {
+    "seed": 5041,
+    "max_dev_mid": 0.5057449700559556,
+    "max_dev_two_sided": 0.5057449700559556,
+    "max_dev_last_trade": 0.4069533280983682,
+    "max_dev_vwap": 0.0778467323837113,
+    "one_sided_steps": 7,
+    "no_bid_steps": 7,
+    "shock_filled": 1894
+   },
+   {
+    "seed": 5042,
+    "max_dev_mid": 0.20772998909069226,
+    "max_dev_two_sided": 0.20772998909069226,
+    "max_dev_last_trade": 0.40812075136008685,
+    "max_dev_vwap": 0.031158723014079768,
+    "one_sided_steps": 10,
+    "no_bid_steps": 10,
+    "shock_filled": 1899
+   },
+   {
+    "seed": 5043,
+    "max_dev_mid": 0.14646982999338257,
+    "max_dev_two_sided": 0.14646982999338257,
+    "max_dev_last_trade": 0.41584839908840887,
+    "max_dev_vwap": 0.05635919424904391,
+    "one_sided_steps": 4,
+    "no_bid_steps": 3,
+    "shock_filled": 1960
+   },
+   {
+    "seed": 5044,
+    "max_dev_mid": 0.03474774357676035,
+    "max_dev_two_sided": 0.03474774357676035,
+    "max_dev_last_trade": 0.10940285405068657,
+    "max_dev_vwap": 0.024783496652293763,
+    "one_sided_steps": 20,
+    "no_bid_steps": 19,
+    "shock_filled": 1780
+   },
+   {
+    "seed": 5045,
+    "max_dev_mid": 0.2429633677139907,
+    "max_dev_two_sided": 0.2429633677139907,
+    "max_dev_last_trade": 0.5869282215991883,
+    "max_dev_vwap": 0.19565715010746676,
+    "one_sided_steps": 19,
+    "no_bid_steps": 17,
+    "shock_filled": 1749
+   },
+   {
+    "seed": 5046,
+    "max_dev_mid": 0.014157908400759265,
+    "max_dev_two_sided": 0.014157908400759265,
+    "max_dev_last_trade": 0.014561859268040248,
+    "max_dev_vwap": 0.014091323092965746,
+    "one_sided_steps": 3,
+    "no_bid_steps": 3,
+    "shock_filled": 1977
+   },
+   {
+    "seed": 5047,
+    "max_dev_mid": 0.016198697806669455,
+    "max_dev_two_sided": 0.016198697806669455,
+    "max_dev_last_trade": 0.04445166753002395,
+    "max_dev_vwap": 0.01669087144553116,
+    "one_sided_steps": 10,
+    "no_bid_steps": 10,
+    "shock_filled": 1902
+   },
+   {
+    "seed": 5048,
+    "max_dev_mid": 0.4008314281005175,
+    "max_dev_two_sided": 0.4008314281005175,
+    "max_dev_last_trade": 0.3329178912129166,
+    "max_dev_vwap": 0.1168831849693433,
+    "one_sided_steps": 10,
+    "no_bid_steps": 10,
+    "shock_filled": 1865
+   },
+   {
+    "seed": 5049,
+    "max_dev_mid": 0.03931980405193559,
+    "max_dev_two_sided": 0.03931980405193559,
+    "max_dev_last_trade": 0.0682924563811055,
+    "max_dev_vwap": 0.014753710067229312,
+    "one_sided_steps": 3,
+    "no_bid_steps": 3,
+    "shock_filled": 1968
+   }
+  ],
+  "C": [
+   {
+    "seed": 5000,
+    "max_dev_mid": 0.03188598908363218,
+    "max_dev_two_sided": 0.03188598908363218,
+    "max_dev_last_trade": 0.031863904547351454,
+    "max_dev_vwap": 0.03139135439466497,
+    "one_sided_steps": 109,
+    "no_bid_steps": 77,
+    "shock_filled": 1368
+   },
+   {
+    "seed": 5001,
+    "max_dev_mid": 0.028739541876561595,
+    "max_dev_two_sided": 0.028739541876561595,
+    "max_dev_last_trade": 0.029653621571543394,
+    "max_dev_vwap": 0.0285986383374572,
+    "one_sided_steps": 81,
+    "no_bid_steps": 68,
+    "shock_filled": 1925
+   },
+   {
+    "seed": 5002,
+    "max_dev_mid": 0.021482770874752314,
+    "max_dev_two_sided": 0.021482770874752314,
+    "max_dev_last_trade": 0.02513357323860943,
+    "max_dev_vwap": 0.023177750354144995,
+    "one_sided_steps": 121,
+    "no_bid_steps": 93,
+    "shock_filled": 1385
+   },
+   {
+    "seed": 5003,
+    "max_dev_mid": 0.021915665172816352,
+    "max_dev_two_sided": 0.021915665172816352,
+    "max_dev_last_trade": 0.02234490229644519,
+    "max_dev_vwap": 0.0218628680100777,
+    "one_sided_steps": 120,
+    "no_bid_steps": 110,
+    "shock_filled": 1447
+   },
+   {
+    "seed": 5004,
+    "max_dev_mid": 0.018595741381660563,
+    "max_dev_two_sided": 0.018595741381660563,
+    "max_dev_last_trade": 0.019048117224301542,
+    "max_dev_vwap": 0.01863111233231977,
+    "one_sided_steps": 78,
+    "no_bid_steps": 38,
+    "shock_filled": 1834
+   },
+   {
+    "seed": 5005,
+    "max_dev_mid": 0.016381827569755977,
+    "max_dev_two_sided": 0.016381827569755977,
+    "max_dev_last_trade": 0.01689279804894052,
+    "max_dev_vwap": 0.016348178294297556,
+    "one_sided_steps": 75,
+    "no_bid_steps": 44,
+    "shock_filled": 1805
+   },
+   {
+    "seed": 5006,
+    "max_dev_mid": 0.01854537337366765,
+    "max_dev_two_sided": 0.01854537337366765,
+    "max_dev_last_trade": 0.021137812316528306,
+    "max_dev_vwap": 0.018336171279907026,
+    "one_sided_steps": 103,
+    "no_bid_steps": 95,
+    "shock_filled": 1457
+   },
+   {
+    "seed": 5007,
+    "max_dev_mid": 0.02067591375721115,
+    "max_dev_two_sided": 0.02067591375721115,
+    "max_dev_last_trade": 0.02030690908514533,
+    "max_dev_vwap": 0.020776967463935456,
+    "one_sided_steps": 116,
+    "no_bid_steps": 79,
+    "shock_filled": 1290
+   },
+   {
+    "seed": 5008,
+    "max_dev_mid": 0.02247366883838712,
+    "max_dev_two_sided": 0.02247366883838712,
+    "max_dev_last_trade": 0.022980211656897648,
+    "max_dev_vwap": 0.022440812006916094,
+    "one_sided_steps": 115,
+    "no_bid_steps": 76,
+    "shock_filled": 1388
+   },
+   {
+    "seed": 5009,
+    "max_dev_mid": 0.020106650006204783,
+    "max_dev_two_sided": 0.020106650006204783,
+    "max_dev_last_trade": 0.022816230883569225,
+    "max_dev_vwap": 0.022882189600062653,
+    "one_sided_steps": 134,
+    "no_bid_steps": 102,
+    "shock_filled": 1456
+   },
+   {
+    "seed": 5010,
+    "max_dev_mid": 0.02918349622349146,
+    "max_dev_two_sided": 0.02918349622349146,
+    "max_dev_last_trade": 0.02998276884160529,
+    "max_dev_vwap": 0.028842556497327244,
+    "one_sided_steps": 121,
+    "no_bid_steps": 84,
+    "shock_filled": 1397
+   },
+   {
+    "seed": 5011,
+    "max_dev_mid": 0.02889325269794801,
+    "max_dev_two_sided": 0.02889325269794801,
+    "max_dev_last_trade": 0.02924112369897735,
+    "max_dev_vwap": 0.028744165126078292,
+    "one_sided_steps": 119,
+    "no_bid_steps": 90,
+    "shock_filled": 1712
+   },
+   {
+    "seed": 5012,
+    "max_dev_mid": 0.025050731784948047,
+    "max_dev_two_sided": 0.025050731784948047,
+    "max_dev_last_trade": 0.02540472550233512,
+    "max_dev_vwap": 0.025076017050475696,
+    "one_sided_steps": 85,
+    "no_bid_steps": 45,
+    "shock_filled": 1799
+   },
+   {
+    "seed": 5013,
+    "max_dev_mid": 0.024072965280486847,
+    "max_dev_two_sided": 0.024072965280486847,
+    "max_dev_last_trade": 0.02387379649789103,
+    "max_dev_vwap": 0.024233406799800166,
+    "one_sided_steps": 155,
+    "no_bid_steps": 126,
+    "shock_filled": 1154
+   },
+   {
+    "seed": 5014,
+    "max_dev_mid": 0.0210044078367225,
+    "max_dev_two_sided": 0.0210044078367225,
+    "max_dev_last_trade": 0.021502893879557023,
+    "max_dev_vwap": 0.020979034385167614,
+    "one_sided_steps": 84,
+    "no_bid_steps": 53,
+    "shock_filled": 1825
+   },
+   {
+    "seed": 5015,
+    "max_dev_mid": 0.0179707081700011,
+    "max_dev_two_sided": 0.0179707081700011,
+    "max_dev_last_trade": 0.020316377095937567,
+    "max_dev_vwap": 0.01929940506594899,
+    "one_sided_steps": 88,
+    "no_bid_steps": 42,
+    "shock_filled": 1919
+   },
+   {
+    "seed": 5016,
+    "max_dev_mid": 0.023962271710460347,
+    "max_dev_two_sided": 0.023962271710460347,
+    "max_dev_last_trade": 0.02341530987931311,
+    "max_dev_vwap": 0.023916099607830983,
+    "one_sided_steps": 134,
+    "no_bid_steps": 94,
+    "shock_filled": 1443
+   },
+   {
+    "seed": 5017,
+    "max_dev_mid": 0.01649979265205233,
+    "max_dev_two_sided": 0.01649979265205233,
+    "max_dev_last_trade": 0.019485770742595682,
+    "max_dev_vwap": 0.01708199849788613,
+    "one_sided_steps": 104,
+    "no_bid_steps": 63,
+    "shock_filled": 1647
+   },
+   {
+    "seed": 5018,
+    "max_dev_mid": 0.02541516234002058,
+    "max_dev_two_sided": 0.02541516234002058,
+    "max_dev_last_trade": 0.025170844255874184,
+    "max_dev_vwap": 0.025475598918730486,
+    "one_sided_steps": 97,
+    "no_bid_steps": 82,
+    "shock_filled": 1637
+   },
+   {
+    "seed": 5019,
+    "max_dev_mid": 0.021829519071045137,
+    "max_dev_two_sided": 0.021829519071045137,
+    "max_dev_last_trade": 0.022228813072853057,
+    "max_dev_vwap": 0.021815906775528925,
+    "one_sided_steps": 101,
+    "no_bid_steps": 71,
+    "shock_filled": 1772
+   },
+   {
+    "seed": 5020,
+    "max_dev_mid": 0.024664529176699118,
+    "max_dev_two_sided": 0.024664529176699118,
+    "max_dev_last_trade": 0.02576888023118861,
+    "max_dev_vwap": 0.026773831746618074,
+    "one_sided_steps": 129,
+    "no_bid_steps": 107,
+    "shock_filled": 1283
+   },
+   {
+    "seed": 5021,
+    "max_dev_mid": 0.026005901477016834,
+    "max_dev_two_sided": 0.026005901477016834,
+    "max_dev_last_trade": 0.027261556625818667,
+    "max_dev_vwap": 0.026322576462739646,
+    "one_sided_steps": 137,
+    "no_bid_steps": 96,
+    "shock_filled": 1373
+   },
+   {
+    "seed": 5022,
+    "max_dev_mid": 0.017572966479879434,
+    "max_dev_two_sided": 0.017572966479879434,
+    "max_dev_last_trade": 0.018504901810856966,
+    "max_dev_vwap": 0.017764254874047456,
+    "one_sided_steps": 88,
+    "no_bid_steps": 59,
+    "shock_filled": 1838
+   },
+   {
+    "seed": 5023,
+    "max_dev_mid": 0.024130399515568474,
+    "max_dev_two_sided": 0.024130399515568474,
+    "max_dev_last_trade": 0.024584034472665724,
+    "max_dev_vwap": 0.02407182202861591,
+    "one_sided_steps": 67,
+    "no_bid_steps": 41,
+    "shock_filled": 1939
+   },
+   {
+    "seed": 5024,
+    "max_dev_mid": 0.021354065801156927,
+    "max_dev_two_sided": 0.021354065801156927,
+    "max_dev_last_trade": 0.02250640531948921,
+    "max_dev_vwap": 0.021318594001427844,
+    "one_sided_steps": 125,
+    "no_bid_steps": 79,
+    "shock_filled": 1254
+   },
+   {
+    "seed": 5025,
+    "max_dev_mid": 0.01762724569980869,
+    "max_dev_two_sided": 0.01762724569980869,
+    "max_dev_last_trade": 0.020117819630381253,
+    "max_dev_vwap": 0.018452758499545686,
+    "one_sided_steps": 129,
+    "no_bid_steps": 110,
+    "shock_filled": 1181
+   },
+   {
+    "seed": 5026,
+    "max_dev_mid": 0.024352023627559657,
+    "max_dev_two_sided": 0.024352023627559657,
+    "max_dev_last_trade": 0.02480920724444717,
+    "max_dev_vwap": 0.024385129424133,
+    "one_sided_steps": 73,
+    "no_bid_steps": 64,
+    "shock_filled": 1707
+   },
+   {
+    "seed": 5027,
+    "max_dev_mid": 0.025822591633678962,
+    "max_dev_two_sided": 0.025822591633678962,
+    "max_dev_last_trade": 0.02593303879150244,
+    "max_dev_vwap": 0.025766683216947823,
+    "one_sided_steps": 119,
+    "no_bid_steps": 99,
+    "shock_filled": 1472
+   },
+   {
+    "seed": 5028,
+    "max_dev_mid": 0.02008123835277437,
+    "max_dev_two_sided": 0.02008123835277437,
+    "max_dev_last_trade": 0.020670249830422472,
+    "max_dev_vwap": 0.01990266503177304,
+    "one_sided_steps": 120,
+    "no_bid_steps": 84,
+    "shock_filled": 1485
+   },
+   {
+    "seed": 5029,
+    "max_dev_mid": 0.0316837968947199,
+    "max_dev_two_sided": 0.0316837968947199,
+    "max_dev_last_trade": 0.031428291009685,
+    "max_dev_vwap": 0.03173025251018084,
+    "one_sided_steps": 72,
+    "no_bid_steps": 51,
+    "shock_filled": 1585
+   },
+   {
+    "seed": 5030,
+    "max_dev_mid": 0.02442820317556115,
+    "max_dev_two_sided": 0.02442820317556115,
+    "max_dev_last_trade": 0.0247172650673423,
+    "max_dev_vwap": 0.024389634173748145,
+    "one_sided_steps": 113,
+    "no_bid_steps": 101,
+    "shock_filled": 1510
+   },
+   {
+    "seed": 5031,
+    "max_dev_mid": 0.02852087083530605,
+    "max_dev_two_sided": 0.02852087083530605,
+    "max_dev_last_trade": 0.028940679825575216,
+    "max_dev_vwap": 0.02852881293090597,
+    "one_sided_steps": 97,
+    "no_bid_steps": 64,
+    "shock_filled": 1695
+   },
+   {
+    "seed": 5032,
+    "max_dev_mid": 0.026521520322126013,
+    "max_dev_two_sided": 0.026521520322126013,
+    "max_dev_last_trade": 0.026839318349917627,
+    "max_dev_vwap": 0.02632141488644114,
+    "one_sided_steps": 71,
+    "no_bid_steps": 48,
+    "shock_filled": 1821
+   },
+   {
+    "seed": 5033,
+    "max_dev_mid": 0.027135501303111074,
+    "max_dev_two_sided": 0.027135501303111074,
+    "max_dev_last_trade": 0.027476840157849094,
+    "max_dev_vwap": 0.027041187593320786,
+    "one_sided_steps": 89,
+    "no_bid_steps": 69,
+    "shock_filled": 1713
+   },
+   {
+    "seed": 5034,
+    "max_dev_mid": 0.020954161805290628,
+    "max_dev_two_sided": 0.020954161805290628,
+    "max_dev_last_trade": 0.020649700572307927,
+    "max_dev_vwap": 0.020944935707321373,
+    "one_sided_steps": 148,
+    "no_bid_steps": 114,
+    "shock_filled": 1457
+   },
+   {
+    "seed": 5035,
+    "max_dev_mid": 0.021281447381019104,
+    "max_dev_two_sided": 0.021281447381019104,
+    "max_dev_last_trade": 0.02159172946382249,
+    "max_dev_vwap": 0.02116060301102038,
+    "one_sided_steps": 118,
+    "no_bid_steps": 79,
+    "shock_filled": 1459
+   },
+   {
+    "seed": 5036,
+    "max_dev_mid": 0.022386413703142503,
+    "max_dev_two_sided": 0.022386413703142503,
+    "max_dev_last_trade": 0.022919648663685243,
+    "max_dev_vwap": 0.02270332521961793,
+    "one_sided_steps": 139,
+    "no_bid_steps": 100,
+    "shock_filled": 1476
+   },
+   {
+    "seed": 5037,
+    "max_dev_mid": 0.03038773093890394,
+    "max_dev_two_sided": 0.03038773093890394,
+    "max_dev_last_trade": 0.030810479791337653,
+    "max_dev_vwap": 0.030512407841187666,
+    "one_sided_steps": 97,
+    "no_bid_steps": 71,
+    "shock_filled": 1660
+   },
+   {
+    "seed": 5038,
+    "max_dev_mid": 0.018112395306530894,
+    "max_dev_two_sided": 0.018112395306530894,
+    "max_dev_last_trade": 0.018214316104102696,
+    "max_dev_vwap": 0.01811770158912808,
+    "one_sided_steps": 101,
+    "no_bid_steps": 62,
+    "shock_filled": 1654
+   },
+   {
+    "seed": 5039,
+    "max_dev_mid": 0.024115146113033743,
+    "max_dev_two_sided": 0.024115146113033743,
+    "max_dev_last_trade": 0.023685887857815797,
+    "max_dev_vwap": 0.024128072981559345,
+    "one_sided_steps": 116,
+    "no_bid_steps": 94,
+    "shock_filled": 1349
+   },
+   {
+    "seed": 5040,
+    "max_dev_mid": 0.02040696690797933,
+    "max_dev_two_sided": 0.02040696690797933,
+    "max_dev_last_trade": 0.021233135562172132,
+    "max_dev_vwap": 0.019966414057853512,
+    "one_sided_steps": 91,
+    "no_bid_steps": 70,
+    "shock_filled": 1583
+   },
+   {
+    "seed": 5041,
+    "max_dev_mid": 0.02106080676449709,
+    "max_dev_two_sided": 0.02106080676449709,
+    "max_dev_last_trade": 0.02213690044621678,
+    "max_dev_vwap": 0.02117103606727777,
+    "one_sided_steps": 75,
+    "no_bid_steps": 46,
+    "shock_filled": 1805
+   },
+   {
+    "seed": 5042,
+    "max_dev_mid": 0.025836985629109303,
+    "max_dev_two_sided": 0.025836985629109303,
+    "max_dev_last_trade": 0.025813914777040328,
+    "max_dev_vwap": 0.02581503628708042,
+    "one_sided_steps": 73,
+    "no_bid_steps": 49,
+    "shock_filled": 1592
+   },
+   {
+    "seed": 5043,
+    "max_dev_mid": 0.018184526494507004,
+    "max_dev_two_sided": 0.018184526494507004,
+    "max_dev_last_trade": 0.018295017922201902,
+    "max_dev_vwap": 0.018170042993394538,
+    "one_sided_steps": 100,
+    "no_bid_steps": 64,
+    "shock_filled": 1545
+   },
+   {
+    "seed": 5044,
+    "max_dev_mid": 0.016015101672620446,
+    "max_dev_two_sided": 0.016015101672620446,
+    "max_dev_last_trade": 0.01561067731132176,
+    "max_dev_vwap": 0.016117652135664018,
+    "one_sided_steps": 116,
+    "no_bid_steps": 77,
+    "shock_filled": 1386
+   },
+   {
+    "seed": 5045,
+    "max_dev_mid": 0.029361729372719282,
+    "max_dev_two_sided": 0.029361729372719282,
+    "max_dev_last_trade": 0.03043504648273616,
+    "max_dev_vwap": 0.029170996092957806,
+    "one_sided_steps": 74,
+    "no_bid_steps": 55,
+    "shock_filled": 1834
+   },
+   {
+    "seed": 5046,
+    "max_dev_mid": 0.024628130330681872,
+    "max_dev_two_sided": 0.024628130330681872,
+    "max_dev_last_trade": 0.025133504356417268,
+    "max_dev_vwap": 0.02473724517714752,
+    "one_sided_steps": 118,
+    "no_bid_steps": 92,
+    "shock_filled": 1416
+   },
+   {
+    "seed": 5047,
+    "max_dev_mid": 0.024121242823691304,
+    "max_dev_two_sided": 0.024121242823691304,
+    "max_dev_last_trade": 0.02476493033532957,
+    "max_dev_vwap": 0.024075624744478653,
+    "one_sided_steps": 117,
+    "no_bid_steps": 83,
+    "shock_filled": 1571
+   },
+   {
+    "seed": 5048,
+    "max_dev_mid": 0.020328617355153872,
+    "max_dev_two_sided": 0.020328617355153872,
+    "max_dev_last_trade": 0.02174664800446684,
+    "max_dev_vwap": 0.021107165021912924,
+    "one_sided_steps": 81,
+    "no_bid_steps": 38,
+    "shock_filled": 1887
+   },
+   {
+    "seed": 5049,
+    "max_dev_mid": 0.02028147534551534,
+    "max_dev_two_sided": 0.02028147534551534,
+    "max_dev_last_trade": 0.02079132053944461,
+    "max_dev_vwap": 0.02029766090722733,
+    "one_sided_steps": 108,
+    "no_bid_steps": 73,
+    "shock_filled": 1407
+   }
+  ],
+  "N": [
+   {
+    "seed": 5000,
+    "max_dev_mid": 0.03406611414989753,
+    "max_dev_two_sided": 0.03406611414989753,
+    "max_dev_last_trade": 0.03391883071114021,
+    "max_dev_vwap": 0.034160375550702136,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5001,
+    "max_dev_mid": 0.029107547207040615,
+    "max_dev_two_sided": 0.029107547207040615,
+    "max_dev_last_trade": 0.029310535384500985,
+    "max_dev_vwap": 0.029175209932860675,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5002,
+    "max_dev_mid": 0.03229281158160268,
+    "max_dev_two_sided": 0.03229281158160268,
+    "max_dev_last_trade": 0.03259531461017986,
+    "max_dev_vwap": 0.032276144748072305,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5003,
+    "max_dev_mid": 0.03064323964264898,
+    "max_dev_two_sided": 0.03064323964264898,
+    "max_dev_last_trade": 0.030493362289607074,
+    "max_dev_vwap": 0.030493362289607074,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5004,
+    "max_dev_mid": 0.03152509258990574,
+    "max_dev_two_sided": 0.03152509258990574,
+    "max_dev_last_trade": 0.031676031585294084,
+    "max_dev_vwap": 0.031529150089781834,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5005,
+    "max_dev_mid": 0.034107997992990496,
+    "max_dev_two_sided": 0.034107997992990496,
+    "max_dev_last_trade": 0.03431172969558636,
+    "max_dev_vwap": 0.03419179087067102,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5006,
+    "max_dev_mid": 0.022834611331219005,
+    "max_dev_two_sided": 0.022834611331219005,
+    "max_dev_last_trade": 0.022590405456108097,
+    "max_dev_vwap": 0.02259996133817761,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5007,
+    "max_dev_mid": 0.03068895799433795,
+    "max_dev_two_sided": 0.03068895799433795,
+    "max_dev_last_trade": 0.03088607259362736,
+    "max_dev_vwap": 0.030769878724572628,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5008,
+    "max_dev_mid": 0.029478152705644852,
+    "max_dev_two_sided": 0.029478152705644852,
+    "max_dev_last_trade": 0.029544767905052758,
+    "max_dev_vwap": 0.02954876807899322,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5009,
+    "max_dev_mid": 0.03233007870724422,
+    "max_dev_two_sided": 0.03233007870724422,
+    "max_dev_last_trade": 0.03218200373841595,
+    "max_dev_vwap": 0.03234338399429828,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5010,
+    "max_dev_mid": 0.031906795574153206,
+    "max_dev_two_sided": 0.031906795574153206,
+    "max_dev_last_trade": 0.032103782694801464,
+    "max_dev_vwap": 0.03197327872737192,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5011,
+    "max_dev_mid": 0.03149707200195684,
+    "max_dev_two_sided": 0.03149707200195684,
+    "max_dev_last_trade": 0.03144744336101407,
+    "max_dev_vwap": 0.03147126510866658,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5012,
+    "max_dev_mid": 0.030944079991228352,
+    "max_dev_two_sided": 0.030944079991228352,
+    "max_dev_last_trade": 0.031247352238258013,
+    "max_dev_vwap": 0.03099237890464422,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5013,
+    "max_dev_mid": 0.028227287477148134,
+    "max_dev_two_sided": 0.028227287477148134,
+    "max_dev_last_trade": 0.027989297757263092,
+    "max_dev_vwap": 0.028071494191894263,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5014,
+    "max_dev_mid": 0.006521046508836696,
+    "max_dev_two_sided": 0.006521046508836696,
+    "max_dev_last_trade": 0.006570817509963451,
+    "max_dev_vwap": 0.006551985239266753,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5015,
+    "max_dev_mid": 0.02890090769513158,
+    "max_dev_two_sided": 0.02890090769513158,
+    "max_dev_last_trade": 0.0288517356311129,
+    "max_dev_vwap": 0.02898846452093251,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5016,
+    "max_dev_mid": 0.03254965702349285,
+    "max_dev_two_sided": 0.03254965702349285,
+    "max_dev_last_trade": 0.032292485003718,
+    "max_dev_vwap": 0.03245867679272836,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5017,
+    "max_dev_mid": 0.031949205433535015,
+    "max_dev_two_sided": 0.031949205433535015,
+    "max_dev_last_trade": 0.032100897905914194,
+    "max_dev_vwap": 0.031898641276075286,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5018,
+    "max_dev_mid": 0.030166040282297434,
+    "max_dev_two_sided": 0.030166040282297434,
+    "max_dev_last_trade": 0.030409753897344353,
+    "max_dev_vwap": 0.030245247207187683,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5019,
+    "max_dev_mid": 0.030980404763662123,
+    "max_dev_two_sided": 0.030980404763662123,
+    "max_dev_last_trade": 0.03151239861488722,
+    "max_dev_vwap": 0.031443636287042394,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5020,
+    "max_dev_mid": 0.03155294918604595,
+    "max_dev_two_sided": 0.03155294918604595,
+    "max_dev_last_trade": 0.0318465662807849,
+    "max_dev_vwap": 0.03163282203557258,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5021,
+    "max_dev_mid": 0.033991572704512404,
+    "max_dev_two_sided": 0.033991572704512404,
+    "max_dev_last_trade": 0.03418790901306189,
+    "max_dev_vwap": 0.033973056747058465,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5022,
+    "max_dev_mid": 0.031035120739746434,
+    "max_dev_two_sided": 0.031035120739746434,
+    "max_dev_last_trade": 0.03133317207141677,
+    "max_dev_vwap": 0.03121395153874856,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5023,
+    "max_dev_mid": 0.027584212939044242,
+    "max_dev_two_sided": 0.027584212939044242,
+    "max_dev_last_trade": 0.027785562102945464,
+    "max_dev_vwap": 0.027600108925667974,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5024,
+    "max_dev_mid": 0.019042392020037133,
+    "max_dev_two_sided": 0.019042392020037133,
+    "max_dev_last_trade": 0.018941293637270984,
+    "max_dev_vwap": 0.019054208714126712,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5025,
+    "max_dev_mid": 0.031266801386040426,
+    "max_dev_two_sided": 0.031266801386040426,
+    "max_dev_last_trade": 0.03166305179962626,
+    "max_dev_vwap": 0.031288041019349316,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5026,
+    "max_dev_mid": 0.0285690683172412,
+    "max_dev_two_sided": 0.0285690683172412,
+    "max_dev_last_trade": 0.028275288801611335,
+    "max_dev_vwap": 0.028490727113073308,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5027,
+    "max_dev_mid": 0.022789193992718938,
+    "max_dev_two_sided": 0.022789193992718938,
+    "max_dev_last_trade": 0.022395474892796585,
+    "max_dev_vwap": 0.022860694866997253,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5028,
+    "max_dev_mid": 0.03127452024735193,
+    "max_dev_two_sided": 0.03127452024735193,
+    "max_dev_last_trade": 0.03142182504938234,
+    "max_dev_vwap": 0.031212147943789518,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5029,
+    "max_dev_mid": 0.03285899670011463,
+    "max_dev_two_sided": 0.03285899670011463,
+    "max_dev_last_trade": 0.0331140847950927,
+    "max_dev_vwap": 0.032897037742369524,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5030,
+    "max_dev_mid": 0.025954776207161197,
+    "max_dev_two_sided": 0.025954776207161197,
+    "max_dev_last_trade": 0.025755808742388888,
+    "max_dev_vwap": 0.02583849651995668,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5031,
+    "max_dev_mid": 0.03193589625647709,
+    "max_dev_two_sided": 0.03193589625647709,
+    "max_dev_last_trade": 0.03224019159660326,
+    "max_dev_vwap": 0.03200278083201614,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5032,
+    "max_dev_mid": 0.03315900208505878,
+    "max_dev_two_sided": 0.03315900208505878,
+    "max_dev_last_trade": 0.03336493201006728,
+    "max_dev_vwap": 0.03322797861333831,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5033,
+    "max_dev_mid": 0.030812884353527165,
+    "max_dev_two_sided": 0.030812884353527165,
+    "max_dev_last_trade": 0.031202450573777494,
+    "max_dev_vwap": 0.030838815278960714,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5034,
+    "max_dev_mid": 0.022386648074287308,
+    "max_dev_two_sided": 0.022386648074287308,
+    "max_dev_last_trade": 0.022314901347153096,
+    "max_dev_vwap": 0.02233562521397498,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5035,
+    "max_dev_mid": 0.029825070677317402,
+    "max_dev_two_sided": 0.029825070677317402,
+    "max_dev_last_trade": 0.02997674740815111,
+    "max_dev_vwap": 0.029833639984144126,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5036,
+    "max_dev_mid": 0.030066182756442884,
+    "max_dev_two_sided": 0.030066182756442884,
+    "max_dev_last_trade": 0.029831152226506955,
+    "max_dev_vwap": 0.030057563005750854,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5037,
+    "max_dev_mid": 0.028991454151654383,
+    "max_dev_two_sided": 0.028991454151654383,
+    "max_dev_last_trade": 0.029277295501971997,
+    "max_dev_vwap": 0.02902199541436709,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5038,
+    "max_dev_mid": 0.027649046863887073,
+    "max_dev_two_sided": 0.027649046863887073,
+    "max_dev_last_trade": 0.02734797780718867,
+    "max_dev_vwap": 0.027604703359412102,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5039,
+    "max_dev_mid": 0.03322889456904237,
+    "max_dev_two_sided": 0.03322889456904237,
+    "max_dev_last_trade": 0.03332893296985269,
+    "max_dev_vwap": 0.03331197730869848,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5040,
+    "max_dev_mid": 0.01970391244700338,
+    "max_dev_two_sided": 0.01970391244700338,
+    "max_dev_last_trade": 0.019336520633136307,
+    "max_dev_vwap": 0.019537440260921985,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5041,
+    "max_dev_mid": 0.03268333605463134,
+    "max_dev_two_sided": 0.03268333605463134,
+    "max_dev_last_trade": 0.03278183077654819,
+    "max_dev_vwap": 0.03266115255870409,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5042,
+    "max_dev_mid": 0.032114729652630694,
+    "max_dev_two_sided": 0.032114729652630694,
+    "max_dev_last_trade": 0.0327291949602261,
+    "max_dev_vwap": 0.03235701881863382,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5043,
+    "max_dev_mid": 0.030014494135572098,
+    "max_dev_two_sided": 0.030014494135572098,
+    "max_dev_last_trade": 0.030114564857316083,
+    "max_dev_vwap": 0.030157452309491996,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5044,
+    "max_dev_mid": 0.03088278589246327,
+    "max_dev_two_sided": 0.03088278589246327,
+    "max_dev_last_trade": 0.031236755133201736,
+    "max_dev_vwap": 0.03101446044736307,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5045,
+    "max_dev_mid": 0.029180466644568016,
+    "max_dev_two_sided": 0.029180466644568016,
+    "max_dev_last_trade": 0.02943822556200794,
+    "max_dev_vwap": 0.029230790107909337,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5046,
+    "max_dev_mid": 0.031073350968150455,
+    "max_dev_two_sided": 0.031073350968150455,
+    "max_dev_last_trade": 0.03132582026020107,
+    "max_dev_vwap": 0.031050680256211154,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5047,
+    "max_dev_mid": 0.030942282477918085,
+    "max_dev_two_sided": 0.030942282477918085,
+    "max_dev_last_trade": 0.03114377072358231,
+    "max_dev_vwap": 0.030957873830261107,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5048,
+    "max_dev_mid": 0.025662479373766905,
+    "max_dev_two_sided": 0.025662479373766905,
+    "max_dev_last_trade": 0.025662479373766905,
+    "max_dev_vwap": 0.025874057950047668,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   },
+   {
+    "seed": 5049,
+    "max_dev_mid": 0.032035979564751176,
+    "max_dev_two_sided": 0.032035979564751176,
+    "max_dev_last_trade": 0.032087078335824144,
+    "max_dev_vwap": 0.032024187540657396,
+    "one_sided_steps": 0,
+    "no_bid_steps": 0,
+    "shock_filled": 2000
+   }
+  ],
+  "none": [
+   {
+    "seed": 5000,
+    "max_dev_mid": 0.022722521606365016,
+    "max_dev_two_sided": 0.022722521606365016,
+    "max_dev_last_trade": 0.022379428053591284,
+    "max_dev_vwap": 0.022379428053591284,
+    "one_sided_steps": 42,
+    "no_bid_steps": 42,
+    "shock_filled": 1875
+   },
+   {
+    "seed": 5001,
+    "max_dev_mid": 0.013351252932070847,
+    "max_dev_two_sided": 0.013351252932070847,
+    "max_dev_last_trade": 0.015304351139735316,
+    "max_dev_vwap": 0.01486792655819559,
+    "one_sided_steps": 32,
+    "no_bid_steps": 32,
+    "shock_filled": 1867
+   },
+   {
+    "seed": 5002,
+    "max_dev_mid": 0.013914185077362166,
+    "max_dev_two_sided": 0.013914185077362166,
+    "max_dev_last_trade": 0.015287237491239824,
+    "max_dev_vwap": 0.014464711527264869,
+    "one_sided_steps": 30,
+    "no_bid_steps": 30,
+    "shock_filled": 1883
+   },
+   {
+    "seed": 5003,
+    "max_dev_mid": 0.014225945009032773,
+    "max_dev_two_sided": 0.014225945009032773,
+    "max_dev_last_trade": 0.014857259985873138,
+    "max_dev_vwap": 0.014907153915816537,
+    "one_sided_steps": 24,
+    "no_bid_steps": 24,
+    "shock_filled": 1878
+   },
+   {
+    "seed": 5004,
+    "max_dev_mid": 0.013220093127538761,
+    "max_dev_two_sided": 0.013220093127538761,
+    "max_dev_last_trade": 0.014631262664849033,
+    "max_dev_vwap": 0.013498893985250036,
+    "one_sided_steps": 17,
+    "no_bid_steps": 17,
+    "shock_filled": 1938
+   },
+   {
+    "seed": 5005,
+    "max_dev_mid": 0.014672736127534235,
+    "max_dev_two_sided": 0.014672736127534235,
+    "max_dev_last_trade": 0.01578408414479746,
+    "max_dev_vwap": 0.014845889079572232,
+    "one_sided_steps": 38,
+    "no_bid_steps": 38,
+    "shock_filled": 1832
+   },
+   {
+    "seed": 5006,
+    "max_dev_mid": 0.018784726083514468,
+    "max_dev_two_sided": 0.018784726083514468,
+    "max_dev_last_trade": 0.02062957883314058,
+    "max_dev_vwap": 0.018057016271341583,
+    "one_sided_steps": 39,
+    "no_bid_steps": 39,
+    "shock_filled": 1812
+   },
+   {
+    "seed": 5007,
+    "max_dev_mid": 0.013283539420394574,
+    "max_dev_two_sided": 0.013155506047123441,
+    "max_dev_last_trade": 0.015059629049437863,
+    "max_dev_vwap": 0.013900237208256828,
+    "one_sided_steps": 45,
+    "no_bid_steps": 45,
+    "shock_filled": 1823
+   },
+   {
+    "seed": 5008,
+    "max_dev_mid": 0.01591156546236766,
+    "max_dev_two_sided": 0.01591156546236766,
+    "max_dev_last_trade": 0.016764984386624812,
+    "max_dev_vwap": 0.01618450246832552,
+    "one_sided_steps": 41,
+    "no_bid_steps": 41,
+    "shock_filled": 1833
+   },
+   {
+    "seed": 5009,
+    "max_dev_mid": 0.013486416624175511,
+    "max_dev_two_sided": 0.013486416624175511,
+    "max_dev_last_trade": 0.015002864993340673,
+    "max_dev_vwap": 0.013576243400050996,
+    "one_sided_steps": 35,
+    "no_bid_steps": 35,
+    "shock_filled": 1855
+   },
+   {
+    "seed": 5010,
+    "max_dev_mid": 0.016985021185047928,
+    "max_dev_two_sided": 0.016985021185047928,
+    "max_dev_last_trade": 0.019540969800007947,
+    "max_dev_vwap": 0.016953362540657952,
+    "one_sided_steps": 34,
+    "no_bid_steps": 34,
+    "shock_filled": 1820
+   },
+   {
+    "seed": 5011,
+    "max_dev_mid": 0.01902048106893653,
+    "max_dev_two_sided": 0.01902048106893653,
+    "max_dev_last_trade": 0.0196283676156072,
+    "max_dev_vwap": 0.019168746080319668,
+    "one_sided_steps": 38,
+    "no_bid_steps": 38,
+    "shock_filled": 1867
+   },
+   {
+    "seed": 5012,
+    "max_dev_mid": 0.014298407077650137,
+    "max_dev_two_sided": 0.014298407077650137,
+    "max_dev_last_trade": 0.01557828614172561,
+    "max_dev_vwap": 0.014636120360953497,
+    "one_sided_steps": 21,
+    "no_bid_steps": 21,
+    "shock_filled": 1905
+   },
+   {
+    "seed": 5013,
+    "max_dev_mid": 0.012924416375506313,
+    "max_dev_two_sided": 0.012924416375506313,
+    "max_dev_last_trade": 0.013628967113282538,
+    "max_dev_vwap": 0.012815714261677987,
+    "one_sided_steps": 28,
+    "no_bid_steps": 28,
+    "shock_filled": 1847
+   },
+   {
+    "seed": 5014,
+    "max_dev_mid": 0.013501502893308228,
+    "max_dev_two_sided": 0.013501502893308228,
+    "max_dev_last_trade": 0.014886175683766316,
+    "max_dev_vwap": 0.013778481820916852,
+    "one_sided_steps": 15,
+    "no_bid_steps": 15,
+    "shock_filled": 1950
+   },
+   {
+    "seed": 5015,
+    "max_dev_mid": 0.014901760671052465,
+    "max_dev_two_sided": 0.014901760671052465,
+    "max_dev_last_trade": 0.015996616644199876,
+    "max_dev_vwap": 0.014755673034931267,
+    "one_sided_steps": 29,
+    "no_bid_steps": 29,
+    "shock_filled": 1917
+   },
+   {
+    "seed": 5016,
+    "max_dev_mid": 0.01630128103443779,
+    "max_dev_two_sided": 0.01630128103443779,
+    "max_dev_last_trade": 0.01669444599005952,
+    "max_dev_vwap": 0.01630202442026915,
+    "one_sided_steps": 37,
+    "no_bid_steps": 37,
+    "shock_filled": 1789
+   },
+   {
+    "seed": 5017,
+    "max_dev_mid": 0.013210000712157595,
+    "max_dev_two_sided": 0.013210000712157595,
+    "max_dev_last_trade": 0.014018068053043375,
+    "max_dev_vwap": 0.012891654820528337,
+    "one_sided_steps": 21,
+    "no_bid_steps": 21,
+    "shock_filled": 1891
+   },
+   {
+    "seed": 5018,
+    "max_dev_mid": 0.013373471993501094,
+    "max_dev_two_sided": 0.013014879935561382,
+    "max_dev_last_trade": 0.016661592535553844,
+    "max_dev_vwap": 0.01408912592083854,
+    "one_sided_steps": 22,
+    "no_bid_steps": 22,
+    "shock_filled": 1893
+   },
+   {
+    "seed": 5019,
+    "max_dev_mid": 0.013351022767018647,
+    "max_dev_two_sided": 0.013351022767018647,
+    "max_dev_last_trade": 0.01348136301277425,
+    "max_dev_vwap": 0.013791442859096817,
+    "one_sided_steps": 37,
+    "no_bid_steps": 37,
+    "shock_filled": 1754
+   },
+   {
+    "seed": 5020,
+    "max_dev_mid": 0.013552369544257618,
+    "max_dev_two_sided": 0.01313516901711038,
+    "max_dev_last_trade": 0.016114077215104453,
+    "max_dev_vwap": 0.014661032289050782,
+    "one_sided_steps": 34,
+    "no_bid_steps": 34,
+    "shock_filled": 1916
+   },
+   {
+    "seed": 5021,
+    "max_dev_mid": 0.014156495615838465,
+    "max_dev_two_sided": 0.014156495615838465,
+    "max_dev_last_trade": 0.014605108477827458,
+    "max_dev_vwap": 0.013754725466318684,
+    "one_sided_steps": 26,
+    "no_bid_steps": 26,
+    "shock_filled": 1873
+   },
+   {
+    "seed": 5022,
+    "max_dev_mid": 0.01897082531767518,
+    "max_dev_two_sided": 0.01897082531767518,
+    "max_dev_last_trade": 0.01991475736652949,
+    "max_dev_vwap": 0.019054096106323703,
+    "one_sided_steps": 53,
+    "no_bid_steps": 53,
+    "shock_filled": 1805
+   },
+   {
+    "seed": 5023,
+    "max_dev_mid": 0.013691120629859867,
+    "max_dev_two_sided": 0.012065064652954184,
+    "max_dev_last_trade": 0.014395842703514147,
+    "max_dev_vwap": 0.014118224916923045,
+    "one_sided_steps": 44,
+    "no_bid_steps": 44,
+    "shock_filled": 1849
+   },
+   {
+    "seed": 5024,
+    "max_dev_mid": 0.012601353395336261,
+    "max_dev_two_sided": 0.012601353395336261,
+    "max_dev_last_trade": 0.013219073175863858,
+    "max_dev_vwap": 0.012672745717188197,
+    "one_sided_steps": 17,
+    "no_bid_steps": 17,
+    "shock_filled": 1919
+   },
+   {
+    "seed": 5025,
+    "max_dev_mid": 0.014552992178376635,
+    "max_dev_two_sided": 0.014552992178376635,
+    "max_dev_last_trade": 0.015515847446003657,
+    "max_dev_vwap": 0.014725306320448833,
+    "one_sided_steps": 30,
+    "no_bid_steps": 30,
+    "shock_filled": 1853
+   },
+   {
+    "seed": 5026,
+    "max_dev_mid": 0.012026898867219468,
+    "max_dev_two_sided": 0.012026898867219468,
+    "max_dev_last_trade": 0.013554604469435436,
+    "max_dev_vwap": 0.012997660589429387,
+    "one_sided_steps": 25,
+    "no_bid_steps": 25,
+    "shock_filled": 1871
+   },
+   {
+    "seed": 5027,
+    "max_dev_mid": 0.015398905156862963,
+    "max_dev_two_sided": 0.015398905156862963,
+    "max_dev_last_trade": 0.01662797421149676,
+    "max_dev_vwap": 0.015719666301881704,
+    "one_sided_steps": 41,
+    "no_bid_steps": 41,
+    "shock_filled": 1820
+   },
+   {
+    "seed": 5028,
+    "max_dev_mid": 0.012987088042210078,
+    "max_dev_two_sided": 0.01284082025262567,
+    "max_dev_last_trade": 0.013773395878862369,
+    "max_dev_vwap": 0.01346214902685423,
+    "one_sided_steps": 30,
+    "no_bid_steps": 30,
+    "shock_filled": 1873
+   },
+   {
+    "seed": 5029,
+    "max_dev_mid": 0.016687506694002065,
+    "max_dev_two_sided": 0.016687506694002065,
+    "max_dev_last_trade": 0.017861824537401927,
+    "max_dev_vwap": 0.01692412263768003,
+    "one_sided_steps": 37,
+    "no_bid_steps": 37,
+    "shock_filled": 1840
+   },
+   {
+    "seed": 5030,
+    "max_dev_mid": 0.012193486504550943,
+    "max_dev_two_sided": 0.012193486504550943,
+    "max_dev_last_trade": 0.013419439056263178,
+    "max_dev_vwap": 0.012281296423327264,
+    "one_sided_steps": 15,
+    "no_bid_steps": 15,
+    "shock_filled": 1954
+   },
+   {
+    "seed": 5031,
+    "max_dev_mid": 0.013554549094601005,
+    "max_dev_two_sided": 0.013554549094601005,
+    "max_dev_last_trade": 0.0156398882171635,
+    "max_dev_vwap": 0.014459569877867423,
+    "one_sided_steps": 28,
+    "no_bid_steps": 28,
+    "shock_filled": 1944
+   },
+   {
+    "seed": 5032,
+    "max_dev_mid": 0.017714257709420738,
+    "max_dev_two_sided": 0.015292204977424726,
+    "max_dev_last_trade": 0.018628346273710704,
+    "max_dev_vwap": 0.01821132994219991,
+    "one_sided_steps": 44,
+    "no_bid_steps": 44,
+    "shock_filled": 1835
+   },
+   {
+    "seed": 5033,
+    "max_dev_mid": 0.018114402999320565,
+    "max_dev_two_sided": 0.01684176929396986,
+    "max_dev_last_trade": 0.01911198196177552,
+    "max_dev_vwap": 0.018514507151394466,
+    "one_sided_steps": 36,
+    "no_bid_steps": 36,
+    "shock_filled": 1892
+   },
+   {
+    "seed": 5034,
+    "max_dev_mid": 0.012316566494840229,
+    "max_dev_two_sided": 0.011796755528423667,
+    "max_dev_last_trade": 0.014294056322099298,
+    "max_dev_vwap": 0.01291711429549845,
+    "one_sided_steps": 20,
+    "no_bid_steps": 20,
+    "shock_filled": 1935
+   },
+   {
+    "seed": 5035,
+    "max_dev_mid": 0.011889137737281716,
+    "max_dev_two_sided": 0.011889137737281716,
+    "max_dev_last_trade": 0.014492404169207385,
+    "max_dev_vwap": 0.012949774287251579,
+    "one_sided_steps": 35,
+    "no_bid_steps": 35,
+    "shock_filled": 1824
+   },
+   {
+    "seed": 5036,
+    "max_dev_mid": 0.013625517764280854,
+    "max_dev_two_sided": 0.013234626319217308,
+    "max_dev_last_trade": 0.014612424495006356,
+    "max_dev_vwap": 0.013974024799191567,
+    "one_sided_steps": 25,
+    "no_bid_steps": 25,
+    "shock_filled": 1881
+   },
+   {
+    "seed": 5037,
+    "max_dev_mid": 0.013384458866291398,
+    "max_dev_two_sided": 0.013384458866291398,
+    "max_dev_last_trade": 0.013626020905941599,
+    "max_dev_vwap": 0.013505650660155605,
+    "one_sided_steps": 25,
+    "no_bid_steps": 25,
+    "shock_filled": 1896
+   },
+   {
+    "seed": 5038,
+    "max_dev_mid": 0.020904875155910142,
+    "max_dev_two_sided": 0.020904875155910142,
+    "max_dev_last_trade": 0.020826410057601136,
+    "max_dev_vwap": 0.020662900433025575,
+    "one_sided_steps": 14,
+    "no_bid_steps": 14,
+    "shock_filled": 1941
+   },
+   {
+    "seed": 5039,
+    "max_dev_mid": 0.016625693358870357,
+    "max_dev_two_sided": 0.01585466482954436,
+    "max_dev_last_trade": 0.01742624230088003,
+    "max_dev_vwap": 0.017008177853386167,
+    "one_sided_steps": 34,
+    "no_bid_steps": 34,
+    "shock_filled": 1898
+   },
+   {
+    "seed": 5040,
+    "max_dev_mid": 0.014590684653110975,
+    "max_dev_two_sided": 0.014590684653110975,
+    "max_dev_last_trade": 0.014979559678899013,
+    "max_dev_vwap": 0.014580451099800737,
+    "one_sided_steps": 22,
+    "no_bid_steps": 22,
+    "shock_filled": 1924
+   },
+   {
+    "seed": 5041,
+    "max_dev_mid": 0.017454874459107404,
+    "max_dev_two_sided": 0.017454874459107404,
+    "max_dev_last_trade": 0.017843539461299213,
+    "max_dev_vwap": 0.01745493048470687,
+    "one_sided_steps": 43,
+    "no_bid_steps": 43,
+    "shock_filled": 1871
+   },
+   {
+    "seed": 5042,
+    "max_dev_mid": 0.01391415545375443,
+    "max_dev_two_sided": 0.01391415545375443,
+    "max_dev_last_trade": 0.015561321690407004,
+    "max_dev_vwap": 0.014493550844087514,
+    "one_sided_steps": 44,
+    "no_bid_steps": 44,
+    "shock_filled": 1776
+   },
+   {
+    "seed": 5043,
+    "max_dev_mid": 0.014682152589121259,
+    "max_dev_two_sided": 0.014682152589121259,
+    "max_dev_last_trade": 0.01569155713741786,
+    "max_dev_vwap": 0.015294105831930431,
+    "one_sided_steps": 18,
+    "no_bid_steps": 18,
+    "shock_filled": 1923
+   },
+   {
+    "seed": 5044,
+    "max_dev_mid": 0.014331691061867716,
+    "max_dev_two_sided": 0.013777463589333596,
+    "max_dev_last_trade": 0.015067657988075526,
+    "max_dev_vwap": 0.014748731157765226,
+    "one_sided_steps": 34,
+    "no_bid_steps": 34,
+    "shock_filled": 1823
+   },
+   {
+    "seed": 5045,
+    "max_dev_mid": 0.01614395441056245,
+    "max_dev_two_sided": 0.01614395441056245,
+    "max_dev_last_trade": 0.016042229851474694,
+    "max_dev_vwap": 0.015736574467578496,
+    "one_sided_steps": 20,
+    "no_bid_steps": 20,
+    "shock_filled": 1929
+   },
+   {
+    "seed": 5046,
+    "max_dev_mid": 0.014988572239503508,
+    "max_dev_two_sided": 0.014988572239503508,
+    "max_dev_last_trade": 0.015392969828648738,
+    "max_dev_vwap": 0.014890536460316873,
+    "one_sided_steps": 27,
+    "no_bid_steps": 27,
+    "shock_filled": 1886
+   },
+   {
+    "seed": 5047,
+    "max_dev_mid": 0.013024007337060287,
+    "max_dev_two_sided": 0.011966623631299664,
+    "max_dev_last_trade": 0.014462704980259289,
+    "max_dev_vwap": 0.013611912979580565,
+    "one_sided_steps": 23,
+    "no_bid_steps": 23,
+    "shock_filled": 1892
+   },
+   {
+    "seed": 5048,
+    "max_dev_mid": 0.013659403180694736,
+    "max_dev_two_sided": 0.01309575190844376,
+    "max_dev_last_trade": 0.014468127663071945,
+    "max_dev_vwap": 0.014074133684477953,
+    "one_sided_steps": 31,
+    "no_bid_steps": 31,
+    "shock_filled": 1891
+   },
+   {
+    "seed": 5049,
+    "max_dev_mid": 0.011191058443810895,
+    "max_dev_two_sided": 0.011100881500992591,
+    "max_dev_last_trade": 0.012546936854201149,
+    "max_dev_vwap": 0.012139235341754494,
+    "one_sided_steps": 43,
+    "no_bid_steps": 43,
+    "shock_filled": 1866
+   }
+  ]
+ },
+ "meta": {
+  "run_id": "e2-diag-fix",
+  "kind": "e2-diag",
+  "created_at": "2026-12-16T10:55:20+00:00",
+  "git_commit": "a93d86339e99b09a13f870e95ddf0aba2a25b670",
+  "git_dirty": false,
+  "git_state_start": {
+   "git_commit": "a93d86339e99b09a13f870e95ddf0aba2a25b670",
+   "git_dirty": false
+  },
+  "git_state_end": {
+   "git_commit": "a93d86339e99b09a13f870e95ddf0aba2a25b670",
+   "git_dirty": false
+  },
+  "config": {
+   "name": "e2",
+   "pools": [
+    "P",
+    "C",
+    "N",
+    "none"
+   ],
+   "n_seeds": 50,
+   "seed0": 5000,
+   "steps": 3000,
+   "shock": {
+    "step": 1500,
+    "total_qty": 2000,
+    "duration": 100
+   },
+   "window": 1000,
+   "sustain": 50,
+   "bin_size": 10,
+   "total_position_capacity": 4000,
+   "total_order_capacity": 400,
+   "n_boot": 10000,
+   "boot_seed": 13,
+   "market": {}
+  },
+  "pool_hashes": {
+   "P": "7326ec3e896dfa3ddc4f5560292dbe166f4a4306c04313cc9036674efafd809f",
+   "C": "8b5cdfb6165ecb5da823e9c2ac8d643b351029b571b0ae797aa9a31e5112b17a",
+   "N": "a4fec607ef1de725a46863b5d8dac2b4b5817170590a49316e640d50d1391f03"
+  },
+  "seeds": [
+   5000,
+   5001,
+   5002,
+   5003,
+   5004,
+   5005,
+   5006,
+   5007,
+   5008,
+   5009,
+   5010,
+   5011,
+   5012,
+   5013,
+   5014,
+   5015,
+   5016,
+   5017,
+   5018,
+   5019,
+   5020,
+   5021,
+   5022,
+   5023,
+   5024,
+   5025,
+   5026,
+   5027,
+   5028,
+   5029,
+   5030,
+   5031,
+   5032,
+   5033,
+   5034,
+   5035,
+   5036,
+   5037,
+   5038,
+   5039,
+   5040,
+   5041,
+   5042,
+   5043,
+   5044,
+   5045,
+   5046,
+   5047,
+   5048,
+   5049
+  ],
+  "elapsed_s": 112.0
+ }
+}
