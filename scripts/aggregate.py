@@ -300,6 +300,15 @@ def fix_comparison(prev_e1, e1_run, prev_e2, e2_run) -> dict | None:
     for p in a2["aggregate"]:
         out["e2"][p] = {"before": a2["aggregate"][p]["max_dev_mean"], "after": b2["aggregate"][p]["max_dev_mean"]}
     out["e2"]["P-C"] = {"before": a2["comparisons"]["P-C"]["max_dev"], "after": b2["comparisons"]["P-C"]["max_dev"]}
+    # bots whose open-loop positions differ between the two runs (computed, not typed): the bots the bug affected
+    ch = []
+    for p in a1["primary"]["pools"]:
+        fa, fb = r / prev_e1 / f"e1_positions_{p}.npy", r / e1_run / f"e1_positions_{p}.npy"
+        ids = json.loads((r / e1_run / "e1_bots.json").read_text())[p]
+        if fa.exists() and fb.exists():
+            xa, xb = np.load(fa), np.load(fb)
+            ch += [f"{p}/{b}" for j, b in enumerate(ids) if not np.array_equal(xa[:, :, j], xb[:, :, j])]
+    out["silenced"] = [x.split("/")[1] for x in ch]
     for h in ("H1", "H2"):
         out["verdicts"][h] = {"before": a1["verdicts"][h]["outcome"], "after": b1["verdicts"][h]["outcome"]}
     for h in ("H3", "H3b"):
