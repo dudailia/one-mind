@@ -4,6 +4,190 @@ Newest round on top. Standard: `/DESIGN.md`. Honesty standard: `/CLAUDE.md` and 
 
 ---
 
+## Critique round 3 (16 December 2026): site iterations 5 and 5b (commit eda757c)
+
+Build: `npm run build` passes check-dist. JS is 58.6 KB gz in total (initial 50.0 KB), CSS 5.7 KB gz. I served `dist/` with `vite preview` on port 4183 and stopped it afterwards. There are 0 console errors and 0 warnings, with all four markets played and toggled. Heights: **7,768 px at 1440**, 7,707 at 1200, **13,041 at 390** and 13,715 at 360.
+
+Height by block at 1440: hero 982, How they were made 1,153, replay 995, **mixer 766**, pre-registered Results 2,228, **replication 689**, Method 810, footer 145. At 390: hero 1,464, made 2,160, replay 1,702, **mixer 1,400**, pre-registered Results 3,437, **replication 1,303**, Method 1,386.
+
+Screenshots are in `site/screenshots/critique-3/`:
+- Full pages: `1440-light-full.png`, `1440-dark-full.png`, `390-light-full.png`, `390-dark-full.png`
+- Hero: `1440-light-hero-mid.png` (true mid-merge), `1440-light-hero-early.png` (end state), `1440-dark-hero.png`, `390-light-hero.png`, `390-dark-hero.png`
+- Sections at 1440: `1440-light-made.png`, `1440-light-twins-shock.png`, `1440-light-shock-controls.png`, `1440-dark-shock.png`, `1440-dark-shock-playing.png`, `1440-dark-shock-playing-inshock.png`, `1440-light-mixer.png`, `1440-dark-mixer.png`, `1440-light-h1.png`, `1440-light-h3.png`, `1440-light-h3-chart-replicate.png`, `1440-light-replicate-method.png`, `1200-light-h1.png`
+- Sections at 390: `390-light-shock.png`, `390-dark-shock.png`, `390-light-shock-book.png`, `390-light-mixer.png`, `390-light-h3-chart.png`, `390-light-replicate.png`
+- Focus: `1440-light-focus-h3-badge.png`
+
+### Verdict in one paragraph
+The data swap is clean. I checked every number on the page against `results/aggregate/tables.md` and `site/data`, and all of them trace (audit below). The 5b copy for the H3 tiers and the replication sentence is careful and correct.
+
+The page has two problems, both structural:
+1. **Exploratory work now sits in front of the pre-registered results, and the chart draws it at equal weight.** The mixer is inside "The sell shock", above "Results". On a phone that pushes the pre-registered tests to y = 6,726, eight screens down. In the H3 chart the leave-one-out rows look exactly like H3 and H3b.
+2. **The margin-note column saved height where captions are short, but it leaves holes where they are long.** It does nothing at all on phones, which is where the length went: 13,041 px.
+
+Removing the mixer from the story page fixes the order, does this round's Phase-10 removal, and brings 1440 down to about 7,000 px.
+
+### The one memorable thing
+**It is still the grey 24-bot pile beside the coloured persona badges, and it is still the first thing you see.** At 1440 × 900 the headline, dek, both fields and the persona summary are all above the fold (`1440-light-hero-early.png`). At 390 × 844 the plain-prompt field comes first and the pile is visible without scrolling (`390-light-hero.png`). The mid-merge frame is the best image on the site (`1440-light-hero-mid.png`): the grey deck forms while the persona badges file into their activity bands. Dark mode holds up (`1440-dark-hero.png`).
+
+The badge's second use, SPQ, RTQ and PGX as badge rows in the H3 chart (`1440-light-focus-h3-badge.png`), is good. The badge now appears in six places, though: hero, card, twins, replay strip, H3 rows and explorer. The 29-badge replay strip with red outlines is the one that dilutes it most (see generic item 4).
+
+---
+
+### MUST-FIX
+
+**MUST-1. Move the mixer out of the sell-shock section. Preferably remove it from the story page.** (`1440-light-shock-controls.png`, `1440-light-mixer.png`, `390-light-mixer.png`)
+
+Problems with where it is now:
+- It sits between the replay and "Results", as a sub-heading of "The sell shock". A reader meets an exploratory what-if, with red "ran away" triangles, before seeing a single pre-registered verdict.
+- On a phone it is 1,400 px: a 14-line paragraph plus two charts.
+- Its lede says "crash depth". Round 1 removed crash framing from everywhere else.
+- Its right-hand chart (mean recovery time) is not mentioned anywhere in the lede. The finding the caption ends on ("a property of this simulated market maker, not of one bot") is about the simulator, not about whether AI-written bots form one mind.
+- It is the least defensible module in a 45-minute interview. Two of its pairs are hard to defend: the "every one of them contained SPQ … so it is not specific to SPQ" pair, and an existence proof from a 20-bot pool run with different per-bot limits (A1, 200/20).
+
+Fix, preferred (removal, about 766 px at 1440 and about 1,400 at 390):
+- Delete the mixer block from the page.
+- Under the replication caption, add one sentence: "We also mixed persona and plain-prompt bots into classic markets at 10% to 90% (exploratory; mixer.json, run mixer-twin): no smooth dose-response, and 30 of 180 mixed persona runs ran away, all containing SPQ; paper section 5.7."
+
+Fix, fallback (if the lead wants it kept):
+- Move it after "Does it replicate?".
+- Drop the recovery chart.
+- Cut the lede to three sentences and delete "crash depth".
+- Write the SPQ pair as one sentence: "All 30 contained SPQ, but a 20-bot pool with no SPQ ran away too (2 of 50), so SPQ is not the only route."
+
+**MUST-2. Method contains a sentence that this page itself makes false, and an incomplete call count.** (`1440-light-replicate-method.png`)
+- Limits says "The bots come from one model in one month." The replication chart, directly above it, shows pools written by claude-sonnet-5-5 and claude-haiku-5-5. Write: "The pre-registered bots come from one model (claude-opus-5-5) in one month; the exploratory pools add claude-sonnet-5-5 and claude-haiku-5-5 for cards 1 to 20."
+- "Generation used 82 model calls (cap 120)" leaves out `meta.stretch_calls_used` = 146 (cap `stretch_call_cap` 250), and those calls produced half of the bots shown on this page. Write: "82 model calls (cap 120) for the pre-registered pools; 146 more (cap 250) for the exploratory pools." Generate both from `meta.json`. Take the model list from `models_by_pool`.
+
+**MUST-3. The exploratory rows in the H3 chart are drawn exactly like the pre-registered ones.** (`1440-light-h3-chart-replicate.png`, `390-light-h3-chart.png`)
+- The two H3 rows and the five exploratory rows all use the same filled ink dot, the same bar weight and the same bold value. Only a 13 px grey "Exploratory, post-hoc" group label separates them. A screenshot of this chart reads as seven results of equal standing, with "SPQ removed −0.01" sitting right under H3. The brief says that exploratory results must never look like they replace the pre-registered ones.
+- In the chart, draw the exploratory rows with hollow dots, bars in `--ink-2`, and values in regular weight `--ink-2`. The badges keep their colour. This is the same convention as the H1 chart's hollow sensitivity dots.
+- The H3 heading's second half is the exploratory leave-one-out, and the heading does not say so. Write "…on both pre-registered measures; in an exploratory re-run, removing SPQ erases the difference and removing RTQ or PGX halves it." The second half is about 4 words longer and loses nothing.
+
+**MUST-4. On phones, the replay legend overlaps the plot.** (`390-light-shock.png`, `390-dark-shock.png`) At 390 the legend wraps to three lines. "Classic designs, same seed" sits on top of the 102 tick label and the red shock bar, and the plot's top line runs through the legend text. Reserve the legend's measured height before laying out the plot (measure the wrapped HTML legend, then set the canvas top margin), or move the legend under the x-axis on narrow layouts.
+
+---
+
+### SHOULD-FIX
+
+1. **The classic line now looks like the main subject of the replay.** (`1440-dark-shock-playing.png`, `1440-light-twins-shock.png`) The classic-design line is cobalt at full strength across the whole range. The persona price beyond the playhead is faint grey. Parked at step 1559, and throughout playback, the brightest line from step 1560 to step 2400 is the classic market, so the eye reads it as "the price". Fix it one of two ways:
+   - Draw the classic line only up to the playhead, the same as the price.
+   - Or draw it at 1 px in `--rule` at 70% opacity. Either way, keep it in the legend.
+2. **Mobile H3 chart: the dashed zero line runs through every row label again** ("H3: lar|gest gap", "excess over n|o shock", "Exploratory, post-ho|c"; `390-light-h3-chart.png`). This is round-2 SHOULD-2. Iteration 4 reported it fixed (zero line per row, below the label), and it has regressed. Fix: in stacked mode, draw the zero segment only inside each row's plot band, or put a `paint-order: stroke` halo in `--ground` on the labels.
+3. **The margin notes leave holes wherever the caption is taller than the figure.**
+   - Measured at 1440: the mixer caption runs about 130 px below its charts (`1440-light-mixer.png`), and H1 about 75 px (`1440-light-h1.png`). In both, the next block waits for the caption.
+   - Fix: position the note absolutely in a `position: relative` figure wrapper, so the figure, not the note, sets the flow height. The right column of the following block is always empty, so the note can overhang into it. Check that no two notes collide; today none would.
+   - Also move "30 test tapes, 10000 bootstrap resamples. No bot timed out, raised an exception or failed to start" out of the H1 and H3 captions. It is one sentence in Method, and it repeats on every chart.
+4. **The replay caption explains the chart, but it sits about 450 px below it,** beside the readout paragraph (`1440-light-shock-controls.png`). Its key ("ringed, holding the best bid; outlined, selling, red inside the shock window") describes the badge strip, which is three blocks up. Fix: put a one-line key directly under the strip at 1440, the same as on phones ("Ringed: holds the best bid. Red outline: selling now", `390-light-shock-book.png`). The margin keeps only the source sentence.
+5. **The margin speaks in two typographic voices.** The E3 note in "How they were made" and the twins block use Newsreader at about 15 px with a large grey "Exploratory." run-in (`1440-light-made.png`). Every other margin note is Schibsted 13 px. Pick one voice for the margin. Findings belong in the body column and sources in the margin: move the E3 sentence into the intro paragraph as its last sentence, and set the margin in caption style.
+6. **The replication chart re-plots three pre-registered rows** ("Persona card (primary)", "Classic designs", "Neutral prompt (primary)"; `1440-light-h3-chart-replicate.png`). The primary numbers appear twice, at equal weight, in two figures, one of which is exploratory.
+   - Keep only the new pools. On the "40 new sessions" row, draw the pre-registered pool's 0.75 as a hollow reference tick labelled "pre-registered 0.75". Do the same for the reference rows of the 20-bot group (P01–P20 and N01–N20 as ticks on the rows they anchor).
+   - This saves about 70 px and makes the whole figure visibly new data.
+   - "Persona card, claude-haiku-5-5: 14.0 of 15": the caption does not say why 5 of 20 Haiku bots are excluded, and n = 15 is not size-matched with the 20-bot rows. Add the reason from data (lead: failed validation or never traded?).
+7. **Promote the sandbox-fix note out of the margin.** It is a deviation that cut the primary H3 effect from +14.2 to +9.0 points (−37%), and it is set in 13 px grey beside Method (`1440-light-replicate-method.png`). Put one sentence in the main Method column: "A sandbox bug found after pre-registration silenced two persona bots; all primary numbers come from the re-run after the fix (H3 effect +14.2 → +9.0 points; verdicts unchanged; DEVIATIONS.md)". The detail can stay in the margin.
+8. **Point from H3 to the replication.** A reader who stops at H3 never learns that the same cards in new sessions gave +0.33 points, not +8.99. Add one labelled sentence at the end of the H3 exploratory paragraph: "With the same cards in forty new sessions the effect was +0.33 points (exploratory; see Does it replicate?)." This does not replace the verdict. It is the most decision-relevant caveat on the page.
+9. **Cut the H3 exploratory paragraph from 10 lines to 5** (`1440-light-h3.png`). Move the classic-distress sentence ("no bids at all on 75 steps … scores as calm") and the median/mean 5%-steps sentence into the H3 caption. Keep the leave-one-out sentence, the "+5.5 to +13.0" range, "not additive" and the without-SPQ result in the paragraph.
+10. **Hero dek: "Twenty-four of them trade as one"** overclaims. The pile comes from average linkage cut at correlation 0.5 (Method), and the pool's mean pairwise correlation is 0.49. A quant will ask "as one at ρ 0.5?". Write: "Twenty-four of them trade nearly alike (one cluster at correlation 0.5 or more)". If the lead can export the within-pile mean correlation, quote that instead.
+11. **Phone length.** After removing the mixer the phone page is about 11,640 px. Two more cuts on phones only:
+    - Put the replication chart's twenty-bot group behind "Show the twenty-bot pools" (about 350 px).
+    - Show the H1 caption's Bonferroni and "no bot timed out" sentences only in Method (about 120 px).
+
+### NICE
+- The scrubber has no step number. The readout dropped "Step" in iteration 4, so nobody can tell which step they are on except from the paragraph. Print the step next to the "Step" label ("Step 1559"). It is one text node, and it is not a stat pair.
+- Footer: "generated from run agg:e1-fix+e2-fix". The page also shows the stretch and mixer runs. Write "from the runs named in each caption".
+- Twins: the bracket between LRQ and WMX in the margin is an empty U shape with no label (`1440-light-twins-shock.png`). Either label it "0.98" or delete it, because the sentence already says it.
+- Replay strip at 1440: 29 badges at 33 px. Inside the shock window, five to eight of them carry red outlines at once (`1440-light-twins-shock.png`). At 1440, consider showing only the bots that traded in the last 10 steps plus the best-bid holder, as the phone does. The strip gets quieter and the badge device less wallpapered.
+- The `1×/4×/16×` radios and the market radios sit on one row at 1440 with only spacing between them. Put "Speed" and "Market" labels in `--ink-2`, sentence case, so the two groups read as separate controls.
+
+---
+
+### What still looks generic
+1. **The Tufte-sidenote layout.** A grey 13 px sans column on the right, with long body paragraphs on the left, is a recognisable template (tufte-css and every "distill-style" research page). It is not banned, but together with the paragraph walls the page now reads as a paper rendered to HTML more than as the pit-badge piece DESIGN.md describes. The fixes in SHOULD-3 to SHOULD-5 (overhanging notes, no findings in the margin, one voice) make it feel designed instead of defaulted. (`1440-light-full.png`)
+2. **Paragraph walls below the replay.** The mixer lede is 11 lines at 1440 and 14 at 390. The H3 exploratory paragraph is 10 lines, the replication lede 7 and the replay paragraph 7. Each is honest, but together they make the back half a text column with small charts (`390-light-mixer.png`, `1440-light-h3.png`).
+3. **Small default d3 dot plots with full grids** in the mixer (`1440-light-mixer.png`): 180 px tall, gridlines every 5%, and a single outlier at 14.7% sets the scale. This is the one figure on the page that looks auto-generated.
+4. **The replay strip as a row of 29 coloured chips** under the chart (`1440-dark-shock.png`) reads like a tag list. See NICE.
+5. **The "Exploratory, post-hoc." run-in** in larger grey type opens four paragraphs (twins, H1 subsets, H3, the E3 margin note). Inside a paragraph it is acceptable. As the first words of four blocks it is an eyebrow by repetition. For paragraphs, keep it at body size in italic, or move it to the end.
+
+There are still no eyebrows above headings, no "A · B · C" strings, no arrows on buttons, no gradients, no shadows, no card grid, no scroll reveals and no monospace labels. The "→" in the fix note ("27.0 → 27.9") is a data arrow, not a button arrow, and it is fine.
+
+### What to REMOVE (Phase 10: at least one this round; ranked)
+1. **The mixer block from the story page** (MUST-1; about 766 px at 1440 and about 1,400 at 390), replaced by one sentence and a link. This alone puts 1440 at about **7,000 px** and 390 at about 11,640.
+2. **The three duplicated pre-registered rows in the replication chart** (SHOULD-6; about 70 px), replaced by reference ticks.
+3. **The mixer's recovery chart**, if the mixer stays in any form. No sentence uses it.
+4. **The repeated "30 test tapes … No bot timed out …" caption sentences** on H1, H2 and H3 (SHOULD-3). Say it once in Method.
+5. **The twins bracket** (NICE), and **the E3 margin note** as a separate block (fold it into the intro, SHOULD-5).
+6. **On phones: the replication chart's twenty-bot group** behind a details element (SHOULD-11).
+
+### Do the new side-column captions work?
+- **Where they work:** the H1 and H3 charts at 1200 and 1440 (`1200-light-h1.png`, `1440-light-h3-chart-replicate.png`). The note is top-aligned with the chart and readable, all text passes AA, and the space was otherwise empty. The roughly 500 px saved at 1440 is real.
+- **Where they fail:**
+  - (a) Notes taller than their figure create holes (mixer about 130 px, H1 about 75 px).
+  - (b) The replay caption is 450 px from the chart it explains.
+  - (c) The margin holds findings (E3) in a different typeface from the captions.
+  - (d) Nothing changes below 1180 px, so phones carry all the new copy. That is why 390 grew to 13,041.
+- **Verdict:** keep the idea, and fix (a) to (c) with SHOULD-3 to SHOULD-5.
+
+### Do the replication module and the mixer read as exploratory and secondary?
+- **Replication: mostly yes.**
+  - It comes after every pre-registered block, at the 19 px minor heading size, with "(exploratory, not pre-registered)" in the heading. The caption ends "These pools do not replace the pre-registered results above."
+  - The 5b sentence ("did not recur … shrank rather than vanished", 4% of +8.99) is accurate and fair.
+  - Weaknesses: it re-plots three primary rows at full weight (SHOULD-6), and H3 does not point to it (SHOULD-8).
+- **Mixer: no.**
+  - Its label is correct, but its position (inside the shock section, before Results), its length and its red marks give it more prominence than H2.
+  - On a phone it is the biggest block between the replay and the first verdict (MUST-1).
+- **H3 chart: no.** The exploratory rows are visually identical to the pre-registered rows (MUST-3).
+
+### Mobile (390 / 360)
+- There is no horizontal overflow at 360 (scrollWidth 360; only the code block scrolls inside its own box).
+- The hero is good (`390-light-hero.png`, `390-dark-hero.png`). The plain-prompt field leaves about 60 px of empty space above and below its piles. That is acceptable.
+- Breakage:
+  - The replay legend overlaps the plot (MUST-4).
+  - The H3 zero line runs through the labels (SHOULD-2).
+- The replay chart is only about 200 px tall at 390. With the legend fixed, give it 240 px.
+- Results start at y = 6,726 of 13,041 at 390: the first verdict is more than halfway down. Removing the mixer brings it to about 5,330.
+- The replay order (chart, controls, readout, book, strip key, paragraph) is right (`390-light-shock-book.png`), and the strip links now come after the controls in tab order.
+
+### Number and sentence audit (against `results/aggregate/tables.md` and `site/data`)
+Everything on the page traces. I checked:
+- **Hero and twins:** 3.6/40 and 6.4 (`closed_loop_neff.N` 6.41); 24-bot pile; 37 of 40 and 27.9; median activity 5%/45%; 69% at ≥ 50% activity; LRQ–WMX 0.98 and 13% token overlap; both in `buy_and_hold_like`.
+- **E3 and replay:** E3 −0.55/−0.05/0.08 (666 pairs); replay seed 5022, gap −4.05% ((94.04+99.10)/2 = 96.57 against 100.64), 6.6% below value; peak owners SPQ 35 seeds (88.7%) and RTQ 3.
+- **Mixer:** medians 2.2→3.1% (plain prompt) and 2.1–2.9% up to 40% then 14.7% at 90% (persona); runaway marks 4/4/4/5/4/1/2/6 = 30 of 180 (22 + 8); A1 2 of 50 (seeds 5005 and 5044).
+- **H1 and H2:** H1 −0.39 to −0.38, 0.75/0.36, 0.70 when dividing by 40; H2 +0.66 [0.65, 0.66] and +0.47 [0.46, 0.49].
+- **H3:** 11.30% vs 2.30%, +8.99 [5.51, 12.84], +9.38 [5.83, 13.29], Bonferroni survives.
+- **Leave-one-out and diagnostics:** SPQ −0.01 [−0.29, 0.27], RTQ +4.30, PGX +4.46, others +5.5 to +13.0; 7.8 mean steps above 5% (median 0); without SPQ −0.60 [−0.72, −0.48]; 75 no-bid steps; 1,572 of 2,000; 5-step median +2.14; window −0.21.
+- **Replication:** P2 0.69, P2 − C +0.33 [0.09, 0.58] (3.7% of +8.99), 0.18 → 0.27, 20-bot rows; same-card correlation 0.31 (median 0.17), different cards 0.01.
+- **Fix note:** 27.0 → 27.9; +14.2 [9.7, 19.0] → +9.0 [5.5, 12.8].
+
+Wrong or overclaiming:
+- MUST-2: "one model in one month" and the 82 calls.
+- SHOULD-10: "trade as one".
+- The mixer's "crash depth" and the contradictory SPQ pair (MUST-1).
+
+Nothing claims real markets, real money or live trading. Limits is explicit, and "in this simulator" appears in the headline.
+
+Still open from round 2 (lead's call, launch blocker): `SITE_ORIGIN` and `meta.repo_url` are empty, so `og:image` is relative (the build warns) and the Method paragraph still says "not linked from this page yet". The page cannot do its second job, verify every number in two minutes, once deployed, until these are set.
+
+### Quality-floor checklist
+| Item | Result | Note |
+|---|---|---|
+| Responsive to 360 px, no horizontal overflow | **Pass** | scrollWidth 360. Mobile legend overlap (MUST-4) and zero-line collision (SHOULD-2) are layout bugs, not overflow |
+| Visible keyboard focus | **Pass** | Global `:focus-visible` outline; badge rings on H3 rows (`1440-light-focus-h3-badge.png`); strip links are real `<a>` |
+| `prefers-reduced-motion` | **Pass** | Sampled: badge transforms jump from grid to sorted with no intermediate positions; no slide |
+| Text contrast AA | **Pass** | Scripted scan: 312 nodes in light (HTML and SVG chart text) and 206 in dark, 0 below AA |
+| Light and dark via `prefers-color-scheme` | **Pass** | |
+| Console errors | **Pass** | 0 errors, 0 warnings |
+| Initial JS ≤ 200 KB gz | **Pass** | 50.0 KB initial, 58.6 KB all |
+| Canvas replay, SVG badges | **Pass** | |
+| No placeholder numbers; every number from `site/data` with a run ID | **Pass** | All traced (audit above) |
+| One orchestrated motion only | **Pass** | Mixer is static now |
+| Signal only for the shock and crash marks | **Pass** | Shock bar, in-window sell outlines and runaway triangles. The triangles are defensible, but they put red before Results (MUST-1) |
+| No monospace small labels | **Pass** | Only bot code |
+| Exploratory clearly secondary to pre-registered | **Fail** | Mixer placement (MUST-1); H3 exploratory rows drawn at equal weight (MUST-3) |
+| Copy honest per CLAUDE.md | **Fail (minor)** | "one model in one month", call count (MUST-2); "trade as one" (SHOULD-10) |
+| Verifiable from the page (repo links, og) | **Fail** | `repo_url` and `SITE_ORIGIN` empty (lead) |
+| Page length proportionate | **Fail** | 7,768 at 1440 against 7,000; 13,041 at 390. Removal 1 alone gets 1440 to about 7,000 |
+
+---
+
 ## Critique round 2 (16 December 2026): site iteration 3 (commit 81ccb75)
 
 Build: `npm run build` passes. JS is 42.9 KB gz and CSS 4.0 KB gz. I served `dist/` with `vite preview` on port 4174 and stopped it afterwards. Page height went from 11,481 to **7,952 px at 1440** (target about 7,000) and from 15,796 to **10,957 px at 390** (11,578 at 360). There are 0 console errors and 0 warnings.
