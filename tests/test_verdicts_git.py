@@ -189,7 +189,9 @@ def test_h2_outcome_partition(ci95, cib):
 
 
 def test_primary_runs_are_exactly_the_preregistered_ids():
-    assert PRIMARY_RUNS == {"e1-main": "e1", "e2-main": "e2", "e1-rerun": "e1", "e2-rerun": "e2"}
+    # e1-fix/e2-fix (and their reruns) were added after the post-lock sandbox fix (DEVIATIONS.md)
+    assert PRIMARY_RUNS == {"e1-main": "e1", "e2-main": "e2", "e1-rerun": "e1", "e2-rerun": "e2",
+                            "e1-fix": "e1", "e2-fix": "e2", "e1-fix-rerun": "e1", "e2-fix-rerun": "e2"}
 
 
 def test_load_meta(tmp_path):
