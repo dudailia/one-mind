@@ -1,7 +1,7 @@
 # ONE MIND — pre-registration
 
 Locked at commit: see `PROGRESS.md` ("PREREGISTRATION.md locked at commit …", with this file's sha256). The lock commit is
-the first commit in which this line reads "LOCKED". Status: **DRAFT**
+the first commit in which this line reads "LOCKED". Status: **LOCKED** (2026-12-16)
 Generating model (as reported by `claude -p` in the JSON `modelUsage` field): `claude-opus-5-5` (all 82 calls; alias `opus`)
 
 ## Pools (fixed before any behavioral analysis of P or N)
