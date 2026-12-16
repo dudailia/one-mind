@@ -65,7 +65,8 @@ sandbox (`sandbox.py`), open-loop tapes (`tape.py`), metrics (`metrics.py`).
     (BotStats.maker_qty/taker_qty) and passive share reported per pool in E1 and E2.
   - M4 H3 confound: H3b (excess over same-seed no-shock twin) added as co-primary.
   - M5 framing: disclosed in prereg and limitations (H2 compares persona framing vs neutral framing).
-  - M6 tests for tape/metrics: test-engineer second pass running.
+  - M6 tests for tape/metrics: done (tests/test_tape.py 45, tests/test_metrics.py 36). It found the laddered-quote
+    under-fill bug in tape.replay; fixed with a single price-time queue per side. Suite: 258 passed.
   - M7 scope: prereg "Scope of inference" section.
   - m1 C design leans against H1: disclosed in prereg. m3 ZI random stream now independent of book state (fixed; bg-facts
     re-run, shock re-checked: 95% filled, -1.3%). m4 capacity rounding: disclosed, totals reported. m5 over-blocking: static

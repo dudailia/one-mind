@@ -96,8 +96,9 @@ conditions for *these* bots; they do not describe what another draw of 40 bots f
 - The sandbox's static rules (including bans on `global`/`nonlocal`, the name `type`, and some attribute names such as
   `info` or `load` that are harmless on a bot's own object) were in force during generation and are kept unchanged for the
   final validation, so that both validations apply the same static rules. Failures they cause are counted and reported.
-- The open-loop shadow-fill model under-fills deeper laddered quotes (the queue ahead of a deeper order counts depth an
-  earlier, better-priced order of the same bot already counts).
+- The open-loop shadow-fill model: each side is one queue in price-time priority (displayed depth, then the bot's own
+  quotes at each price), consumed once per recorded arrival. (An earlier version under-filled laddered quotes; found by
+  the test suite and fixed before this lock.)
 
 ## Null results
 If a CI includes the null value, the write-up says "no effect detected in this simulator" with the CI, and leads with it

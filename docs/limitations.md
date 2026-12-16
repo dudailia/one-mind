@@ -28,7 +28,7 @@ real markets.
 - **Passive quoters look more alike in the open loop.** Every bot is replayed alone, so every resting quote at a price is
   filled by the same incoming order, which inflates correlation among market-makers (skeptic review M3). The pre-registered
   closed-loop N_eff (from E2 runs without the shock, where bots compete for fills) and each pool's passive share are
-  reported next to the open-loop result. The shadow-fill model also under-fills deeper laddered quotes.
+  reported next to the open-loop result.
 - **What "behavior" means.** Signed position changes in 10-step bins. Two bots that trade the same direction at different
   moments within a bin look alike; two bots that do the same thing a few bins apart look different. Bins of 1 and 50 steps
   are reported as sensitivity analyses.

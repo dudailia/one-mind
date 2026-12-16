@@ -10,9 +10,9 @@ Fills use a shadow-fill model:
   opposite depth (5 levels), at level prices; depth consumed by the bot's earlier orders in the same
   step is not available again. Any remainder of a market order is dropped.
 - A resting limit order (one step lifetime, as in the closed loop) fills from the step's recorded
-  opposite-side arrivals that would have reached its price (market orders, or limit orders priced
-  through it), but only after the displayed queue ahead of it (snapshot depth at prices at least as
-  good) has been consumed by those arrivals.
+  opposite-side arrivals. Each side is one queue in price-time priority (displayed depth at a price
+  ahead of the bot's order at that price; better prices first); each arrival consumes it once, front
+  to back, down to its limit price (market arrivals have no limit). Laddered bot quotes share the queue.
 - Engine limits (position, order size, orders per step) are applied exactly as in the closed loop.
 Bots see only the snapshot, their own position and cash; never the fundamental or future steps.
 """
@@ -104,7 +104,7 @@ def replay(strategy, tape: Tape, cfg: MarketConfig) -> tuple[np.ndarray, dict]:
         # ---- orders
         bid_depth = [list(x) for x in tape.bids_t[t]]
         ask_depth = [list(x) for x in tape.asks_t[t]]
-        resting: list[list[int]] = []  # [side, price, qty, queue_ahead]
+        resting: list[list[int]] = []  # [side, price, qty] resting this step
         if out is not None and type(out) not in (list, tuple):
             stats.invalid_orders += 1
             out = None
@@ -141,31 +141,41 @@ def replay(strategy, tape: Tape, cfg: MarketConfig) -> tuple[np.ndarray, dict]:
                     pos += side * f
                     cash -= side * f * lp
                 if q > 0 and price is not None:
-                    same = bid_depth if side == BUY else ask_depth
-                    ahead = sum(lq for lp, lq in same if (lp >= price if side == BUY else lp <= price))
-                    resting.append([side, price, q, ahead])
-        # ---- background arrivals of step t hit resting orders (best-priced first)
+                    resting.append([side, price, q])
+        # ---- background arrivals of step t hit resting orders.
+        # Each side is one queue in price-time priority: displayed depth at a price comes before the bot's order at
+        # that price (it arrived earlier); better prices first. Each arrival consumes the queue once, front to back,
+        # down to its limit price (market arrivals: no limit). Fills of the bot's segments are its passive fills.
         if resting:
-            resting.sort(key=lambda r: -r[1] if r[0] == BUY else r[1])
+            queues = {}
+            for side in (BUY, SELL):
+                mine = [r for r in resting if r[0] == side and r[2] > 0]
+                if not mine:
+                    continue
+                shown = bid_depth if side == BUY else ask_depth
+                segs = [[lp, 0, lq, None] for lp, lq in shown if lq > 0]  # [price, order(0 shown/1 bot), qty, ref]
+                segs += [[r[1], 1, r[2], r] for r in mine]
+                segs.sort(key=lambda g: (-g[0] if side == BUY else g[0], g[1]))
+                queues[side] = segs
             for a_side, a_price, a_qty in tape.arrivals[t]:
+                side = -a_side  # the side this arrival trades against
+                segs = queues.get(side)
+                if not segs:
+                    continue
                 rem = a_qty
-                for r in resting:
+                for g in segs:
                     if rem == 0:
                         break
-                    if r[0] == a_side or r[2] == 0:
-                        continue
-                    if a_price != 0 and ((r[0] == BUY and a_price > r[1]) or (r[0] == SELL and a_price < r[1])):
-                        continue
-                    take = min(rem, r[3])
-                    r[3] -= take
-                    rem -= take
-                    if rem == 0:
+                    if a_price != 0 and ((side == BUY and g[0] < a_price) or (side == SELL and g[0] > a_price)):
                         break
-                    f = min(rem, r[2])
-                    r[2] -= f
+                    if g[2] == 0:
+                        continue
+                    f = min(rem, g[2])
+                    g[2] -= f
                     rem -= f
-                    stats.maker_qty += f
-                    pos += r[0] * f
-                    cash -= r[0] * f * r[1]
+                    if g[1] == 1:
+                        stats.maker_qty += f
+                        pos += side * f
+                        cash -= side * f * g[0]
         pos_out[t] = pos
     return pos_out, asdict(stats)
