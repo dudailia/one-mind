@@ -31,11 +31,11 @@ async function main(): Promise<void> {
     .filter((p) => p.pool === 'N')
     .map((p) => p.id.replace(/^N\//, ''))
     .sort();
-  const made = initMade(personas, e3, meta, plainIds);
+  const made = initMade(personas, e3, meta, plainIds, e1);
   initHero(personas, e1, e2, meta, (key) => made.showPersona(key, true));
   initCrash({ P: rP, C: rC, N: rN, none: rNone }, e2, list);
-  initResults(e1, e2, e3, meta);
-  initMethod(meta, list.length || null);
+  initResults(e1, e2, e3, list);
+  initMethod(meta, list.length || null, e1, e2);
 }
 
 main();

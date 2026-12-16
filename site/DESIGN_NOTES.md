@@ -271,3 +271,105 @@ crash at step 1700 for 1440 and 390; `before-1440-light.png` is the iteration-1 
 - The top-5 seller share wording assumes `taker_sell_total_mean` counts bot taker selling only; the lead
   should confirm.
 - Hero motion waits for web fonts (capped at 1.5 s) plus 0.9 s.
+
+## Iteration 3 (16 Dec 2026): critique round 1, skeptic M1-M3, exploratory data (e1-subsets, e2-loo, e2-replay)
+
+Inputs: `site/CRITIQUE.md` (round 1, top-10 list and removals), `reviews/phase-4.md`, `results/aggregate/tables.md`,
+regenerated `site/data/*.json`. Build: `npm run build` passes check-dist; **JS 42.9 KB gzipped, CSS 4.0 KB gzipped**.
+Page height: **7,978 px at 1440** (was 11,481) and **11,009 px at 390** (was 15,796); no horizontal overflow at 360.
+Screenshots: `screenshots/iter3/` (1440 and 390, light and dark, hero viewport and full page; shock section at
+1440 light/dark, zoomed shock, 390 shock and leave-one-out, sensitivity table open with keyboard focus, 360 with
+reduced motion).
+
+### The story the page now tells (all numbers from site/data)
+1. Hero: "Without a persona, forty AI-written trading bots behaved like four to six minds in this simulator." Four
+   and six are `round(e1.pools.N.neff)` and `round(e2.closed_loop_neff.pools.N.neff)` (H-a). The dek is one finding:
+   the same request with no persona produced mostly the same passive market maker; 24 of 40 trade as one (largest N
+   cluster from `e1.points`); 3.6 of 40 on the test tapes (pre-registered), 6.4 when they trade together. The crash
+   clause is gone from the hero.
+2. Persona field summary: 27.0 minds among the 36 that traded, "but the median persona bot traded in only 5% of
+   10-step bins: much of that spread is bots that rarely trade" (H-b). Results add the size-matched subset chart:
+   at ≥ 50% activity, 69% of classic subsets score at least as high (M2). Classic pool named everywhere as "eight
+   classic strategy designs at five settings each, written by hand" (H-c), computed from the family count.
+3. Sell shock: section renamed "The sell shock", button "Play the shock" (H-d). Default replay is seed 5012, the
+   typical persona market (`selection`: median P max deviation; run e2-replay), playhead at its peak (step 1548,
+   inside the shock). The chart labels the peak "SPQ's bid sets the price, −11.5%"; the ladder names the owner of
+   every level; the readout shows "Best bid 78.05, SPQ"; the strip rings the best-bid holder. The paragraph under it
+   is written from the replay: the only bids left were SPQ's, 1 share at 78.05; best ask 98.12; midpoint 88.08 vs
+   99.54; back within 1.5% one step later; 24 of 50 seeds had a larger gap (H-e). The "ANQ, GLZ and RNJ sell 211"
+   zoom label, the burst-of-selling sentence and the "few bots selling at once" reading are deleted (H-f).
+4. Leave-one-out figure under the replay (exploratory, post-hoc, e2-loo): one dot per removed persona bot, SPQ drawn
+   as its own pit badge at +0.34 points, the other 39 between +2.8 and +17.3, a line at +14.2 for all 40.
+5. Results H3 heading: "After the same sell shock, persona-bot markets showed a larger price gap on both pre-registered
+   measures, but almost all of the difference comes from one bot, SPQ." The qualifier is generated only when removing
+   the top leave-one-out bot erases ≥ 80% of P − C (here 97.6%). Same block, same size: the verbatim labels, then an
+   exploratory paragraph: without SPQ +0.34; median persona market > 5% off value for 1 step; time-averaged gap
+   P − C −0.11 points (CI −0.21 to 0.01), "no further from value than classic ones"; classic markets had no bids on
+   75 steps per seed and filled 1,572 of 2,000 shock shares, which the midpoint measure scores as calm (H-g). The
+   VWAP / last-trade chart is gone (H-h). The difference chart has the two pre-registered rows plus an
+   "Exploratory, post-hoc" group (largest 5-step median gap, average gap over the window).
+6. Twins: "What they share: both buy their position limit at the start of every tape and then hold; their code
+   shares 13% of its tokens" (H-i), printed only when both twins are in `subsets.buy_and_hold_like.P`.
+7. "Conditional on these 40 bots per pool" in the Results lede and in each verdict caption (H-j).
+
+### Top-10 fixes from CRITIQUE.md
+| # | Fix | Done |
+|---|---|---|
+| 1 | Hero dek and H3 sentence for M1 | Yes, with e2-loo numbers rendered from data |
+| 2 | Headline magnitude, open and closed loop | Yes ("four to six") |
+| 3 | Rename "The crash" | Section, button, H3 heading; no "crashed harder" / "fell further" anywhere |
+| 4 | Replay default and labels | Seed 5012 from e2-replay; best-bid owner labelled; sell label removed |
+| 5 | C's hidden distress next to H3 | Yes; "our reading" and "one check cuts the other way" deleted; last-trade row removed |
+| 6 | Cut Results length | Closed-loop block merged into the H1 chart (hollow dots) and the H2 chart (second row); H3/H3b two-up replaced by one lede + one chart; rule text moved to Method (`<details>`); second Results-intro paragraph and commit hash removed; sensitivity table behind `<details>`; spacing 184 → 104 px between sections, 88 → 68 between results; sensitivity and exploratory headings at 19 px |
+| 7 | No decorative Signal in the replay | Gap fill is Slate at 22%; Signal is a 4 px bar on the shock window plus an 8% wash; sellers get a Signal outline that fades over about 300 ms of playback (one step when paused), never a lingering fill; legend split into "Sell shock" and "Gap from value" |
+| 8 | No monospace captions; readout not tabular | `source()` prints file names as plain caption text; commit hash and file paths in Schibsted; only bot code is monospace. Readout values in Newsreader (its figures are already tabular), no `tnum` |
+| 9 | Honest twins and H2 framing | H2: "Pre-registered verdict for H2: contradicted. We had predicted that personas would add no more than 0.05 minds per bot ...; they added +0.66 on the test tapes ... and +0.45 inside the shock markets" |
+| 10 | Phone crash layout, hero tail, og tags, repo links | Below 760 px the replay is chart → controls → readout → order book → strip (two canvases, CSS `order`); hero caption two lines, clustering method in Method; "Show them unsorted" sits left, under the plain-prompt field; og/twitter tags plus `og.png`; repo links degrade to plain file paths while `repo_url` is empty |
+
+Removals list: trait table behind `<details>` with a one-sentence summary (horizon ρ −0.54, risk −0.05); the
+code-vs-behavior scatter dropped, its sentence kept (ρ 0.09); Previous/Next buttons removed; hidden twins folded into
+"How they were made" (no own heading).
+
+### Design changes beyond the list, and why
+- **The persona field's motion now means something.** Critique: the persona side "goes from a slightly jittered grid
+  to a tidy grid". Sorted, persona badges now line up in three bands by how often they traded on the test tapes
+  (`activity.P.frac_active_bins`): half the bins or more (6), 5–50% (14), under 5% or never (20), most active first,
+  clusters still piled (the trio VGQ/RVZ/PNZ in the top band, the twins in the bottom band, "never traded" last). The
+  motion now shows finding 2 (the spread lives in bots that rarely trade) next to the grey pile (finding 1). Still one
+  orchestrated motion, played once; reduced motion still gets the crossfade.
+- **Hero uses its dead space.** The readout and the sort button moved into the right column under the grey field
+  (CSS grid areas). On phones the plain-prompt field comes first, so the headline and the grey pile are above the fold
+  at 390x844 (focus order stays persona-first; noted below).
+- **Never-traded badges** lose the jacket color instead of being drawn at 45% opacity: full plate, `#4A5967` letters
+  (about 6:1 on the plate in both modes), `--silent` frame. Fixes the dark-mode contrast note.
+- **Exploratory tag.** DESIGN.md bans all-caps outside badges, so the tag is not small caps: it is an inline,
+  sentence-case run-in, "Exploratory, post-hoc" (E3: "Exploratory"), Schibsted 500 in `--ink-2`, used identically in
+  every heading, lede and chart group that is not pre-registered. It sits inside the heading line, so it is not an
+  eyebrow.
+- **Share image.** `scripts/make-og.mjs` draws `public/og.svg` from personas/e1/e2/meta (the same headline logic, the
+  same 40 badges and the 24/10/4/1/1 piles), labelled "Share image drawn from the site's data (e1-main, e2-main).
+  Simulation only". `public/og.png` is a 1200x630 browser screenshot of that SVG.
+- Body text 19 → 18 px and Method one step smaller (17 px): Method is reference material.
+- Strip badges 36 px wide so all 28 trading persona bots fit one row at 1440.
+
+### Self-critique, iteration 3
+- *The one memorable thing:* still the grey pile next to the colored badges, now with the persona badges sorting into
+  activity bands. Nothing else competes: Signal appears only on the shock bar, sell outlines and the twin bracket.
+- *What could still go:* the H3 seed strip and the leave-one-out chart overlap in purpose a little (both show that a
+  few seeds or one bot carry the mean). Kept both: the strip is the pre-registered data, the LOO is the explanation.
+- *Height:* 7,978 px at 1440, about 1,000 px over the critic's ~7,000 target. The three new items requested this
+  round (subset chart about 490 px, leave-one-out figure about 350 px, H3 exploratory paragraph about 200 px) account
+  for it. Next candidates if it must go lower: fold the subset chart into the H1 chart as a second panel, or drop the
+  H3 seed strip.
+
+### Open issues
+- **`meta.json` `model` is now a list** (`["claude-haiku-5-5", "claude-opus-5-5"]`), because replication pools P2/PH
+  were added. The site cannot tell which model wrote the primary pools, so it says "one Claude model" in the hero and
+  "bots written in December 2026 by claude-haiku-5-5 or claude-opus-5-5 (meta.json does not yet say which)" in
+  Method. The lead should write the P/N model into `model` or add `models_by_pool` (SCHEMA.md), then rerun
+  `npm run og` and re-screenshot `og.png` (the share image omits the model name until then). `calls_used` is now 84.
+- `og:image` is relative (`og.png`). LinkedIn needs an absolute URL; set it once the deploy URL exists.
+- `repo_url` is still empty: paths render as text and the footer has no repository link.
+- On phones the plain-prompt field is shown first but the persona badges come first in tab order.
+- I ran two read-only git commands (`git status`, `git diff --stat`) while checking why `meta.json` changed;
+  no writes.

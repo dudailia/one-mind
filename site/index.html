@@ -11,6 +11,20 @@
       name="description"
       content="We asked one AI model to write trading bots for forty different trader personas, then measured in a simulator how many independent minds they really are."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ONE MIND: forty AI-written trading bots, how many minds?" />
+    <meta
+      property="og:description"
+      content="One AI model wrote trading bots for forty trader personas and forty times with no persona. In a simulated market, we counted how many independent minds they really are."
+    />
+    <meta property="og:image" content="og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The site's hero figure drawn from its data: forty colored persona badges spread out, forty grey no-persona badges piled into a few stacks."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,7 +34,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Crect width='32' height='24' rx='2' fill='%233555A3'/%3E%3Crect x='3' y='5' width='26' height='16' rx='1' fill='%23F6F7F8'/%3E%3C/svg%3E" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to the findings</a>
+    <a class="skip" href="#results">Skip to the results</a>
     <main id="main">
       <header class="hero" id="hero" aria-labelledby="headline">
         <div class="col">
@@ -39,10 +53,10 @@
               <div class="field"></div>
               <p class="field-sum"></p>
             </div>
-          </div>
-          <div class="field-under">
-            <p class="readout" id="readout" aria-live="polite"></p>
-            <div class="field-actions" id="field-actions"></div>
+            <div class="field-under">
+              <div class="field-actions" id="field-actions"></div>
+              <p class="readout" id="readout" aria-live="polite"></p>
+            </div>
           </div>
           <figcaption class="cap" id="field-cap"></figcaption>
         </figure>
@@ -54,16 +68,12 @@
           <div class="prose" id="made-intro"></div>
         </div>
         <div class="made-grid" id="made-grid"></div>
-        <div class="col">
-          <h3 id="twins-h">Hidden twins</h3>
-          <div class="prose" id="twins-intro"></div>
-        </div>
         <div class="twins" id="twins"></div>
       </section>
 
       <section class="sec" id="crash" aria-labelledby="crash-h">
         <div class="col">
-          <h2 id="crash-h">The crash</h2>
+          <h2 id="crash-h">The sell shock</h2>
           <div class="prose" id="crash-intro"></div>
         </div>
         <div class="crash" id="crash-fig"></div>

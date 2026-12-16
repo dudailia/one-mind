@@ -14,6 +14,7 @@
   --cobalt: #3555a3;
   --plum: #6c4a7e;
   --plain: #6b7782; /* jacket of a badge with no persona: 3.7:1 on Fog */
+  --silent: #c9d0d6; /* persona bot that never traded: no jacket color */
 
   --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -35,6 +36,7 @@
     --plate: #e4e8eb;
     --code-ground: #15202a;
     --plain: #8a96a1; /* 5.1:1 on Night */
+    --silent: #4a5967;
   }
 }
 
@@ -54,8 +56,8 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 1.1875rem; /* 19px */
-  line-height: 1.6;
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.58;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
@@ -64,7 +66,6 @@ body {
    trait table). Schibsted's tnum feature also gives the period and comma a full figure width,
    which reads as "1 .00" in running text and chart labels, so it is not applied there.
    Newsreader's default figures are already tabular. */
-.crash-readout dd,
 table.traits td.num {
   font-variant-numeric: tabular-nums;
 }
@@ -291,7 +292,7 @@ select option {
   letter-spacing: -0.022em;
   font-weight: 650;
   margin: 0 0 0.4em;
-  max-width: 26ch;
+  max-width: 30ch;
   text-wrap: balance;
 }
 
@@ -324,11 +325,24 @@ select option {
 .fields {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'p n' 'p under';
+  grid-template-rows: auto 1fr;
   gap: 0 clamp(32px, 4.5vw, 72px);
+}
+#field-P {
+  grid-area: p;
+}
+#field-N {
+  grid-area: n;
+}
+.fields .field-under {
+  grid-area: under;
 }
 @media (max-width: 760px) {
   .fields {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'n' 'p' 'under'; /* phones: the grey pile (the finding) comes first */
+    grid-template-rows: auto;
     gap: 10px;
   }
 }
@@ -385,12 +399,10 @@ select option {
   fill: #1b2733;
   letter-spacing: 0.04em;
 }
+/* Never-traded persona bots: no jacket color, full plate, dark-grey letters (5.6:1 on the plate in both modes). */
 .badge.invalid .letters,
 .badge.silent .letters {
-  fill: #55626e;
-}
-.badge.silent > rect:nth-child(2) {
-  opacity: 0.45;
+  fill: #4a5967;
 }
 
 .cluster-label {
@@ -398,23 +410,29 @@ select option {
   font-size: 13px;
   fill: var(--ink-2);
 }
+.cluster-label.band-label {
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .cluster-label {
+    font-size: 11.5px;
+  }
+}
 
 .field-under {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
+  flex-direction: column;
+  gap: 12px;
   align-items: flex-start;
-  justify-content: space-between;
-  margin-top: 18px;
+  margin-top: 22px;
 }
 
 .readout {
   font-size: 1rem;
   line-height: 1.5;
   margin: 0;
-  max-width: 64ch;
+  max-width: 72ch;
   min-height: 3em;
-  flex: 1 1 360px;
 }
 .readout b {
   font-family: var(--sans);
@@ -449,7 +467,12 @@ select option {
 
 /* ---------- sections ---------- */
 .sec {
-  margin-top: clamp(104px, 14vw, 184px);
+  margin-top: clamp(72px, 8vw, 104px);
+}
+/* Method is reference material: one step down the scale. */
+#method .prose {
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
 
 .prose p {
@@ -548,8 +571,8 @@ pre.code {
   line-height: 1.55;
   background: var(--code-ground);
   color: var(--ink);
-  padding: 18px 20px;
-  max-height: 560px;
+  padding: 16px 18px;
+  max-height: 360px;
   overflow: auto;
   border-left: 3px solid var(--rule);
   tab-size: 4;
@@ -574,73 +597,68 @@ pre.code:focus-visible {
   max-height: 360px;
 }
 
-/* twins */
-#twins-h {
-  margin-top: clamp(64px, 8vw, 104px);
-}
+/* twins (folded into "How they were made") */
 .twins {
-  margin-top: 20px;
+  margin-top: clamp(40px, 5vw, 56px);
+  max-width: 1100px;
+}
+.twin-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 18px clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .twin-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.twin-line {
+  max-width: var(--measure);
+  margin: 0;
 }
 .twin-pair {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
-  gap: 0 16px;
-  align-items: stretch;
-  max-width: 980px;
-}
-.twin-pair .one h4 {
-  font-size: 1.125rem;
-  line-height: 1.3;
-  font-weight: 600;
-  margin: 14px 0 8px;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  gap: 0 14px;
+  align-items: start;
+  max-width: 640px;
 }
 .twin-pair .one p {
-  font-size: 1rem;
-  font-style: italic;
-  margin: 0;
-}
-.twin-link {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  margin: 8px 0 0;
 }
 .twin-link svg {
   display: block;
-  width: 100%;
-  height: 100%;
-}
-.twin-stat {
-  font-family: var(--sans);
-  font-size: 1.0625rem;
-  margin: 22px 0 0;
-  max-width: 60ch;
+  width: 64px;
+  height: 36px;
+  margin-top: 14px;
 }
 .twin-actions {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 20px;
+  margin-top: 16px;
 }
 .twin-code {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
-  margin-top: 20px;
+  margin-top: 16px;
 }
 .twin-code pre.code {
-  max-height: 440px;
+  max-height: 380px;
 }
 @media (max-width: 700px) {
   .twin-pair {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .twin-link {
-    height: 48px;
-    justify-content: flex-start;
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+    gap: 0 8px;
   }
   .twin-link svg {
-    width: 72px;
+    width: 40px;
   }
   .twin-code {
     grid-template-columns: minmax(0, 1fr);
@@ -724,8 +742,55 @@ input[type='range']::-moz-range-thumb {
 }
 .crash-readout dd {
   margin: 0;
-  font-weight: 600;
-  min-width: 5ch;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  min-width: 4ch;
+}
+/* Wide: chart (with ladder), strip, controls, readout. Narrow: chart, controls, readout, order book. */
+.crash-stage {
+  display: flex;
+  flex-direction: column;
+}
+.crash-stage .c-chart {
+  order: 1;
+}
+.crash-stage .c-book {
+  order: 2;
+  margin-top: 10px;
+}
+.crash-stage .crash-controls {
+  order: 3;
+}
+.crash-stage .crash-readout {
+  order: 4;
+}
+.crash.narrow .crash-controls {
+  order: 2;
+  margin-top: 12px;
+}
+.crash.narrow .crash-readout {
+  order: 3;
+  margin-bottom: 14px;
+}
+.crash.narrow .c-book {
+  order: 4;
+}
+.crash canvas.c-book {
+  display: block;
+  width: 100%;
+}
+.loo {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.loo .chart {
+  max-width: 980px;
+}
+.chart text.loo-badge {
+  font-weight: 700;
+  font-size: 10.5px;
+  fill: #1b2733;
+  letter-spacing: 0.04em;
 }
 
 .crash-event {
@@ -737,10 +802,61 @@ input[type='range']::-moz-range-thumb {
 
 /* ---------- results ---------- */
 .result {
-  margin-top: clamp(56px, 7vw, 88px);
+  margin-top: clamp(48px, 5vw, 68px);
+}
+.result.minor {
+  margin-top: clamp(32px, 3.5vw, 44px);
+}
+.result.tight {
+  margin-top: 28px;
+}
+/* Sensitivity and exploratory headings: smaller, so the three pre-registered answers read as the spine. */
+.result h3.minor,
+h3.minor {
+  font-size: 1.1875rem;
+  line-height: 1.35;
+  font-weight: 600;
+  max-width: 60ch;
+}
+/* The one tag for analyses that were not pre-registered: sentence case, inline, Slate-ink, no caps. */
+.tag {
+  font-family: var(--sans);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.lede .tag {
+  font-size: 0.9em;
+}
+details.rules-d {
+  margin: 0 0 1em;
+}
+details > summary {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  min-height: 32px;
+  max-width: var(--measure);
+}
+.result details {
+  margin-top: 14px;
+}
+.path {
+  font-family: var(--sans);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+ul.rules {
+  padding-left: 1.2em;
+  max-width: var(--measure);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+ul.rules li {
+  margin-bottom: 0.4em;
 }
 .result h3 {
-  max-width: 34ch;
+  max-width: 44ch;
   text-wrap: pretty;
 }
 .result .lede {
@@ -806,6 +922,19 @@ input[type='range']::-moz-range-thumb {
   fill: var(--ink);
   opacity: 0.55;
 }
+.chart .ci.alt {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
+.chart text.group-label {
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--ink-2);
+}
+.chart text.null-label {
+  font-size: 12px;
+  fill: var(--ink-2);
+}
 .chart .nulltick {
   stroke: var(--ink-2);
   stroke-width: 2;
@@ -821,21 +950,6 @@ input[type='range']::-moz-range-thumb {
   font-weight: 600;
   margin: 0 0 0.5em;
   text-wrap: pretty;
-}
-.pair {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px 48px;
-  margin-top: 20px;
-  max-width: 1100px;
-}
-@media (min-width: 900px) {
-  .pair {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.pair .lede {
-  font-size: 1.0625rem;
 }
 .chart .mark {
   stroke: var(--ink);

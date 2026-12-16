@@ -131,3 +131,21 @@ H3b supported), `?fixtures=both` (H2 supported with P less diverse, H3 and H3b s
   "Background only" market.
 - `e3.json` `code_vs_behavior.<pool>.{spearman_token_vs_behavior, spearman_ast_vs_behavior, mean_token_jaccard, pairs}`
   (`pairs` rows are `[token_jaccard, ast_jaccard, behavior_corr]`), `twins[].token_jaccard`.
+
+## Fields the site reads since iteration 3 (all labelled "Exploratory, post-hoc" on the page)
+- `meta.json` `model`: the site needs **one** model name for the persona and plain-prompt pools. If `model` is a list
+  (e.g. replication pools added another model), the page says "bots written in December 2026 by A or B (meta.json does
+  not yet say which)". Preferred fix in the aggregate: keep `model` = the model of the primary P/N pools, and/or add
+  `models_by_pool: {"P": "...", "N": "...", "P2": "...", "PH": "..."}` (the site reads `models_by_pool.P`/`.N` first).
+- `e1.json` `activity.P.frac_active_bins` (per-bot share of active 10-step bins; drives the persona field's three
+  activity bands in the hero), `subsets` (run e1-subsets): `median_activity`, `thresholds.<t>.{n_P, P_neff_norm,
+  C_sizematched_median, C_sizematched_95, C_frac_subsets_at_or_above_P}`, `buy_and_hold_like.P` (twins sentence),
+  `C_within_family_mean_corr` (its key count gives "eight designs at five settings each").
+- `e2.json` `robustness` (run e2-loo): `leave_one_out_P.<bot>.P_minus_C_max` (leave-one-out chart),
+  `largest_drop_when_removed.P[0]` (the bot named in the H3 heading, only if removing it erases at least 80% of P − C),
+  `robust_measures.comparisons["P-C"].{max_median5, mean}`, `robust_measures.per_pool_median.P.steps_above_5pct`.
+  `diagnostics.per_pool.C.{no_bid_steps_mean, shock_filled_mean}` (run e2-diag), `closed_loop_neff.diffs["P-N"]`.
+- `replay_*.json` `replay_run_id`, `selection`, `bid_owners` / `ask_owners` (owner per level; "MM" shown as "maker",
+  "ZI" as "background"), `owner_badges`.
+- `public/og.svg` / `public/og.png` are written by `npm run og` (scripts/make-og.mjs) from personas/e1/e2/meta and then
+  rasterized with a 1200x630 browser screenshot; rerun both when the data change.

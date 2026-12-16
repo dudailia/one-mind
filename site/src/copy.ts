@@ -66,21 +66,37 @@ export function dateOnly(iso?: string): string | null {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
-/** Caption sentence naming the source file and run. */
+/** Caption sentence naming the source file and run. File names are plain caption text, not monospace. */
 export function source(file: string, stamp: { run_id?: string; generated_at?: string } | null): string {
-  if (!stamp) return `Source: <code>site/data/${esc(file)}</code> (not available yet).`;
+  if (!stamp) return `Source: site/data/${esc(file)} (not available yet).`;
   const run = stamp.run_id ? `run ${esc(stamp.run_id)}` : 'run id missing';
-  const when = dateOnly(stamp.generated_at);
-  return `From <code>${esc(file)}</code>, ${run}${when ? `, generated ${esc(when)}` : ''}.`;
+  return `From ${esc(file)}, ${run}.`;
 }
 
+/** The consistent tag for analyses that were not pre-registered. */
+export const tag = (postHoc = true): string => `<span class="tag">${postHoc ? 'Exploratory, post-hoc' : 'Exploratory'}</span>`;
+
 export function missing(what: string, file: string, producer: string): string {
-  return `<p class="missing"><strong>Not available yet: ${esc(what.charAt(0).toLowerCase() + what.slice(1))}.</strong> This part fills in once ${esc(producer)} writes <code>site/data/${esc(file)}</code>. Nothing on this page is filled in by hand.</p>`;
+  return `<p class="missing"><strong>Not available yet: ${esc(what.charAt(0).toLowerCase() + what.slice(1))}.</strong> This part fills in once ${esc(producer)} writes site/data/${esc(file)}. Nothing on this page is filled in by hand.</p>`;
+}
+
+/** The one model that wrote the persona and plain-prompt pools, or null when meta.json does not say
+ *  unambiguously (e.g. it lists several models because replication pools used another one). */
+export function modelName(meta: Meta | null): string | null {
+  const one = (m: unknown): string | null =>
+    typeof m === 'string' && m ? m : Array.isArray(m) && m.length === 1 && typeof m[0] === 'string' ? m[0] : null;
+  const p = one(meta?.models_by_pool?.P);
+  const n = one(meta?.models_by_pool?.N);
+  if (p && (!n || n === p)) return p;
+  return one(meta?.model);
 }
 
 export function modelPhrase(meta: Meta | null): string {
   const month = meta?.generated_month ?? 'December 2026';
-  if (meta?.model) return `bots written by ${esc(meta.model)} in ${esc(month)}`;
+  const m = modelName(meta);
+  if (m) return `bots written by ${esc(m)} in ${esc(month)}`;
+  if (Array.isArray(meta?.model) && meta!.model.length)
+    return `bots written in ${esc(month)} by ${esc(meta!.model.join(' or '))} (meta.json does not yet say which)`;
   return `bots written by one Claude model in ${esc(month)} (the exact model name is not available yet)`;
 }
 
@@ -134,6 +150,22 @@ export interface Headline {
   dek: string; // html
 }
 
+/** Size of the largest behavior cluster in one pool (from e1.json points). */
+export function largestCluster(e1: E1 | null, pool: 'P' | 'N' | 'C'): number | null {
+  const counts = new Map<number, number>();
+  for (const p of e1?.points ?? []) if (p.pool === pool && isNum(p.cluster)) counts.set(p.cluster, (counts.get(p.cluster) ?? 0) + 1);
+  return counts.size ? Math.max(...counts.values()) : null;
+}
+
+/** "four to six" (or "about four") from an open-loop and a closed-loop count of minds. */
+function minds(a: number, b: number | undefined): string {
+  const r1 = Math.round(a);
+  if (!isNum(b)) return `about ${words(r1)} ${r1 === 1 ? 'mind' : 'minds'}`;
+  const r2 = Math.round(b);
+  const [lo, hi] = r1 <= r2 ? [r1, r2] : [r2, r1];
+  return lo === hi ? `about ${words(lo)} ${lo === 1 ? 'mind' : 'minds'}` : `${words(lo)} to ${words(hi)} minds`;
+}
+
 export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta | null, e2: E2 | null = null): Headline {
   const n = nPersonas ?? null;
   const N = n ? `${cap1(words(n))} trader personas` : 'Trader personas';
@@ -157,29 +189,21 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
 
   // The one-mind finding sits in the plain-prompt pool: lead with it when the pre-registered H2
   // verdict says personas added diversity (contradicted, P more diverse than N).
-  const plainCollapsed =
-    o2 === 'contradicted' && e1.verdicts?.H2?.direction !== 'P less diverse than N' && isNum(NP?.neff) && isNum(P?.n_included);
+  const plainCollapsed = o2 === 'contradicted' && e1.verdicts?.H2?.direction !== 'P less diverse than N' && isNum(NP?.neff);
   if (plainCollapsed) {
     const nN = NP!.n_included ?? NP!.n_bots;
-    const r = Math.round(NP!.neff!);
-    const h1 = `Without a persona, ${isNum(nN) ? words(nN) : 'the'} AI-written trading bots behaved like ${about(NP!.neff!)} ${r === 1 ? 'mind' : 'minds'}.`;
-    const vsC = isNum(C?.neff)
-      ? {
-          opposite: `, more than ${NC} classic hand-built strategies (${fmt(C!.neff!, 1)}). We had pre-registered the opposite.`,
-          supported: `, fewer than ${NC} classic hand-built strategies (${fmt(C!.neff!, 1)}), as pre-registered.`,
-          'no difference detected': `; ${NC} classic hand-built strategies scored ${fmt(C!.neff!, 1)}, and no difference per bot was detected.`,
-        }[o1]
-      : '.';
-    const s3 = h3Summary(e2);
-    const crash = s3
-      ? {
-          'supported on both': ' Markets full of persona bots also fell further from fair value after the same sell shock.',
-          'supported on one (H3)': ' After the same sell shock, persona-bot markets fell further on one of the two pre-registered measures.',
-          'supported on one (H3b)': ' After the same sell shock, persona-bot markets fell further on one of the two pre-registered measures.',
-          'supported on neither': ' After the same sell shock, markets of persona bots did not fall measurably further.',
-        }[s3]
+    const cl = e2?.closed_loop_neff?.pools?.N;
+    const nW = isNum(nN) ? words(nN) : 'the';
+    const h1 = `Without a persona, ${nW} AI-written trading bots behaved like ${minds(NP!.neff!, cl?.neff)} in this simulator.`;
+    const mn = modelName(meta);
+    const model = mn ? esc(mn) : 'one Claude model';
+    const month = esc(meta?.generated_month ?? 'December 2026');
+    const big = largestCluster(e1, 'N');
+    const pile = isNum(big) && big > 1 ? ` ${cap1(words(big))} of them trade as one.` : '';
+    const closed = isNum(cl?.neff)
+      ? ` and ${fmt(cl!.neff!, 1)} when they trade with each other`
       : '';
-    const dek = `In this simulator, bots written for ${n ? words(n) : 'the'} different personas spread out: the ${P!.n_included} that traded behaved like ${fmt(neffP, 1)} independent minds${vsC}${crash}`;
+    const dek = `${cap1(nW)} fresh sessions of ${model}, in ${month}, got the same request for a trading bot with no trader persona, and most wrote the same passive market maker.${pile} They count as ${fmt(NP!.neff!, 1)} independent minds of ${nN} on fixed test tapes (pre-registered)${closed}.`;
     return { h1, dek };
   }
 
@@ -238,6 +262,14 @@ const STATUS: Record<string, ResultCopy['status']> = {
 const diffText = (d: Diff | undefined, scale = 1, unit = ''): string =>
   isNum(d?.point) ? `${signed(d!.point! * scale)}${unit}` : 'n/a';
 
+/** Composition of the classic pool ("eight designs at five settings each"), from e1 subsets. */
+export function classicPool(e1: E1 | null): string {
+  const fam = Object.keys(e1?.subsets?.C_within_family_mean_corr ?? {}).length;
+  const nC = e1?.pools?.C?.n_bots;
+  if (fam > 0 && isNum(nC) && nC % fam === 0) return `${words(fam)} classic strategy designs at ${words(nC / fam)} settings each, written by hand`;
+  return 'classic strategy designs written by hand';
+}
+
 export function h1Copy(e1: E1 | null): ResultCopy {
   const v = e1?.verdicts?.H1;
   const o = directionalOutcome(v);
@@ -248,92 +280,89 @@ export function h1Copy(e1: E1 | null): ResultCopy {
   const P = e1.pools?.P;
   const C = e1.pools?.C;
   const head = verdictLine('H1', o, v!.ci95 ?? d?.ci95);
-  const nums = `Minds per bot: persona bots ${fmt(P?.neff_norm)}, classic designs ${fmt(C?.neff_norm)}; difference (classic minus persona) ${diffText(d)}.`;
-  const bonf = bonferroni(o, v!.ci_bonferroni ?? d?.ci_bonferroni, v!.supported_bonferroni);
+  const of = (p: typeof P): string => (isNum(p?.neff) ? ` (${fmt(p!.neff!, 1)} minds of ${p!.n_included ?? p!.n_bots ?? '?'})` : '');
+  const nums = `Minds per bot: persona bots ${fmt(P?.neff_norm)}${of(P)}, classic designs ${fmt(C?.neff_norm)}${of(C)}. Classic pool: ${classicPool(e1)}.`;
+  const bonf = o === 'supported' ? bonferroni(o, v!.ci_bonferroni ?? d?.ci_bonferroni, v!.supported_bonferroni) : '';
+  const sparse = isNum(e1.subsets?.median_activity?.P);
   const sentence = {
     supported: 'Persona bots behaved less independently than classic strategy designs.',
     'no difference detected': 'No difference detected in this simulator: persona bots were not measurably less independent than classic designs.',
-    opposite: 'Persona bots were more independent than classic strategy designs, the opposite of H1.',
+    opposite: sparse
+      ? 'Persona bots were more independent than classic designs, the opposite of H1, but much of the gap comes from bots that rarely trade.'
+      : 'Persona bots were more independent than classic strategy designs, the opposite of H1.',
   }[o];
   return { status: STATUS[o], outcome: o, sentence, lede: `${head} ${nums} ${bonf}` };
 }
 
-export function h2Copy(e1: E1 | null): ResultCopy {
+export function h2Copy(e1: E1 | null, e2: E2 | null): ResultCopy {
   const v = e1?.verdicts?.H2;
   const o = h2Outcome(v);
   if (!e1 || o === null) {
     return { status: 'missing', sentence: 'Do personas buy diversity over a plain prompt?', lede: '' };
   }
   const d = e1.diffs?.['P-N'];
-  const P = e1.pools?.P;
-  const N = e1.pools?.N;
+  const dc = e2?.closed_loop_neff?.diffs?.['P-N'];
   const m = isNum(v!.margin) ? v!.margin! : null;
   const mText = m === null ? 'the pre-registered margin' : `${fmt(m)} minds per bot (${words(Math.round(m * 40))} minds in forty)`;
   const smallPositive = o === 'supported' && (v!.direction === 'P more diverse than N' || (isCI(v!.ci95) && v!.ci95[0] > 0));
-  const head =
-    verdictLine('H2', o, v!.ci95 ?? d?.ci95).replace(/\.$/, '') + (smallPositive ? ', a small positive difference, below the margin.' : '.');
-  const rule = `This test has a margin: it is supported if persona bots are not more diverse than plain-prompt bots by more than ${mText}, contradicted if personas add at least that much, and inconclusive if the data cannot tell.`;
-  const nums = `Minds per bot: persona bots ${fmt(P?.neff_norm)}, plain-prompt bots ${fmt(N?.neff_norm)}; difference (persona minus plain) ${diffText(d)}.`;
-  const dir =
-    v!.direction && o !== 'supported'
-      ? ` Direction of the difference: ${esc(v!.direction === 'none detected' ? 'none detected (the interval includes zero)' : v!.direction.replace(/\bP\b/, 'persona bots').replace(/\bN$/, 'plain-prompt bots'))}.`
-      : '';
-  const bonf = bonferroni(o, v!.ci_bonferroni ?? d?.ci_bonferroni, v!.supported_bonferroni);
+  const bonf = o === 'supported' ? bonferroni(o, v!.ci_bonferroni ?? d?.ci_bonferroni, v!.supported_bonferroni) : '';
+  const closed = isNum(dc?.point) ? ` and ${diffText(dc)} inside the shock markets (${ciScaled(dc!.ci95)}, pre-registered sensitivity)` : '';
   let sentence: string;
-  if (o === 'contradicted') sentence = 'Personas did buy diversity: persona bots were more varied than plain-prompt bots, by at least the pre-registered margin.';
-  else if (o === 'inconclusive') sentence = 'Inconclusive in this simulator: the data cannot tell whether personas buy meaningful diversity over a plain prompt.';
-  else if (smallPositive) sentence = 'Personas bought a little diversity over a plain prompt, less than the pre-registered margin.';
-  else if (v!.direction === 'P less diverse than N') sentence = 'Personas made the bots less varied than a plain prompt did.';
-  else sentence = 'Personas did not buy meaningful diversity: persona bots were no more varied than bots from a plain prompt.';
-  return { status: STATUS[o], outcome: o, sentence, lede: `${head} ${rule} ${nums}${dir} ${bonf}` };
-}
-
-function crashCopy(e2: E2 | null, h: 'H3' | 'H3b'): ResultCopy {
-  const v = e2?.verdicts?.[h];
-  const o = directionalOutcome(v);
-  const excess = h === 'H3b';
-  if (!e2 || o === null) {
-    return {
-      status: 'missing',
-      sentence: excess ? 'H3b: is the extra dislocation caused by the shock larger?' : 'H3: is the largest price gap after the shock larger?',
-      lede: '',
-    };
+  let lede: string;
+  if (o === 'contradicted') {
+    sentence = 'Personas did add diversity over a plain prompt.';
+    lede = `Pre-registered verdict for H2: <strong class="outcome">contradicted</strong>. We had predicted that personas would add no more than ${mText} over the same request with no persona. They added ${diffText(d)} on the test tapes (${ciScaled(v!.ci95 ?? d?.ci95)})${closed}. ${bonf}`;
+  } else {
+    const head = verdictLine('H2', o, v!.ci95 ?? d?.ci95).replace(/\.$/, '') + (smallPositive ? ', a small positive difference, below the margin.' : '.');
+    const rule = `The test has a margin: supported if persona bots are not more diverse than plain-prompt bots by more than ${mText}, contradicted if personas add at least that much, inconclusive if the data cannot tell.`;
+    const nums = `Persona minus plain: ${diffText(d)} minds per bot on the test tapes${closed}.`;
+    lede = `${head} ${rule} ${nums} ${bonf}`;
+    if (o === 'inconclusive') sentence = 'Inconclusive in this simulator: the data cannot tell whether personas buy meaningful diversity over a plain prompt.';
+    else if (smallPositive) sentence = 'Personas bought a little diversity over a plain prompt, less than the pre-registered margin.';
+    else if (v!.direction === 'P less diverse than N') sentence = 'Personas made the bots less varied than a plain prompt did.';
+    else sentence = 'Personas did not buy meaningful diversity: persona bots were no more varied than bots from a plain prompt.';
   }
-  const d = e2.comparisons?.['P-C']?.[excess ? 'excess_max_dev' : 'max_dev'];
-  const P = e2.pools?.P;
-  const C = e2.pools?.C;
-  const head = verdictLine(h, o, v!.ci95 ?? d?.ci95, 100, ' pts');
-  const key = excess ? 'excess_max_dev_mean' : 'max_dev_mean';
-  const nums = excess
-    ? `Mean excess gap (shock run minus the same seed without the shock): persona-bot markets ${pct(P?.[key], 2)}, classic-design markets ${pct(C?.[key], 2)}; difference ${diffText(d, 100, ' points')}.`
-    : `Mean largest gap between price and fundamental value after the shock: persona-bot markets ${pct(P?.[key], 2)}, classic-design markets ${pct(C?.[key], 2)}; difference ${diffText(d, 100, ' points')}.`;
-  const bonf = bonferroni(o, v!.ci_bonferroni ?? d?.ci_bonferroni, v!.supported_bonferroni, 100, ' pts');
-  const what = excess ? 'the dislocation attributable to the shock' : 'the largest gap from fundamental value';
-  const sentence = {
-    supported: `${h}: persona-bot markets showed a larger ${excess ? 'shock-attributable dislocation' : 'gap from fundamental value'} than classic-design markets.`,
-    'no difference detected': `${h}: no difference detected in ${what}.`,
-    opposite: `${h}: persona-bot markets showed a smaller ${excess ? 'shock-attributable dislocation' : 'gap from fundamental value'} than classic-design markets, the opposite of the hypothesis.`,
-  }[o];
-  return { status: STATUS[o], outcome: o, sentence, lede: `${head} ${nums} ${bonf}` };
+  return { status: STATUS[o], outcome: o, sentence, lede };
 }
 
-export const h3Copy = (e2: E2 | null): ResultCopy => crashCopy(e2, 'H3');
-export const h3bCopy = (e2: E2 | null): ResultCopy => crashCopy(e2, 'H3b');
+/** Share of the P − C largest-gap difference that disappears when the top leave-one-out bot is removed. */
+export function looShare(e2: E2 | null): { bot: string; share: number; without: Diff } | null {
+  const r = e2?.robustness;
+  const bot = r?.largest_drop_when_removed?.P?.[0];
+  const asRun = e2?.comparisons?.['P-C']?.max_dev?.point;
+  const without = bot ? (r?.leave_one_out_P?.[bot] ?? r?.leave_one_out_top?.P?.[bot])?.P_minus_C_max : undefined;
+  if (!bot || !isNum(asRun) || asRun === 0 || !isNum(without?.point)) return null;
+  return { bot, share: 1 - without!.point! / asRun, without: without! };
+}
 
-/** Heading for the H3 + H3b pair, chosen by the H3_summary label. */
-export function h3PairCopy(e2: E2 | null): { sentence: string; summary: string | null } {
+/** Heading and lede for H3 + H3b (co-primary), chosen by the H3_summary label. */
+export function h3PairCopy(e2: E2 | null, oneBot: string | null): { sentence: string; lede: string; status: ResultCopy['status'] } {
   const s = h3Summary(e2);
-  if (s === null) return { sentence: 'Does a market of persona bots crash harder?', summary: null };
+  if (s === null) return { sentence: 'After the same sell shock, is the price gap larger in persona-bot markets?', lede: '', status: 'missing' };
+  const loo = looShare(e2);
+  const qual = loo && loo.share >= 0.8 && oneBot ? `, but almost all of the difference comes from one bot, ${oneBot}` : '';
   const sentence = {
-    'supported on both': 'After the same sell shock, markets of persona bots crashed harder than markets of classic designs, on both pre-registered measures.',
-    'supported on one (H3)': 'After the same sell shock, persona-bot markets moved further from fundamental value, but the extra move attributable to the shock was not measurably larger.',
-    'supported on one (H3b)': 'After the same sell shock, the extra move attributable to the shock was larger in persona-bot markets, but the largest gap overall was not measurably larger.',
-    'supported on neither': 'No effect detected in this simulator: persona-bot markets did not crash measurably harder than classic-design markets on either pre-registered measure.',
+    'supported on both': `After the same sell shock, persona-bot markets showed a larger price gap on both pre-registered measures${qual}.`,
+    'supported on one (H3)': `After the same sell shock, persona-bot markets showed a larger largest gap, but not a larger gap attributable to the shock${qual}.`,
+    'supported on one (H3b)': `After the same sell shock, persona-bot markets showed a larger gap attributable to the shock, but not a larger largest gap${qual}.`,
+    'supported on neither': 'After the same sell shock, no difference in the price gap was detected between persona-bot and classic-design markets.',
   }[s];
-  return {
-    sentence,
-    summary: `H3 and H3b are co-primary and reported together. Pre-registered summary: <strong class="outcome">${esc(s)}</strong>.`,
-  };
+  const pc = e2!.comparisons?.['P-C'];
+  const P = e2!.pools?.P;
+  const C = e2!.pools?.C;
+  const v3 = e2!.verdicts?.H3;
+  const v3b = e2!.verdicts?.H3b;
+  const surv =
+    s === 'supported on both' && v3?.supported_bonferroni === true && v3b?.supported_bonferroni === true
+      ? ' Both survive the Bonferroni adjustment for four primary tests.'
+      : s !== 'supported on neither' && typeof v3?.supported_bonferroni === 'boolean'
+        ? ` After the Bonferroni adjustment for four primary tests, H3 ${v3.supported_bonferroni ? 'survives' : 'does not survive'}${typeof v3b?.supported_bonferroni === 'boolean' ? ` and H3b ${v3b.supported_bonferroni ? 'survives' : 'does not survive'}` : ''}.`
+        : '';
+  const lede =
+    `Pre-registered summary for H3 and H3b: <strong class="outcome">${esc(s)}</strong> (H3 <strong class="outcome">${esc(v3?.outcome ?? 'n/a')}</strong>, H3b <strong class="outcome">${esc(v3b?.outcome ?? 'n/a')}</strong>). ` +
+    `Mean largest gap between price and fundamental value after the shock: persona-bot markets ${pct(P?.max_dev_mean, 2)}, classic-design markets ${pct(C?.max_dev_mean, 2)}. ` +
+    `Persona minus classic: ${diffText(pc?.max_dev, 100, ' points')} on the largest gap (H3, ${ciScaled(v3?.ci95 ?? pc?.max_dev?.ci95, 100)}) and ${diffText(pc?.excess_max_dev, 100, ' points')} on the excess over the same seed without the shock (H3b, ${ciScaled(v3b?.ci95 ?? pc?.excess_max_dev?.ci95, 100)}).${surv}`;
+  return { sentence, lede, status: STATUS[v3?.outcome ?? ''] ?? 'supported' };
 }
 
 export const POOL_NAME: Record<string, string> = {

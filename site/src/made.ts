@@ -2,19 +2,18 @@
 // and the hidden twins from e3.json (exploratory).
 
 import { badgeSvg } from './badge';
-import { esc, fmt, missing, modelPhrase, pct, source, words } from './copy';
-import { isNum, load, type Bots, type E3, type Meta, type Persona, type Personas, type Twin } from './data';
+import { classicPool, esc, fmt, missing, pct, source, tag, words } from './copy';
+import { isNum, load, type Bots, type E1, type E3, type Meta, type Persona, type Personas, type Twin } from './data';
 
 export interface MadeApi {
   showPersona: (id: string, scroll?: boolean) => void;
 }
 
-export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta | null, plainIds: string[] = []): MadeApi {
+export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta | null, plainIds: string[] = [], e1: E1 | null = null): MadeApi {
   const personas = personasDoc?.personas ?? [];
   const byId = new Map(personas.map((p) => [p.id, p]));
   const intro = document.getElementById('made-intro')!;
   const grid = document.getElementById('made-grid')!;
-  const twinsIntro = document.getElementById('twins-intro')!;
   const twinsEl = document.getElementById('twins')!;
 
   const pools = meta?.pools;
@@ -26,8 +25,7 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
         : ` Of the ${words(pools!.P!.generated!)} persona bots, ${words(pools!.P!.valid!)} passed validation; failures stay in the counts, shown greyed.`
       : '';
   intro.innerHTML = `
-    <p>Each persona card went to a fresh, independent session of the same model with one instruction: write this trader's strategy as one block of Python against a fixed interface. No tools, no shared history, no examples from other personas. The code below is exactly what came back, unedited. These are ${modelPhrase(meta)}, run in this simulator against the synthetic ticker FLSH.${counts}</p>
-    <p>A second pool got the same instruction with no persona at all; its bots are in the same list, under "No persona". A third pool holds classic strategy designs, written by hand before any behavioral data existed.</p>`;
+    <p>Each persona card went to a fresh, independent session with one instruction: write this trader's strategy as one block of Python against a fixed interface. The code is what came back, unedited.${counts} A second pool got the same request with no persona (under “No persona” in the list); a third holds ${classicPool(e1)}.</p>`;
 
   if (!nP) {
     grid.innerHTML = missing('The persona cards', 'personas.json', 'scripts/aggregate.py');
@@ -55,21 +53,11 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
       <label for="persona-select">Bot</label>
       <select id="persona-select"><optgroup label="Persona bots">${personas.map((p) => `<option value="P/${esc(p.id)}">${esc(p.badge)}, ${esc(p.archetype ?? p.id)}</option>`).join('')}</optgroup>${
         plainIds.length ? `<optgroup label="No persona (plain request)">${plainIds.map((id) => `<option value="N/${esc(id)}">${esc(id)}, no persona</option>`).join('')}</optgroup>` : ''
-      }</select>
-      <button type="button" class="btn quiet" data-step="-1" aria-label="Previous bot">Previous</button>
-      <button type="button" class="btn quiet" data-step="1" aria-label="Next bot">Next</button>`;
+      }</select>`;
     left.append(pick, cardEl);
     grid.append(left, codeEl);
     const sel = pick.querySelector('select')!;
     sel.addEventListener('change', () => showPersona(sel.value));
-    const keys = [...personas.map((p) => `P/${p.id}`), ...plainIds.map((id) => `N/${id}`)];
-    pick.querySelectorAll<HTMLButtonElement>('button[data-step]').forEach((b) =>
-      b.addEventListener('click', () => {
-        const i = keys.indexOf(current);
-        const j = (i + Number(b.dataset.step) + keys.length) % keys.length;
-        showPersona(keys[j]);
-      }),
-    );
     // Code is large; fetch it only when the section approaches the viewport.
     const io = new IntersectionObserver(
       (e) => {
@@ -92,19 +80,19 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
       ['Beliefs', p.beliefs],
     ];
     cardEl.innerHTML = `
-      <div class="card-badge">${badgeSvg(esc(p.badge), p.jacket, 104, p.valid !== false, `Badge ${esc(p.badge)}`)}</div>
+      <div class="card-badge">${badgeSvg(esc(p.badge), p.jacket, 80, p.valid !== false, `Badge ${esc(p.badge)}`)}</div>
       <h4>${esc(p.archetype ?? p.id)}</h4>
       <dl>${rows
         .filter(([, v]) => v)
         .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`)
         .join('')}</dl>
       ${p.voice ? `<blockquote>“${esc(p.voice)}”</blockquote>` : ''}
-      <p class="status">${p.valid === false ? 'This bot failed validation after one automated retry. It stays in every count.' : p.valid === true ? 'Passed validation.' : 'Validation status not available yet.'} Card ${esc(p.id)}.</p>`;
+      ${p.valid === false ? '<p class="status">This bot failed validation after one automated retry. It stays in every count.</p>' : p.valid === true ? '' : '<p class="status">Validation status not available yet.</p>'}`;
   }
 
   function renderPlainCard(id: string): void {
     cardEl.innerHTML = `
-      <div class="card-badge">${badgeSvg(esc(id), undefined, 104, true, `Badge ${esc(id)}, no persona`)}</div>
+      <div class="card-badge">${badgeSvg(esc(id), undefined, 80, true, `Badge ${esc(id)}, no persona`)}</div>
       <h4>No persona</h4>
       <p class="plain-note">${esc(id)} came from the same instruction as the persona bots, with the persona card left out. Its pit badge is grey because there is no trader behind it.</p>`;
   }
@@ -158,46 +146,46 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
         ? `; code similarity ${fmt(t.code_similarity)}`
         : '';
 
-  // ---- hidden twins (exploratory)
+  // ---- hidden twins (exploratory): folded into this section as one sentence, the pair and a button
   const twins = (e3?.twins ?? []).filter((t) => byId.has(t.a) && byId.has(t.b));
   twins.sort((x, y) => (y.corr ?? 0) - (x.corr ?? 0));
   const thr = isNum(e3?.twin_threshold) ? fmt(e3!.twin_threshold!) : null;
+  const holders = new Set(e1?.subsets?.buy_and_hold_like?.P ?? []);
+  const lc = (s?: string): string => (s ? s.charAt(0).toLowerCase() + s.slice(1) : '');
 
   if (!e3) {
-    twinsIntro.innerHTML = `<p>Two personas with nothing in common, whose bots trade almost identically. This analysis is exploratory.</p>`;
     twinsEl.innerHTML = missing('The hidden twins', 'e3.json', 'experiment E3');
   } else if (twins.length === 0) {
-    twinsIntro.innerHTML = `<p>We looked for pairs of different personas whose bots trade almost identically (behavior correlation above ${thr ?? 'the threshold'}). This analysis is exploratory.</p>`;
-    twinsEl.innerHTML = `<p class="missing"><strong>No hidden twins were found.</strong> No pair of persona bots crossed a behavior correlation of ${thr ?? 'the threshold'} in this run.</p><p class="cap">${source('e3.json', e3)}</p>`;
+    twinsEl.innerHTML = `<p class="twin-line">${tag(false)}. No pair of different personas produced bots whose trading correlates above ${thr ?? 'the threshold'}. ${source('e3.json', e3)}</p>`;
   } else {
-    twinsIntro.innerHTML = `<p>${twins.length === 1 ? 'One pair' : `${words(twins.length).replace(/^./, (c) => c.toUpperCase())} pairs`} of different personas produced bots whose behavior correlation is above ${thr ?? 'the threshold'}. This analysis is exploratory: it was not part of the pre-registered tests.</p>`;
     let k = 0;
     let showCode = false;
     const renderTwin = (): void => {
       const t = twins[k];
       const a = byId.get(t.a)!;
       const b = byId.get(t.b)!;
+      const both = holders.has(a.id) && holders.has(b.id);
+      const what = both
+        ? ` What they share: both buy their position limit at the start of every tape and then hold${codeSim(t)}.`
+        : `${codeSim(t).replace(/^; t/, ' T')}.`;
       const one = (p: Persona): string => `
         <div class="one">
-          ${badgeSvg(esc(p.badge), p.jacket, 80, p.valid !== false, `Badge ${esc(p.badge)}`)}
-          <h4>${esc(p.archetype ?? p.id)}</h4>
-          ${p.voice ? `<p>“${esc(p.voice)}”</p>` : ''}
+          ${badgeSvg(esc(p.badge), p.jacket, 64, p.valid !== false, `Badge ${esc(p.badge)}`)}
+          <p>${esc(p.archetype ?? p.id)}${p.era ? `, ${esc(p.era)}` : ''}</p>
         </div>`;
       twinsEl.innerHTML = `
+        <div class="twin-row"><p class="twin-line">${tag(false)}. ${twins.length === 1 ? 'One pair of' : `${words(twins.length)} pairs of`} hidden twins. ${esc(a.badge)} (${esc(lc(a.archetype))}) and ${esc(b.badge)} (${esc(lc(b.archetype))}) have nothing in common on their cards, yet their bots' trading correlates ${fmt(t.corr)}.${what}</p>
         <div class="twin-pair">
           ${one(a)}
-          <div class="twin-link" aria-hidden="true">
-            <svg viewBox="0 0 72 120" preserveAspectRatio="none"><path d="M8 34 H36 V86 H8 M36 60 H64" fill="none" stroke="var(--signal)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
-          </div>
+          <div class="twin-link" aria-hidden="true"><svg viewBox="0 0 72 40" preserveAspectRatio="none"><path d="M4 6 V30 H68 V6" fill="none" stroke="var(--signal)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
           ${one(b)}
-        </div>
-        <p class="twin-stat">Behavior correlation ${fmt(t.corr)}${codeSim(t)}. ${twins.length > 1 ? `Pair ${k + 1} of ${twins.length}.` : ''}</p>
+        </div></div>
         <div class="twin-actions">
-          <button type="button" class="btn" data-act="code">${showCode ? 'Hide their code' : 'Compare their code'}</button>
+          <button type="button" class="btn quiet" data-act="code" aria-expanded="${showCode}">${showCode ? 'Hide their code' : 'Compare their code'}</button>
           ${twins.length > 1 ? '<button type="button" class="btn quiet" data-act="next">Show the next twins</button>' : ''}
         </div>
         <div class="twin-code" ${showCode ? '' : 'hidden'}></div>
-        <p class="cap">Correlation is between the two bots' position changes on the E1 test tapes. Code overlap is the Jaccard similarity of the two sources' token sets (1 means the same tokens, 0 none in common). ${source('e3.json', e3)}</p>`;
+        <p class="cap">Correlation of position changes on the E1 test tapes; code overlap is the Jaccard similarity of token sets. ${source('e3.json', e3)}</p>`;
       twinsEl.querySelector('[data-act="next"]')?.addEventListener('click', () => {
         k = (k + 1) % twins.length;
         renderTwin();

@@ -95,7 +95,13 @@ def main() -> None:
     gen_at = now()
     st = gen_status()
     cl = calls()
-    models = sorted({m for c in cl for m in c.get("models_reported", [])})
+    core_pools = ("P", "N", "smoke")
+    core_calls = [c for c in cl if c.get("pool") in core_pools]
+    models = sorted({m for c in core_calls for m in c.get("models_reported", [])})
+    models_by_pool = {}
+    for c in cl:
+        models_by_pool.setdefault(c.get("pool"), set()).update(c.get("models_reported", []))
+    models_by_pool = {k: sorted(v) for k, v in models_by_pool.items() if k != "smoke"}
     personas = yaml.safe_load((ROOT / "generation" / "personas.yaml").read_text())
 
     def pool_counts(pool: str) -> dict:
@@ -109,7 +115,8 @@ def main() -> None:
 
     run_id = f"agg:{a.e1_run}+{a.e2_run}"
     meta = {"run_id": run_id, "generated_at": gen_at, "model": models[0] if len(models) == 1 else models,
-            "generated_month": "December 2026", "calls_used": len(cl),
+            "generated_month": "December 2026", "calls_used": len(core_calls), "models_by_pool": models_by_pool,
+            "stretch_calls_used": len(cl) - len(core_calls), "stretch_call_cap": 250,
             "call_cap": 120, "pools": {p: pool_counts(p) for p in ("P", "N", "C")},
             "repo_url": a.repo_url, "e1_run_id": a.e1_run, "e2_run_id": a.e2_run, **prereg_info()}
     write("meta.json", meta)

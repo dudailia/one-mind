@@ -17,3 +17,4 @@ results/*/e1_positions_*.npy
 results/*/e2_*.npz
 results/*-rerun/
 results/*-repro/
+.coverage

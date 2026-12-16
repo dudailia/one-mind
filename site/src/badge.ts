@@ -4,8 +4,9 @@
 import type { Jacket } from './data';
 
 export const JACKETS: Jacket[] = ['mustard', 'oxblood', 'pine', 'cobalt', 'plum'];
+/** 'none' = a persona bot that never traded: no jacket color, just the outline (see .badge.silent). */
 export const jacketVar = (j: string | undefined): string =>
-  JACKETS.includes(j as Jacket) ? `var(--${j})` : 'var(--plain)';
+  JACKETS.includes(j as Jacket) ? `var(--${j})` : j === 'none' ? 'var(--silent)' : 'var(--plain)';
 
 /** Inner SVG markup for a badge of size w x h with its top-left at (0, 0). */
 export function badgeMarkup(letters: string, jacket: string | undefined, w: number, h: number, valid = true): string {

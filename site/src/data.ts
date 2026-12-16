@@ -11,7 +11,10 @@ interface Stamped {
 }
 
 export interface Meta extends Stamped {
-  model?: string;
+  /** As reported by `claude -p`. A list when meta.json mixes models (e.g. replication pools). */
+  model?: string | string[];
+  /** Forward-compatible: model per pool, if the aggregate writes it. */
+  models_by_pool?: Partial<Record<string, string | string[]>>;
   generated_month?: string;
   calls_used?: number;
   call_cap?: number;
@@ -118,6 +121,27 @@ export interface ActivityE1 {
   exceptions_total?: number;
   init_failures_total?: number;
   passive_share?: number | null;
+  /** Share of 10-step bins in which the bot's position changed, per bot id. */
+  frac_active_bins?: Record<string, number>;
+}
+
+/** Exploratory, post-hoc (run e1-subsets): N_eff/n of P bots above an activity threshold vs size-matched C subsets. */
+export interface SubsetRow {
+  n_P?: number;
+  P_bots?: string[];
+  P_neff_norm?: number;
+  n_C_eligible?: number;
+  C_sizematched_median?: number;
+  C_sizematched_95?: CI;
+  C_frac_subsets_at_or_above_P?: number;
+}
+export interface Subsets extends Stamped {
+  exploratory?: boolean;
+  post_hoc?: boolean;
+  median_activity?: Partial<Record<Pool, number>>;
+  thresholds?: Record<string, SubsetRow>;
+  buy_and_hold_like?: Partial<Record<Pool, string[]>>;
+  C_within_family_mean_corr?: Record<string, number>;
 }
 export interface E1 extends Stamped {
   bin_size?: number;
@@ -131,6 +155,7 @@ export interface E1 extends Stamped {
   activity?: Partial<Record<Pool, ActivityE1>>;
   points?: { id: string; pool: Pool; x?: number | null; y?: number | null; cluster?: number | null }[];
   embedding_method?: string;
+  subsets?: Subsets;
 }
 
 export interface PoolE2 {
@@ -161,6 +186,30 @@ export interface E2 extends Stamped {
   per_seed_max_dev_by_seed?: Partial<Record<Pool | 'none', [number, number][]>>;
   /** Exploratory, post-hoc diagnostics (labelled so on the site). */
   diagnostics?: Diagnostics;
+  /** Exploratory, post-hoc (run e2-loo): spike-robust measures and leave-one-out. */
+  robustness?: Robustness;
+}
+
+export type RobustMeasure = 'max' | 'max_median5' | 'max_mean10' | 'p99' | 'p95' | 'mean' | 'steps_above_5pct';
+export interface LooEntry {
+  mean_max?: number;
+  mean_max_median5?: number;
+  delta_mean_max?: number;
+  P_minus_C_max?: Diff;
+  P_minus_C_max_median5?: Diff;
+}
+export interface Robustness extends Stamped {
+  exploratory?: boolean;
+  post_hoc?: boolean;
+  robust_measures?: {
+    per_pool_mean?: Partial<Record<Pool | 'none', Partial<Record<RobustMeasure, number>>>>;
+    per_pool_median?: Partial<Record<Pool | 'none', Partial<Record<RobustMeasure, number>>>>;
+    comparisons?: Partial<Record<'P-C' | 'N-C', Partial<Record<RobustMeasure, Diff>>>>;
+    peak_in_shock_period?: Partial<Record<Pool | 'none', number>>;
+  };
+  leave_one_out_P?: Record<string, LooEntry>;
+  largest_drop_when_removed?: Partial<Record<Pool, string[]>>;
+  leave_one_out_top?: Partial<Record<Pool, Record<string, LooEntry>>>;
 }
 
 export interface DiagPool {
@@ -198,6 +247,16 @@ export interface Replay extends Stamped {
   bot_jackets?: (string | null)[];
   price_units?: string;
   bot_dq?: [number, number][][];
+  /** Dominant owner per ladder level: bot id ("P40"), "MM" (background market maker) or "ZI" (background traders). */
+  bid_owners?: string[][];
+  ask_owners?: string[][];
+  owner_badges?: Record<string, string>;
+  trade_min?: (number | null)[];
+  trade_max?: (number | null)[];
+  trade_qty?: number[];
+  replay_run_id?: string;
+  selection?: string;
+  exploratory_replay?: boolean;
 }
 
 export interface Twin {

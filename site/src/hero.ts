@@ -7,8 +7,8 @@ import { select, type Selection } from 'd3-selection';
 import 'd3-transition';
 import { easeCubicInOut } from 'd3-ease';
 import { badgeMarkup, hash01 } from './badge';
-import { ciText, esc, fmt, heroHeadline, missing, modelPhrase, source, words } from './copy';
-import { isCI, isNum, type E1, type E2, type Meta, type Persona, type Personas, type Pool } from './data';
+import { esc, fmt, heroHeadline, missing, pct, source, words } from './copy';
+import { isNum, type E1, type E2, type Meta, type Persona, type Personas, type Pool } from './data';
 
 interface Pos {
   x: number;
@@ -35,7 +35,7 @@ interface FieldState {
   badges?: Selection<SVGGElement, Item, SVGGElement, unknown>;
   grid: Pos[];
   sorted: Pos[];
-  labels: { x: number; y: number; text: string }[];
+  labels: { x: number; y: number; text: string; anchor?: 'start' | 'middle' }[];
   rank: number[]; // animation order
   groupOf: Map<string, number>; // item key -> size of its pile
   bw: number;
@@ -85,28 +85,26 @@ export function initHero(
     .sort((a, b) => a.id.localeCompare(b.id));
 
   const fieldEls = { P: document.getElementById('field-P')!, N: document.getElementById('field-N')! };
+  const activity = e1?.activity?.P?.frac_active_bins ?? null;
+  const subsets = e1?.subsets ?? null;
   const summary = (pool: Pool): string => {
     const p = e1?.pools?.[pool];
     if (!p || !isNum(p.neff)) return 'Behavior not measured yet (experiment E1).';
     const nb = p.n_bots;
     const ni = p.n_included;
-    const ci = isCI(p.neff_ci95) ? ` (${ciText(p.neff_ci95, 1)})` : '';
     const who = isNum(ni) && isNum(nb) && ni === nb ? `All ${words(nb)} traded on the test tapes` : `${ni ?? '?'} of ${nb ?? '?'} traded on the test tapes`;
-    return `${who} and behave like ${fmt(p.neff, 1)} independent minds${ci}.`;
+    let s = `${who} and behave like ${fmt(p.neff, 1)} independent minds.`;
+    if (pool === 'P' && isNum(subsets?.median_activity?.P))
+      s += ` But the median persona bot traded in only ${pct(subsets!.median_activity!.P, 0)} of 10-step bins: much of that spread is bots that rarely trade.`;
+    return s;
   };
   if (pItems.length) fieldEls.P.querySelector('.field-title')!.textContent = `Written for ${words(pItems.length)} different personas`;
   fieldEls.P.querySelector('.field-sum')!.textContent = summary('P');
   fieldEls.N.querySelector('.field-sum')!.textContent = summary('N');
 
-  const thr = /corr ([0-9.]+)/.exec(e1?.embedding_method ?? '')?.[1];
-  readout.innerHTML = `<span class="hint">Hover or tap a badge to meet that bot. Jacket colors only tell persona badges apart; grey badges have no persona.</span>`;
-  cap.innerHTML = [
-    `Each badge is one bot. The colored badges were written for the persona cards; the grey ones came from the same request with no persona.`,
-    `After sorting, bots pile up when their trading on the E1 test tapes correlates above ${thr ?? 'a fixed threshold'} (average-linkage clusters). The piles illustrate the clusters; the counts of minds come from the eigenvalues of each pool's full correlation matrix.`,
-    `${modelPhrase(meta).replace(/^b/, 'B')}, run in this simulator.`,
-    source('e1.json', e1),
-    source('personas.json', personasDoc).replace(/^From/, 'Badges from'),
-  ].join(' ');
+  readout.innerHTML = `<span class="hint">Hover or tap a badge to meet that bot. Grey badges have no persona.</span>`;
+  const runs = [e1?.run_id, subsets?.run_id].filter(Boolean).map((r) => esc(r)).join(' and ');
+  cap.innerHTML = `Each badge is one bot, run in this simulator. Bots that trade alike pile up; persona bots line up by how often they trade (method under Method). ${runs ? `From e1.json, runs ${runs}` : source('e1.json', e1).replace(/\.$/, '')}; badges from personas.json.`;
 
   const fields: FieldState[] = [];
   const mk = (pool: 'P' | 'N', items: Item[]): void => {
@@ -135,7 +133,7 @@ export function initHero(
     const cols = 8;
     const rows = Math.ceil(n / cols);
     const cellW = W / cols;
-    f.bw = Math.min(64, cellW * 0.8);
+    f.bw = Math.min(58, cellW * 0.8);
     f.bh = f.bw * 0.7;
     const cellH = f.bh * 1.42;
     const gridH = rows * cellH;
@@ -153,6 +151,7 @@ export function initHero(
     f.rank = f.items.map((_, i) => i);
     f.height = gridH + 20;
     if (!hasClusters) return;
+    if (f.pool === 'P' && activity) return bandLayout(f, cols, cellW, cellH);
 
     // Groups: one per behavior cluster, largest first; bots that never traded form the last pile.
     const groups = new Map<string, number[]>();
@@ -212,6 +211,62 @@ export function initHero(
     });
   }
 
+
+  /** Persona field, sorted: three bands by how often each bot traded on the test tapes (e1 activity),
+   *  most active first; behavior clusters still pile up inside a band; bots that never traded pile last. */
+  function bandLayout(f: FieldState, cols: number, cellW: number, cellH: number): void {
+    const act = (it: Item): number => activity![it.id] ?? 0;
+    const bands = [
+      { label: 'Trade in half the bins or more', test: (a: number) => a >= 0.5 },
+      { label: 'Trade in 5 to 50% of bins', test: (a: number) => a >= 0.05 && a < 0.5 },
+      { label: 'Trade in under 5% of bins, or never', test: (a: number) => a < 0.05 },
+    ];
+    f.labels = [];
+    f.groupOf = new Map();
+    let y = 0;
+    let r = 0;
+    for (const band of bands) {
+      const members = f.items.map((it, i) => ({ it, i })).filter(({ it }) => band.test(act(it)));
+      if (!members.length) continue;
+      const groups = new Map<string, number[]>();
+      members
+        .sort((a, b) => act(b.it) - act(a.it) || a.i - b.i)
+        .forEach(({ it, i }) => {
+          const k = it.cluster !== null ? `c${it.cluster}` : 'silent';
+          if (!groups.has(k)) groups.set(k, []);
+          groups.get(k)!.push(i);
+        });
+      const ordered = [...groups.entries()].sort(([ka, a], [kb, b]) => {
+        if (ka === 'silent') return 1;
+        if (kb === 'silent') return -1;
+        const pa = a.length > 1 ? 1 : 0;
+        const pb = b.length > 1 ? 1 : 0;
+        return pa - pb; // lone bots first (most active first), piles after
+      });
+      f.labels.push({ x: 0, y: y + 12, text: band.label, anchor: 'start' });
+      const top = y + 20;
+      const rows = Math.ceil(ordered.length / cols);
+      const piles = ordered.some(([k, m]) => m.length > 1 || k === 'silent');
+      ordered.forEach(([k, m], g) => {
+        for (const i of m) f.groupOf.set(f.items[i].key, m.length);
+        const cx = ((g % cols) + 0.5) * cellW;
+        const cy = top + Math.floor(g / cols) * cellH + cellH / 2 - 4;
+        const dx = m.length > 1 ? Math.min(f.bw * 0.07, (cellW * 0.92 - f.bw) / (m.length - 1)) : 0;
+        const dy = m.length > 1 ? Math.min(f.bh * 0.09, (f.bh * 0.3) / (m.length - 1)) : 0;
+        const pw = f.bw + (m.length - 1) * dx;
+        const ph = f.bh + (m.length - 1) * dy;
+        m.forEach((i, j) => {
+          f.sorted[i] = { x: cx - pw / 2 + j * dx, y: cy - ph / 2 + (m.length - 1 - j) * dy, r: 0 };
+          f.rank[i] = r++;
+        });
+        if (k === 'silent') f.labels.push({ x: cx, y: cy + ph / 2 + 14, text: cellW > 56 ? 'never traded' : 'never' });
+        else if (m.length > 1) f.labels.push({ x: cx, y: cy + ph / 2 + 14, text: `${m.length} alike` });
+      });
+      y = top + rows * cellH + (piles ? 12 : 0) + 6;
+    }
+    f.height = Math.max(f.height, y + 4);
+  }
+
   const tf = (f: FieldState, p: Pos): string =>
     `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${p.r.toFixed(2)},${(f.bw / 2).toFixed(1)},${(f.bh / 2).toFixed(1)})`;
 
@@ -229,7 +284,7 @@ export function initHero(
       .attr('role', 'button')
       .attr('aria-label', (d) => (d.persona ? `${d.label}: ${d.persona.archetype ?? 'persona'}` : `${d.label}: plain-prompt bot, no persona`))
       .attr('tabindex', (_, i) => (i === f.active ? 0 : -1))
-      .html((d) => badgeMarkup(esc(d.label), d.jacket ?? undefined, f.bw, f.bh, true));
+      .html((d) => badgeMarkup(esc(d.label), d.persona && silent.has(d.id) ? 'none' : (d.jacket ?? undefined), f.bw, f.bh, true));
     // DOM order = pile order, so later members of a pile sit on top.
     const nodes = f.badges.nodes();
     const byRank = f.items.map((_, i) => i).sort((a, b) => f.rank[a] - f.rank[b]);
@@ -241,13 +296,13 @@ export function initHero(
 
   function drawLabels(f: FieldState, opacity: number, animate: boolean): void {
     const t = f.labelLayer
-      .selectAll<SVGTextElement, { x: number; y: number; text: string }>('text')
+      .selectAll<SVGTextElement, { x: number; y: number; text: string; anchor?: 'start' | 'middle' }>('text')
       .data(f.labels)
       .join('text')
-      .attr('class', 'cluster-label')
+      .attr('class', (d) => (d.anchor === 'start' ? 'cluster-label band-label' : 'cluster-label'))
       .attr('x', (d) => d.x)
       .attr('y', (d) => d.y)
-      .attr('text-anchor', 'middle')
+      .attr('text-anchor', (d) => d.anchor ?? 'middle')
       .text((d) => d.text);
     if (animate) t.attr('opacity', 0).transition().delay(1300).duration(400).attr('opacity', opacity);
     else t.attr('opacity', opacity);
@@ -267,13 +322,15 @@ export function initHero(
           : pile === 1
             ? ' No other bot in its pool behaves like it.'
             : '';
+    const a = it.persona && activity ? activity[it.id] : undefined;
+    const actText = isNum(a) && a > 0 ? ` It traded in ${pct(a, a < 0.01 ? 1 : 0)} of 10-step bins.` : '';
     if (it.persona) {
       const p = it.persona;
       const where = [p.venue, p.era].filter(Boolean).map(esc).join(', ');
       readout.innerHTML =
         `<b>${esc(p.badge)}</b> ${esc(p.archetype ?? '')}${where ? `. ${where}.` : '.'}` +
         (p.voice ? ` <span class="voice">“${esc(p.voice)}”</span>` : '') +
-        `<span class="hint">${esc(pileText)}</span>` +
+        `<span class="hint">${esc(actText + pileText)}</span>` +
         ` <button type="button" class="link">Read ${esc(p.badge)}’s code</button>`;
     } else {
       readout.innerHTML =
