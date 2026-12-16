@@ -39,6 +39,9 @@ against 0.023 in classic ones. Exploratory analyses show what it measured, thoug
 A sandbox bug found after the lock silenced two persona bots in the first primary runs. We fixed it, re-ran both
 experiments under the pre-registered exclusions rule, and report both runs (§5.0). No verdict changed.
 
+In exploratory follow-ups, a second persona pool from the same model replicated the diversity ordering but not the crash
+result, and telling the model to "be original" barely moved the neutral pool off its default.
+
 In this simulator, what a model writes depends strongly on how it is asked. The homogeneity risk sits in the default
 answer, and a single unusual bot can dominate a market-level metric.
 
@@ -158,6 +161,8 @@ C bot was.
 | N (neutral) | 40 | 3.6 [3.5, 3.7] | 0.091 [0.088, 0.093] | 0.490 | 0.995 |
 | C (classic designs) | 40 | 14.6 [14.3, 14.8] | 0.365 [0.358, 0.371] | 0.018 | 0.22 |
 
+<!-- figure: fig1_neff.svg | Effective number of minds per pool, normalized by the number of bots included (run e1-fix). -->
+
 The shuffled null gives N_eff/n ≈ 0.997 for every pool. Almost all of each pool's shortfall from n is therefore
 synchrony, not finite-sample bias.
 
@@ -201,6 +206,8 @@ P > C > N and the direction of H2 hold in both.
 | C | 0.023 | 0.022 | 0.006 | 153 (1) |
 | N | 0.029 | 0.031 | 0.007 | 139 (16) |
 | background only | 0.015 | 0.014 | 0.007 | 184 (3) |
+
+<!-- figure: fig2_e2.svg | Max |mid − F|/F after the shock per seed and pool, with P without P40 from the leave-one-out run (runs e2-fix, e2-loo-fix). -->
 
 - **H3: supported.** P − C = +0.090 [0.055, 0.128].
 - **H3b: supported.** Excess over the no-shock twin, P − C = +0.094 [0.058, 0.133]. Summary: "supported on both".
@@ -280,6 +287,8 @@ Not pre-registered. Full tables: `results/sensitivity-fix/tables.md` (from `scri
   | base | +0.026 [−0.006, +0.073] | +0.071 [+0.027, +0.121] | +0.484 [+0.451, +0.513] |
   | large (double the background liquidity) | −0.002 [−0.003, −0.001] | −0.002 [−0.004, −0.001] | +0.005 [−0.001, +0.011] |
 
+<!-- figure: fig3_sensitivity.svg | P − C in mean max deviation by market size and shock size (exploratory, run sensitivity-fix). -->
+
   The pre-registered setting (base, 2000) is near the edge. With a smaller shock no difference is detected, and in a
   deeper market the gap disappears or reverses slightly. A thinner market or a larger shock makes it much bigger.
 - **Without P40, a small excess appears in thin markets and at the largest shock.** P without P40 minus C: no difference
@@ -305,6 +314,8 @@ None of this changes a pre-registered verdict.
 | N, bots 1–20 | reference for A3 | 0.177 [0.173, 0.182] | | |
 | A3 (20) | neutral + "be original, avoid common strategies" | 0.269 [0.262, 0.276] | 0.96 | 0.030 (0.031) |
 | C (40) / N (40) | primary benchmarks | 0.365 / 0.091 | 0.45 / 0.97 | 0.023 / 0.029 |
+
+<!-- figure: fig5_stretch.svg | N_eff/n for the replication, model and ablation pools (exploratory, run stretch). -->
 
 N_eff/n is not comparable across pool sizes (20-bot pools score higher), so each 20-bot pool is compared with the first
 20 bots of its reference pool.
@@ -337,6 +348,8 @@ twin per run and flags a run as a runaway if |mid − F|/F exceeds 0.5 before th
 contain P40. Eight more runs, all with P40, exceeded 0.5 only after the shock. No P, C, N or background-only market of the
 primary E2 runs ran away.
 
+<!-- figure: fig4_mixer.svg | Market mixer: median crash depth and recovery time by AI share (exploratory, run mixer-twin). -->
+
 - With N bots, the median crash depth rises slowly from 0.022 (all classic) to 0.031 (all N), with no runaways; the mean
   recovery time grows and more runs are censored at high N shares (4 of 20 at 100%).
 - With P bots, the median is flat (0.021–0.029) up to 40% AI share and then irregular (0.040 at 50%, 0.147 at 90%,
@@ -354,7 +367,9 @@ the concentration that the FSB (2024) and the Bank of England (2025) warn about,
 agents (Tabasi et al. 2026; Ross et al. 2026). In our setting it comes from code written once and run deterministically.
 In this simulator it did not produce a larger shock: markets traded by the homogeneous N pool showed no detectable
 excess dislocation over classic-design markets (N − C excess +0.001 [−0.000, 0.003]; reported alongside, not a
-pre-registered test). Sixteen of 50 N markets had not recovered within 1000 steps (C: 1).
+pre-registered test). Sixteen of 50 N markets had not recovered within 1000 steps (C: 1). Telling the model to "be original" did not
+remove the default: all 20 bots of the A3 pool still manage inventory, and the pool scores 0.27 against the persona
+pools' 0.69–0.98 (§5.6, exploratory).
 
 **Personas move the model off its default, partly by making it trade less.** Persona prompts produced a pool more
 diverse than our classic-design benchmark, which reverses our pre-registered expectation. Much of that diversity, though,
@@ -362,20 +377,26 @@ is bots that trade rarely or buy once and hold, as patient pension managers or d
 intraday session such bots are mostly flat, and flat bots are mechanically uncorrelated. Restricted to bots that trade
 at least half the time, the persona bots are not more diverse than the classic designs. The honest reading is that a
 persona changes *what kind* of trader the model writes, including whether it trades at all. It does not obviously make
-active strategies more independent of each other.
+active strategies more independent of each other. The E1 ordering replicated in a second persona pool from the same
+model (§5.6), and the same activity pattern shows up across models and prompt variants: pools that trade less score as
+more diverse.
 
 **A market-level metric can be one bot.** The crash result met its pre-registered criterion and survives Bonferroni, yet
 it comes from one bot. P40's quoting rule, applied faithfully to its persona ("when nobody else will take the other side,
-I have to"), puts thin, deep bids behind its quotes. When the shock clears the bid side, those bids set the mid for about
-a step. The mid-price rule we pre-registered amplifies that spike. The same rule hides the distress of classic markets,
+I have to"), puts thin, deep bids behind its quotes. When the shock clears the bid side, those bids become the best bid and
+pull the mid down (35 of 50 peaks). The mid-price rule we pre-registered amplifies that spike. The same rule hides the distress of classic markets,
 whose bid side was empty for many steps, because then the mid falls back to the ask. We report H3 as supported, because
-that is what the locked rule says. We do not read it as evidence that persona bots herd into crashes: averaged over the
-post-shock window, they do not dislocate the market more.
+that is what the locked rule says. We do not read it as evidence that persona bots herd into crashes. Averaged over the post-shock
+window, persona markets were slightly closer to the fundamental. A second persona pool from the same model and the same
+cards did not reproduce the effect (P2 − C +0.003). And a sandbox bug that silenced two other persona bots had made the
+effect look larger (§5.0). The same bot also shows a weakness of our simulator: its far-away resting orders can become
+the best quote in a thin book, and the background market maker, which quotes around the mid, follows them (§5.7).
 
 **What we would change.** We would pre-register a spike-robust dislocation measure and a rule for one-sided books. We
-would use activity-matched diversity comparisons. And we would add replication pools, so that CIs cover the draw of bots
-and not only market conditions. The stretch phase of this project adds a second persona pool from the same model and
-pools from other models.
+would use activity-matched diversity comparisons. We would give the background market maker a reference price that a single resting order cannot move, the way
+exchanges use price bands. We would plan replication pools from the start, so that CIs cover the draw of bots and not
+only market conditions; the one we added afterwards (§5.6) changed the reading of E2. And we would test the sandbox in
+cold worker processes, which would have caught the bug of §5.0 before the lock.
 
 ## 7. Limitations
 See `docs/limitations.md`.
