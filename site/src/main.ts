@@ -40,7 +40,7 @@ async function main(): Promise<void> {
   initMade(personas, e3, meta, plainIds, e1, looShare(e2)?.bot ?? null);
   initHero(personas, e1, e2, meta);
   initCrash((k) => load<Replay>(`replay_${k}`), e2, list);
-  initMixer(list, e2?.window);
+  initMixer(list, e2?.window, e2?.n_seeds);
   initResults(e1, e2, e3, list);
   whenNear(document.getElementById('results')!, () => {
     load<Stretch>('stretch').then((st) => renderStretch(document.getElementById('results-body')!, st));
@@ -51,12 +51,15 @@ async function main(): Promise<void> {
 }
 
 /** The market mixer renders nothing until site/data/mixer.json exists (no placeholder numbers). */
-function initMixer(list: Personas['personas'], windowSteps?: number): void {
+function initMixer(list: Personas['personas'], windowSteps?: number, nSeeds?: number): void {
   const host = document.getElementById('mixer')!;
   whenNear(document.getElementById('crash')!, () => {
-    load<Mixer>('mixer').then((mx) => {
+    Promise.all([load<Mixer>('mixer'), load<Stretch>('stretch')]).then(([mx, st]) => {
       if (!mx || !Array.isArray(mx.cells) || !mx.cells.length) return;
-      import('./mixer').then((m) => m.renderMixer(host, mx, list, windowSteps));
+      // Shock-independent runaways in the A1 prompt-variant pool (no P40 in it), from stretch.json.
+      const a1 = (st?.e2 as { pools?: Record<string, { runaway?: { seeds_pre_or_twin_above?: number[] } }> } | undefined)?.pools?.A1?.runaway?.seeds_pre_or_twin_above;
+      const other = Array.isArray(a1) ? { pool: 'A1', label: st?.pool_labels?.A1, runs: a1.length, of: nSeeds } : null;
+      import('./mixer').then((m) => m.renderMixer(host, mx, list, windowSteps, other));
     });
   });
 }

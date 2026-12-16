@@ -26,7 +26,15 @@ const runaways = (c: MixerCell): number | null => {
   return a === null && b === null ? null : (a ?? 0) + (b ?? 0);
 };
 
-export function renderMixer(host: HTMLElement, mx: Mixer, personas: Persona[], windowSteps?: number): void {
+/** Shock-independent runaways outside the mixer (stretch.json e2.pools.A1.runaway.seeds_pre_or_twin_above). */
+export interface OtherRunaways {
+  pool: string;
+  label?: string;
+  runs: number;
+  of?: number;
+}
+
+export function renderMixer(host: HTMLElement, mx: Mixer, personas: Persona[], windowSteps?: number, other?: OtherRunaways | null): void {
   const cells = (mx.cells ?? []).filter((c) => (c.ai_pool === 'P' || c.ai_pool === 'N') && isNum(c.share));
   if (!cells.length) return;
   const pools = (['P', 'N'] as const).filter((p) => cells.some((c) => c.ai_pool === p));
@@ -75,15 +83,18 @@ export function renderMixer(host: HTMLElement, mx: Mixer, personas: Persona[], w
         sents.push(
           `With persona bots it stayed between ${pct(Math.min(...head.map((d) => d.m)), 1)} and ${pct(Math.max(...head.map((d) => d.m)), 1)} up to ${pctS(head[head.length - 1].s)}, then ${rising ? 'rose' : 'moved irregularly'}: between ${pct(Math.min(...tail.map((d) => d.m)), 1)} and ${pct(tMax.m, 1)} (at ${pctS(tMax.s)}).`,
         );
+        if (irregular) sents.push('In this simulator, that is not a smooth dose-response from AI share to crash depth.');
       } else {
         sents.push(`With persona bots the median ranged from ${pct(Math.min(...meds.map((d) => d.m)), 1)} to ${pct(Math.max(...meds.map((d) => d.m)), 1)}.`);
       }
     }
-    // Runaways in mixes that contain persona bots, and which bot every one of them contained.
-    const mixed = pl.cells.filter((c) => c.share > 0);
+    // Runaways in mixed markets only (10-90% persona bots; the 100% cell is not a mix: skeptic phase 13, M2),
+    // and which bot every one of them contained.
+    const mixed = pl.cells.filter((c) => c.share > 0 && c.share < 1);
     const pre = mixed.reduce((s, c) => s + (num(c, 'runaway') ?? 0), 0);
     const post = mixed.reduce((s, c) => s + (num(c, 'shock_runaway') ?? 0), 0);
     const runs = mixed.reduce((s, c) => s + (num(c, 'n_seeds') ?? 0), 0);
+    const range = mixed.length ? `${pctS(mixed[0].share)} to ${pctS(mixed[mixed.length - 1].share)} persona bots` : '';
     if (pre + post > 0) {
       // Bots named by keys runaway_with_<id> / shock_runaway_with_<id>; "every" only if the counts match in every cell.
       const ids = new Set<string>();
@@ -97,18 +108,21 @@ export function renderMixer(host: HTMLElement, mx: Mixer, personas: Persona[], w
       const link = (id: string): string => `<a href="${botHref(`P/${id}`)}">${esc(badgeOf(id))}</a> (${esc(id)})`;
       const parts = [pre ? `${pre} before the shock or also without one` : '', post ? `${post} only after it` : ''].filter(Boolean);
       sents.push(
-        `In ${pre + post} of ${runs} such runs the price ran more than ${thr !== null ? `${fmt(thr * 100, 0)}%` : 'far'} away from value (${parts.join(', ')})${all.length ? `; every one of them contained ${andList(all.map(link))}` : ''}.`,
+        `In ${pre + post} of the ${runs} mixed runs (${range}) the price ran more than ${thr !== null ? `${fmt(thr * 100, 0)}%` : 'far'} away from value (${parts.join(', ')})${all.length ? `; in the mixer, every one of them contained ${andList(all.map(link))}` : ''}.`,
       );
-      if (all.length)
-        carrierNote = ` The paper (section 5.7) traces one such run to orders ${esc(badgeOf(all[0]))} left resting far from the price, which the background market maker followed once they became the best quote.`;
+      if (other && other.runs > 0)
+        sents.push(
+          `The same kind of runaway, before the shock or without one, also happened in ${other.runs}${isNum(other.of) ? ` of ${other.of}` : ''} markets of the ${other.label ? `“${esc(other.label)}” pool` : `${esc(other.pool)} pool`} (a prompt variant${all.length ? ` with no ${esc(badgeOf(all[0]))}` : ''}), so it is not specific to ${all.length ? esc(badgeOf(all[0])) : 'one bot'}.`,
+        );
+      carrierNote = ` The paper (section 5.7) traces these runs to orders left resting far from the price that became the best quote when the rest of that side of the book emptied; the background market maker, which quotes around the midpoint, followed them. That is a property of this simulated market maker, not of one bot.`;
     } else if (runs) sents.push(`No run with persona bots ran away.`);
   }
 
   host.innerHTML = `<div class="mixer">
     <div class="col"><h3 class="minor">What if part of a classic market were AI-written?${tagEnd()}</h3>
-    <p class="lede">${total ? `${cap(words(total))}-bot` : 'Small'} markets in which ${shares.length > 1 ? `${pctS(shares[0])} to ${pctS(shares[shares.length - 1])}` : 'a share'} of the bots were AI-written and the rest classic designs, all hit by the same sell shock${isNum(nSeeds) ? `, ${nSeeds} seeds per mix` : ''}. ${sents.join(' ')}${irregular ? ' In this simulator, that is not a smooth dose-response from AI share to crash depth.' : ''}</p></div>
+    <p class="lede">${total ? `${cap(words(total))}-bot` : 'Small'} markets in which ${shares.length > 1 ? `${pctS(shares[0])} to ${pctS(shares[shares.length - 1])}` : 'a share'} of the bots were AI-written and the rest classic designs, all hit by the same sell shock${isNum(nSeeds) ? `, ${nSeeds} seeds per mix` : ''}. ${sents.join(' ')}</p></div>
     <div class="mixer-charts"><div data-c="max"></div><div data-c="rec"></div></div>
-    <p class="cap">Filled dots: persona bots in the mix; hollow: plain-prompt bots. Left: median over all runs, runaway runs included${thr !== null ? ` (a run ran away when the price left ${fmt(thr * 100, 0)}% of value)` : ''}; a red mark above a mix gives its number of runaway runs. Right: mean and 95% CI with the runs that ran away before the shock left out; runs that had not recovered by the end of the${isNum(windowSteps) ? ` ${windowSteps.toLocaleString('en-US')}-step` : ''} window count as ${isNum(windowSteps) ? windowSteps.toLocaleString('en-US') : 'the window length'}.${carrierNote} ${source(mx)}</p>
+    <p class="cap">Filled dots: persona bots in the mix; hollow: plain-prompt bots. Left: median over all runs, runaway runs included${thr !== null ? ` (a run ran away when the price left ${fmt(thr * 100, 0)}% of value)` : ''}; a red mark above a mix gives its number of runaway runs. Right: mean and 95% CI with the runs that ran away before the shock left out; runs that had not recovered by the end of the${isNum(windowSteps) ? ` ${windowSteps.toLocaleString('en-US')}-step` : ''} window count as ${isNum(windowSteps) ? windowSteps.toLocaleString('en-US') : 'the window length'}.${carrierNote} ${source(mx)}${other && other.runs > 0 ? ` The ${esc(other.pool)} count is from ${dataLink('stretch.json')} (e2.pools.${esc(other.pool)}.runaway).` : ''}</p>
   </div>`;
 
   // Small notice instead of an unexplained absurd chart when the needed fields are missing.

@@ -214,8 +214,8 @@ runaway runs included), `runaway` and `shock_runaway` (their sum is the count dr
 equal `runaway` / `shock_runaway` in every cell with share > 0), `recovery_no_runaway.{mean, ci95}` (the recovery chart)
 and `censored`. Top level: `runaway_threshold`, `seeds`. `max.mean` is no longer shown (runaway runs make it meaningless).
 The caption says censored runs count as the window length (`e2.json window`), per the lead.
-Assumption to confirm: `recovery_no_runaway` leaves out the `runaway` runs (before the shock or in the twin) but keeps the
-`shock_runaway` runs; the caption says so (the P 50% cell's mean is a multiple of 1/16, consistent with 20 - 4 runs).
+Confirmed by the lead (scripts/mixer.py): `recovery_no_runaway` leaves out the `runaway` runs and keeps the `shock_runaway` runs.
+Runaway counts in the sentence use the mixed cells only (0 < share < 1). The A1 sentence reads `stretch.json e2.pools.A1.runaway.seeds_pre_or_twin_above`.
 
 ### e2.json `peak_owners_P` (run e2-peaks-fix)
 `{ run_id, n_seeds, all_identical_to_source, main_best_bid_owner_at_peak: { <id | "MM" | "none">: { seeds, share_of_summed_max_dev } } }`.
@@ -229,7 +229,7 @@ neff_norm_ci95}`, `replication.diffs["C - P2"|"P2 - N"].ci95` (the "ordering rep
 of 0), `ablations.pools.{"P[1-20]","N[1-20]",A1,A2,A3}`, `models.pools.{PS,PH}`, `persona_reproducibility.{same_persona_corr_mean,
 same_persona_corr_median, different_persona_corr_mean}`, `e2.minus_C.{P,P2}.max.{point, ci95}` ("did not replicate" only
 when the P2 interval lies entirely below the P interval), `source_runs`. Twenty-bot pools are drawn in their own group.
-The module renders nothing if the file is missing.
+Row labels and the quoted prompt sentence come from `pool_labels` (iteration 5b). The module renders nothing if the file is missing.
 
 ### meta.json `fix_comparison`
 Unchanged shape. A pool is printed as "unchanged" only when both minds per bot (2 dp) and minds (1 dp) print the same.

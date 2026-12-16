@@ -4,7 +4,7 @@
 
 import { scaleLinear } from 'd3-scale';
 import { botHref } from './badge';
-import { bonf, esc, fmt, h1Copy, h2Copy, h3PairCopy, looBots, missing, orList, pct, POOL_NAME, signed, source, tag, tagEnd, words, type ResultCopy } from './copy';
+import { bonf, esc, fmt, h1Copy, h2Copy, h3PairCopy, looBots, looTiers, missing, pct, POOL_NAME, signed, source, tag, tagEnd, words, type ResultCopy } from './copy';
 import { isCI, isNum, type CI, type Diff, type E1, type E2, type E3, type Persona } from './data';
 
 export interface Row {
@@ -31,12 +31,14 @@ interface ChartOpts {
   nullLabel?: string;
   /** Tighter rows (the H3 difference chart and the replication module): the row height in px. */
   compact?: number;
+  /** Row-label column width on wide screens (default about 27% of the chart, at most 210 px). */
+  labelWidth?: number;
 }
 
 export function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void {
   const W = el.clientWidth || 600;
   const stacked = W < 560;
-  const labW = stacked ? 0 : Math.min(210, W * 0.27);
+  const labW = stacked ? 0 : Math.min(o.labelWidth ?? 210, W * (o.labelWidth ? 0.36 : 0.27));
   // The value sits 16 px right of the plot, not in a detached column (critique round 2, SHOULD-7).
   const valW = stacked ? 0 : Math.min(132, Math.max(96, W * 0.12));
   const rowH = (r: Row): number => (o.compact ? (r.header ? 28 : stacked ? 36 : o.compact) : r.header ? 26 : stacked ? (r.alt ? 64 : 56) : r.alt ? 46 : 38);
@@ -336,7 +338,8 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
     const others = vals.filter((d) => !marked.has(d.id)).map((d) => d.v);
     const nSeeds = isNum(e2!.n_seeds) ? `${words(e2!.n_seeds!)} ` : '';
     const rest = others.length ? `without any ${movers.length ? 'other ' : ''}single bot it stays between ${signed(Math.min(...others), 1)} and ${signed(Math.max(...others), 1)} points` : '';
-    const named = movers.length ? `Removing ${orList(movers.map((m) => esc(badgeOf(m.bot))))} erases most of it (badge rows in the chart below); ` : '';
+    const tiers = looTiers(e2, (id) => esc(badgeOf(id)));
+    const named = tiers ? `${tiers.charAt(0).toUpperCase()}${tiers.slice(1)} (badge rows in the chart below); ` : '';
     parts.push(
       `We re-ran the ${nSeeds}persona markets ${words(vals.length)} times, each time without one persona bot${r?.run_id ? ` (run ${esc(r.run_id)})` : ''}. ${named}${rest}.${movers.length > 1 ? ' The effects are not additive.' : ''}`,
     );

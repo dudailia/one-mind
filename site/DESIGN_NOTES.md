@@ -612,3 +612,32 @@ the round)); `screenshots/readme-hero.png` (1440 light hero, for the README).
   content; the next cut would be the classic-distress sentence moving into the H3 caption.
 - *Phone length* (12,697) grew because margin notes do not apply there. Next phone-only candidates: the twenty-bot group
   of the replication chart behind a details element, and the mixer's recovery chart.
+
+## Iteration 5b (16 Dec 2026): copy fixes from the skeptic's phase 13 review (M1, M2)
+- **Replication crash sentence (M1).** "Did not replicate" is gone: with P2 − C at +0.33 points and a CI above 0, the
+  locked sign rule would still say "supported". Now: "The large sell-shock effect did not recur: new persona bots minus
+  classic designs on the largest gap was +0.33 points [0.09, 0.58], about 4% of the pre-registered pool's +8.99; the
+  interval is above zero, so the effect shrank rather than vanished." The ratio and the interval clause are computed.
+- **H3 heading and leave-one-out sentence (M2): two tiers.** New `copy.looTiers`. A bot "erases" the difference only if
+  the CI of P − C without it includes 0 (SPQ: −0.01 [−0.29, 0.27] points). The others "halve it" when 40–60% is removed,
+  otherwise "cut it by about X%". RTQ removes 52% and PGX 50%. Heading: "…but removing SPQ erases the difference;
+  removing RTQ or PGX halves it."
+- **Mixer denominator and the A1 runaways.** Runaways are counted over the mixed cells only (10–90%): "In 30 of the 180
+  mixed runs (10% to 90% persona bots) … in the mixer, every one of them contained SPQ (P40)." New sentence from
+  `stretch.json e2.pools.A1.runaway.seeds_pre_or_twin_above`: the same kind of runaway, before the shock or without one,
+  happened in 2 of 50 markets of the “persona as one line instead of the card” pool, which has no SPQ, "so it is not
+  specific to SPQ". The caption now attributes the mechanism to the simulated market maker following far-resting orders
+  (paper section 5.7), not to one bot.
+- **`pool_labels`.** Replication row labels come from `stretch.json pool_labels`. A trailing parenthetical is dropped
+  only when the label is longer than 32 characters, and the quoted sentence is shortened to “be original” in the rows.
+  The caption quotes the sentence verbatim: “Be original: avoid common, textbook strategies.” The plain-prompt sentence
+  now reads: "Adding “Be original: avoid common, textbook strategies.” to the plain prompt raised it from 0.18 to 0.27
+  minds per bot, still far below any persona pool" ("far" only when it is under half of the lowest persona pool). The
+  word "only" is gone. The caption says “Neutral prompt” is the plain-prompt request.
+- **NEEDS-LEAD 1 and 2 are resolved.** `pool_labels` exists, and the lead confirmed that `recovery_no_runaway` drops only
+  `runaway` runs, which is what the caption says.
+- **Phone tab order.** On narrow layouts `size()` moves the strip-link wrapper after the readout in the DOM, so Tab
+  reaches the play controls before the strip badges. Wide layouts keep it under the chart.
+- Heights: 7,768 px at 1440 (+201, from the longer replication and mixer sentences and wider row labels) and 13,041 px at
+  390. JS 58.6 KB gzipped in total; console clean. Screenshots: `screenshots/iter5b/1440-light-full.png`,
+  `390-light-full.png`, `1440-light-replicate-chart.png`.

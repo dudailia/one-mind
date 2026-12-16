@@ -382,6 +382,33 @@ export function looBots(e2: E2 | null, threshold = 0.5): { bot: string; share: n
     .sort((a, b) => b.share - a.share);
 }
 
+/** "removing SPQ erases the difference; removing RTQ or PGX halves it", from the leave-one-out data, or null.
+ *  A bot "erases" the difference only when the 95% CI of P − C without it includes 0. */
+export function looTiers(e2: E2 | null, badgeOf: (id: string) => string): string | null {
+  const movers = looBots(e2);
+  if (!movers.length) return null;
+  const ci = (m: { without: Diff }): CI | null => (isCI(m.without.ci95) ? m.without.ci95 : null);
+  const erase = movers.filter((m) => {
+    const c = ci(m);
+    return c !== null && c[0] <= 0 && c[1] >= 0;
+  });
+  const rest = movers.filter((m) => !erase.includes(m));
+  const parts: string[] = [];
+  if (erase.length) parts.push(`removing ${orList(erase.map((m) => badgeOf(m.bot)))} erases the difference`);
+  if (rest.length) {
+    const lo = Math.min(...rest.map((m) => m.share));
+    const hi = Math.max(...rest.map((m) => m.share));
+    const how =
+      lo >= 0.4 && hi <= 0.6
+        ? 'halves it'
+        : Math.round(lo * 100) === Math.round(hi * 100)
+          ? `cuts it by about ${Math.round(lo * 100)}%`
+          : `cuts it by ${Math.round(lo * 100)}% to ${Math.round(hi * 100)}%`;
+    parts.push(`removing ${orList(rest.map((m) => badgeOf(m.bot)))} ${how}`);
+  }
+  return parts.join('; ');
+}
+
 /** True when the exploratory subset analysis says the persona advantage does not hold among active bots
  *  (at the highest activity threshold, at least 2.5% of size-matched classic subsets score as high). */
 export function rareTradersCarry(e1: E1 | null): boolean {
@@ -406,16 +433,10 @@ export function andList(xs: string[]): string {
 export function h3PairCopy(e2: E2 | null, badgeOf: (id: string) => string): { sentence: string; lede: string; status: ResultCopy['status'] } {
   const s = h3Summary(e2);
   if (s === null) return { sentence: 'After the same sell shock, is the price gap larger in persona-bot markets?', lede: '', status: 'missing' };
-  // Qualifier from the leave-one-out data: every bot whose removal erases more than half of P − C.
-  const movers = looBots(e2);
-  const names = movers.map((m) => badgeOf(m.bot));
-  const qual = !movers.length
-    ? ''
-    : movers.length === 1
-      ? movers[0].share >= 0.8
-        ? `, but removing one bot, ${names[0]}, erases almost all of the difference`
-        : `, but removing one bot, ${names[0]}, erases most of the difference`
-      : `, but removing a single bot, ${orList(names)}, erases most of the difference`;
+  // Qualifier from the leave-one-out data (iteration 5b, skeptic phase 13 M2): two tiers. "Erases" only for a
+  // bot whose without-CI includes 0; the others "halve" it (40-60% removed) or "cut it by about X%".
+  const tiers = looTiers(e2, badgeOf);
+  const qual = tiers ? `, but ${tiers}` : '';
   const sentence = {
     'supported on both': `After the same sell shock, persona-bot markets showed a larger price gap on both pre-registered measures${qual}.`,
     'supported on one (H3)': `After the same sell shock, persona-bot markets showed a larger largest gap, but not a larger gap attributable to the shock${qual}.`,

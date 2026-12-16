@@ -23,6 +23,8 @@ export interface Stretch {
   exploratory?: boolean;
   model_names?: Record<string, string>;
   pools_present?: Record<string, number>;
+  /** Reader-facing pool descriptions written by the aggregate; quoted prompt sentences are verbatim. */
+  pool_labels?: Record<string, string>;
   replication?: { pools?: Record<string, SPool>; diffs?: Record<string, SDiff> };
   persona_reproducibility?: { same_persona_corr_mean?: number; same_persona_corr_median?: number; different_persona_corr_mean?: number; n_personas_both_active?: number };
   models?: { pools?: Record<string, SPool>; diffs?: Record<string, SDiff> };
@@ -73,20 +75,32 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
   const d2 = mc?.P2?.max;
   const d1 = mc?.P?.max;
   if (isNum(d2?.point) && isNum(d1?.point)) {
-    const ci = (c?: CI): string => (isCI(c) ? ` (95% CI ${fmt(c[0] * 100, 2)} to ${fmt(c[1] * 100, 2)})` : '');
+    const ci = (c?: CI): string => (isCI(c) ? ` [${fmt(c[0] * 100, 2)}, ${fmt(c[1] * 100, 2)}]` : '');
+    // Skeptic phase 13 (M1): never "did not replicate" while the interval is above 0. Say how much of the
+    // pre-registered effect recurred, from the data, and whether the interval excludes 0.
     const smaller = isCI(d2!.ci95) && isCI(d1!.ci95) && d2!.ci95[1] < d1!.ci95[0];
+    const ratio = d1!.point! !== 0 ? (d2!.point! / d1!.point!) * 100 : NaN;
+    const share = isNum(ratio) ? `, about ${fmt(ratio, 0)}% of the pre-registered pool's ${signed(d1!.point! * 100, 2)}` : `, against ${signed(d1!.point! * 100, 2)} for the pre-registered pool`;
+    const c2 = isCI(d2!.ci95) ? d2!.ci95 : null;
+    const tail = c2 ? (c2[0] > 0 ? '; the interval is above zero, so the effect shrank rather than vanished' : c2[1] < 0 ? '; the interval is below zero' : '; the interval includes zero') : '';
     sents.push(
-      `${smaller ? 'The sell-shock result did not replicate' : 'On the sell shock'}: new persona bots minus classic designs on the largest gap was ${signed(d2!.point! * 100, 2)} points${ci(d2!.ci95)}, against ${signed(d1!.point! * 100, 2)} for the pre-registered persona pool.`,
+      `${smaller ? 'The large sell-shock effect did not recur' : 'On the sell shock'}: new persona bots minus classic designs on the largest gap was ${signed(d2!.point! * 100, 2)} points${ci(d2!.ci95)}${share}${tail}.`,
     );
   }
 
   // 3. The plain prompt told to be original (20-bot pools).
   const N20 = nn(ap['N[1-20]']);
   const A3 = nn(ap.A3);
-  const P20 = nn(ap['P[1-20]']);
+    const labels = st.pool_labels ?? {};
+  // The added prompt sentence, verbatim from pool_labels (the quoted part of the A3 or A2 label).
+  const quoted = /["“]([^"”]+)["”]/.exec(labels.A3 ?? labels.A2 ?? '')?.[1] ?? null;
+  const personaRows = [ap['P[1-20]'], mp.PS, mp.PH, ap.A1, ap.A2].map(nn).filter(isNum);
   if (isNum(N20) && isNum(A3)) {
-    const small = isNum(P20) && A3 - N20 < P20 - A3;
-    sents.push(`Telling the plain prompt to be original moved it ${small ? 'only ' : ''}from ${fmt(N20)} to ${fmt(A3)} minds per bot${isNum(P20) ? `, against ${fmt(P20)} for the persona cards` : ''} (twenty-bot pools).`);
+    const minP = personaRows.length ? Math.min(...personaRows) : null;
+    const below = minP !== null && A3 < minP ? (A3 < minP / 2 ? ', still far below any persona pool' : ', still below every persona pool') : '';
+    sents.push(
+      `Adding ${quoted ? `“${esc(quoted)}”` : 'a request for originality'} to the plain prompt ${A3 > N20 ? 'raised' : A3 < N20 ? 'lowered' : 'left'} it ${A3 === N20 ? `at ${fmt(A3)}` : `from ${fmt(N20)} to ${fmt(A3)}`} minds per bot${below} (twenty-bot pools).`,
+    );
   }
 
   if (!sents.length) return;
@@ -101,7 +115,7 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
   const runs = st.source_runs ? Object.values(st.source_runs).filter(Boolean).map(esc).join(' and ') : '';
   wrap.innerHTML = `<div class="col"><h3 class="minor">Does it replicate?${tagEnd(false).replace('exploratory', 'exploratory, not pre-registered')}</h3><p class="lede">${sents.join(' ')}</p></div>
     <div class="chart"></div>
-    <p class="cap">${introText} Twenty-bot pools use persona cards 1 to 20 and compare only with the twenty-bot rows: minds per bot rise as a pool shrinks. “Be original”: the prompt also asked for an original strategy.${repro} These pools do not replace the pre-registered results above. From ${dataLink('stretch.json')}${st.run_id ? `, run ${esc(st.run_id)}` : ''}${runs ? ` (source runs ${runs})` : ''}.</p>`;
+    <p class="cap">${introText} Twenty-bot pools use persona cards 1 to 20 and compare only with the twenty-bot rows: minds per bot rise as a pool shrinks.${labels.N ? ' “Neutral prompt” is the request with no persona (the plain-prompt bots).' : ''}${quoted ? ` “Be original” rows add the sentence “${esc(quoted)}” to the prompt.` : ''}${repro} These pools do not replace the pre-registered results above. From ${dataLink('stretch.json')}${st.run_id ? `, run ${esc(st.run_id)}` : ''}${runs ? ` (source runs ${runs})` : ''}.</p>`;
   host.appendChild(wrap);
 
   const row = (label: string, p?: SPool): Row => ({
@@ -111,21 +125,30 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
     value: isNum(p?.neff) ? `${fmt(p!.neff!, 1)} of ${p!.n_included ?? '?'}` : 'n/a',
   });
   const rows: Row[] = [];
+  // Row labels come from pool_labels (iteration 5b). For the compact rows a trailing parenthetical is dropped
+  // (when the label is long; the group heading says the same) and a quoted prompt sentence is shortened to “be original”; the full
+  // sentence is quoted verbatim in the caption.
+  const lab = (k: string, fallback: string): string => {
+    const t = labels[k];
+    if (!t) return fallback;
+    const short = t.replace(/["“][^"”]+["”]/, '“be original”');
+    return cap(short.length > 32 ? short.replace(/\s*\([^)]*\)\s*$/, '') : short);
+  };
   const g40 = [
-    rp.P && row('Persona cards (pre-registered)', rp.P),
-    rp.P2 && row('Same cards, new sessions', rp.P2),
-    rp.C && row('Classic designs', rp.C),
-    rp.N && row('Plain prompt', rp.N),
+    rp.P && row(lab('P', 'Persona card'), rp.P),
+    rp.P2 && row(lab('P2', 'Persona card, new sessions'), rp.P2),
+    rp.C && row(lab('C', 'Classic designs'), rp.C),
+    rp.N && row(lab('N', 'Neutral prompt'), rp.N),
   ].filter(Boolean) as Row[];
   if (g40.length) rows.push({ label: `${isNum(pc.P) ? cap(words(pc.P)) : 'Forty'} bots per pool`, header: true }, ...g40);
   const g20 = [
-    ap['P[1-20]'] && row(`Cards, ${mn.P ?? 'original model'}`, ap['P[1-20]']),
-    mp.PS && row(`Cards, ${mn.PS ?? 'second model'}`, mp.PS),
-    mp.PH && row(`Cards, ${mn.PH ?? 'third model'}`, mp.PH),
-    ap.A1 && row('Persona as one line', ap.A1),
-    ap.A2 && row('Card + be original', ap.A2),
-    ap['N[1-20]'] && row('Plain prompt', ap['N[1-20]']),
-    ap.A3 && row('Plain prompt + be original', ap.A3),
+    ap['P[1-20]'] && row(lab('P[1-20]', `Persona card, ${mn.P ?? 'original model'}`), ap['P[1-20]']),
+    mp.PS && row(lab('PS', `Persona card, ${mn.PS ?? 'second model'}`), mp.PS),
+    mp.PH && row(lab('PH', `Persona card, ${mn.PH ?? 'third model'}`), mp.PH),
+    ap.A1 && row(lab('A1', 'Persona as one line'), ap.A1),
+    ap.A2 && row(lab('A2', 'Persona card + “be original”'), ap.A2),
+    ap['N[1-20]'] && row(lab('N[1-20]', 'Neutral prompt'), ap['N[1-20]']),
+    ap.A3 && row(lab('A3', 'Neutral prompt + “be original”'), ap.A3),
   ].filter(Boolean) as Row[];
   const n20 = pc.PS ?? pc.A1;
   if (g20.length) rows.push({ label: `${isNum(n20) ? cap(words(n20)) : 'Twenty'} bots per pool, cards 1 to ${isNum(n20) ? n20 : 20}`, header: true }, ...g20);
@@ -136,6 +159,7 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
       domain: [0, 1],
       tick: (v) => fmt(v, 1),
       compact: 22,
+      labelWidth: 250,
       axis: 'Minds per bot (minds ÷ bots included), 95% CI.',
       aria: `Minds per bot in the replication pools: ${rows.filter((r) => !r.header).map((r) => `${r.label} ${fmt(r.point)}`).join(', ')}.`,
     });

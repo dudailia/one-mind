@@ -242,6 +242,11 @@ function buildCrash(
     W = fig.clientWidth;
     wide = W >= 760;
     fig.classList.toggle('narrow', !wide);
+    // Tab order follows the layout: wide, the strip sits under the chart; narrow, it sits under the readout,
+    // after the play controls (iteration 5b). CSS order sets the visual position; this sets the DOM position.
+    const wrap = book.parentElement!;
+    const anchor = wide ? canvas : fig.querySelector('.crash-readout');
+    if (anchor && anchor.nextElementSibling !== wrap) anchor.after(wrap);
     const n = cur.labels.length;
     perRow = Math.max(1, Math.min(n, Math.floor((W + 4) / ((wide ? 33 : 40) + 4))));
     const stripH = n === 0 ? 0 : wide ? Math.ceil(n / perRow) * 34 + 6 : 22 + 34;
