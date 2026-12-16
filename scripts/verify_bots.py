@@ -2,7 +2,7 @@
 
 For each final-valid entry in generation/raw/status.json: re-read the raw stdout JSON of the valid attempt's call,
 re-extract the code block with onemind.validate.extract_code, and compare bytes with bots/<pool>/<id>.py and with the
-saved .code.py file. Also checks that no file in bots/P or bots/N lacks a status entry. Exit code 1 on any mismatch.
+saved .code.py file. Also checks that no file in a generated pool (P, N and the stretch pools) lacks a status entry. Exit code 1 on any mismatch.
 
 uv run python scripts/verify_bots.py
 """
@@ -39,7 +39,7 @@ def main() -> int:
             bad.append(key)
         else:
             ok += 1
-    extra = [str(p.relative_to(ROOT)) for pool in ("P", "N") for p in (ROOT / "bots" / pool).glob("*.py")
+    extra = [str(p.relative_to(ROOT)) for pool in ("P", "N", "P2", "PS", "PH", "PF", "A1", "A2", "A3") for p in (ROOT / "bots" / pool).glob("*.py")
              if str(p.relative_to(ROOT)) not in listed]
     h = hashlib.sha256()
     for f in sorted(listed):

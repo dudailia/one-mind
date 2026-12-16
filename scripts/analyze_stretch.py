@@ -2,15 +2,16 @@
 
 Inputs: the primary E1/E2 runs (pools P, N, C) and stretch runs made with the same runners and configuration under
 non-primary run IDs:
-  uv run python scripts/run_e1.py --run-id e1-stretch --pools P2 PS PH PF A1 A2 A3
-  uv run python scripts/run_e2.py --run-id e2-stretch --pools P2 PS PH PF A1 A2 A3
+  uv run python scripts/run_e1.py --run-id e1-stretch --pools P2 PS PH A1 A2 A3
+  uv run python scripts/run_e2.py --run-id e2-stretch --pools P2 PS PH A1 A2 A3
 (same 30 tapes / 50 seeds as the primary runs).
 
 E1: N_eff/n per pool (10-step bins, zero-variance bots excluded), with paired bootstrap over tapes (2,000 resamples,
 seed 7) for these comparisons:
   - replication: P2 vs P (40 personas each); persona reproducibility: correlation of the same persona's bot in P and P2
     vs correlation of different personas' bots;
-  - models (20 personas P01-P20): PS (sonnet), PH (haiku), PF (fable) vs P[P01-P20] and P2[P01-P20] (opus);
+  - models (20 personas P01-P20): PS (sonnet), PH (haiku) vs P[P01-P20] and P2[P01-P20] (opus); PF is retired (D10: its 3 calls requested
+    claude-fable-5-2 and were served claude-opus-5-5) and is not run;
   - ablations (P01-P20): A1 one-line persona and A2 card + "be original" vs P[P01-P20]; A3 neutral + "be original"
     (20 bots) vs N[N01-N20];
   - median activity (share of nonzero 10-step bins) per pool.
@@ -38,8 +39,7 @@ sys.path.insert(0, str(ROOT))
 from onemind.metrics import behavior_from_positions, bootstrap_neff, ci  # noqa: E402
 from onemind.runmeta import run_meta  # noqa: E402
 
-MODEL_OF = {"P": "claude-opus-5-5", "P2": "claude-opus-5-5", "PS": "claude-sonnet-5-5", "PH": "claude-haiku-5-5",
-            "PF": "claude-fable-5-2"}
+MODEL_OF = {"P": "claude-opus-5-5", "P2": "claude-opus-5-5", "PS": "claude-sonnet-5-5", "PH": "claude-haiku-5-5"}  # PF retired (D10)
 
 
 def load_e1(run: str) -> tuple[dict, dict]:
@@ -118,7 +118,7 @@ def main() -> None:
             "same_persona_corr_median": float(np.median(same)), "different_persona_corr_mean": float(diff.mean()),
             "same_persona_corr": {b: float(v) for b, v in zip(kept, same, strict=True)}}
 
-    models = [m for m in ("PS", "PH", "PF") if m in have]
+    models = [m for m in ("PS", "PH") if m in have]
     if models:
         beh = {"P[1-20]": per_tape(pos["P"], cols("P", first20), bin_size)}
         if "P2" in have:
