@@ -1,13 +1,14 @@
 # ONE MIND — progress log
 
-## READ THIS FIRST (updated 2026-12-16 ~16:30 UTC; keep current)
-**State:** core Phases 0–6 done and skeptic-reviewed. Stretch Phases 7, 8, 9, 11 (partly: see PLAN), 12 done. Phase 13
-skeptic review done (`reviews/phase-13.md`: pass with fixes; all 3 MUST-FIX and the SHOULD/NIT items addressed except
-N1, which would touch binding sandbox code). Phase 10: designer iterations 5, 5b, 6 + critiques 3 and 4 committed;
-iteration 7 (final round-4 fixes) running. A post-lock **sandbox bug** (numpy lazy imports refused in cold processes;
-silenced P04 and P35) was fixed in 201fa62. **e1-fix / e2-fix are the primary results**, re-run by *extending* the
-pre-registered exclusions rule (which covers engine errors; this bug raised none), a recorded deviation (DEVIATIONS.md,
-D11). e1-main / e2-main are kept and compared.
+## READ THIS FIRST (updated 2026-12-16 ~17:00 UTC; keep current)
+**State:** every phase in PLAN.md is done except the parts that need the owner. Core Phases 0–6 are done and
+skeptic-reviewed. Stretch Phases 7–13 are done, apart from Phase 11's `make reproduce`, which is marked partial in
+PLAN. The Phase 13 skeptic review (`reviews/phase-13.md`) was a pass with fixes, and every fix was applied except N1,
+which would touch binding sandbox code. Phase 10 had three critique rounds with designer iterations up to 7. A
+post-lock **sandbox bug** (numpy lazy imports refused in cold processes, which silenced P04 and P35) was fixed in
+201fa62. **e1-fix / e2-fix are the primary results.** They were re-run by *extending* the pre-registered exclusions
+rule, which covers engine errors (this bug raised none); that is a recorded deviation (DEVIATIONS.md, D11). e1-main /
+e2-main are kept and compared.
 
 **What works:** simulator + sandbox (365 tests pass, 3 slow reproduction tests with `--runslow`; ruff clean; CI config
 passes in a clean clone), 120 primary bots + 140 stretch bots (byte-identical to raw output), locked pre-registration,
@@ -35,8 +36,8 @@ permission rules, so the owner must do them); the A–S market maker follows the
 make prices run away in thin books (simulator weakness, disclosed: mixer, A1, thin-market sensitivity); `make reproduce`
 does not chain the exploratory reruns (PLAN Phase 11, marked partial).
 
-**Next five steps:** (1) review and commit designer iteration 7; (2) final skeptic glance at site copy vs
-`results/aggregate/tables.md`; (3) owner: push, deploy, set SITE_ORIGIN and repo_url, `npm run og`; (4) run CI on the
+**Next five steps:** (1) owner: read README + docs/paper.pdf; (2) optional: one more skeptic glance at the final site
+copy vs `results/aggregate/tables.md` (the design critic's round 4 audit found every number matching); (3) owner: push, deploy, set SITE_ORIGIN and repo_url, `npm run og`; (4) run CI on the
 remote; (5) optional: chain exploratory reruns into a `make exploratory` target with -repro ids and compare.
 
 **Before posting anything (owner):** push the repo and deploy the site first (the posts point readers to them; the
