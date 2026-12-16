@@ -33,7 +33,7 @@ packages = ["onemind"]
 [tool.ruff]
 line-length = 110
 target-version = "py311"
-extend-exclude = ["bots", "generation/raw", "site"]
+extend-exclude = ["bots", "generation/raw", "site", "v2/bots", "v2/generation/raw"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
