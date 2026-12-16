@@ -9,8 +9,8 @@ Per bot:
 - fingerprint: position every 50 steps on the first 4 tapes (seeds 1000-1003), with those tapes' mid prices;
 - nearest: the bot with the highest behavior correlation (the E1 matrix over all 120 bots), overall and within the same
   pool, with the token 4-gram Jaccard similarity of the two code files (as in E3). Zero-variance bots have none;
-- crash: position every 5 steps over steps 1400-2100 in the typical E2 seed (5012, the median P max deviation, also
-  used for the replays), and over all 50 seeds the mean net position change during the 100-step shock (1500-1600)
+- crash: position every 5 steps over steps 1400-2100 in the typical E2 seed (the seed with the median P max deviation,
+  the same rule scripts/e2_replay.py uses; 5022 in e2-fix), and over all 50 seeds the mean net position change during the 100-step shock (1500-1600)
   and the share of seeds in which the bot bought into the shock.
 
 uv run python scripts/explorer_data.py [--e1 e1-fix] [--e2 e2-fix]   ->  site/data/explorer.json
@@ -33,7 +33,7 @@ from analyze_e3 import jaccard, token_shingles  # noqa: E402
 
 POOLS = ["P", "N", "C"]
 FP_TAPES, FP_EVERY = 4, 50
-CRASH_SEED, CRASH_FROM, CRASH_TO, CRASH_EVERY = 5012, 1400, 2100, 5
+CRASH_FROM, CRASH_TO, CRASH_EVERY = 1400, 2100, 5
 SHOCK = (1500, 1600)
 
 
@@ -50,6 +50,8 @@ def main() -> None:
     src = {f"{p}/{b}": (ROOT / "bots" / p / f"{b}.py").read_text() for p in POOLS for b in ids[p]}
     shingles = {k: token_shingles(v) for k, v in src.items()}
     e2stats = json.loads((d2 / "e2_stats.json").read_text())
+    rows = sorted(json.loads((d2 / "e2_summary.json").read_text())["per_seed"]["P"], key=lambda r: r["max_dev"])
+    CRASH_SEED = rows[len(rows) // 2]["seed"]  # noqa: N806 (median P max deviation, as in e2_replay.py)
     out_bots = {}
     for p in POOLS:
         pos = np.load(d1 / f"e1_positions_{p}.npy")  # (tapes, steps, bots)
