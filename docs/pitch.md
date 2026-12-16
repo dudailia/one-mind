@@ -16,10 +16,12 @@ measurement on synthetic data.
 
 ## What the prototype showed (in this simulator; bots written by claude-opus-5-5 in December 2026)
 - The measurement separates pools sharply: 40 bots from one neutral prompt behaved like 3.6 independent traders (6.4 when
-  trading together); 40 persona-prompted bots like 27.0 of 36; 40 classic designs like 14.6.
-- How the model is asked matters a lot: the monoculture appeared with the default request (one model tested so far). A platform whose users all type similar requests may carry far fewer strategies than it has users (hypothesis).
+  trading together); 40 persona-prompted bots like 27.9 of 37; 40 classic designs like 14.6 (primary runs e1-fix,
+  e2-fix). A second persona pool from the same model replicated the ordering (exploratory).
+- How the model is asked matters a lot: the monoculture appeared with the default request (primary results from one model; small exploratory pools from two more models differ in how often their bots trade). A platform whose users all type similar requests may carry far fewer strategies than it has users (hypothesis).
 - Inactivity looks like diversity, and one unusual bot can dominate a market-level stress number. A useful meter needs
-  activity-matched comparisons and a per-strategy influence (leave-one-out) view, not just one headline number.
+  activity-matched comparisons and a per-strategy influence (leave-one-out) view, not just one headline number. The
+  crash result came from one bot and did not replicate in a second pool, so a stress number needs replication too.
 
 ## Who might pay (hypotheses, ranked by how directly they would feel the problem)
 1. **Bot and copy-trading platforms** — concentration risk when thousands of users run near-identical bots; marketing claims
@@ -47,4 +49,4 @@ international bodies (FSB 2024, Bank of England 2025, IMF 2024) have publicly na
 - Regulation or exchanges provide this measurement for free.
 
 ## Next step
-Ten interviews across the five groups above (`docs/customer_discovery.md`, stretch phase), before building anything else.
+Ten interviews across the five groups above (`docs/customer_discovery.md`), before building anything else.

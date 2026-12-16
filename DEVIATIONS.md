@@ -97,3 +97,29 @@ Anything that departs from `PREREGISTRATION.md`, or that a reader should know ab
   numbers are reported next to the re-runs, so the change is visible. e1-fix-rerun / e2-fix-rerun repeat the runs with
   a different worker count to show that results no longer depend on scheduling. Every exploratory analysis built on
   e1-main / e2-main (e2-diag, e2-loo, e2-replay, e1-subsets, sensitivity, E3, site data) is re-run on the fixed runs.
+
+## Stretch phase (exploratory / replication; none of it changes a pre-registered verdict)
+- **Stretch pools generated and run** (Phase 7, call cap raised to 250 by the owner for the stretch only, D3): P2 (40,
+  replication), PS (Sonnet, 20), PH (Haiku, 20), A1/A2/A3 (prompt ablations, 20 each). 228 of 250 calls used in total
+  (82 primary + 146 stretch). All 140 kept stretch bots are valid and byte-identical to the raw output
+  (`scripts/verify_bots.py`, now covering every generated pool); all are valid under the final sandbox
+  (`scripts/revalidate.py`). Runs `e1-stretch`, `e2-stretch` (same configuration, tapes and seeds as the primary runs),
+  analysis `stretch` (`scripts/analyze_stretch.py`). PF (3 bots, requested Fable, served Opus, D10) was not run.
+- **Sensitivity re-run on the fixed engine** (`sensitivity-fix`) supersedes `sensitivity`, which ran on the buggy
+  sandbox. Both are kept; only `sensitivity-fix` is quoted.
+- **Market mixer: first grid superseded.** The first grid (run `mixer`, fixed engine) produced mids of 4 to 50,000 times
+  F in 11 P runs, all with P40. Tracing one run (seed 5007, 20% AI) showed P40 with sell orders resting at about 60 and
+  90 times F; once the other orders on one side were gone, one of them became the best quote, and the background market
+  maker, which quotes around the mid, followed. In 8 of those 11 runs the runaway began before the shock, and it also
+  occurred in the same seed without a shock. `scripts/mixer.py` now also runs each seed's no-shock twin, records the
+  pre-shock max, and flags runs whose |mid − F|/F exceeds 0.5 before the shock or in the twin ("runaway"). The re-run
+  (`mixer-twin`) is the one quoted; site and tables report medians and runaway counts and means without runaway runs.
+  The primary E2 runs were checked with the same test: no P, C, N or background-only market exceeded 0.5 before the
+  shock or in its twin.
+- **Peak owners** (`scripts/e2_peak_owners.py`, run `e2-peaks-fix`, added after the fixed runs): the owner of the best
+  bid at each P seed's peak. It was added because the median-seed replay of the fixed run (seed 5022) showed P28's bid,
+  not P40's, at the peak, and a single seed could not say which bot drives the mean. P40 owns it in 35 of 50 seeds
+  (88.7% of the summed max deviation).
+- **Stretch E2 medians and runaway seeds** were added to `scripts/analyze_stretch.py` after its first output showed an
+  A1 mean of 0.232 with a CI reaching 0.62: one seed (5003), in which the A1 market's mid reached about 11 times F after
+  the shock. Without it the A1 mean is 0.028.
