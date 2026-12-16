@@ -8,9 +8,12 @@ about +16% over a tape), jumpy (10x jump rate, 2x jump size). Paired bootstrap o
 E2 part: max |mid - F|/F after the shock, its 5-step rolling-median version, and the mean deviation over the window,
 for pools P, P without P40 ("P-noP40", capacity unchanged), C, N and background only ("none"), on 20 seeds
 (5000-5019), for three market sizes (background flow and market-maker size x0.5, x1, x2) and three shock sizes (1000,
-2000, 4000 shares over 100 steps). Paired bootstrap of P - C (10,000 resamples, seed 13).
+2000, 4000 shares over 100 steps). Paired bootstrap of P - C (10,000 resamples, seed 13). Each E2 job also runs the
+same seed without the shock; per pool and cell, seeds whose |mid - F|/F exceeds 0.5 before the shock or in that twin
+("runaway", as in scripts/mixer.py) and seeds that exceed 0.5 only after the shock are listed, with the median max.
+(Added after the run `sensitivity-fix`, which lacked these checks; `sensitivity-twin` has them.)
 
-uv run python scripts/sensitivity.py --run-id sensitivity-fix [--part e1 e2] [--workers 7]
+uv run python scripts/sensitivity.py --run-id sensitivity-twin [--part e1 e2] [--workers 7]
 Writes results/<run_id>/sensitivity.json.
 """
 
@@ -51,6 +54,7 @@ E1_SEEDS = list(range(1000, 1010))
 E2_SEEDS = list(range(5000, 5020))
 E1_POOLS = ["P", "N", "C"]
 E2_POOLS = ["P", "P-noP40", "C", "N", "none"]
+RUNAWAY = 0.5  # same threshold as scripts/mixer.py (chosen after the first mixer grid; see DEVIATIONS.md)
 
 
 def run_e1_part(workers: int, cfg_e1: dict) -> dict:
@@ -82,21 +86,26 @@ def _e2_job(args):
     n_full = 0 if pool == "none" else len(load_pool(base_pool, ROOT))
     y = {**cfg_y, "market": {**(cfg_y.get("market") or {}), **market_ov}}
     cfg = pool_config(y, n_full)
-    bots, _f = instantiate_bots(classes, cfg, seed)
     sh = cfg_y["shock"]
-    m = Market(cfg, seed, bots, Shock(sh["step"], shock_qty, sh["duration"]))
     T = cfg_y["steps"]
-    mids = np.empty(T)
-    fund = np.empty(T)
-    for t in range(T):
-        m.step()
-        mids[t] = m.mid_ticks()
-        fund[t] = m.fundamental
-    dev = np.abs(mids - fund) / fund
     w = slice(sh["step"], sh["step"] + cfg_y["window"])
+
+    def path(shock):
+        bots, _f = instantiate_bots(classes, cfg, seed)
+        m = Market(cfg, seed, bots, shock)
+        mids, fund = np.empty(T), np.empty(T)
+        for t in range(T):
+            m.step()
+            mids[t] = m.mid_ticks()
+            fund[t] = m.fundamental
+        return np.abs(mids - fund) / fund, m
+
+    dev, m = path(Shock(sh["step"], shock_qty, sh["duration"]))
+    dev0, _ = path(None)  # same seed, no shock
     med5 = median_filter(dev, size=5, mode="nearest")
     return pool, seed, {"max": float(dev[w].max()), "max_median5": float(med5[w].max()), "mean": float(dev[w].mean()),
-                        "shock_filled": int(-m.shares[2])}
+                        "shock_filled": int(-m.shares[2]), "pre_max": float(dev[: sh["step"]].max()),
+                        "twin_max": float(dev0[w].max())}
 
 
 def boot(d: np.ndarray) -> dict:
@@ -118,6 +127,14 @@ def run_e2_part(workers: int, cfg_e2: dict) -> dict:
             for p in E2_POOLS:
                 row["pools"][p] = {k: float(np.mean([by[p][s][k] for s in E2_SEEDS]))
                                    for k in ("max", "max_median5", "mean", "shock_filled")}
+            for p in E2_POOLS:
+                rs = [by[p][s] for s in E2_SEEDS]
+                row["pools"][p]["max_median_over_seeds"] = float(np.median([r["max"] for r in rs]))
+                row["pools"][p]["runaway_seeds"] = [s for s, r in zip(E2_SEEDS, rs, strict=True)
+                                                    if r["pre_max"] > RUNAWAY or r["twin_max"] > RUNAWAY]
+                row["pools"][p]["shock_only_above_seeds"] = [s for s, r in zip(E2_SEEDS, rs, strict=True)
+                                                             if r["max"] > RUNAWAY and r["pre_max"] <= RUNAWAY
+                                                             and r["twin_max"] <= RUNAWAY]
             for k in ("max", "max_median5", "mean"):
                 c = np.array([by["C"][s][k] for s in E2_SEEDS])
                 row["P-C"][k] = boot(np.array([by["P"][s][k] for s in E2_SEEDS]) - c)
@@ -129,7 +146,7 @@ def run_e2_part(workers: int, cfg_e2: dict) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-id", default="sensitivity-fix")
+    ap.add_argument("--run-id", default="sensitivity-twin")
     ap.add_argument("--part", nargs="*", default=["e1", "e2"])
     ap.add_argument("--workers", type=int, default=7)
     a = ap.parse_args()

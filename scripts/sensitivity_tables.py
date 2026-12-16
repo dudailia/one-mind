@@ -1,6 +1,6 @@
 """Render results/sensitivity/sensitivity.json as markdown tables (exploratory, stretch Phase 7).
 
-Usage: uv run python scripts/sensitivity_tables.py [--run-id sensitivity-fix]
+Usage: uv run python scripts/sensitivity_tables.py [--run-id sensitivity-twin]
 Writes results/<run_id>/tables.md. Every number comes from the JSON; nothing is typed by hand.
 """
 
@@ -46,6 +46,21 @@ def render(d: dict) -> str:
         p = c["pools"]
         out.append(f"| {mkt} | {shock} | " + " | ".join(f(p[k]["max"]) for k in ("P", "P-noP40", "C", "N", "none"))
                    + f" | {ci(c['P-C']['max'])} | {ci(c['PnoP40-C']['max'])} |")
+    if any("runaway_seeds" in c["pools"]["P"] for c in e2["configs"].values()):
+        out += ["", "Median over seeds of the max, and seeds above 0.5: runaway (before the shock or in the same seed's "
+                "no-shock twin) / after the shock only. Threshold 0.5 as in the mixer, chosen after the first mixer "
+                "grid.", "",
+                "| market | shock | " + " | ".join(f"{k} median; runaway / shock-only" for k in
+                                                      ("P", "P-noP40", "C", "N", "none")) + " |",
+                "|---|---|---|---|---|---|---|"]
+        for key, c in e2["configs"].items():
+            mkt, shock = key.split("/")
+            cells = []
+            for k in ("P", "P-noP40", "C", "N", "none"):
+                v = c["pools"][k]
+                cells.append(f"{f(v['max_median_over_seeds'])}; {len(v['runaway_seeds'])} / "
+                             f"{len(v['shock_only_above_seeds'])}")
+            out.append(f"| {mkt} | {shock} | " + " | ".join(cells) + " |")
     out += ["", "Market overrides: " + "; ".join(
         f"{k.split('/')[0]}: {c['market_overrides'] or 'default'}" for k, c in e2["configs"].items()
         if k.endswith("/2000")), ""]
@@ -54,7 +69,7 @@ def render(d: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-id", default="sensitivity-fix")
+    ap.add_argument("--run-id", default="sensitivity-twin")
     a = ap.parse_args()
     d = json.loads((ROOT / "results" / a.run_id / "sensitivity.json").read_text())
     (ROOT / "results" / a.run_id / "tables.md").write_text(render(d))

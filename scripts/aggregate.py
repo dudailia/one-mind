@@ -519,15 +519,31 @@ def tables(meta, e1, e2, e3, mixer=None, stretch=None) -> None:
               f"{stretch['persona_reproducibility']['same_persona_corr_mean']:.3f} (median "
               f"{stretch['persona_reproducibility']['same_persona_corr_median']:.3f}); different personas "
               f"{stretch['persona_reproducibility']['different_persona_corr_mean']:.3f}", "",
-              "| E2 pool | mean max dev | median | max of 5-step median | window mean | runaway seeds (max > 0.5) | "
-              "mean max without them | minus C, max [95% CI] |", "|---|---|---|---|---|---|---|---|"]
+              "E2: 20-bot pools (A1–A3, PS, PH) run with per-bot limits 200/20 and have no size-matched reference, so "
+              "no difference from the 40-bot C is shown for them. Runaway = |mid − F|/F > 0.5 before the shock or in "
+              "the same seed's no-shock twin (threshold chosen after the first mixer grid).", "",
+              "| E2 pool | bots | mean max dev | median | max of 5-step median | window mean | mean shock shares filled | "
+              "runaway seeds | seeds with post-shock max > 0.5 | mean max without the latter | minus C, max [95% CI] |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
         for pl, v in stretch["e2"]["pools"].items():
-            mc = stretch["e2"]["minus_C"].get(pl, {}).get("max")
-            mc_s = f"{mc['point']:+.4f} {fmt_ci(mc['ci95'])}" if mc else ""
-            L.append(f"| {pl} | {v['max']:.4f} | {v['max_median_over_seeds']:.4f} | {v['max_median5']:.4f} | "
-                     f"{v['mean']:.4f} | {v['runaway']['seeds_max_above'] or '—'} | "
+            nb = stretch["pools_present"].get(pl)
+            mc = stretch["e2"]["minus_C"].get(pl, {}).get("max") if nb in (None, 40) else None
+            mc_s = f"{mc['point']:+.4f} {fmt_ci(mc['ci95'])}" if mc else ("" if pl == "C" else "not compared")
+            fill = v.get("shock_filled")
+            fill_s = "" if fill is None else f"{fill:.0f}"
+            L.append(f"| {pl} | {nb if nb is not None else ''} | {v['max']:.4f} | {v['max_median_over_seeds']:.4f} | "
+                     f"{v['max_median5']:.4f} | {v['mean']:.4f} | {fill_s} | "
+                     f"{v['runaway']['seeds_pre_or_twin_above'] or '—'} | {v['runaway']['seeds_max_above'] or '—'} | "
                      f"{v['runaway']['max_mean_without_max_above']:.4f} | "
                      f"{mc_s} |")
+        ex = stretch["e2"]["minus_C"].get("P2", {}).get("excess_max")
+        mp2 = stretch["e2"]["minus_C"].get("P2", {}).get("max")
+        mp = stretch["e2"]["minus_C"].get("P", {}).get("max")
+        ex_ratio = mp2["point"] / mp["point"] if mp2 and mp else float("nan")
+        if ex:
+            L += ["", f"P2 − C in excess over the no-shock twin (H3b form): {ex['point']:+.4f} "
+                  f"[{ex['ci95'][0]:.4f}, {ex['ci95'][1]:.4f}]. Under the locked sign rule this and P2 − C in max dev would read "
+                  f"'supported on both', at {ex_ratio:.2f} of P's effect (max dev: P2 − C / P − C)."]
     (AGG / "tables.md").write_text("\n".join(L) + "\n")
 
 

@@ -152,9 +152,14 @@ def main() -> None:
             dev = np.abs(z["mids"] - z["fund"]) / z["fund"]
             w = slice(s0, s0 + window)
             dev0 = np.abs(z["mids_noshock"] - z["fund_noshock"]) / z["fund_noshock"]
+            stf = d / "e2_stats.json"
+            stj = json.loads(stf.read_text()).get(p, {}) if stf.exists() else {}
+            fills = [stj[str(int(sd))]["shock_filled"] for sd in z["seeds"] if str(int(sd)) in stj]
             e2[p] = {"seeds": z["seeds"].tolist(), "max": dev[:, w].max(1),
+                     "shock_filled": float(np.mean(fills)) if fills else None,
                      "max_median5": median_filter(dev, size=(1, 5), mode="nearest")[:, w].max(1),
-                     "mean": dev[:, w].mean(1), "pre_max": dev[:, :s0].max(1), "twin_max": dev0[:, w].max(1)}
+                     "mean": dev[:, w].mean(1), "pre_max": dev[:, :s0].max(1), "twin_max": dev0[:, w].max(1),
+                     "excess_max": dev[:, w].max(1) - dev0[:, w].max(1)}
     if "C" in e2:
         def runaway(v: dict) -> dict:
             big = v["max"] > RUNAWAY
@@ -164,10 +169,11 @@ def main() -> None:
                     "max_mean_without_max_above": float(v["max"][~big].mean()) if (~big).any() else None}
 
         out["e2"] = {"pools": {p: {**{k: float(v[k].mean()) for k in ("max", "max_median5", "mean")},
+                                   "shock_filled": v["shock_filled"],
                                    "max_median_over_seeds": float(np.median(v["max"])),
                                    "runaway": runaway(v)} for p, v in e2.items()},
                      "runaway_threshold": RUNAWAY,
-                     "minus_C": {p: {k: boot(v[k] - e2["C"][k]) for k in ("max", "max_median5", "mean")}
+                     "minus_C": {p: {k: boot(v[k] - e2["C"][k]) for k in ("max", "max_median5", "mean", "excess_max")}
                                  for p, v in e2.items() if p != "C" and v["seeds"] == e2["C"]["seeds"]}}
     out["meta"] = run_meta(a.run_id, "stretch", {"bin_size": bin_size}, sorted(have), ROOT)
     d = ROOT / "results" / a.run_id

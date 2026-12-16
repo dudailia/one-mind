@@ -1,6 +1,6 @@
 # ONE MIND — results tables
 
-Generated 2026-12-16T13:56:59+00:00 by scripts/aggregate.py. Run ids: E1 `e1-fix`, E2 `e2-fix`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
+Generated 2026-12-16T14:13:09+00:00 by scripts/aggregate.py. Run ids: E1 `e1-fix`, E2 `e2-fix`. Model: `claude-opus-5-5`. Pre-registration commit: `0a1b797faa9dec5c411a07f1c2e87adf88909f78`.
 
 ## Pools
 
@@ -230,15 +230,19 @@ Runaway: |mid − F|/F above 0.5 before the shock or in the same seed's no-shock
 
 Persona reproducibility (P vs P2, same persona): mean corr 0.307 (median 0.175); different personas 0.011
 
-| E2 pool | mean max dev | median | max of 5-step median | window mean | runaway seeds (max > 0.5) | mean max without them | minus C, max [95% CI] |
-|---|---|---|---|---|---|---|---|
-| C | 0.0230 | 0.0224 | 0.0223 | 0.0062 | — | 0.0230 |  |
-| N | 0.0294 | 0.0309 | 0.0289 | 0.0116 | — | 0.0294 | +0.0063 [0.005, 0.008] |
-| P | 0.1130 | 0.0399 | 0.0437 | 0.0041 | [5041] | 0.1050 | +0.0899 [0.055, 0.128] |
-| none | 0.0148 | 0.0140 | 0.0138 | 0.0026 | — | 0.0148 | -0.0082 [-0.009, -0.007] |
-| A1 | 0.2321 | 0.0223 | 0.2275 | 0.0084 | [5003] | 0.0281 | +0.2091 [0.000, 0.621] |
-| A2 | 0.0206 | 0.0206 | 0.0197 | 0.0032 | — | 0.0206 | -0.0025 [-0.004, -0.001] |
-| A3 | 0.0304 | 0.0308 | 0.0299 | 0.0126 | — | 0.0304 | +0.0074 [0.006, 0.009] |
-| P2 | 0.0263 | 0.0241 | 0.0207 | 0.0042 | — | 0.0263 | +0.0033 [0.001, 0.006] |
-| PH | 0.0143 | 0.0138 | 0.0129 | 0.0033 | — | 0.0143 | -0.0088 [-0.010, -0.007] |
-| PS | 0.0220 | 0.0215 | 0.0212 | 0.0042 | — | 0.0220 | -0.0010 [-0.002, 0.000] |
+E2: 20-bot pools (A1–A3, PS, PH) run with per-bot limits 200/20 and have no size-matched reference, so no difference from the 40-bot C is shown for them. Runaway = |mid − F|/F > 0.5 before the shock or in the same seed's no-shock twin (threshold chosen after the first mixer grid).
+
+| E2 pool | bots | mean max dev | median | max of 5-step median | window mean | mean shock shares filled | runaway seeds | seeds with post-shock max > 0.5 | mean max without the latter | minus C, max [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|
+| C | 40 | 0.0230 | 0.0224 | 0.0223 | 0.0062 | 1572 | — | — | 0.0230 |  |
+| N | 40 | 0.0294 | 0.0309 | 0.0289 | 0.0116 | 2000 | — | — | 0.0294 | +0.0063 [0.005, 0.008] |
+| P | 40 | 0.1130 | 0.0399 | 0.0437 | 0.0041 | 1895 | — | [5041] | 0.1050 | +0.0899 [0.055, 0.128] |
+| none |  | 0.0148 | 0.0140 | 0.0138 | 0.0026 | 1873 | — | — | 0.0148 | -0.0082 [-0.009, -0.007] |
+| A1 | 20 | 0.2321 | 0.0223 | 0.2275 | 0.0084 | 1996 | [5005, 5044] | [5003] | 0.0281 | not compared |
+| A2 | 20 | 0.0206 | 0.0206 | 0.0197 | 0.0032 | 1712 | — | — | 0.0206 | not compared |
+| A3 | 20 | 0.0304 | 0.0308 | 0.0299 | 0.0126 | 2000 | — | — | 0.0304 | not compared |
+| P2 | 40 | 0.0263 | 0.0241 | 0.0207 | 0.0042 | 1909 | — | — | 0.0263 | +0.0033 [0.001, 0.006] |
+| PH | 20 | 0.0143 | 0.0138 | 0.0129 | 0.0033 | 1262 | — | — | 0.0143 | not compared |
+| PS | 20 | 0.0220 | 0.0215 | 0.0212 | 0.0042 | 1410 | — | — | 0.0220 | not compared |
+
+P2 − C in excess over the no-shock twin (H3b form): +0.0031 [0.0005, 0.0058]. Under the locked sign rule this and P2 − C in max dev would read 'supported on both', at 0.04 of P's effect (max dev: P2 − C / P − C).
