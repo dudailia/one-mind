@@ -1,0 +1,39 @@
+{
+ "a": "e2-fix",
+ "b": "e2-fix-rerun",
+ "files": {
+  "e2_C.npz": {
+   "identical": true,
+   "differing_arrays": []
+  },
+  "e2_N.npz": {
+   "identical": true,
+   "differing_arrays": []
+  },
+  "e2_P.npz": {
+   "identical": true,
+   "differing_arrays": []
+  },
+  "e2_none.npz": {
+   "identical": true,
+   "differing_arrays": []
+  },
+  "e2_replay_C.json": {
+   "identical": true
+  },
+  "e2_replay_N.json": {
+   "identical": true
+  },
+  "e2_replay_P.json": {
+   "identical": true
+  },
+  "e2_replay_none.json": {
+   "identical": true
+  },
+  "e2_stats.json": {
+   "identical": true
+  }
+ },
+ "only_in_one": [],
+ "all_identical": true
+}

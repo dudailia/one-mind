@@ -1,15 +1,22 @@
 // "How they were made": one persona card next to the raw, unedited code it produced,
 // and the hidden twins from e3.json (exploratory).
 
-import { badgeSvg } from './badge';
-import { classicPool, esc, fmt, missing, pct, source, tag, words } from './copy';
-import { isNum, load, type Bots, type E1, type E3, type Meta, type Persona, type Personas, type Twin } from './data';
+import { badgeSvg, botHref, compareHref } from './badge';
+import { cap1, classicPool, esc, fmt, missing, pct, source, tag, words } from './copy';
+import { isNum, load, whenNear, type Bots, type CodeVsBehavior, type E1, type E3, type Meta, type Persona, type Personas, type Pool } from './data';
 
 export interface MadeApi {
   showPersona: (id: string, scroll?: boolean) => void;
 }
 
-export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta | null, plainIds: string[] = [], e1: E1 | null = null): MadeApi {
+export function initMade(
+  personasDoc: Personas | null,
+  e3: E3 | null,
+  meta: Meta | null,
+  plainIds: string[] = [],
+  e1: E1 | null = null,
+  topBot: string | null = null,
+): MadeApi {
   const personas = personasDoc?.personas ?? [];
   const byId = new Map(personas.map((p) => [p.id, p]));
   const intro = document.getElementById('made-intro')!;
@@ -24,8 +31,10 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
         ? ` All ${words(pools!.P!.generated!)} persona bots passed validation.`
         : ` Of the ${words(pools!.P!.generated!)} persona bots, ${words(pools!.P!.valid!)} passed validation; failures stay in the counts, shown greyed.`
       : '';
+  const nAll = (meta?.pools?.P?.generated ?? 0) + (meta?.pools?.N?.generated ?? 0) + (meta?.pools?.C?.generated ?? 0);
   intro.innerHTML = `
-    <p>Each persona card went to a fresh, independent session with one instruction: write this trader's strategy as one block of Python against a fixed interface. The code is what came back, unedited.${counts} A second pool got the same request with no persona (under “No persona” in the list); a third holds ${classicPool(e1)}.</p>`;
+    <p>Each persona card went to a fresh, independent session with one instruction: write this trader's strategy as one block of Python against a fixed interface. The code is what came back, unedited.${counts} A second pool got the same request with no persona (under “No persona” in the list); a third holds ${classicPool(e1)}. ${nAll ? `<a href="#bots">All ${nAll} bots</a> have a page with their code and how they traded.` : '<a href="#bots">Every bot</a> has a page with its code and how it traded.'}</p>
+    ${e3Sentence(e3)}`;
 
   if (!nP) {
     grid.innerHTML = missing('The persona cards', 'personas.json', 'scripts/aggregate.py');
@@ -59,16 +68,7 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
     const sel = pick.querySelector('select')!;
     sel.addEventListener('change', () => showPersona(sel.value));
     // Code is large; fetch it only when the section approaches the viewport.
-    const io = new IntersectionObserver(
-      (e) => {
-        if (e.some((x) => x.isIntersecting)) {
-          io.disconnect();
-          getBots().then(() => renderCode());
-        }
-      },
-      { rootMargin: '600px' },
-    );
-    io.observe(grid);
+    whenNear(grid, () => getBots().then(() => renderCode()), 600);
   }
 
   function renderCard(p: Persona): void {
@@ -80,21 +80,23 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
       ['Beliefs', p.beliefs],
     ];
     cardEl.innerHTML = `
-      <div class="card-badge">${badgeSvg(esc(p.badge), p.jacket, 80, p.valid !== false, `Badge ${esc(p.badge)}`)}</div>
+      <a class="card-badge" href="${botHref(`P/${p.id}`)}" aria-label="Open ${esc(p.badge)}’s page">${badgeSvg(esc(p.badge), p.jacket, 80, p.valid !== false)}</a>
       <h4>${esc(p.archetype ?? p.id)}</h4>
       <dl>${rows
         .filter(([, v]) => v)
         .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`)
         .join('')}</dl>
       ${p.voice ? `<blockquote>“${esc(p.voice)}”</blockquote>` : ''}
-      ${p.valid === false ? '<p class="status">This bot failed validation after one automated retry. It stays in every count.</p>' : p.valid === true ? '' : '<p class="status">Validation status not available yet.</p>'}`;
+      ${p.valid === false ? '<p class="status">This bot failed validation after one automated retry. It stays in every count.</p>' : p.valid === true ? '' : '<p class="status">Validation status not available yet.</p>'}
+      <p class="card-more"><a href="${botHref(`P/${p.id}`)}">How ${esc(p.badge)} traded, and its nearest twin</a></p>`;
   }
 
   function renderPlainCard(id: string): void {
     cardEl.innerHTML = `
-      <div class="card-badge">${badgeSvg(esc(id), undefined, 80, true, `Badge ${esc(id)}, no persona`)}</div>
+      <a class="card-badge" href="${botHref(`N/${id}`)}" aria-label="Open ${esc(id)}’s page">${badgeSvg(esc(id), undefined, 80, true)}</a>
       <h4>No persona</h4>
-      <p class="plain-note">${esc(id)} came from the same instruction as the persona bots, with the persona card left out. Its pit badge is grey because there is no trader behind it.</p>`;
+      <p class="plain-note">${esc(id)} came from the same instruction as the persona bots, with the persona card left out. Its pit badge is grey because there is no trader behind it.</p>
+      <p class="card-more"><a href="${botHref(`N/${id}`)}">How ${esc(id)} traded, and its nearest twin</a></p>`;
   }
 
   function renderCode(): void {
@@ -139,79 +141,93 @@ export function initMade(personasDoc: Personas | null, e3: E3 | null, meta: Meta
     }
   }
 
-  const codeSim = (t: Twin): string =>
-    isNum(t.token_jaccard)
-      ? `; their code shares ${pct(t.token_jaccard, 0)} of its tokens (Jaccard ${fmt(t.token_jaccard)})`
-      : isNum(t.code_similarity)
-        ? `; code similarity ${fmt(t.code_similarity)}`
-        : '';
-
-  // ---- hidden twins (exploratory): folded into this section as one sentence, the pair and a button
+  // ---- the closest pair (exploratory): one sentence, the two badges and a link to the compare view.
+  // Critique round 2, MUST-1: no claim about what their cards share; the cards' beliefs are quoted so
+  // the reader can judge. The bracket is ink, not Signal: these are not clones.
   const twins = (e3?.twins ?? []).filter((t) => byId.has(t.a) && byId.has(t.b));
   twins.sort((x, y) => (y.corr ?? 0) - (x.corr ?? 0));
   const thr = isNum(e3?.twin_threshold) ? fmt(e3!.twin_threshold!) : null;
   const holders = new Set(e1?.subsets?.buy_and_hold_like?.P ?? []);
-  const lc = (s?: string): string => (s ? s.charAt(0).toLowerCase() + s.slice(1) : '');
 
   if (!e3) {
-    twinsEl.innerHTML = missing('The hidden twins', 'e3.json', 'experiment E3');
+    twinsEl.innerHTML = missing('The closest pair of persona bots', 'e3.json', 'experiment E3');
   } else if (twins.length === 0) {
     twinsEl.innerHTML = `<p class="twin-line">${tag(false)}. No pair of different personas produced bots whose trading correlates above ${thr ?? 'the threshold'}. ${source('e3.json', e3)}</p>`;
   } else {
     let k = 0;
-    let showCode = false;
     const renderTwin = (): void => {
       const t = twins[k];
       const a = byId.get(t.a)!;
       const b = byId.get(t.b)!;
       const both = holders.has(a.id) && holders.has(b.id);
-      const what = both
-        ? ` What they share: both buy their position limit at the start of every tape and then hold${codeSim(t)}.`
-        : `${codeSim(t).replace(/^; t/, ' T')}.`;
+      const who = (p: Persona): string => `<a href="${botHref(`P/${p.id}`)}">${esc(p.badge)}</a>${p.era ? ` (${esc(p.era)})` : ''}`;
+      const belief = (p: Persona): string => (p.beliefs ? `${esc(p.badge)}, “${esc(p.beliefs)}”` : '');
+      const cards = [belief(a), belief(b)].filter(Boolean);
+      const code = isNum(t.token_jaccard) ? `Their code shares ${pct(t.token_jaccard, 0)} of its tokens` : isNum(t.code_similarity) ? `Their code similarity is ${fmt(t.code_similarity)}` : '';
+      const hold = both ? 'both buy their position limit at the start of every tape and then hold' : '';
+      const tail = code && hold ? `${code}, and ${hold}` : code || (hold ? cap1(hold) : '');
+      const rank = twins.length === 1 ? 'The closest pair' : k === 0 ? `The closest of ${words(twins.length)} pairs above ${thr ?? 'the threshold'}` : `Pair ${k + 1} of ${twins.length}`;
       const one = (p: Persona): string => `
-        <div class="one">
-          ${badgeSvg(esc(p.badge), p.jacket, 64, p.valid !== false, `Badge ${esc(p.badge)}`)}
-          <p>${esc(p.archetype ?? p.id)}${p.era ? `, ${esc(p.era)}` : ''}</p>
-        </div>`;
+        <a class="one" href="${botHref(`P/${p.id}`)}" aria-label="Open ${esc(p.badge)}’s page">
+          ${badgeSvg(esc(p.badge), p.jacket, 56, p.valid !== false)}
+          <span>${esc(p.archetype ?? p.id)}</span>
+        </a>`;
       twinsEl.innerHTML = `
-        <div class="twin-row"><p class="twin-line">${tag(false)}. ${twins.length === 1 ? 'One pair of' : `${words(twins.length)} pairs of`} hidden twins. ${esc(a.badge)} (${esc(lc(a.archetype))}) and ${esc(b.badge)} (${esc(lc(b.archetype))}) have nothing in common on their cards, yet their bots' trading correlates ${fmt(t.corr)}.${what}</p>
+        <div class="twin-row"><p class="twin-line">${tag(false)}. ${rank} of persona bots: ${who(a)} and ${who(b)}, whose trading correlates ${fmt(t.corr)}.${cards.length ? ` On their cards: ${cards.join('; ')}.` : ''}${tail ? ` ${tail}.` : ''}</p>
         <div class="twin-pair">
           ${one(a)}
-          <div class="twin-link" aria-hidden="true"><svg viewBox="0 0 72 40" preserveAspectRatio="none"><path d="M4 6 V30 H68 V6" fill="none" stroke="var(--signal)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+          <div class="twin-link" aria-hidden="true"><svg viewBox="0 0 72 40" preserveAspectRatio="none"><path d="M4 6 V30 H68 V6" fill="none" stroke="var(--ink-2)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
           ${one(b)}
         </div></div>
         <div class="twin-actions">
-          <button type="button" class="btn quiet" data-act="code" aria-expanded="${showCode}">${showCode ? 'Hide their code' : 'Compare their code'}</button>
-          ${twins.length > 1 ? '<button type="button" class="btn quiet" data-act="next">Show the next twins</button>' : ''}
+          <a class="btn quiet" href="${compareHref(`P/${a.id}`, `P/${b.id}`)}">Compare their code and trading</a>
+          ${twins.length > 1 ? '<button type="button" class="btn quiet" data-act="next">Show the next pair</button>' : ''}
         </div>
-        <div class="twin-code" ${showCode ? '' : 'hidden'}></div>
         <p class="cap">Correlation of position changes on the E1 test tapes; code overlap is the Jaccard similarity of token sets. ${source('e3.json', e3)}</p>`;
       twinsEl.querySelector('[data-act="next"]')?.addEventListener('click', () => {
         k = (k + 1) % twins.length;
         renderTwin();
       });
-      twinsEl.querySelector('[data-act="code"]')!.addEventListener('click', () => {
-        showCode = !showCode;
-        renderTwin();
-      });
-      if (showCode) {
-        const box = twinsEl.querySelector('.twin-code') as HTMLElement;
-        box.innerHTML = '<p class="missing">Loading the raw code.</p>';
-        getBots().then((bs) => {
-          const pane = (p: Persona): string => {
-            const code = bs?.bots?.[`P/${p.id}`]?.code;
-            return code
-              ? `<div class="code-pane"><h4>${esc(p.badge)}</h4><pre class="code" tabindex="0"><code>${esc(code)}</code></pre></div>`
-              : `<div class="code-pane"><h4>${esc(p.badge)}</h4>${missing('This code', 'bots.json', 'generation and validation')}</div>`;
-          };
-          box.innerHTML = pane(a) + pane(b);
-        });
-      }
     };
     renderTwin();
   }
 
-  const first = twins[0]?.a ?? personas[0]?.id;
+  // Default: the persona bot whose removal moves the sell-shock result most (critique round 2, SHOULD-4),
+  // read from e2.json; otherwise the first persona.
+  const first = (topBot && byId.has(topBot) ? topBot : null) ?? personas[0]?.id;
   if (first) showPersona(first);
   return { showPersona };
+}
+
+/** One sentence from e3.json (exploratory), moved here from Results (critique round 2, removal #2):
+ *  what the card predicted and whether similar code meant similar behavior. */
+function e3Sentence(e3: E3 | null): string {
+  if (!e3) return '';
+  const cvbAny = e3.code_vs_behavior as Record<string, unknown> | undefined;
+  const perPool = cvbAny && ('P' in cvbAny || 'N' in cvbAny || 'C' in cvbAny);
+  const cvb = (perPool ? (cvbAny as Partial<Record<Pool, CodeVsBehavior>>).P : (cvbAny as CodeVsBehavior | undefined)) ?? undefined;
+  const rho = cvb?.spearman_token_vs_behavior ?? cvb?.spearman;
+  const find = (t: string, f: string) => (e3.traits ?? []).find((x) => x.trait === t && x.feature === f);
+  const hor = find('horizon', 'activity')?.spearman;
+  const risk = find('risk', 'activity')?.spearman;
+  const parts: string[] = [];
+  if (isNum(hor)) parts.push(`the card’s time horizon ${strength(hor) === 'negligible' ? 'did not predict' : `${strength(hor) === 'weak' ? 'weakly ' : ''}predicted`} how often a bot traded (Spearman ${fmt(hor)})`);
+  if (isNum(risk)) parts.push(`its risk appetite ${strength(risk) === 'negligible' ? 'predicted almost nothing' : `${strength(risk) === 'weak' ? 'weakly ' : ''}predicted it`} (${fmt(risk)})`);
+  if (isNum(rho))
+    parts.push(
+      strength(rho) === 'negligible'
+        ? `similar code did not mean similar behavior (${fmt(rho)}${isNum(cvb?.n_pairs) ? `, ${cvb!.n_pairs} pairs` : ''})`
+        : `bots with more similar code behaved ${rho > 0 ? 'more' : 'less'} alike, ${strength(rho)}ly (${fmt(rho)})`,
+    );
+  if (!parts.length) return '';
+  const body = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join('; ')}, and ${parts[parts.length - 1]}`;
+  return `<p class="e3-line">${tag(false)}. Among the persona bots, ${body}. ${source('e3.json', e3)}</p>`;
+}
+
+function strength(r: number): string {
+  const a = Math.abs(r);
+  if (a < 0.1) return 'negligible';
+  if (a < 0.3) return 'weak';
+  if (a < 0.5) return 'moderate';
+  return 'strong';
 }

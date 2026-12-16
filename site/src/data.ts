@@ -24,6 +24,22 @@ export interface Meta extends Stamped {
   repo_url?: string;
   e1_run_id?: string;
   e2_run_id?: string;
+  /** Before/after the post-lock sandbox fix (DEVIATIONS.md). Written by the aggregate. */
+  fix_comparison?: FixComparison;
+}
+
+export interface BeforeAfter<T = number> {
+  before?: T;
+  after?: T;
+}
+export interface FixComparison {
+  runs?: { before?: string[]; after?: string[] };
+  e1?: Partial<Record<Pool, BeforeAfter & { before_neff?: number; after_neff?: number }>>;
+  /** Pools P/C/N/none: mean largest gap (fraction). "P-C": the H3 difference with its CI. */
+  e2?: Partial<Record<Pool | 'none', BeforeAfter>> & { 'P-C'?: BeforeAfter<{ point?: number; ci95?: CI }> };
+  verdicts?: Partial<Record<'H1' | 'H2' | 'H3' | 'H3b', BeforeAfter<string>>>;
+  /** Optional: ids of the bots the bug silenced (the site counts them; without it, it says "some"). */
+  silenced?: string[];
 }
 
 export interface Persona {
@@ -156,6 +172,8 @@ export interface E1 extends Stamped {
   points?: { id: string; pool: Pool; x?: number | null; y?: number | null; cluster?: number | null }[];
   embedding_method?: string;
   subsets?: Subsets;
+  /** Behavior correlation matrix of the persona bots (rounded), ids in matrix order. */
+  corr_P?: { ids?: string[]; matrix?: number[][] };
 }
 
 export interface PoolE2 {
@@ -285,12 +303,61 @@ export interface E3 extends Stamped {
   traits?: { trait: string; feature: string; spearman?: number; n?: number }[];
 }
 
+// ---------------------------------------------------------------- bot explorer (scripts/explorer_data.py)
+export interface ExplorerTwin {
+  id: string; // "P/P39"
+  corr?: number;
+  token_jaccard?: number;
+}
+export interface ExplorerBot {
+  activity?: number;
+  mean_abs_position?: number;
+  turnover?: number;
+  fingerprint?: number[][];
+  nearest?: ExplorerTwin | null;
+  nearest_same_pool?: ExplorerTwin | null;
+  crash?: { positions?: number[]; mean_shock_dq?: number; share_seeds_bought_into_shock?: number };
+}
+export interface Explorer extends Stamped {
+  e1_run_id?: string;
+  e2_run_id?: string;
+  descriptive?: boolean;
+  fingerprint?: { tapes?: number; every?: number; mids?: number[][] };
+  crash?: { seed?: number; from?: number; to?: number; every?: number; shock?: [number, number] };
+  bots: Record<string, ExplorerBot>;
+}
+
+// ---------------------------------------------------------------- market mixer (exploratory)
+export interface MixerCell {
+  ai_pool: 'P' | 'N';
+  share: number;
+  n_ai?: number;
+  n_seeds?: number;
+  censored?: number;
+  max?: { mean?: number; ci95?: CI };
+  max_median5?: { mean?: number; ci95?: CI };
+  recovery?: { mean?: number; ci95?: CI };
+  /** runs_with_<bot id> / max_without_<bot id>_runs (P cells only; may be null). */
+  [k: string]: unknown;
+}
+export interface Mixer extends Stamped {
+  exploratory?: boolean;
+  seeds?: number[];
+  cells?: MixerCell[];
+}
+
 // Dev-only fixtures. `import.meta.env.DEV` is statically false in a production build, so the
 // minifier removes this branch and the fixture path never reaches site/dist.
 export const FIXTURES: boolean =
   import.meta.env.DEV && new URLSearchParams(window.location.search).has('fixtures');
 
 function url(name: string): string {
+  // Dev only: ?mock=mixer,fix_comparison loads just those files from site/fixtures/mock/ on top of the
+  // real data, to lay out sections whose data does not exist yet. Stripped from production builds.
+  if (import.meta.env.DEV) {
+    const mock = (new URLSearchParams(window.location.search).get('mock') ?? '').split(',');
+    if (mock.includes(name)) return `/fixtures/mock/${name}.json`;
+  }
   if (import.meta.env.DEV && FIXTURES) {
     // ?fixtures=<variant> swaps in e1/e2 from site/fixtures/<variant>/ (verdict-outcome variants);
     // everything else comes from the base fixture set.
@@ -324,3 +391,21 @@ export function load<T>(name: string): Promise<T | null> {
 export const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 export const isCI = (v: unknown): v is CI =>
   Array.isArray(v) && v.length === 2 && isNum(v[0]) && isNum(v[1]);
+
+/** Runs cb once the element is within `margin` px below the viewport or anywhere above it. Unlike a plain
+ *  IntersectionObserver this also fires after a jump past the element (anchor links, End key). */
+export function whenNear(el: Element, cb: () => void, margin = 1200): void {
+  let done = false;
+  const check = (): void => {
+    if (done) return;
+    if (el.getBoundingClientRect().top < window.innerHeight + margin) {
+      done = true;
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+      cb();
+    }
+  };
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check, { passive: true });
+  requestAnimationFrame(check);
+}

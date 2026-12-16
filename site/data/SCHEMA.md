@@ -149,3 +149,58 @@ H3b supported), `?fixtures=both` (H2 supported with P less diverse, H3 and H3b s
   "ZI" as "background"), `owner_badges`.
 - `public/og.svg` / `public/og.png` are written by `npm run og` (scripts/make-og.mjs) from personas/e1/e2/meta and then
   rasterized with a 1200x630 browser screenshot; rerun both when the data change.
+
+## Fields the site reads since iteration 4
+
+### meta.json `fix_comparison` (optional; the note renders only when present)
+```json
+"fix_comparison": {
+  "runs": { "before": ["e1-main", "e2-main"], "after": ["e1-fix", "e2-fix"] },
+  "e1": { "P": { "before": 0.75, "after": 0.77, "before_neff": 26.99, "after_neff": 27.85 }, "N": {...}, "C": {...} },
+  "e2": { "P": { "before": 0.165, "after": 0.113 }, "C": {...}, "N": {...}, "none": {...},
+          "P-C": { "before": { "point": 0.142, "ci95": [lo, hi] }, "after": { "point": 0.090, "ci95": [lo, hi] } } },
+  "verdicts": { "H1": { "before": "opposite", "after": "opposite" }, "H2": {...}, "H3": {...}, "H3b": {...} },
+  "silenced": ["P04", "P35"]          // OPTIONAL, requested: lets the note say "two persona bots (MKZ, POQ)";
+}                                    // without it the note says "some persona bots" (no number is typed in the site)
+```
+e1 `before/after` are minds per bot (N_eff/n); e2 pool `before/after` are mean largest gaps (fractions); `P-C` points
+are fractions (the site prints percentage points). Rendered as one small paragraph in Method, linking DEVIATIONS.md.
+The clause "the primary numbers on this page come from the re-runs" is printed only when `meta.e1_run_id` and
+`meta.e2_run_id` are both in `runs.after`.
+
+### meta.json `repo_url`
+Still empty. Every repository path in Method and the footer becomes a link (`<repo_url>/blob/main/<path>`) once set.
+Captions link their data file to `data/<file>.json` next to the page, which works on any deploy origin.
+The deploy origin for `og:image` / `og:url` is `SITE_ORIGIN` in `site/src/config.ts` (build-time), not a data field.
+
+### explorer.json (scripts/explorer_data.py; read its docstring for definitions)
+`{ e1_run_id, e2_run_id, generated_at, descriptive, fingerprint: {tapes, every, mids[tape][sample]},
+crash: {seed, from, to, every, shock: [start, end]}, bots: { "P/P01": { activity, mean_abs_position, turnover,
+fingerprint[tape][sample], nearest: {id, corr, token_jaccard} | null, nearest_same_pool: {...} | null,
+crash: {positions[], mean_shock_dq, share_seeds_bought_into_shock} } } }`.
+A bot with `nearest: null` is shown as never having changed position at the bin edges (dashed badge, no twin).
+The compare view takes a pair's correlation from (1) `nearest`/`nearest_same_pool` when one bot is the other's twin,
+(2) `e1.json corr_P` for two persona bots, (3) otherwise a rough correlation of the plotted 50-step position changes,
+computed in the browser and labelled "on these four tapes only, not the study's measure". Token Jaccard is shown only
+when it comes from the data. Badges and family names of classic bots come from `bots.json` (`badge`, `family`, and the
+first docstring line of the hand-written code).
+
+### mixer.json (exploratory market mixer; the section renders nothing until the file exists)
+```json
+{ "run_id": "...", "exploratory": true, "seeds": [...],
+  "cells": [ { "ai_pool": "P" | "N", "share": 0.0..1.0, "n_ai": 12, "n_seeds": 20, "censored": 0,
+               "runs_with_P40": 7, "max": {"mean": .., "ci95": [..]}, "max_median5": {"mean": .., "ci95": [..]},
+               "recovery": {"mean": .., "ci95": [..]}, "max_without_P40_runs": 0.031 | null } ] }
+```
+Market size is computed as `n_ai / share`. Any key of the form `runs_with_<bot id>` / `max_without_<bot id>_runs` is read
+generically (the bot is named from the key and linked to its explorer page). Open question for the lead: how censored
+runs (no recovery inside the window) enter `recovery.mean`; the site says only how many runs were censored.
+
+### e2.json `robustness` (re-run as e2-loo-fix)
+`leave_one_out_P.<bot>.{P_minus_C_max, P_minus_C_max_median5, mean_max}`: every bot whose removal moves P − C by more
+than half of the full effect is drawn as a pit badge on the leave-one-out strip, named in the H3 heading, and listed with
+its CI. `robust_measures.per_pool_median.P.steps_above_5pct` and `per_pool_mean.P.steps_above_5pct` are both printed.
+
+### Dev-only mocks
+`npm run fixtures` also writes `site/fixtures/mock/{mixer,fix_comparison}.json` (synthetic, run_id FIXTURE).
+`?mock=mixer,fix_comparison` on the dev server loads just those on top of the real data. Production ignores it.

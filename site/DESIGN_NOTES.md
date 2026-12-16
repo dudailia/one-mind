@@ -373,3 +373,127 @@ code-vs-behavior scatter dropped, its sentence kept (ρ 0.09); Previous/Next but
 - On phones the plain-prompt field is shown first but the persona badges come first in tab order.
 - I ran two read-only git commands (`git status`, `git diff --stat`) while checking why `meta.json` changed;
   no writes.
+
+## Iteration 4 (16 Dec 2026): critique round 2, Phase 8 explorer, Phase 9 mixer prep, sandbox-fix note
+
+Context: the post-lock sandbox fix (DEVIATIONS.md) means every number will change when the lead regenerates
+`site/data/*.json` from e1-fix / e2-fix and the `-fix` exploratory runs. So this pass made the copy fully data-driven:
+no result number, bot name or badge is typed in `site/src`; sentences whose truth depends on a value are printed only
+under a data condition (listed under TODO-LEAD below). `explorer.json` is already from e1-fix / e2-fix; the other
+files are still from e1-main / e2-main, so the explorer and the story page disagree on details (for example the
+never-traded persona bots: 3 in explorer.json, 4 in e1.json) until the regeneration.
+
+Build: `npm run build` passes check-dist. **Initial JS 48.7 KB gzipped**, plus two lazy chunks (explorer 6.9 KB,
+mixer 2.7 KB); all JS together 56.4 KB; CSS 5.5 KB. Data no longer loads eagerly: meta/personas/e1/e2/e3 at start;
+replay_P and replay_C when the sell-shock section comes within 1,200 px (also after a jump past it); replay_N and
+replay_none on their first toggle; bots.json near "How they were made" or on the explorer; explorer.json on the
+explorer; mixer.json near the sell shock. Page height: **7,611 px at 1440** (was 7,952) and **11,180 px at 390**
+(was 10,957), without the mixer and the fix note, whose data do not exist yet; with the fixture versions of both it is
+about 8,400 at 1440. No horizontal overflow at 360 on the page, the index or the compare view. 0 console errors or
+warnings. Automated text-contrast scan: 0 failures among about 200 to 250 text nodes per view (story, bot page,
+compare) in dark; light uses the same tokens as iteration 3, which passed.
+
+Screenshots (`screenshots/iter4/`): `1440-light-full`, `1440-dark-full`, `390-light-full`, `390-dark-full`, hero shots
+(`1440-dark-hero`, `390-light-hero`, `390-dark-hero`), `390-dark-h3`, explorer (`1440-light-bot-P40`,
+`1440-dark-bot-P40`, `390-dark-bot-silent` (GVQ, never traded), `390-light-index`, `1440-dark-compare`,
+`390-dark-compare`). Files starting `FIXTURE-` were taken on the dev server with `?mock=mixer,fix_comparison`: their
+mixer and fix-note numbers are synthetic layout filler, not results.
+
+### Critique round 2: what was done
+| Item | Done |
+|---|---|
+| MUST-1 twins copy | No claim about what the cards share. The sentence names the closest pair with eras, quotes both cards' `beliefs` from personas.json, gives token overlap and (only if both are in `buy_and_hold_like`) "both buy their position limit ... and then hold", then the correlation. "Hidden" is gone; the bracket is `--ink-2`. The code comparison moved to the explorer's compare view ("Compare their code and trading"). |
+| MUST-2 second deep bidder | `copy.looBots()`: every bot whose removal moves P − C by more than half of the full effect. On today's data that is SPQ, RTQ and HDZ (HDZ's removal leaves +6.11 of +14.16). Each is a linked pit badge on the leave-one-out strip; the heading and the H3 sentence name them ("removing a single bot, SPQ, RTQ or HDZ, erases most of the difference"); the LOO paragraph gives each value with its CI, then the range for all other bots, then "the effects are not additive". The mechanism word "deep bids" is not in a heading because no field says it; the replay paragraph now states the bid's distance below value from the replay itself ("1 share at 78.05, 21.6% below fundamental value"), and the hand-written "spaces out by its own volatility estimate" is deleted. |
+| MUST-3 median-only "1 step" | Median and mean are both printed, plus "because a few seeds stayed far off for longer" only when mean > 2 × median, plus the top bot's 5-step-median result with CI-based wording ("slightly calmer than / no different from / rougher than classic"). |
+| MUST-4 per-seed strip | A note under the strip, from the data: in the median seed the price was over 5% off value for N step(s); the mean largest gap without each labelled bot (`leave_one_out_P.<bot>.mean_max`) against the mean with all. |
+| MUST-5 links and og | `SITE_ORIGIN` in `src/config.ts` makes og:image/og:url absolute at build time (Vite plugin; warns while empty). Every caption's data file links to `data/<file>.json` shipped with the page, so numbers can be checked on any origin. Repository paths still wait for `meta.repo_url`. |
+| MUST-6 grey means two things | Silent persona badges keep their jacket colour on a dashed frame with a hollow plate and `--ink-2` letters. Legend: "Grey badges have no persona; dashed badges never traded." |
+| SHOULD-1 classic line | In the persona view, the classic market of the same seed (only if `replay_C.seed === replay_P.seed`) is a thin blue line (`--line-b`) behind the price, in the legend as "Classic designs, same seed" and in the caption. The not-yet-played price is now faint ink, so the two cannot be confused. |
+| SHOULD-2 zero line on phones | In stacked charts the dashed zero line is drawn per row, starting below the row label. |
+| SHOULD-3 Signal on routine selling | Sell outlines are Signal only inside the shock window, ink otherwise; the phone legend says "Red outline" only then. |
+| SHOULD-4 default bot | The code viewer opens on `largest_drop_when_removed.P[0]` (today SPQ). |
+| SHOULD-5 "right column" | "The percentage after each row is ...". |
+| SHOULD-6 two caption edges | The chart's axis note is now the first sentence of the one caption at the text column. |
+| SHOULD-7 detached values | Values sit 16 px right of the plot. |
+| SHOULD-8 CI narrower than the dot | No caps drawn; the Results lede says "Where no bar is visible, the interval is narrower than the dot." |
+| SHOULD-9 denominator | H1 caption: "Minds per bot divide by the bots that traded: the N persona bots that never traded are left out; dividing by 40 gives X" (all computed). |
+| SHOULD-10 badge letters at 360 | Persona field uses 6 columns below 480 px (letters about 16 px tall at 360). The plain-prompt field keeps 8 (6 left a screen of empty space above its piles). |
+| SHOULD-11 eager data | Lazy loading as above. |
+| NICE | Readout is Price, Gap from value, Best bid (Step and Fundamental value gone). Ladder names only bot-owned levels and the maker. "(exploratory, post-hoc)" moved to the end of headings in `--ink-2` (a leading tag read as an eyebrow); ledes keep the run-in. Formula at body size (subscript no longer opens the line), "1 − corr" with a real minus, "82 model calls (cap 120)". Footer says "One Mind". Segmented pills replaced by plain radio text with an underline on the selected item (generic item 1). |
+
+### Removed this round (Phase 10)
+1. The H2 difference chart (its rows were distances already visible in the H1 chart); the H2 sentence and numbers stay.
+2. The E3 block from Results (heading, sentence, trait table, caption): one sentence now sits under the "How they were
+   made" intro, built from e3.json (horizon, risk, code vs behaviour, with strength words from the values).
+3. The plain-prompt field's summary sentence in the hero (it repeated the dek).
+4. The replay readout's Step and Fundamental value pairs; the ladder's "background" labels.
+5. The twins' inline two-pane code comparison and their badge pair on phones (the compare view replaces both).
+6. The activity-subset chart now sits behind "Show every activity threshold"; its sentence carries the finding with
+   the top-threshold numbers.
+7. Shorter Results intro; archetypes dropped from the leave-one-out paragraph (badges link to them); smaller section
+   and footer spacing.
+
+### New: bot explorer (Phase 8), `src/explorer.ts`, lazy chunk
+- Routes `#bots`, `#bot/P/P07`, `#compare/P/P25/P/P33` (`#compare` alone opens the persona pair with the highest
+  within-pool correlation in explorer.json). The story page is hidden, not unloaded; "Back to the page" restores the
+  scroll position; section anchors still work.
+- Bot page: badge, persona card (or a plain/classic note; classic designs are named from their docstring and setting
+  number), behaviour sentence (activity, mean |position|, turnover), fingerprint small multiples (position on the four
+  tapes with the tape's mid as a faint line on its own scale), nearest twin overall and in-pool with correlation, token
+  4-gram Jaccard and a compare link, the sell-shock position panel (Signal band only for the shock) with the 50-seed
+  mean net change and share of seeds that bought, the raw code with line numbers (CSS counters, not copied), the full
+  prompt behind details, previous/next in the pool, and a sources caption ("Descriptive, not a test").
+  Never-traded bots say they never changed position at the bin edges and have no twin.
+- Compare: two grouped selects, both badges, the correlation sentence (source rules in SCHEMA.md), overlaid
+  fingerprints and shock panels (A ink, B `--line-b`), side-by-side code with an LCS line diff (lines in only one bot
+  shaded `--diff` with an ink-2 edge; no dependency).
+- Index: all bots as linked badges grouped by pool, a "compare any two" form.
+- Entry points: hero badges (mouse click, second tap on touch, Enter), "Open X's page" in the readout, the persona
+  card badge and "How X traded" link, the twins' badges and button, leave-one-out badges, the replay strip (click a
+  badge on the canvas), the mixer's carrier-bot link, the fix note's silenced bots, and links in captions.
+- New tokens: `--line-b` (cobalt `#3555A3` light, `#8FA6E0` dark), `--diff`.
+
+### New: market mixer (Phase 9 prep), `src/mixer.ts`, lazy chunk
+Renders nothing until `site/data/mixer.json` exists. Then: heading "What if part of a classic market were
+AI-written? (exploratory, post-hoc)", a lede with the market size (n_ai / share) and seeds, a slider over the shares in
+the file (keyboard native, `aria-valuetext`), a Persona/Plain-prompt toggle, one sentence for the chosen cell (largest
+gap with CI, 5-step median gap, recovery with CI, censored runs, runs that included a named bot and the gap without
+them), and two small dot-and-interval charts against share (chosen pool filled, the other hollow, chosen mix ringed).
+User-driven only; no animation.
+
+### New: sandbox-fix note
+One paragraph in Method, small sans in `--ink-2`, from `meta.fix_comparison`: what the bug did, the runs before → after,
+minds per bot per pool, P − C with CIs, verdicts (collapsed to "verdicts unchanged (...)" when none changed), link to
+DEVIATIONS.md. It is absent until the field exists.
+
+### TODO-LEAD (re-check after the regeneration)
+1. Hero dek, "and most wrote the same passive market maker": printed only while the largest N pile is more than half
+   the pool and `activity.N.passive_share` > 0.5. It is a reading of code and behaviour; confirm it still holds.
+2. H1 heading "... but much of the gap comes from bots that rarely trade" and the persona field's "much of that spread
+   is bots that rarely trade": printed only when, at the top activity threshold of `subsets`, at least 2.5% of
+   size-matched classic subsets score as high (`copy.rareTradersCarry`).
+3. H3 heading qualifier and the leave-one-out heading: chosen from `looBots` (> 50% of P − C erased per removed bot;
+   "almost all" if a single bot erases ≥ 80%). Check that the wording reads right with the new numbers.
+4. H3 exploratory paragraph: "because a few seeds stayed far off for longer" (mean > 2 × median steps above 5%); the
+   classic-distress sentence (printed only if classic markets average ≥ 1 no-bid step per seed).
+5. Twins sentence: the "both buy their position limit ... then hold" clause depends on `subsets.buy_and_hold_like.P`.
+   If the closest pair stays LRQ/WMX, the critic's suggested line ("share one thesis on their cards") could be added
+   by hand only as an editorial judgement; the site currently quotes both cards instead.
+6. Replay paragraph: "One step later the midpoint was back within X%" and "N of 50 seeds had a larger gap" are computed;
+   the selection sentence ("picked as the persona market with the median largest gap") depends on `selection` text
+   containing "median".
+7. `fix_comparison.silenced` (ids) is optional; without it the note says "some persona bots". Please add it.
+8. Mixer: confirm how censored runs enter `recovery.mean`.
+9. Set `meta.repo_url` and `SITE_ORIGIN` (src/config.ts), then rebuild; rerun `npm run og` and rasterize `og.png`
+   (the share image still shows e1-main data).
+
+### Open issues
+- Page height is 7,611 px at 1440 against the ~7,000 target, and the mixer (about 560 px) and fix note (about 130 px)
+  will add to it. Next cuts if needed: fold the per-seed strip and the H3 difference chart into one figure, move the
+  replay paragraph under the canvas into the caption, or put the sensitivity table and rules in one details block.
+- On dark ground, a dashed plum or oxblood frame of a never-traded badge is below 3:1; its letters (`--ink-2`, 5.2:1)
+  carry identification. Acceptable but worth a look.
+- The replay strip's canvas badges open bot pages by mouse/touch only; keyboard users reach the same bots from the
+  readout, the index and the leave-one-out badges.
+- The Playwright MCP writes its own snapshot logs to `/Users/iliaduda/code/one-mind/.playwright-mcp/` (outside site/);
+  I did not create or edit anything there myself.

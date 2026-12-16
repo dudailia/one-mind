@@ -66,15 +66,42 @@ export function dateOnly(iso?: string): string | null {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
-/** Caption sentence naming the source file and run. File names are plain caption text, not monospace. */
+/** Link to a data file as deployed next to the page (dist/data/<file>), so every caption can be checked. */
+export function dataLink(file: string): string {
+  const m = /^([a-z0-9_]+\.json)(.*)$/i.exec(file);
+  if (!m) return esc(file);
+  return `<a href="data/${esc(m[1])}">${esc(m[1])}</a>${esc(m[2])}`;
+}
+
+/** Caption sentence naming the source file and run. File names are plain caption text, not monospace,
+ *  linked to the data file shipped with the page. */
 export function source(file: string, stamp: { run_id?: string; generated_at?: string } | null): string {
   if (!stamp) return `Source: site/data/${esc(file)} (not available yet).`;
   const run = stamp.run_id ? `run ${esc(stamp.run_id)}` : 'run id missing';
-  return `From ${esc(file)}, ${run}.`;
+  return `From ${dataLink(file)}, ${run}.`;
 }
 
-/** The consistent tag for analyses that were not pre-registered. */
+/** The consistent tag for analyses that were not pre-registered, as a run-in at the start of a paragraph. */
 export const tag = (postHoc = true): string => `<span class="tag">${postHoc ? 'Exploratory, post-hoc' : 'Exploratory'}</span>`;
+/** The same tag at the end of a heading, in parentheses (critique round 2: a leading tag reads as an eyebrow). */
+export const tagEnd = (postHoc = true): string => ` <span class="tag">(${postHoc ? 'exploratory, post-hoc' : 'exploratory'})</span>`;
+
+/** Number of pre-registered primary tests (H1, H2, H3, H3b), counted from the verdicts present. */
+export function nPrimary(e1: E1 | null, e2: E2 | null): number | null {
+  const n = Object.keys(e1?.verdicts ?? {}).length + ['H3', 'H3b'].filter((k) => (e2?.verdicts as Record<string, unknown> | undefined)?.[k]).length;
+  return n || null;
+}
+/** "four primary tests" and the Bonferroni level ("98.75%") for that count. */
+export function bonfWords(n: number | null): { tests: string; level: string } {
+  if (!n) return { tests: 'the primary tests', level: 'adjusted' };
+  return { tests: `${words(n)} primary tests`, level: `${fmt(100 * (1 - 0.05 / n), 2).replace(/\.?0+$/, '')}%` };
+}
+let BONF = bonfWords(null);
+/** Set once at start-up from the data (main.ts). */
+export function setPrimaryCount(n: number | null): void {
+  BONF = bonfWords(n);
+}
+export const bonf = (): { tests: string; level: string } => BONF;
 
 export function missing(what: string, file: string, producer: string): string {
   return `<p class="missing"><strong>Not available yet: ${esc(what.charAt(0).toLowerCase() + what.slice(1))}.</strong> This part fills in once ${esc(producer)} writes site/data/${esc(file)}. Nothing on this page is filled in by hand.</p>`;
@@ -92,7 +119,7 @@ export function modelName(meta: Meta | null): string | null {
 }
 
 export function modelPhrase(meta: Meta | null): string {
-  const month = meta?.generated_month ?? 'December 2026';
+  const month = meta?.generated_month ?? 'the generation month (not available yet)';
   const m = modelName(meta);
   if (m) return `bots written by ${esc(m)} in ${esc(month)}`;
   if (Array.isArray(meta?.model) && meta!.model.length)
@@ -140,7 +167,7 @@ function bonferroni(outcome: string, ci: CI | undefined, survives: boolean | nul
         ? ' The verdict survives that adjustment.'
         : ' The verdict does not survive that adjustment.'
       : '';
-  return `Adjusted for four primary tests (Bonferroni), the interval is ${ciScaled(ci, scale, 2, unit, '98.75%')}.${tail}`;
+  return `Adjusted for ${BONF.tests} (Bonferroni), the interval is ${ciScaled(ci, scale, 2, unit, BONF.level)}.${tail}`;
 }
 
 // ---------------------------------------------------------------- hero
@@ -197,13 +224,19 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
     const h1 = `Without a persona, ${nW} AI-written trading bots behaved like ${minds(NP!.neff!, cl?.neff)} in this simulator.`;
     const mn = modelName(meta);
     const model = mn ? esc(mn) : 'one Claude model';
-    const month = esc(meta?.generated_month ?? 'December 2026');
+    const month = esc(meta?.generated_month ?? 'the generation month');
     const big = largestCluster(e1, 'N');
     const pile = isNum(big) && big > 1 ? ` ${cap1(words(big))} of them trade as one.` : '';
     const closed = isNum(cl?.neff)
       ? ` and ${fmt(cl!.neff!, 1)} when they trade with each other`
       : '';
-    const dek = `${cap1(nW)} fresh sessions of ${model}, in ${month}, got the same request for a trading bot with no trader persona, and most wrote the same passive market maker.${pile} They count as ${fmt(NP!.neff!, 1)} independent minds of ${nN} on fixed test tapes (pre-registered)${closed}.`;
+    // TODO-LEAD: "most wrote the same passive market maker" is a reading of the N pool's code and
+    // behaviour, not a field. It is printed only while the largest N pile holds more than half the pool
+    // and the N pool's passive (maker) share is above one half; re-check it after the regeneration.
+    const passive = e1.activity?.N?.passive_share;
+    const most = isNum(big) && isNum(nN) && big > nN / 2 && isNum(passive) && passive > 0.5;
+    const what = most ? ', and most wrote the same passive market maker' : '';
+    const dek = `${cap1(nW)} fresh sessions of ${model}, in ${month}, got the same request for a trading bot with no trader persona${what}.${pile} They count as ${fmt(NP!.neff!, 1)} independent minds of ${nN} on fixed test tapes (pre-registered)${closed}.`;
     return { h1, dek };
   }
 
@@ -283,7 +316,7 @@ export function h1Copy(e1: E1 | null): ResultCopy {
   const of = (p: typeof P): string => (isNum(p?.neff) ? ` (${fmt(p!.neff!, 1)} minds of ${p!.n_included ?? p!.n_bots ?? '?'})` : '');
   const nums = `Minds per bot: persona bots ${fmt(P?.neff_norm)}${of(P)}, classic designs ${fmt(C?.neff_norm)}${of(C)}. Classic pool: ${classicPool(e1)}.`;
   const bonf = o === 'supported' ? bonferroni(o, v!.ci_bonferroni ?? d?.ci_bonferroni, v!.supported_bonferroni) : '';
-  const sparse = isNum(e1.subsets?.median_activity?.P);
+  const sparse = rareTradersCarry(e1);
   const sentence = {
     supported: 'Persona bots behaved less independently than classic strategy designs.',
     'no difference detected': 'No difference detected in this simulator: persona bots were not measurably less independent than classic designs.',
@@ -303,7 +336,11 @@ export function h2Copy(e1: E1 | null, e2: E2 | null): ResultCopy {
   const d = e1.diffs?.['P-N'];
   const dc = e2?.closed_loop_neff?.diffs?.['P-N'];
   const m = isNum(v!.margin) ? v!.margin! : null;
-  const mText = m === null ? 'the pre-registered margin' : `${fmt(m)} minds per bot (${words(Math.round(m * 40))} minds in forty)`;
+  const nP = e1.pools?.P?.n_bots;
+  const mText =
+    m === null
+      ? 'the pre-registered margin'
+      : `${fmt(m)} minds per bot${isNum(nP) ? ` (${words(Math.round(m * nP))} minds in ${words(nP)})` : ''}`;
   const smallPositive = o === 'supported' && (v!.direction === 'P more diverse than N' || (isCI(v!.ci95) && v!.ci95[0] > 0));
   const bonf = o === 'supported' ? bonferroni(o, v!.ci_bonferroni ?? d?.ci_bonferroni, v!.supported_bonferroni) : '';
   const closed = isNum(dc?.point) ? ` and ${diffText(dc)} inside the shock markets (${ciScaled(dc!.ci95)}, pre-registered sensitivity)` : '';
@@ -327,20 +364,58 @@ export function h2Copy(e1: E1 | null, e2: E2 | null): ResultCopy {
 
 /** Share of the P − C largest-gap difference that disappears when the top leave-one-out bot is removed. */
 export function looShare(e2: E2 | null): { bot: string; share: number; without: Diff } | null {
+  const all = looBots(e2);
+  return all.length ? all[0] : null;
+}
+
+/** Every persona bot whose removal moves P − C (largest gap) by more than half of the full effect,
+ *  largest move first (critique round 2, MUST-2). Read from e2.json robustness.leave_one_out_P. */
+export function looBots(e2: E2 | null, threshold = 0.5): { bot: string; share: number; without: Diff }[] {
   const r = e2?.robustness;
-  const bot = r?.largest_drop_when_removed?.P?.[0];
   const asRun = e2?.comparisons?.['P-C']?.max_dev?.point;
-  const without = bot ? (r?.leave_one_out_P?.[bot] ?? r?.leave_one_out_top?.P?.[bot])?.P_minus_C_max : undefined;
-  if (!bot || !isNum(asRun) || asRun === 0 || !isNum(without?.point)) return null;
-  return { bot, share: 1 - without!.point! / asRun, without: without! };
+  const loo = { ...(r?.leave_one_out_top?.P ?? {}), ...(r?.leave_one_out_P ?? {}) };
+  if (!isNum(asRun) || asRun === 0) return [];
+  return Object.entries(loo)
+    .filter(([, v]) => isNum(v?.P_minus_C_max?.point))
+    .map(([bot, v]) => ({ bot, share: 1 - v.P_minus_C_max!.point! / asRun, without: v.P_minus_C_max! }))
+    .filter((d) => d.share > threshold)
+    .sort((a, b) => b.share - a.share);
+}
+
+/** True when the exploratory subset analysis says the persona advantage does not hold among active bots
+ *  (at the highest activity threshold, at least 2.5% of size-matched classic subsets score as high). */
+export function rareTradersCarry(e1: E1 | null): boolean {
+  const th = e1?.subsets?.thresholds;
+  if (!th) return false;
+  const keys = Object.keys(th).sort((a, b) => Number(a) - Number(b));
+  const frac = th[keys[keys.length - 1]]?.C_frac_subsets_at_or_above_P;
+  return isNum(frac) && frac >= 0.025;
+}
+
+/** "SPQ", "SPQ or RTQ", "SPQ, RTQ or GLZ". */
+export function orList(xs: string[]): string {
+  if (xs.length <= 1) return xs.join('');
+  return `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}`;
+}
+export function andList(xs: string[]): string {
+  if (xs.length <= 1) return xs.join('');
+  return `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 }
 
 /** Heading and lede for H3 + H3b (co-primary), chosen by the H3_summary label. */
-export function h3PairCopy(e2: E2 | null, oneBot: string | null): { sentence: string; lede: string; status: ResultCopy['status'] } {
+export function h3PairCopy(e2: E2 | null, badgeOf: (id: string) => string): { sentence: string; lede: string; status: ResultCopy['status'] } {
   const s = h3Summary(e2);
   if (s === null) return { sentence: 'After the same sell shock, is the price gap larger in persona-bot markets?', lede: '', status: 'missing' };
-  const loo = looShare(e2);
-  const qual = loo && loo.share >= 0.8 && oneBot ? `, but almost all of the difference comes from one bot, ${oneBot}` : '';
+  // Qualifier from the leave-one-out data: every bot whose removal erases more than half of P − C.
+  const movers = looBots(e2);
+  const names = movers.map((m) => badgeOf(m.bot));
+  const qual = !movers.length
+    ? ''
+    : movers.length === 1
+      ? movers[0].share >= 0.8
+        ? `, but removing one bot, ${names[0]}, erases almost all of the difference`
+        : `, but removing one bot, ${names[0]}, erases most of the difference`
+      : `, but removing a single bot, ${orList(names)}, erases most of the difference`;
   const sentence = {
     'supported on both': `After the same sell shock, persona-bot markets showed a larger price gap on both pre-registered measures${qual}.`,
     'supported on one (H3)': `After the same sell shock, persona-bot markets showed a larger largest gap, but not a larger gap attributable to the shock${qual}.`,
@@ -354,9 +429,9 @@ export function h3PairCopy(e2: E2 | null, oneBot: string | null): { sentence: st
   const v3b = e2!.verdicts?.H3b;
   const surv =
     s === 'supported on both' && v3?.supported_bonferroni === true && v3b?.supported_bonferroni === true
-      ? ' Both survive the Bonferroni adjustment for four primary tests.'
+      ? ` Both survive the Bonferroni adjustment for ${BONF.tests}.`
       : s !== 'supported on neither' && typeof v3?.supported_bonferroni === 'boolean'
-        ? ` After the Bonferroni adjustment for four primary tests, H3 ${v3.supported_bonferroni ? 'survives' : 'does not survive'}${typeof v3b?.supported_bonferroni === 'boolean' ? ` and H3b ${v3b.supported_bonferroni ? 'survives' : 'does not survive'}` : ''}.`
+        ? ` After the Bonferroni adjustment for ${BONF.tests}, H3 ${v3.supported_bonferroni ? 'survives' : 'does not survive'}${typeof v3b?.supported_bonferroni === 'boolean' ? ` and H3b ${v3b.supported_bonferroni ? 'survives' : 'does not survive'}` : ''}.`
         : '';
   const lede =
     `Pre-registered summary for H3 and H3b: <strong class="outcome">${esc(s)}</strong> (H3 <strong class="outcome">${esc(v3?.outcome ?? 'n/a')}</strong>, H3b <strong class="outcome">${esc(v3b?.outcome ?? 'n/a')}</strong>). ` +

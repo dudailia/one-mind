@@ -1,6 +1,6 @@
 """Aggregate saved results into tables (results/aggregate/tables.md) and site data (site/data/*.json).
 
-uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
+uv run python scripts/aggregate.py --e1-run e1-fix --e2-run e2-fix
 Every number on the site, README, paper and post comes from the files this script writes; each file
 carries the run id it was computed from.
 """

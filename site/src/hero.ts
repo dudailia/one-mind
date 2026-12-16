@@ -6,8 +6,8 @@
 import { select, type Selection } from 'd3-selection';
 import 'd3-transition';
 import { easeCubicInOut } from 'd3-ease';
-import { badgeMarkup, hash01 } from './badge';
-import { esc, fmt, heroHeadline, missing, pct, source, words } from './copy';
+import { badgeMarkup, botHref, hash01 } from './badge';
+import { dataLink, esc, fmt, heroHeadline, missing, pct, rareTradersCarry, source, words } from './copy';
 import { isNum, type E1, type E2, type Meta, type Persona, type Personas, type Pool } from './data';
 
 interface Pos {
@@ -52,8 +52,10 @@ export function initHero(
   e1: E1 | null,
   e2: E2 | null,
   meta: Meta | null,
-  onRead: (key: string) => void,
 ): void {
+  const onRead = (key: string): void => {
+    window.location.hash = botHref(key);
+  };
   const personas = personasDoc?.personas ?? null;
   const h1 = document.getElementById('headline')!;
   const dek = document.getElementById('dek')!;
@@ -87,6 +89,7 @@ export function initHero(
   const fieldEls = { P: document.getElementById('field-P')!, N: document.getElementById('field-N')! };
   const activity = e1?.activity?.P?.frac_active_bins ?? null;
   const subsets = e1?.subsets ?? null;
+  const bin = isNum(e1?.bin_size) ? `${e1!.bin_size}-step` : 'fixed-length';
   const summary = (pool: Pool): string => {
     const p = e1?.pools?.[pool];
     if (!p || !isNum(p.neff)) return 'Behavior not measured yet (experiment E1).';
@@ -94,17 +97,23 @@ export function initHero(
     const ni = p.n_included;
     const who = isNum(ni) && isNum(nb) && ni === nb ? `All ${words(nb)} traded on the test tapes` : `${ni ?? '?'} of ${nb ?? '?'} traded on the test tapes`;
     let s = `${who} and behave like ${fmt(p.neff, 1)} independent minds.`;
-    if (pool === 'P' && isNum(subsets?.median_activity?.P))
-      s += ` But the median persona bot traded in only ${pct(subsets!.median_activity!.P, 0)} of 10-step bins: much of that spread is bots that rarely trade.`;
+    if (pool === 'P' && isNum(subsets?.median_activity?.P)) {
+      // The "rarely trade" reading is printed only when the subset analysis supports it (copy.rareTradersCarry).
+      s += rareTradersCarry(e1)
+        ? ` But the median persona bot traded in only ${pct(subsets!.median_activity!.P, 0)} of ${bin} bins: much of that spread is bots that rarely trade.`
+        : ` The median persona bot traded in ${pct(subsets!.median_activity!.P, 0)} of ${bin} bins.`;
+    }
     return s;
   };
   if (pItems.length) fieldEls.P.querySelector('.field-title')!.textContent = `Written for ${words(pItems.length)} different personas`;
   fieldEls.P.querySelector('.field-sum')!.textContent = summary('P');
-  fieldEls.N.querySelector('.field-sum')!.textContent = summary('N');
+  // Removal (critique round 2, #3): the plain-prompt field's summary repeated the dek word for word.
+  fieldEls.N.querySelector('.field-sum')!.remove();
 
-  readout.innerHTML = `<span class="hint">Hover or tap a badge to meet that bot. Grey badges have no persona.</span>`;
+  const legend = silent.size ? 'Grey badges have no persona; dashed badges never traded.' : 'Grey badges have no persona.';
+  readout.innerHTML = `<span class="hint">Hover or tap a badge to meet that bot; click it, or tap it again, to open its page. ${legend}</span>`;
   const runs = [e1?.run_id, subsets?.run_id].filter(Boolean).map((r) => esc(r)).join(' and ');
-  cap.innerHTML = `Each badge is one bot, run in this simulator. Bots that trade alike pile up; persona bots line up by how often they trade (method under Method). ${runs ? `From e1.json, runs ${runs}` : source('e1.json', e1).replace(/\.$/, '')}; badges from personas.json.`;
+  cap.innerHTML = `Each badge is one bot, run in this simulator. Bots that trade alike pile up; persona bots line up by how often they trade (method under Method). ${runs ? `From ${dataLink('e1.json')}, runs ${runs}` : source('e1.json', e1).replace(/\.$/, '')}; badges from ${dataLink('personas.json')}. <a href="#bots">Every bot has its own page</a>.`;
 
   const fields: FieldState[] = [];
   const mk = (pool: 'P' | 'N', items: Item[]): void => {
@@ -130,7 +139,8 @@ export function initHero(
 
   function layout(f: FieldState, W: number): void {
     const n = f.items.length;
-    const cols = 8;
+    // Phones: six columns, so badge letters stay near 11 px at 360 (critique round 2, SHOULD-10).
+    const cols = W < 480 && f.pool === 'P' ? 6 : 8;
     const rows = Math.ceil(n / cols);
     const cellW = W / cols;
     f.bw = Math.min(58, cellW * 0.8);
@@ -284,7 +294,7 @@ export function initHero(
       .attr('role', 'button')
       .attr('aria-label', (d) => (d.persona ? `${d.label}: ${d.persona.archetype ?? 'persona'}` : `${d.label}: plain-prompt bot, no persona`))
       .attr('tabindex', (_, i) => (i === f.active ? 0 : -1))
-      .html((d) => badgeMarkup(esc(d.label), d.persona && silent.has(d.id) ? 'none' : (d.jacket ?? undefined), f.bw, f.bh, true));
+      .html((d) => badgeMarkup(esc(d.label), d.jacket ?? undefined, f.bw, f.bh, true, !!d.persona && silent.has(d.id)));
     // DOM order = pile order, so later members of a pile sit on top.
     const nodes = f.badges.nodes();
     const byRank = f.items.map((_, i) => i).sort((a, b) => f.rank[a] - f.rank[b]);
@@ -331,20 +341,32 @@ export function initHero(
         `<b>${esc(p.badge)}</b> ${esc(p.archetype ?? '')}${where ? `. ${where}.` : '.'}` +
         (p.voice ? ` <span class="voice">“${esc(p.voice)}”</span>` : '') +
         `<span class="hint">${esc(actText + pileText)}</span>` +
-        ` <button type="button" class="link">Read ${esc(p.badge)}’s code</button>`;
+        ` <a class="link" href="${botHref(it.key)}">Open ${esc(p.badge)}’s page</a>`;
     } else {
       readout.innerHTML =
         `<b>${esc(it.label)}</b> Written from the same request, with no persona.<span class="hint">${esc(pileText)}</span>` +
-        ` <button type="button" class="link">Read ${esc(it.label)}’s code</button>`;
+        ` <a class="link" href="${botHref(it.key)}">Open ${esc(it.label)}’s page</a>`;
     }
-    readout.querySelector('button')!.addEventListener('click', () => onRead(it.key));
   }
+
+  // Touch: the first tap on a badge shows its line, a second tap on the same badge opens its page.
+  // Mouse: hover shows the line, a click opens the page. Keyboard: focus shows it, Enter opens it.
+  let lastPointer = 'mouse';
+  let armed = '';
+  document.addEventListener('pointerdown', (e) => (lastPointer = e.pointerType), { capture: true, passive: true });
 
   function wire(f: FieldState): void {
     f.badges!
       .on('mouseenter', (_, d) => show(f, f.items.indexOf(d)))
       .on('focus', (_, d) => show(f, f.items.indexOf(d)))
-      .on('click', (_, d) => show(f, f.items.indexOf(d)))
+      .on('click', (_, d) => {
+        if (lastPointer === 'touch' && armed !== d.key) {
+          armed = d.key;
+          show(f, f.items.indexOf(d));
+          return;
+        }
+        onRead(d.key);
+      })
       .on('keydown', (ev: KeyboardEvent, d) => {
         const i = f.items.indexOf(d);
         const n = f.items.length;

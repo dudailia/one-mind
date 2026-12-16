@@ -168,3 +168,40 @@ w('e3', {
   traits: [{ trait: 'horizon', feature: 'FIXTURE feature', spearman: 0, n: 1 }],
 });
 console.log('fixtures written to', out);
+
+// ---- ?mock=mixer,fix_comparison (dev only): sections whose data does not exist yet, on top of real data.
+// Values are synthetic ramps chosen only to exercise the layout; run_id says FIXTURE.
+{
+  const mock = resolve(out, 'mock');
+  mkdirSync(mock, { recursive: true });
+  const shares = Array.from({ length: 11 }, (_, i) => i / 10);
+  const cells = ['P', 'N'].flatMap((pool) =>
+    shares.map((share) => {
+      const k = pool === 'P' ? 1 : 0.5;
+      const m = 0.02 + share * 0.05 * k;
+      const cell = {
+        ai_pool: pool, share, n_ai: Math.round(share * 40), n_seeds: 20, censored: share > 0.7 ? 1 : 0,
+        max: { mean: m, ci95: [m * 0.8, m * 1.25] },
+        max_median5: { mean: m * 0.5, ci95: [m * 0.4, m * 0.6] },
+        recovery: { mean: 40 + share * 100 * k, ci95: [30 + share * 80 * k, 55 + share * 130 * k] },
+      };
+      if (pool === 'P') Object.assign(cell, { runs_with_P40: Math.round(share * 20), max_without_P40_runs: share > 0 && share < 1 ? m * 0.6 : null });
+      return cell;
+    }),
+  );
+  writeFileSync(resolve(mock, 'mixer.json'), JSON.stringify({ run_id: 'FIXTURE-mixer', exploratory: true, seeds: Array.from({ length: 20 }, (_, i) => 9000 + i), cells }, null, 1));
+  writeFileSync(
+    resolve(mock, 'fix_comparison.json'),
+    JSON.stringify(
+      {
+        runs: { before: ['FIXTURE-e1-before', 'FIXTURE-e2-before'], after: ['FIXTURE-e1-after', 'FIXTURE-e2-after'] },
+        e1: { P: { before: 0.5, after: 0.6, before_neff: 20, after_neff: 24 }, C: { before: 0.3, after: 0.3, before_neff: 12, after_neff: 12 }, N: { before: 0.1, after: 0.1, before_neff: 4, after_neff: 4 } },
+        e2: { P: { before: 0.1, after: 0.08 }, C: { before: 0.02, after: 0.02 }, N: { before: 0.03, after: 0.03 }, none: { before: 0.02, after: 0.02 }, 'P-C': { before: { point: 0.1, ci95: [0.05, 0.15] }, after: { point: 0.06, ci95: [0.03, 0.09] } } },
+        verdicts: { H1: { before: 'opposite', after: 'opposite' }, H2: { before: 'contradicted', after: 'contradicted' }, H3: { before: 'supported', after: 'supported' }, H3b: { before: 'supported', after: 'supported' } },
+        silenced: ['P04', 'P35'],
+      },
+      null,
+      1,
+    ),
+  );
+}

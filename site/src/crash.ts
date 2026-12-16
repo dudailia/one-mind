@@ -4,8 +4,9 @@
 // Below it, the leave-one-out figure (exploratory, post-hoc, run e2-loo). Motion only answers the user.
 
 import { scaleLinear } from 'd3-scale';
-import { esc, fmt, looShare, missing, pct, signed, source, tag, words } from './copy';
-import { isCI, isNum, type E2, type Persona, type Pool, type Replay } from './data';
+import { botHref } from './badge';
+import { esc, fmt, looBots, missing, orList, pct, signed, source, tagEnd, words } from './copy';
+import { isCI, isNum, whenNear, type E2, type Persona, type Pool, type Replay } from './data';
 
 type Market = Pool | 'none';
 const MARKET_LABEL: Record<Market, string> = { P: 'Persona bots', C: 'Classic designs', N: 'Plain-prompt bots', none: 'Background only' };
@@ -79,15 +80,36 @@ function bestAsk(p: Prepared, i: number): number | null {
   return lv.length ? Math.min(...lv.map((l) => l[0])) * p.priceScale : null;
 }
 
-export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E2 | null, personaList: Persona[]): void {
+/** Replays are large (about 280 KB gzipped together), so they load only when the section nears the
+ *  viewport: the persona and classic markets first (the classic one is drawn behind the persona price),
+ *  the other two on the first toggle (critique round 2, SHOULD-11). */
+export function initCrash(loadReplay: (k: Market) => Promise<Replay | null>, e2: E2 | null, personaList: Persona[]): void {
+  const fig = document.getElementById('crash-fig')!;
+  const sec = document.getElementById('crash')!;
+  whenNear(sec, () => {
+    Promise.all([loadReplay('P'), loadReplay('C')]).then(([p, c]) => buildCrash({ P: p, C: c }, loadReplay, e2, personaList));
+  });
+  // Until then, keep the space roughly reserved so the page does not jump.
+  fig.innerHTML = '<p class="missing loading">Loading the replay.</p>';
+}
+
+function buildCrash(
+  replays: Partial<Record<Market, Replay | null>>,
+  loadReplay: (k: Market) => Promise<Replay | null>,
+  e2: E2 | null,
+  personaList: Persona[],
+): void {
   const intro = document.getElementById('crash-intro')!;
   const fig = document.getElementById('crash-fig')!;
   const personas = new Map(personaList.map((p) => [p.id, p]));
   const order: Market[] = ['P', 'C', 'N', 'none'];
   const prepared = new Map<Market, Prepared>();
+  const failed = new Set<Market>();
   for (const k of order) {
+    if (!(k in replays)) continue;
     const p = prepare(replays[k] ?? null, k, personas);
     if (p) prepared.set(k, p);
+    else failed.add(k);
   }
 
   const any = prepared.values().next().value as Prepared | undefined;
@@ -107,7 +129,6 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
 
   if (!any) {
     fig.innerHTML = missing('The sell-shock replay', 'replay_P.json and replay_C.json', 'experiment E2');
-    looFigure(fig, e2, personas, true);
     return;
   }
 
@@ -121,16 +142,14 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
         <button type="button" class="btn quiet" data-act="zoom" aria-pressed="false">Zoom to the gap</button>
         <fieldset class="seg" data-g="speed"><legend>Playback speed</legend>${SPEEDS.map((s, i) => `<label><input type="radio" name="speed" value="${s}" ${i === 0 ? 'checked' : ''}><span>${s}×</span></label>`).join('')}</fieldset>
         <fieldset class="seg" data-g="pool"><legend>Market</legend>${order
-          .filter((k) => prepared.has(k))
-          .map((k, i) => `<label><input type="radio" name="pool" value="${k}" ${i === 0 ? 'checked' : ''}><span>${MARKET_LABEL[k]}</span></label>`)
+          .filter((k) => !failed.has(k))
+          .map((k) => `<label><input type="radio" name="pool" value="${k}" ${k === any.pool ? 'checked' : ''}><span>${MARKET_LABEL[k]}</span></label>`)
           .join('')}</fieldset>
         <div class="scrub"><label for="scrub">Step</label><input id="scrub" type="range" min="0" step="1" /></div>
       </div>
       <dl class="crash-readout" aria-live="off">
-        <div><dt>Step</dt><dd data-k="t"></dd></div>
         <div><dt>Price</dt><dd data-k="mid"></dd></div>
-        <div><dt>Fundamental value</dt><dd data-k="f"></dd></div>
-        <div><dt>Gap</dt><dd data-k="gap"></dd></div>
+        <div><dt>Gap from value</dt><dd data-k="gap"></dd></div>
         <div><dt>Best bid</dt><dd data-k="bb"></dd></div>
       </dl>
     </div>
@@ -144,25 +163,35 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
   const zoomBtn = fig.querySelector<HTMLButtonElement>('[data-act="zoom"]')!;
   const scrub = fig.querySelector<HTMLInputElement>('#scrub')!;
   const out = (k: string): HTMLElement => fig.querySelector(`[data-k="${k}"]`)!;
-  const missingPools = order.filter((k) => !prepared.has(k));
-  if (missingPools.length) {
-    fig.insertAdjacentHTML(
-      'beforeend',
-      missing(`The ${missingPools.map((k) => MARKET_LABEL[k].toLowerCase()).join(' and ')} replay`, missingPools.map((k) => `replay_${k}.json`).join(', '), 'experiment E2'),
-    );
-  }
-  looFigure(fig, e2, personas, false);
+  const missingNote = document.createElement('div');
+  fig.appendChild(missingNote);
+  const showMissing = (): void => {
+    const gone = order.filter((k) => failed.has(k));
+    missingNote.innerHTML = gone.length
+      ? missing(`The ${gone.map((k) => MARKET_LABEL[k].toLowerCase()).join(' and ')} replay`, gone.map((k) => `replay_${k}.json`).join(', '), 'experiment E2')
+      : '';
+  };
+  showMissing();
 
-  // Shared price domain across markets so the toggle compares like with like.
+  // Shared price domain across loaded markets so the toggle compares like with like.
   let lo = Infinity;
   let hi = -Infinity;
-  for (const p of prepared.values()) {
-    for (let i = 0; i < p.n; i++) {
-      lo = Math.min(lo, p.r.mid[i], p.r.f[i]);
-      hi = Math.max(hi, p.r.mid[i], p.r.f[i]);
+  let padY = 1;
+  const domain = (): void => {
+    for (const p of prepared.values()) {
+      for (let i = 0; i < p.n; i++) {
+        lo = Math.min(lo, p.r.mid[i], p.r.f[i]);
+        hi = Math.max(hi, p.r.mid[i], p.r.f[i]);
+      }
     }
-  }
-  const padY = (hi - lo) * 0.08 || 1;
+    padY = (hi - lo) * 0.08 || 1;
+  };
+  domain();
+  /** The classic market of the same seed, drawn faintly behind the persona price (critique round 2, SHOULD-1). */
+  const ghost = (): Prepared | null => {
+    const c = prepared.get('C');
+    return cur.pool === 'P' && c && isNum(c.r.seed) && c.r.seed === cur.r.seed ? c : null;
+  };
 
   let cur: Prepared = any;
   let idx = cur.worst;
@@ -184,7 +213,7 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
   const readColors = (): void => {
     const cs = getComputedStyle(document.documentElement);
     C = {};
-    for (const k of ['ground', 'ink', 'ink-2', 'rule', 'rule-soft', 'plate', 'signal', 'plain', 'mustard', 'oxblood', 'pine', 'cobalt', 'plum']) {
+    for (const k of ['ground', 'ink', 'ink-2', 'rule', 'rule-soft', 'plate', 'signal', 'plain', 'line-b', 'mustard', 'oxblood', 'pine', 'cobalt', 'plum']) {
       C[k] = cs.getPropertyValue(`--${k}`).trim();
     }
   };
@@ -199,7 +228,7 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
   let perRow = 1;
   const CHART_H_WIDE = 300;
   const CHART_H_NARROW = 230;
-  const LADDER_H_NARROW = 176;
+  const LADDER_H_NARROW = 196;
   const setup = (cv: HTMLCanvasElement, c: CanvasRenderingContext2D, h: number): void => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr);
@@ -284,6 +313,20 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
     }
     ctx.globalAlpha = 1;
 
+    // classic designs, same seed (persona view only): a thin Slate line behind the persona price
+    const gh = ghost();
+    if (gh) {
+      ctx.strokeStyle = C['line-b'];
+      ctx.globalAlpha = 0.8;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      const t0 = r.t[va];
+      const t1 = r.t[vb];
+      for (let i = 0; i < gh.n; i++) if (gh.r.t[i] >= t0 && gh.r.t[i] <= t1) ctx.lineTo(x(gh.r.t[i]), y(gh.r.mid[i]));
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
     // fundamental
     ctx.strokeStyle = C['ink-2'];
     ctx.setLineDash([5, 4]);
@@ -293,12 +336,14 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // price: faint ahead of the playhead, solid behind it
-    ctx.strokeStyle = C.rule;
-    ctx.lineWidth = 1;
+    // price: faint ink ahead of the playhead, solid behind it
+    ctx.strokeStyle = C.ink;
+    ctx.globalAlpha = 0.3;
+    ctx.lineWidth = 1.25;
     ctx.beginPath();
     for (let i = Math.max(idx, va); i <= vb; i++) ctx.lineTo(x(r.t[i]), y(r.mid[i]));
     ctx.stroke();
+    ctx.globalAlpha = 1;
     ctx.strokeStyle = C.ink;
     ctx.lineWidth = 2;
     ctx.lineJoin = 'round';
@@ -397,6 +442,7 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
     key(lineKey([5, 4], C['ink-2'], 1.5), 'Fundamental value');
     key(boxKey(C.signal, 0.35), 'Sell shock');
     key(boxKey(C.rule, 0.45), 'Gap from value');
+    if (gh) key(lineKey([], C['line-b'], 1.5), 'Classic designs, same seed');
 
     if (wide) drawLadder(ctx, { x: W * 0.74, y: 0, w: W * 0.26, h: CHART_H_WIDE });
     else drawLadder(bctx, { x: 0, y: 0, w: W, h: LADDER_H_NARROW });
@@ -405,9 +451,7 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
     // readout
     const gap = r.f[idx] ? (r.mid[idx] - r.f[idx]) / r.f[idx] : NaN;
     const bb = bestBid(cur, idx);
-    out('t').textContent = String(r.t[idx]);
     out('mid').textContent = fmt(r.mid[idx], 2);
-    out('f').textContent = fmt(r.f[idx], 2);
     out('gap').textContent = isNum(gap) ? pct(gap, 2) : 'n/a';
     out('bb').textContent = bb ? `${fmt(bb.price, 2)}${bb.owner ? `, ${ownerName(cur, bb.owner)}` : ''}` : 'none';
     scrub.value = String(idx);
@@ -449,7 +493,8 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
       c.fillText(d.p.toFixed(2), x0 + labW, yy + rowH / 2);
       const bw = Math.max(1, (d.q / cur.maxQty) * barMax);
       bar(side, x0 + labW + 6, yy, bw, rowH);
-      if (hasOwners && d.o) {
+      // Only bot-owned levels and the background maker are named; background traders stay unlabelled.
+      if (hasOwners && d.o && d.o !== 'ZI') {
         c.textAlign = 'left';
         c.font = font(11, isBot(d.o) ? 700 : 400);
         c.fillStyle = isBot(d.o) ? C.ink : C['ink-2'];
@@ -460,7 +505,7 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
       // Phone: bids and asks side by side, best price at the top of each column.
       const colW = (box.w - 14) / 2;
       const top = box.y + 44;
-      const rowH = Math.min(15, (box.h - 50) / 8);
+      const rowH = Math.min(15, (box.h - 44 - 22) / 8);
       ([['b', bids, 'Bids'], ['a', asks, 'Asks']] as const).forEach(([side, levels, title], k) => {
         const x0 = box.x + k * (colW + 14);
         c.font = font(12, 500);
@@ -480,8 +525,31 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
     c.textAlign = 'left';
     c.fillStyle = C['ink-2'];
     const ky = box.y + box.h - 8;
-    c.fillText(hasOwners ? 'Bar = size; name = who owns most of that level' : 'Bar length = size', box.x, ky);
+    c.fillText(hasOwners ? 'Bar = size; named if a bot or the maker owns most' : 'Bar length = size', box.x, ky);
   }
+
+  /** Badge rectangles in the strip (canvas coordinates), for click-to-open. */
+  const hits: { x: number; y: number; w: number; h: number; id: string }[] = [];
+  let hitTop = 0;
+  const botKey = (id: string): string | null => {
+    const pool = cur.pool === 'none' ? null : cur.pool;
+    return pool ? `${pool}/${id}` : null;
+  };
+  book.addEventListener('click', (ev) => {
+    const rect = book.getBoundingClientRect();
+    const px = ev.clientX - rect.left;
+    const py = ev.clientY - rect.top;
+    const h = hits.find((b) => px >= b.x - 2 && px <= b.x + b.w + 2 && py >= b.y - 2 && py <= b.y + b.h + 2);
+    const k = h ? botKey(h.id) : null;
+    if (k) window.location.hash = botHref(k);
+  });
+  book.addEventListener('mousemove', (ev) => {
+    const rect = book.getBoundingClientRect();
+    const px = ev.clientX - rect.left;
+    const py = ev.clientY - rect.top;
+    book.style.cursor = hits.some((b) => px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) ? 'pointer' : '';
+  });
+  void hitTop;
 
   /** Steps over which a sell pulse fades: about 300 ms of playback, or just this step when paused. */
   const pulseSpan = (): number => (playing ? Math.max(1, Math.round(0.3 * (zoom ? ZOOM_RATE : BASE_RATE) * speed)) : 1);
@@ -499,6 +567,10 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
     }
     const bb = bestBid(cur, idx);
     const holder = bb && isBot(bb.owner) ? cur.indexOf.get(bb.owner!) ?? -1 : -1;
+    const rr = cur.r;
+    const inShockNow = isNum(rr.shock_step) && isNum(rr.shock_end) && rr.t[idx] >= rr.shock_step && rr.t[idx] < rr.shock_end;
+    hits.length = 0;
+    hitTop = box.y;
     let shown = labels.map((_, i) => i);
     let top = box.y;
     if (!wide) {
@@ -512,7 +584,7 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
       const sellers = shown.filter((i) => i !== holder).length;
       const more = shown.length > perRow ? `, ${shown.length - perRow} more not shown` : '';
       c.fillText(
-        `${holder >= 0 ? 'Ringed: holds the best bid. ' : ''}${sellers ? `Red outline: selling now${more}` : 'No bot selling at this step'}`,
+        `${holder >= 0 ? 'Ringed: holds the best bid. ' : ''}${sellers ? `${inShockNow ? 'Red outline' : 'Outline'}: selling now${more}` : 'No bot selling at this step'}`,
         box.x,
         box.y + 8,
       );
@@ -543,9 +615,11 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
         c.lineWidth = 2;
         c.strokeRect(bx - 3, by - 3, bw + 6, bh + 6);
       }
+      hits.push({ x: bx, y: by, w: bw, h: bh, id: lab.id });
       if (glow[i] > 0) {
         c.globalAlpha = glow[i];
-        c.strokeStyle = C.signal;
+        // Signal only for selling inside the shock window; ordinary selling gets an ink outline.
+        c.strokeStyle = inShockNow ? C.signal : C.ink;
         c.lineWidth = 2.5;
         c.strokeRect(bx + 1.25, by + 1.25, bw - 2.5, bh - 2.5);
         c.globalAlpha = 1;
@@ -562,13 +636,13 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
     const ba = bestAsk(cur, w);
     const inShock = isNum(r.shock_step) && isNum(r.shock_end) && r.t[w] >= r.shock_step && r.t[w] < r.shock_end;
     const parts: string[] = [`In this ${MARKET_ADJ[cur.pool]} market the largest gap came at step ${r.t[w]}${inShock ? ', inside the shock' : ''}.`];
-    const topBot = e2?.robustness?.largest_drop_when_removed?.P?.[0];
     if (bb) {
       const owners = r.bid_owners?.[w] ?? [];
       const name = ownerName(cur, bb.owner);
       if (bb.owner && isBot(bb.owner)) {
         const only = owners.length > 0 && owners.every((o) => o === bb.owner);
-        const how = bb.owner === topBot && cur.pool === 'P' ? ', one of the deep bids it spaces out by its own volatility estimate' : '';
+        const below = r.f[w] ? (r.f[w] - bb.price) / r.f[w] : NaN;
+        const how = isNum(below) && below > 0 ? `, ${pct(below, 1)} below fundamental value` : '';
         parts.push(
           `${only ? `The only bids left in the book were ${name}’s` : `The best bid was ${name}’s`}: ${bb.qty} ${bb.qty === 1 ? 'share' : 'shares'} at ${fmt(bb.price)}${how}.`,
         );
@@ -600,11 +674,13 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
     out('event').innerHTML = eventText();
     const strip = cur.labels.length
       ? wide
-        ? 'Badges are the active bots: ringed, holding the best bid; red outline, selling.'
-        : 'Under the order book: the bot holding the best bid (ringed) and the bots selling now.'
+        ? 'Badges are the active bots (click one to open its page): ringed, holding the best bid; outlined, selling (red inside the shock window).'
+        : 'Under the order book: the bot holding the best bid (ringed) and the bots selling now; tap one to open its page.'
       : 'This market has no active bots, only the background liquidity.';
     const run = r.replay_run_id ? `From replay_${esc(cur.pool)}.json, run ${esc(r.replay_run_id)} (exploratory replay of ${esc(r.run_id ?? 'the primary run')}).` : source(`replay_${esc(cur.pool)}.json`, r);
-    out('cap').innerHTML = `${MARKET_LABEL[cur.pool]} market${isNum(r.seed) ? `, seed ${r.seed}` : ''}. ${strip} In the book, “maker” is the background market maker and “background” the background traders. ${run}`;
+    const g = ghost();
+    const ghostCap = g ? ` The thin blue line is the classic-design market on the same seed (${source(`replay_C.json`, g.r).replace(/^From /, 'from ').replace(/\.$/, '')}).` : '';
+    out('cap').innerHTML = `${MARKET_LABEL[cur.pool]} market${isNum(r.seed) ? `, seed ${r.seed}` : ''}. ${strip} In the book, “maker” is the background market maker; unlabelled levels belong to the background traders.${ghostCap} ${run}`;
     scrub.max = String(cur.n - 1);
   }
 
@@ -667,9 +743,8 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
     draw();
   });
   fig.querySelectorAll<HTMLInputElement>('input[name="speed"]').forEach((el) => el.addEventListener('change', () => (speed = Number(el.value))));
-  fig.querySelectorAll<HTMLInputElement>('input[name="pool"]').forEach((el) =>
-    el.addEventListener('change', () => {
-      const next = prepared.get(el.value as Market);
+  const switchTo = (k: Market): void => {
+      const next = prepared.get(k);
       if (!next) return;
       const t = cur.r.t[idx];
       cur = next;
@@ -680,6 +755,24 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
       size();
       setCaption();
       draw();
+  };
+  fig.querySelectorAll<HTMLInputElement>('input[name="pool"]').forEach((el) =>
+    el.addEventListener('change', () => {
+      const k = el.value as Market;
+      if (prepared.has(k)) return switchTo(k);
+      loadReplay(k).then((rep) => {
+        const p = prepare(rep, k, personas);
+        if (!p) {
+          failed.add(k);
+          showMissing();
+          el.closest('label')?.remove();
+          (fig.querySelector<HTMLInputElement>(`input[name="pool"][value="${cur.pool}"]`) as HTMLInputElement | null)?.click();
+          return;
+        }
+        prepared.set(k, p);
+        domain();
+        if (el.checked) switchTo(k);
+      });
     }),
   );
 
@@ -696,54 +789,84 @@ export function initCrash(replays: Partial<Record<Market, Replay | null>>, e2: E
   }).observe(fig);
 }
 
-/** Exploratory, post-hoc: persona minus classic (largest gap) with each persona bot removed in turn. */
-function looFigure(host: HTMLElement, e2: E2 | null, personas: Map<string, Persona>, standalone: boolean): void {
+/** Exploratory, post-hoc: persona minus classic (largest gap) with each persona bot removed in turn.
+ *  Every bot whose removal moves P − C by more than half of the full effect is drawn as its pit badge,
+ *  linked to its page (critique round 2, MUST-2). */
+export function looFigure(host: HTMLElement, e2: E2 | null, personaList: Persona[]): void {
+  const personas = new Map(personaList.map((p) => [p.id, p]));
   const r = e2?.robustness;
   const loo = r?.leave_one_out_P;
-  const share = looShare(e2);
+  const movers = looBots(e2);
   const wrap = document.createElement('div');
   wrap.className = 'loo';
   host.appendChild(wrap);
-  if (!loo || !share || standalone) {
-    wrap.innerHTML = `<h3 class="minor">${tag()}: remove one bot at a time</h3>${missing('The leave-one-out analysis', 'e2.json (robustness)', 'the e2-loo script')}`;
+  const asRunF = e2?.comparisons?.['P-C']?.max_dev?.point;
+  if (!loo || !isNum(asRunF)) {
+    wrap.innerHTML = `<h3 class="minor">Remove one bot at a time${tagEnd()}</h3>${missing('The leave-one-out analysis', 'e2.json (robustness)', 'the e2-loo script')}`;
     return;
   }
-  const asRun = e2!.comparisons!['P-C']!.max_dev!.point! * 100;
+  const asRun = asRunF * 100;
   const rows = Object.entries(loo)
     .filter(([, v]) => isNum(v.P_minus_C_max?.point))
     .map(([id, v]) => ({ id, v: v.P_minus_C_max!.point! * 100 }));
-  const top = personas.get(share.bot);
-  const badge = top?.badge ?? share.bot;
-  const others = rows.filter((d) => d.id !== share.bot).map((d) => d.v);
-  const lc = (s?: string): string => (s ? s.charAt(0).toLowerCase() + s.slice(1) : '');
-  const who = top ? `${esc(badge)} (${esc(share.bot)}), written for ${/^[aeiou]/i.test(top.archetype ?? '') ? 'an' : 'a'} ${esc(lc(top.archetype))}${top.era ? ` (${esc(top.era)})` : ''}` : esc(badge);
-  const ci = share.without.ci95;
-  wrap.innerHTML = `<div class="col"><h3 class="minor">${tag()}: without ${esc(badge)}, the difference all but disappears.</h3>
-    <p class="lede">We re-ran the ${isNum(e2!.n_seeds) ? words(e2!.n_seeds!) : ''} persona markets ${words(rows.length)} times, each time without one persona bot. With all ${words(rows.length)}, persona minus classic is ${signed(asRun, 1)} points; without any one of ${words(others.length)} bots it stays between ${signed(Math.min(...others), 1)} and ${signed(Math.max(...others), 1)}. Without ${who}, it is ${signed(share.without.point! * 100, 2)}${isCI(ci) ? ` (95% CI ${fmt(ci[0] * 100, 2)} to ${fmt(ci[1] * 100, 2)})` : ''}.</p></div>
+  const marked = new Set(movers.map((m) => m.bot));
+  const badge = (id: string): string => personas.get(id)?.badge ?? id;
+  const others = rows.filter((d) => !marked.has(d.id)).map((d) => d.v);
+  const ciTxt = (ci: unknown): string => (isCI(ci) ? ` (95% CI ${fmt(ci[0] * 100, 2)} to ${fmt(ci[1] * 100, 2)})` : '');
+  const names = movers.map((m) => esc(badge(m.bot)));
+  const heading = !movers.length
+    ? `No single persona bot carries the difference`
+    : movers.length === 1
+      ? movers[0].share >= 0.8
+        ? `Without ${names[0]}, the difference all but disappears`
+        : `Without ${names[0]}, most of the difference disappears`
+      : `Without ${orList(names)}, most of the difference disappears`;
+  // Badge plus era only: the archetypes are one click away on each bot's page (iteration 4, page length).
+  const without = movers.map((m) => `without ${esc(badge(m.bot))}${personas.get(m.bot)?.era ? ` (${esc(personas.get(m.bot)!.era!)})` : ''}, it is ${signed(m.without.point! * 100, 2)}${ciTxt(m.without.ci95)}`);
+  const rest = others.length
+    ? `without any ${movers.length ? 'other ' : ''}single bot it stays between ${signed(Math.min(...others), 1)} and ${signed(Math.max(...others), 1)}`
+    : '';
+  const sentences = [...without, rest].filter(Boolean);
+  const listed = sentences.length > 1 ? `${sentences.slice(0, -1).join('; ')}; ${sentences[sentences.length - 1]}` : sentences[0] ?? '';
+  const nSeeds = isNum(e2!.n_seeds) ? `${words(e2!.n_seeds!)} ` : '';
+  wrap.innerHTML = `<div class="col"><h3 class="minor">${heading}.${tagEnd()}</h3>
+    <p class="lede">We re-ran the ${nSeeds}persona markets ${words(rows.length)} times, each time without one persona bot. With all ${words(rows.length)}, persona minus classic is ${signed(asRun, 1)} points on the largest gap. ${listed.charAt(0).toUpperCase() + listed.slice(1)}.${movers.length > 1 ? ' The effects are not additive: each of these bots alone carries most of the gap.' : ''}</p></div>
     <div class="chart loo-chart"></div>
-    <p class="cap">Mean largest gap after the shock, persona minus classic markets, in percentage points; one dot per removed bot. ${source('e2.json (robustness)', r ?? null)}</p>`;
+    <p class="cap">Mean largest gap after the shock, persona minus classic markets, in percentage points; one dot per removed bot${movers.length ? `; a badge marks each bot whose removal erases more than half of the difference (click it to open its page)` : ''}. ${source('e2.json (robustness)', r ?? null)}</p>`;
   const el = wrap.querySelector<HTMLElement>('.loo-chart')!;
   const render = (): void => {
     const W = el.clientWidth || 600;
-    const H = 96;
-    const cy = 44;
-    const x = scaleLinear().domain([Math.min(0, ...rows.map((d) => d.v)), Math.max(asRun, ...rows.map((d) => d.v))]).nice().range([10, W - 10]);
-    let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(`Persona minus classic with one bot removed: ${badge} ${fmt(share.without.point! * 100, 2)} points, the other ${others.length} between ${fmt(Math.min(...others), 1)} and ${fmt(Math.max(...others), 1)}.`)}">`;
+    const H = 104;
+    const cy = 50;
+    const vals = rows.map((d) => d.v);
+    const x = scaleLinear().domain([Math.min(0, ...vals), Math.max(asRun, ...vals)]).nice().range([10, W - 10]);
+    const aria = `Persona minus classic with one bot removed: ${movers.map((m) => `${badge(m.bot)} ${fmt(m.without.point! * 100, 2)} points`).join(', ')}${others.length ? `${movers.length ? ', the other' : ''} ${others.length} between ${fmt(Math.min(...others), 1)} and ${fmt(Math.max(...others), 1)}` : ''}.`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(aria)}">`;
     for (const t of x.ticks(6)) s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="14" y2="${H - 20}"/><text x="${x(t)}" y="${H - 4}" text-anchor="middle">${fmt(t, 0)}</text>`;
     s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="10" y2="${H - 20}"/>`;
-    s += `<line class="mark" x1="${x(asRun)}" x2="${x(asRun)}" y1="10" y2="${H - 20}"/><text class="mark-label" x="${x(asRun) + 5}" y="12">all ${rows.length} bots</text>`;
+    s += `<line class="mark" x1="${x(asRun)}" x2="${x(asRun)}" y1="10" y2="${H - 20}"/><text class="mark-label" x="${x(asRun) - 5}" y="12" text-anchor="end">all ${rows.length} bots</text>`;
     rows.forEach((d, k) => {
-      if (d.id === share.bot) return;
+      if (marked.has(d.id)) return;
       const jitter = (((k * 7919) % 13) / 13 - 0.5) * 18;
       s += `<circle class="seed" cx="${x(d.v).toFixed(1)}" cy="${(cy + jitter).toFixed(1)}" r="3.4"/>`;
     });
-    // the removed bot that matters, drawn as its pit badge
+    // each removed bot that matters, drawn as its pit badge and linked to its page; labels alternate above/below
     const bw = 40;
     const bh = 28;
-    const bx = Math.max(2, x(share.without.point! * 100) - bw / 2);
-    const jacket = top?.jacket ? `var(--${top.jacket})` : 'var(--plain)';
-    s += `<g transform="translate(${bx.toFixed(1)},${cy - bh / 2})"><rect width="${bw}" height="${bh}" rx="2" fill="${jacket}"/><rect x="2.5" y="6" width="${bw - 5}" height="${bh - 8.5}" rx="1" fill="var(--plate)"/><text class="loo-badge" x="${bw / 2}" y="${6 + (bh - 8.5) / 2 + 0.5}" text-anchor="middle" dominant-baseline="middle">${esc(badge)}</text></g>`;
-    s += `<text class="row-label" x="${bx.toFixed(1)}" y="${cy - bh / 2 - 6}">without ${esc(badge)}</text>`;
+    let prevRight = -Infinity;
+    movers.forEach((m, j) => {
+      const id = m.bot;
+      const p = personas.get(id);
+      let bx = Math.max(2, Math.min(W - bw - 2, x(m.without.point! * 100) - bw / 2));
+      const lift = bx < prevRight + 4 ? (j % 2 ? 1 : -1) : 0;
+      prevRight = bx + bw;
+      const by = cy - bh / 2 + lift * 18;
+      const jacket = p?.jacket ? `var(--${p.jacket})` : 'var(--plain)';
+      const above = j % 2 === 0;
+      s += `<a href="${botHref(`P/${id}`)}" aria-label="Open ${esc(badge(id))}’s page"><g class="loo-b" transform="translate(${bx.toFixed(1)},${by})"><rect class="hit" x="-4" y="-4" width="${bw + 8}" height="${bh + 8}" fill="transparent"/><rect width="${bw}" height="${bh}" rx="2" fill="${jacket}"/><rect x="2.5" y="6" width="${bw - 5}" height="${bh - 8.5}" rx="1" fill="var(--plate)"/><text class="loo-badge" x="${bw / 2}" y="${6 + (bh - 8.5) / 2 + 0.5}" text-anchor="middle" dominant-baseline="middle">${esc(badge(id))}</text></g></a>`;
+      s += `<text class="row-label" x="${bx.toFixed(1)}" y="${above ? by - 6 : by + bh + 14}">without ${esc(badge(id))}</text>`;
+      bx = 0;
+    });
     s += `<line class="axis" x1="${x.range()[0]}" x2="${x.range()[1]}" y1="${H - 20}" y2="${H - 20}"/></svg>`;
     el.innerHTML = s;
   };
