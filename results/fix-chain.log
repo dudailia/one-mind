@@ -1,0 +1,727 @@
+[10:42:33] uv run python scripts/run_e1.py --run-id e1-fix-rerun --workers 3
+E1 done in 194s -> /Users/iliaduda/code/one-mind/results/e1-fix-rerun
+[10:45:47] exit 0
+[10:45:47] uv run python scripts/run_e2.py --run-id e2-fix-rerun --workers 3
+E2 done in 447s -> /Users/iliaduda/code/one-mind/results/e2-fix-rerun
+[10:53:14] exit 0
+[10:53:14] uv run python scripts/compare_runs.py e1-fix e1-fix-rerun
+{
+ "a": "e1-fix",
+ "b": "e1-fix-rerun",
+ "files": {
+  "e1_bots.json": {
+   "identical": true
+  },
+  "e1_mids.npy": {
+   "identical": true
+  },
+  "e1_positions_C.npy": {
+   "identical": true
+  },
+  "e1_positions_N.npy": {
+   "identical": true
+  },
+  "e1_positions_P.npy": {
+   "identical": true
+  },
+  "e1_stats.json": {
+   "identical": true
+  },
+  "e1_tapes.json": {
+   "identical": true
+  }
+ },
+ "only_in_one": [],
+ "all_identical": true
+}
+[10:53:14] exit 0
+[10:53:14] uv run python scripts/compare_runs.py e2-fix e2-fix-rerun
+{
+ "a": "e2-fix",
+ "b": "e2-fix-rerun",
+ "files": {
+  "e2_C.npz": {
+   "identical": true,
+   "differing_arrays": []
+  },
+  "e2_N.npz": {
+   "identical": true,
+   "differing_arrays": []
+  },
+  "e2_P.npz": {
+   "identical": true,
+   "differing_arrays": []
+  },
+  "e2_none.npz": {
+   "identical": true,
+   "differing_arrays": []
+  },
+  "e2_replay_C.json": {
+   "identical": true
+  },
+  "e2_replay_N.json": {
+   "identical": true
+  },
+  "e2_replay_P.json": {
+   "identical": true
+  },
+  "e2_replay_none.json": {
+   "identical": true
+  },
+  "e2_stats.json": {
+   "identical": true
+  }
+ },
+ "only_in_one": [],
+ "all_identical": true
+}
+[10:53:15] exit 0
+[10:53:15] uv run python scripts/analyze_e3.py --e1-run e1-fix
+{
+ "twins": 1,
+ "top_pairs_P": [
+  {
+   "a": "P25",
+   "b": "P33",
+   "corr": 0.9834369012598789
+  },
+  {
+   "a": "P16",
+   "b": "P39",
+   "corr": 0.6807369939175583
+  },
+  {
+   "a": "P24",
+   "b": "P39",
+   "corr": 0.6558547287901576
+  },
+  {
+   "a": "P39",
+   "b": "P40",
+   "corr": 0.576537084519257
+  },
+  {
+   "a": "P16",
+   "b": "P24",
+   "corr": 0.5085019419668823
+  }
+ ],
+ "code_vs_behavior": {
+  "P": {
+   "n_pairs": 666,
+   "spearman_token_vs_behavior": 0.08329247042973731,
+   "spearman_ast_vs_behavior": 0.11867005575885517,
+   "mean_token_jaccard": 0.08843733483952607,
+   "mean_ast_jaccard": 0.16431486853202087
+  },
+  "N": {
+   "n_pairs": 780,
+   "spearman_token_vs_behavior": 0.16275851211229744,
+   "spearman_ast_vs_behavior": 0.12113906424439154,
+   "mean_token_jaccard": 0.12126377466419717,
+   "mean_ast_jaccard": 0.2567819262952609
+  },
+  "C": {
+   "n_pairs": 780,
+   "spearman_token_vs_behavior": 0.1362048087021975,
+   "spearman_ast_vs_behavior": 0.16119242406065204,
+   "mean_token_jaccard": 0.507424397953878,
+   "mean_ast_jaccard": 0.4690801089724581
+  }
+ },
+ "traits": [
+  {
+   "trait": "horizon",
+   "feature": "activity",
+   "spearman": -0.5494655786203422,
+   "n": 40
+  },
+  {
+   "trait": "horizon",
+   "feature": "mean_abs_position",
+   "spearman": 0.15978183143980662,
+   "n": 40
+  },
+  {
+   "trait": "horizon",
+   "feature": "turnover_per_1000",
+   "spearman": -0.6195200898559705,
+   "n": 40
+  },
+  {
+   "trait": "horizon",
+   "feature": "trend_score",
+   "spearman": 0.0035511317638303973,
+   "n": 36
+  },
+  {
+   "trait": "risk",
+   "feature": "activity",
+   "spearman": -0.045257957980463025,
+   "n": 38
+  },
+  {
+   "trait": "risk",
+   "feature": "mean_abs_position",
+   "spearman": 0.14608581373440596,
+   "n": 38
+  },
+  {
+   "trait": "risk",
+   "feature": "turnover_per_1000",
+   "spearman": 0.22355071065166846,
+   "n": 38
+  },
+  {
+   "trait": "risk",
+   "feature": "trend_score",
+   "spearman": 0.18869837884483473,
+   "n": 36
+  }
+ ]
+}
+[10:53:17] exit 0
+[10:53:17] uv run python scripts/e1_subsets.py
+{
+ "median_activity": {
+  "P": 0.05176666666666667,
+  "N": 0.9663666666666667,
+  "C": 0.453
+ },
+ "thresholds": {
+  "0": {
+   "n_P": 37,
+   "P_neff_norm": 0.7527340949167964,
+   "n_C_eligible": 40,
+   "C_sizematched_median": 0.38201568033351263,
+   "C_sizematched_95": [
+    0.3530818295705261,
+    0.42793865069042647
+   ],
+   "C_frac_subsets_at_or_above_P": 0.0,
+   "n_N_eligible": 40,
+   "N_sizematched_median": 0.09764213820511063,
+   "N_sizematched_95": [
+    0.09411019694809282,
+    0.1005147943031378
+   ],
+   "N_frac_subsets_at_or_above_P": 0.0
+  },
+  "0.05": {
+   "n_P": 20,
+   "P_neff_norm": 0.7075242771752763,
+   "n_C_eligible": 35,
+   "C_sizematched_median": 0.4860086318208366,
+   "C_sizematched_95": [
+    0.3711254537830784,
+    0.6152210752879368
+   ],
+   "C_frac_subsets_at_or_above_P": 0.0,
+   "n_N_eligible": 40,
+   "N_sizematched_median": 0.1711149688990003,
+   "N_sizematched_95": [
+    0.1526187613816887,
+    0.19005862395062173
+   ],
+   "N_frac_subsets_at_or_above_P": 0.0
+  },
+  "0.2": {
+   "n_P": 11,
+   "P_neff_norm": 0.6214911235386814,
+   "n_C_eligible": 27,
+   "C_sizematched_median": 0.5428825562571608,
+   "C_sizematched_95": [
+    0.38507618458423626,
+    0.6782631212111959
+   ],
+   "C_frac_subsets_at_or_above_P": 0.137,
+   "n_N_eligible": 40,
+   "N_sizematched_median": 0.2818623684412572,
+   "N_sizematched_95": [
+    0.23951368854003588,
+    0.32708273073361543
+   ],
+   "N_frac_subsets_at_or_above_P": 0.0
+  },
+  "0.5": {
+   "n_P": 6,
+   "P_neff_norm": 0.5842778483628404,
+   "n_C_eligible": 19,
+   "C_sizematched_median": 0.6362089919627295,
+   "C_sizematched_95": [
+    0.409795517788659,
+    0.8106012927282784
+   ],
+   "C_frac_subsets_at_or_above_P": 0.691,
+   "n_N_eligible": 40,
+   "N_sizematched_median": 0.44150871541747927,
+   "N_sizematched_95": [
+    0.3597678691172861,
+    0.5346847788789754
+   ],
+   "N_frac_subsets_at_or_above_P": 0.0
+  }
+ },
+ "once": {
+  "P": [
+   "P18",
+   "P25",
+   "P27",
+   "P33"
+  ],
+  "N": [],
+  "C": []
+ },
+ "fam": {
+  "BRK": 0.08760410057909951,
+  "MAX": 0.08673792114178705,
+  "MMK": 0.2865820093316881,
+  "MOM": 0.0335848024928477,
+  "MRV": 0.2564315872395781,
+  "OFI": 0.1708611046825162,
+  "RSI": 0.1304984982252583,
+  "VAL": 0.9128844617952518
+ }
+}
+[10:53:28] exit 0
+[10:53:28] uv run python scripts/e2_diagnostics.py
+{
+ "identical_paths": {
+  "P": true,
+  "C": true,
+  "N": true,
+  "none": true
+ },
+ "per_pool": {
+  "P": {
+   "max_dev_mid": 0.11298266501117935,
+   "max_dev_two_sided": 0.11284455453254053,
+   "max_dev_last_trade": 0.3294305893512652,
+   "max_dev_vwap": 0.060545009512769504,
+   "one_sided_steps_mean": 9.06,
+   "no_bid_steps_mean": 8.76,
+   "shock_filled_mean": 1895.24,
+   "taker_sell_total_mean": 2834.8199999999997,
+   "taker_buy_total_mean": 3389.24,
+   "net_change_total_mean": -5.6800000000000015,
+   "top5_share_of_taker_selling": 0.5472093466251826
+  },
+  "C": {
+   "max_dev_mid": 0.02304098363882377,
+   "max_dev_two_sided": 0.02304098363882377,
+   "max_dev_last_trade": 0.023723837017876642,
+   "max_dev_vwap": 0.023217515360276653,
+   "one_sided_steps_mean": 104.82,
+   "no_bid_steps_mean": 75.42,
+   "shock_filled_mean": 1571.94,
+   "taker_sell_total_mean": 12320.76,
+   "taker_buy_total_mean": 12485.9,
+   "net_change_total_mean": 119.12,
+   "top5_share_of_taker_selling": 0.3437839873514296
+  },
+  "N": {
+   "max_dev_mid": 0.029379712041862772,
+   "max_dev_two_sided": 0.029379712041862772,
+   "max_dev_last_trade": 0.029469917556545024,
+   "max_dev_vwap": 0.02940689160262242,
+   "one_sided_steps_mean": 0.0,
+   "no_bid_steps_mean": 0.0,
+   "shock_filled_mean": 2000.0,
+   "taker_sell_total_mean": 7667.9,
+   "taker_buy_total_mean": 7239.3,
+   "net_change_total_mean": 104.42,
+   "top5_share_of_taker_selling": 0.4522255115481423
+  },
+  "none": {
+   "max_dev_mid": 0.014807388044091456,
+   "max_dev_two_sided": 0.01460102791416416,
+   "max_dev_last_trade": 0.015910637154161866,
+   "max_dev_vwap": 0.015109251720705026,
+   "one_sided_steps_mean": 30.86,
+   "no_bid_steps_mean": 30.86,
+   "shock_filled_mean": 1872.58
+  }
+ },
+ "P-C": {
+  "max_dev_mid": {
+   "point": 0.08994168137235559,
+   "ci95": [
+    0.05506972333854555,
+    0.1284175592480805
+   ],
+   "ci_bonferroni": [
+    0.047298229314344874,
+    0.13952732101492255
+   ],
+   "frac_boot_above_0": 1.0,
+   "n_pairs": 50
+  },
+  "max_dev_two_sided": {
+   "point": 0.08980357089371677,
+   "ci95": [
+    0.05484388628661973,
+    0.12838465728278656
+   ],
+   "ci_bonferroni": [
+    0.04703356998034638,
+    0.13945018441207815
+   ],
+   "frac_boot_above_0": 1.0,
+   "n_pairs": 50
+  },
+  "max_dev_last_trade": {
+   "point": 0.30570675233338857,
+   "ci95": [
+    0.2183778446194925,
+    0.39781098742074267
+   ],
+   "ci_bonferroni": [
+    0.1931280441477394,
+    0.42501433800142235
+   ],
+   "frac_boot_above_0": 1.0,
+   "n_pairs": 50
+  },
+  "max_dev_vwap": {
+   "point": 0.03732749415249285,
+   "ci95": [
+    0.019403248720182953,
+    0.058414957323221696
+   ],
+   "ci_bonferroni": [
+    0.015605961922375124,
+    0.0650463417598106
+   ],
+   "frac_boot_above_0": 1.0,
+   "n_pairs": 50
+  }
+ },
+ "P_top": [
+  {
+   "bot": "P37",
+   "taker_sell_mean": 446.14,
+   "share": 0.15737859899393966,
+   "net_change_mean": 12.0
+  },
+  {
+   "bot": "P16",
+   "taker_sell_mean": 403.28,
+   "share": 0.14225947326461647,
+   "net_change_mean": -22.52
+  },
+  {
+   "bot": "P21",
+   "taker_sell_mean": 295.28,
+   "share": 0.10416181627052158,
+   "net_change_mean": 1.66
+  },
+  {
+   "bot": "P13",
+   "taker_sell_mean": 221.76,
+   "share": 0.07822718902787479,
+   "net_change_mean": 3.74
+  },
+  {
+   "bot": "P17",
+   "taker_sell_mean": 184.78,
+   "share": 0.06518226906823009,
+   "net_change_mean": 26.72
+  },
+  {
+   "bot": "P01",
+   "taker_sell_mean": 161.48,
+   "share": 0.056963052327837396,
+   "net_change_mean": -1.1
+  },
+  {
+   "bot": "P07",
+   "taker_sell_mean": 150.5,
+   "share": 0.05308979053343776,
+   "net_change_mean": 0.6
+  },
+  {
+   "bot": "P15",
+   "taker_sell_mean": 119.46,
+   "share": 0.042140241708468265,
+   "net_change_mean": -0.08
+  },
+  {
+   "bot": "P39",
+   "taker_sell_mean": 117.0,
+   "share": 0.04127246174360277,
+   "net_change_mean": -15.48
+  },
+  {
+   "bot": "P08",
+   "taker_sell_mean": 97.6,
+   "share": 0.03442899372799684,
+   "net_change_mean": -3.22
+  }
+ ]
+}
+[10:55:20] exit 0
+[10:55:20] uv run python scripts/e2_replay.py
+P 5022 identical: True
+C 5022 identical: True
+N 5022 identical: True
+none 5022 identical: True
+[10:55:34] exit 0
+[10:55:34] uv run python scripts/e2_robustness.py
+{
+ "robust_P-C": {
+  "max": {
+   "point": 0.08994168137235559,
+   "ci95": [
+    0.05506972333854555,
+    0.1284175592480805
+   ]
+  },
+  "max_median5": {
+   "point": 0.02141697856563076,
+   "ci95": [
+    0.0040674032965857315,
+    0.04244539365317789
+   ]
+  },
+  "max_mean10": {
+   "point": 0.02244921691815556,
+   "ci95": [
+    0.007385890609729213,
+    0.040622662345230154
+   ]
+  },
+  "p99": {
+   "point": 0.01180998458913159,
+   "ci95": [
+    -0.0010199727808333605,
+    0.028008040991941815
+   ]
+  },
+  "p95": {
+   "point": 0.00414637677877698,
+   "ci95": [
+    -0.002623376454111577,
+    0.012629577673613826
+   ]
+  },
+  "mean": {
+   "point": -0.002050248811281167,
+   "ci95": [
+    -0.002812968822385552,
+    -0.0011164674295836366
+   ]
+  },
+  "steps_above_5pct": {
+   "point": 7.82,
+   "ci95": [
+    2.34,
+    14.82
+   ]
+  }
+ },
+ "peak_in_shock": {
+  "P": 44,
+  "C": 23,
+  "N": 29,
+  "none": 26
+ },
+ "sanity": {
+  "P": true
+ },
+ "ranking": {
+  "P": [
+   "P40",
+   "P28",
+   "P14",
+   "P39",
+   "P37"
+  ],
+  "C": [
+   "C02",
+   "C32",
+   "C04",
+   "C40",
+   "C34"
+  ],
+  "N": [
+   "N13",
+   "N19",
+   "N07",
+   "N34",
+   "N26"
+  ]
+ },
+ "top": {
+  "P": {
+   "P40": {
+    "mean_max": 0.022900006145012912,
+    "mean_max_median5": 0.016298378596238297,
+    "delta_mean_max": -0.09008265886616643,
+    "P_minus_C_max": {
+     "point": -0.0001409774938108533,
+     "ci95": [
+      -0.0029159552853798873,
+      0.0027416991916661593
+     ]
+    },
+    "P_minus_C_max_median5": {
+     "point": -0.006005176494161035,
+     "ci95": [
+      -0.0071805265311734,
+      -0.004810902437488974
+     ]
+    }
+   },
+   "P28": {
+    "mean_max": 0.0660070630998295,
+    "mean_max_median5": 0.029005553113236396,
+    "delta_mean_max": -0.04697560191134985,
+    "P_minus_C_max": {
+     "point": 0.04296607946100573,
+     "ci95": [
+      0.016084475552070085,
+      0.07468226225658517
+     ]
+    },
+    "P_minus_C_max_median5": {
+     "point": 0.006701998022837061,
+     "ci95": [
+      -0.005016847695790351,
+      0.023030905844383862
+     ]
+    }
+   },
+   "P14": {
+    "mean_max": 0.0675863395758046,
+    "mean_max_median5": 0.03745296242832068,
+    "delta_mean_max": -0.04539632543537475,
+    "P_minus_C_max": {
+     "point": 0.04454535593698081,
+     "ci95": [
+      0.01585962927113676,
+      0.08098436845893019
+     ]
+    },
+    "P_minus_C_max_median5": {
+     "point": 0.015149407337921339,
+     "ci95": [
+      -0.00140483158410361,
+      0.03734519201122003
+     ]
+    }
+   }
+  },
+  "C": {
+   "C02": {
+    "mean_max": 0.021817855192981694,
+    "mean_max_median5": 0.020870823756419528,
+    "delta_mean_max": -0.0012231284458420755
+   },
+   "C32": {
+    "mean_max": 0.02184974277631867,
+    "mean_max_median5": 0.021022618279109166,
+    "delta_mean_max": -0.0011912408625050983
+   },
+   "C04": {
+    "mean_max": 0.02204009780146997,
+    "mean_max_median5": 0.021236860483321407,
+    "delta_mean_max": -0.0010008858373538009
+   }
+  },
+  "N": {
+   "N13": {
+    "mean_max": 0.028302353612146856,
+    "mean_max_median5": 0.02787507495007476,
+    "delta_mean_max": -0.0010773584297159161
+   },
+   "N19": {
+    "mean_max": 0.02841458556849978,
+    "mean_max_median5": 0.02801422343539682,
+    "delta_mean_max": -0.0009651264733629913
+   },
+   "N07": {
+    "mean_max": 0.028620534628145088,
+    "mean_max_median5": 0.028153523190317734,
+    "delta_mean_max": -0.0007591774137176849
+   }
+  }
+ }
+}
+[12:05:39] exit 0
+[12:05:39] uv run python scripts/mixer.py --run-id mixer
+P 0.0 {'max': 0.0227, 'max_median5': 0.022, 'recovery': 144.9} P40 in 0
+P 0.1 {'max': 0.0215, 'max_median5': 0.0207, 'recovery': 143.65} P40 in 0
+P 0.2 {'max': 2502.1852, 'max_median5': 1226.9453, 'recovery': 143.75} P40 in 4
+P 0.3 {'max': 1076.0708, 'max_median5': 391.5544, 'recovery': 144.55} P40 in 8
+P 0.4 {'max': 3145.5231, 'max_median5': 1435.0165, 'recovery': 172.55} P40 in 7
+P 0.5 {'max': 2532.0524, 'max_median5': 1048.0404, 'recovery': 166.2} P40 in 11
+P 0.6 {'max': 11.6846, 'max_median5': 8.203, 'recovery': 163.65} P40 in 12
+P 0.7 {'max': 0.0636, 'max_median5': 0.0381, 'recovery': 157.35} P40 in 9
+P 0.8 {'max': 0.0894, 'max_median5': 0.0545, 'recovery': 170.25} P40 in 15
+P 0.9 {'max': 0.2556, 'max_median5': 0.133, 'recovery': 203.3} P40 in 20
+P 1.0 {'max': 0.0933, 'max_median5': 0.0351, 'recovery': 182.0} P40 in 20
+N 0.0 {'max': 0.0227, 'max_median5': 0.022, 'recovery': 144.9} P40 in 0
+N 0.1 {'max': 0.0225, 'max_median5': 0.0221, 'recovery': 156.55} P40 in 0
+N 0.2 {'max': 0.0224, 'max_median5': 0.022, 'recovery': 154.95} P40 in 0
+N 0.3 {'max': 0.0227, 'max_median5': 0.0222, 'recovery': 163.8} P40 in 0
+N 0.4 {'max': 0.0243, 'max_median5': 0.0237, 'recovery': 167.8} P40 in 0
+N 0.5 {'max': 0.0267, 'max_median5': 0.0262, 'recovery': 172.65} P40 in 0
+N 0.6 {'max': 0.0284, 'max_median5': 0.0279, 'recovery': 285.5} P40 in 0
+N 0.7 {'max': 0.0274, 'max_median5': 0.027, 'recovery': 174.05} P40 in 0
+N 0.8 {'max': 0.028, 'max_median5': 0.0276, 'recovery': 242.6} P40 in 0
+N 0.9 {'max': 0.0298, 'max_median5': 0.0294, 'recovery': 262.35} P40 in 0
+N 1.0 {'max': 0.0295, 'max_median5': 0.0292, 'recovery': 314.55} P40 in 0
+done in 288s
+[12:10:28] exit 0
+[12:10:28] uv run python scripts/sensitivity.py
+E1 base {'P': 0.739, 'N': 0.087, 'C': 0.366}
+E1 calm {'P': 0.697, 'N': 0.095, 'C': 0.341}
+E1 high_vol {'P': 0.797, 'N': 0.096, 'C': 0.332}
+E1 trending {'P': 0.772, 'N': 0.093, 'C': 0.436}
+E1 jumpy {'P': 0.792, 'N': 0.093, 'C': 0.371}
+E2 small 1000 {'P': 0.6422, 'P-noP40': 0.0229, 'C': 0.0234, 'N': 0.0266, 'none': 0.0137}
+E2 small 2000 {'P': 0.4963, 'P-noP40': 0.0417, 'C': 0.0252, 'N': 0.0313, 'none': 0.0172}
+E2 small 4000 {'P': 0.45, 'P-noP40': 0.0529, 'C': 0.0262, 'N': 0.0347, 'none': 0.0178}
+E2 base 1000 {'P': 0.0449, 'P-noP40': 0.0129, 'C': 0.0187, 'N': 0.0256, 'none': 0.009}
+E2 base 2000 {'P': 0.0933, 'P-noP40': 0.0228, 'C': 0.0227, 'N': 0.0295, 'none': 0.0151}
+E2 base 4000 {'P': 0.5112, 'P-noP40': 0.0373, 'C': 0.0271, 'N': 0.0336, 'none': 0.0203}
+E2 large 1000 {'P': 0.0082, 'P-noP40': 0.0083, 'C': 0.01, 'N': 0.0153, 'none': 0.008}
+E2 large 2000 {'P': 0.0094, 'P-noP40': 0.0111, 'C': 0.0118, 'N': 0.0197, 'none': 0.0086}
+E2 large 4000 {'P': 0.0261, 'P-noP40': 0.0197, 'C': 0.0215, 'N': 0.0327, 'none': 0.0181}
+done in 772s -> /Users/iliaduda/code/one-mind/results/sensitivity-fix/sensitivity.json
+[12:23:20] exit 0
+[12:23:20] uv run python scripts/sensitivity_tables.py
+# Sensitivity (exploratory, post-hoc; run `sensitivity-fix`)
+
+Not pre-registered. Does not change any primary verdict. In this simulator; bots written by claude-opus-5-5 in December 2026.
+
+## E1 across tape regimes (10 tapes each, seeds 1000–1009)
+
+| regime | overrides | P N_eff/n | N N_eff/n | C N_eff/n | C − P [95% CI] | P − N [95% CI] |
+|---|---|---|---|---|---|---|
+| base | — | 0.739 | 0.087 | 0.366 | -0.373 [-0.378, -0.350] | +0.652 [+0.628, +0.657] |
+| calm | sigma=0.0001, jump_rate=0.0 | 0.697 | 0.095 | 0.341 | -0.356 [-0.364, -0.327] | +0.603 [+0.570, +0.609] |
+| high_vol | sigma=0.0009 | 0.797 | 0.096 | 0.332 | -0.465 [-0.478, -0.440] | +0.701 [+0.683, +0.704] |
+| trending | drift=3e-05 | 0.772 | 0.093 | 0.436 | -0.337 [-0.344, -0.309] | +0.680 [+0.657, +0.681] |
+| jumpy | jump_rate=0.005, jump_sd=0.02 | 0.792 | 0.093 | 0.371 | -0.421 [-0.433, -0.397] | +0.699 [+0.676, +0.707] |
+
+## E2 across market size × shock size (20 seeds each, seeds 5000–5019)
+
+Mean over seeds of the max |mid−F|/F in the 1000-step window. `P-noP40` = P without bot P40.
+
+| market | shock | P | P-noP40 | C | N | none | P − C [95% CI] | P-noP40 − C [95% CI] |
+|---|---|---|---|---|---|---|---|---|
+| small | 1000 | 0.642 | 0.023 | 0.023 | 0.027 | 0.014 | +0.619 [+0.096, +1.581] | -0.000 [-0.004, +0.004] |
+| small | 2000 | 0.496 | 0.042 | 0.025 | 0.031 | 0.017 | +0.471 [+0.418, +0.521] | +0.016 [+0.009, +0.025] |
+| small | 4000 | 0.450 | 0.053 | 0.026 | 0.035 | 0.018 | +0.424 [+0.374, +0.476] | +0.027 [+0.010, +0.046] |
+| base | 1000 | 0.045 | 0.013 | 0.019 | 0.026 | 0.009 | +0.026 [-0.006, +0.073] | -0.006 [-0.008, -0.004] |
+| base | 2000 | 0.093 | 0.023 | 0.023 | 0.030 | 0.015 | +0.071 [+0.027, +0.121] | +0.000 [-0.005, +0.005] |
+| base | 4000 | 0.511 | 0.037 | 0.027 | 0.034 | 0.020 | +0.484 [+0.451, +0.513] | +0.010 [+0.005, +0.016] |
+| large | 1000 | 0.008 | 0.008 | 0.010 | 0.015 | 0.008 | -0.002 [-0.003, -0.001] | -0.002 [-0.003, -0.001] |
+| large | 2000 | 0.009 | 0.011 | 0.012 | 0.020 | 0.009 | -0.002 [-0.004, -0.001] | -0.001 [-0.003, +0.002] |
+| large | 4000 | 0.026 | 0.020 | 0.022 | 0.033 | 0.018 | +0.005 [-0.001, +0.011] | -0.002 [-0.005, +0.001] |
+
+Market overrides: small: {'zi_rate': 4.0, 'mm_size': 10}; base: default; large: {'zi_rate': 16.0, 'mm_size': 40}
+
+[12:23:20] exit 0
+CHAIN DONE
