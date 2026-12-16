@@ -19,6 +19,11 @@ export interface Row {
   header?: boolean;
   /** A pit badge drawn before the label, linked to the bot's page (leave-one-out rows). */
   badge?: { letters: string; jacket?: string; href: string };
+  /** Drawn at reference weight: hollow dot, --ink-2 bar, regular-weight --ink-2 value (exploratory rows
+   *  under pre-registered ones, or pre-registered reference rows inside an exploratory chart). */
+  secondary?: boolean;
+  /** A short grey tag after the label (e.g. "pre-registered"). */
+  tag?: string;
 }
 
 interface ChartOpts {
@@ -47,19 +52,23 @@ export function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void 
   const x = scaleLinear().domain(o.domain).nice().range([labW + 8, W - valW - 8]);
   const ticks = x.ticks(stacked ? 4 : 6);
   let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(o.aria)}">`;
-  for (const t of ticks) s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H - 20}"/>`;
-  if (o.zero && x.domain()[0] <= 0 && x.domain()[1] >= 0) {
-    if (!stacked) s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="${top - 4}" y2="${H - 20}"/>`;
-    else {
-      // Phones: the zero line starts below each row label (critique round 2, SHOULD-2).
-      let yy = top;
-      for (const r of rows) {
-        const h = rowH(r);
-        if (!r.header) s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="${yy + (o.compact ? 19 : 22)}" y2="${yy + h}"/>`;
-        yy += h;
-      }
-      s += `<line class="zero" x1="${x(0)}" x2="${x(0)}" y1="${yy}" y2="${H - 20}"/>`;
+  // Phones (stacked rows): grid and zero lines are drawn only inside each row's plot band, with a gap above
+  // and below, so no vertical line runs through a row label (critique round 3, SHOULD-2; round 2's per-row
+  // zero line touched the next label and the full-height grid line still crossed every label).
+  const bands: [number, number][] = [];
+  {
+    let yy = top;
+    for (const r of rows) {
+      const h = rowH(r);
+      if (!r.header) bands.push([yy + (o.compact ? 21 : 24), yy + h - 3]);
+      yy += h;
     }
+  }
+  const vline = (cls: string, xv: number, y1: number, y2: number): string => `<line class="${cls}" x1="${xv}" x2="${xv}" y1="${y1}" y2="${y2}"/>`;
+  for (const t of ticks) s += stacked ? bands.map(([a, b]) => vline('grid', x(t), a, b)).join('') : vline('grid', x(t), top, H - 20);
+  if (o.zero && x.domain()[0] <= 0 && x.domain()[1] >= 0) {
+    if (!stacked) s += vline('zero', x(0), top - 4, H - 20);
+    else s += bands.map(([a, b]) => vline('zero', x(0), a, b)).join('');
   }
   for (const m of o.marks ?? []) {
     if (m.at < x.domain()[0] || m.at > x.domain()[1]) continue;
@@ -92,19 +101,21 @@ export function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void 
       s += `<a href="${esc(r.badge.href)}" aria-label="Open ${esc(r.badge.letters)}’s page"><g class="row-badge" transform="translate(${bx},${by})"><rect class="focus-ring" x="-3" y="-3" width="${bw + 6}" height="${bh + 6}" rx="3"/><rect width="${bw}" height="${bh}" rx="2" fill="${fill}"/><rect x="2.5" y="5" width="${bw - 5}" height="${bh - 7.5}" rx="1" fill="var(--plate)"/><text class="loo-badge" x="${bw / 2}" y="${5 + (bh - 7.5) / 2 + 0.5}" text-anchor="middle" dominant-baseline="middle">${esc(r.badge.letters)}</text></g></a>`;
     }
     const lx = r.badge ? bw + 8 : 0;
-    if (stacked) s += `<text class="row-label" x="${x.range()[0] + lx}" y="${y0 + (o.compact ? 14 : 16)}">${esc(r.label)}${r.value ? `<tspan class="val" dx="8">${esc(r.value)}</tspan>` : ''}</text>`;
-    else s += `<text class="row-label" x="${lx}" y="${mid}" dominant-baseline="middle">${esc(r.label)}</text>`;
-    if (isCI(r.ci)) s += ciMarks(r.ci, cy, 'ci');
+    const sec = r.secondary ? ' sec' : '';
+    const tagT = r.tag ? `<tspan class="row-tag" dx="6">${esc(r.tag)}</tspan>` : '';
+    if (stacked) s += `<text class="row-label" x="${x.range()[0] + lx}" y="${y0 + (o.compact ? 14 : 16)}">${esc(r.label)}${tagT}${r.value ? `<tspan class="val${sec}" dx="8">${esc(r.value)}</tspan>` : ''}</text>`;
+    else s += `<text class="row-label" x="${lx}" y="${mid}" dominant-baseline="middle">${esc(r.label)}${tagT}</text>`;
+    if (isCI(r.ci)) s += ciMarks(r.ci, cy, `ci${sec}`);
     if (r.alt && isCI(r.alt.ci)) s += ciMarks(r.alt.ci, cyAlt, 'ci alt');
     if (isNum(r.nullTick)) {
       s += `<line class="nulltick" x1="${x(r.nullTick)}" x2="${x(r.nullTick)}" y1="${mid - 12}" y2="${mid + 12}"/>`;
       if (firstNull && o.nullLabel) s += `<text class="null-label" x="${x(r.nullTick) - 6}" y="${mid - 4}" text-anchor="end">${esc(o.nullLabel)}</text>`;
       firstNull = false;
     }
-    if (isNum(r.point)) s += `<circle class="pt" cx="${x(r.point)}" cy="${cy}" r="5.5"/>`;
+    if (isNum(r.point)) s += r.secondary ? `<circle class="pt open sec" cx="${x(r.point)}" cy="${cy}" r="4.5"/>` : `<circle class="pt" cx="${x(r.point)}" cy="${cy}" r="5.5"/>`;
     if (r.alt && isNum(r.alt.point)) s += `<circle class="pt open" cx="${x(r.alt.point)}" cy="${cyAlt}" r="4.5"/>`;
     if (!isNum(r.point) && !isCI(r.ci)) s += `<text x="${x.range()[0]}" y="${mid}" dominant-baseline="middle">not available yet</text>`;
-    if (!stacked && r.value) s += `<text class="val" x="${x.range()[1] + 16}" y="${mid}" dominant-baseline="middle">${esc(r.value)}</text>`;
+    if (!stacked && r.value) s += `<text class="val${sec}" x="${x.range()[1] + 16}" y="${mid}" dominant-baseline="middle">${esc(r.value)}</text>`;
     y0 += h;
   });
   const ay = H - 20;
@@ -166,7 +177,7 @@ export function initResults(e1: E1 | null, e2: E2 | null, e3: E3 | null, persona
   const ch1 = block(
     body,
     c1,
-    `${cond}${denom}${bonfCap(e1?.verdicts?.H1?.ci_bonferroni)} ${isNum(e1?.n_tapes) ? `${e1!.n_tapes} test tapes, ${e1!.n_boot ?? 'n/a'} bootstrap resamples. ` : ''}${e1Disablements(e1)}${source('e1.json', e1)}${cl ? ` Hollow dots: ${source('e2.json', e2).replace(/^From /, '')}` : ''}`,
+    `${cond}${denom}${bonfCap(e1?.verdicts?.H1?.ci_bonferroni)} ${source('e1.json', e1)}${cl ? ` Hollow dots: ${source('e2.json', e2).replace(/^From /, '')}` : ''}`,
     missing('The H1 result', 'e1.json', 'experiment E1'),
   );
   if (ch1)
@@ -345,12 +356,13 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
     );
   }
   // Steps above 5% (MUST-3): median and mean, both from the data.
+  const capParts: string[] = []; // iteration 6: the steps and classic-distress sentences moved to the caption
   const mdS = med?.P?.steps_above_5pct;
   const mnS = mean?.P?.steps_above_5pct;
   if (isNum(mdS)) {
     const st = (v: number): string => `${fmt(v, Number.isInteger(v) ? 0 : 1)} ${v === 1 ? 'step' : 'steps'}`;
     const avg = isNum(mnS) ? `; averaged over seeds it was ${st(mnS)}${mnS > 2 * mdS ? ', because a few seeds stayed far off for longer' : ''}` : '';
-    parts.push(
+    capParts.push(
       mdS === 0
         ? `In the median persona market the price was never more than 5% off value${isNum(mnS) ? `; averaged over seeds it was off by that much for ${st(mnS)}${mnS > 0 ? ', because a few seeds stayed far off for longer' : ''}` : ''}.`
         : `In the median persona market the price was more than 5% off value for ${st(mdS)}${avg}.`,
@@ -370,10 +382,11 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
   // TODO-LEAD: the classic-distress sentence assumes no-bid steps are frequent enough to matter; it is
   // printed only when classic markets averaged at least one no-bid step per seed.
   if (isNum(dg?.C?.no_bid_steps_mean) && dg!.C!.no_bid_steps_mean! >= 1 && isNum(dg?.C?.shock_filled_mean))
-    parts.push(
+    capParts.push(
       `Classic markets had distress this measure does not register: no bids at all on ${fmt(dg!.C!.no_bid_steps_mean, 0)} steps per seed, and only ${Math.round(dg!.C!.shock_filled_mean!).toLocaleString('en-US')}${isNum(total) ? ` of ${total.toLocaleString('en-US')}` : ''} shock shares filled; with no bid the midpoint falls back to the ask, which the measure scores as calm.`,
     );
-  const explo = parts.length ? `<p class="lede">${tag()}. ${parts.join(' ')}</p>` : '';
+  // The replication pointer (critique round 3, SHOULD-8) is appended to .h3-explo by main.ts once stretch.json loads.
+  const explo = parts.length ? `<p class="lede h3-explo">${tag()}. ${parts.join(' ')}</p>` : '';
   wrap.innerHTML = `<div class="col"><h3>${esc(pair.sentence)}</h3><p class="lede">${pair.lede}</p>${explo}</div>`;
   // Iteration 5 removal: the per-seed strip (the scariest picture on the page, and its spread is explained by
   // the leave-one-out figure and the peak-owner sentence in the sell-shock section). The difference chart stays.
@@ -384,7 +397,7 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
   const nPer = e2!.closed_loop_neff?.pools?.P?.n_bots;
   wrap.insertAdjacentHTML(
     'beforeend',
-    `<p class="cap">Conditional on ${isNum(nPer) ? `these ${nPer} bots per pool` : 'these bots'}.${isNum(e2!.n_seeds) ? ` ${e2!.n_seeds} seeds per market.` : ''}${e2Disablements(e2)} ${source('e2.json', e2)}${runs ? ` Exploratory rows: runs ${runs}.` : ''}</p>`,
+    `<p class="cap">Hollow rows are exploratory and post-hoc. ${capParts.length ? `${capParts.join(' ')} ` : ''}Conditional on ${isNum(nPer) ? `these ${nPer} bots per pool` : 'these bots'}.${isNum(e2!.n_seeds) ? ` ${e2!.n_seeds} seeds per market.` : ''} ${source('e2.json', e2)}${runs ? ` Exploratory rows: runs ${runs}.` : ''}</p>`,
   );
   renders.push(() => {
     const pc = e2!.comparisons?.['P-C'];
@@ -397,10 +410,10 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
     // erases more than half of P − C, drawn with its pit badge and linked to its page.
     for (const m of movers) {
       const p = personas.find((q) => q.id === m.bot);
-      ex.push({ ...pts(m.without), label: 'removed, largest gap', badge: { letters: badgeOf(m.bot), jacket: p?.jacket, href: botHref(`P/${m.bot}`) } });
+      ex.push({ ...pts(m.without), secondary: true, label: 'removed, largest gap', badge: { letters: badgeOf(m.bot), jacket: p?.jacket, href: botHref(`P/${m.bot}`) } });
     }
-    if (rc?.max_median5) ex.push({ ...pts(rc.max_median5), label: 'Largest 5-step median gap' });
-    if (rc?.mean) ex.push({ ...pts(rc.mean), label: 'Average gap over the window' });
+    if (rc?.max_median5) ex.push({ ...pts(rc.max_median5), secondary: true, label: 'Largest 5-step median gap' });
+    if (rc?.mean) ex.push({ ...pts(rc.mean), secondary: true, label: 'Average gap over the window' });
     if (ex.length) rows.push({ label: 'Exploratory, post-hoc', header: true }, ...ex);
     const vals = rows.flatMap((q) => [...(isCI(q.ci) ? q.ci : []), ...(isNum(q.point) ? [q.point] : [])]);
     intervalChart(diff, rows, {
@@ -435,13 +448,13 @@ function countsLine(what: string, rows: { pool: string; t?: number; e?: number; 
   const n = (v?: number): string => (isNum(v) ? String(v) : 'n/a');
   return ` Bot timeouts, exceptions and init failures ${what}: ${have.map((r) => `${POOL_SHORT[r.pool]} ${n(r.t)}, ${n(r.e)}, ${n(r.i)}`).join('; ')}.`;
 }
-function e1Disablements(e1: E1 | null): string {
+export function e1Disablements(e1: E1 | null): string {
   const a = e1?.activity;
   if (!a) return '';
   const s = countsLine('on any tape', (['P', 'N', 'C'] as const).map((p) => ({ pool: p, t: a[p]?.timeouts_total, e: a[p]?.exceptions_total, i: a[p]?.init_failures_total }))).trim();
   return s ? `${s} ` : '';
 }
-function e2Disablements(e2: E2 | null): string {
+export function e2Disablements(e2: E2 | null): string {
   const a = e2?.pools;
   if (!a) return '';
   return countsLine('in any seed', (['P', 'N', 'C'] as const).map((p) => ({ pool: p, t: a[p]?.bot_timeouts_total, e: a[p]?.bot_exceptions_total, i: a[p]?.bots_init_failed_total })));

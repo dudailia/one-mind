@@ -1,10 +1,10 @@
 import './styles.css';
-import { FIXTURES, load, whenNear, type E1, type E2, type E3, type FixComparison, type Meta, type Mixer, type Personas, type Replay } from './data';
+import { FIXTURES, load, whenNear, type E1, type E2, type E3, type FixComparison, type Meta, type Personas, type Replay } from './data';
 import { initHero } from './hero';
 import { initMade } from './made';
 import { initCrash } from './crash';
 import { initResults } from './results';
-import { renderStretch, type Stretch } from './stretch';
+import { renderStretch, replicationPointer, type Stretch } from './stretch';
 import { initMethod } from './method';
 import { looShare, nPrimary, setPrimaryCount } from './copy';
 import type { ExplorerContext, Route } from './explorer';
@@ -40,36 +40,35 @@ async function main(): Promise<void> {
   initMade(personas, e3, meta, plainIds, e1, looShare(e2)?.bot ?? null);
   initHero(personas, e1, e2, meta);
   initCrash((k) => load<Replay>(`replay_${k}`), e2, list);
-  initMixer(list, e2?.window, e2?.n_seeds);
   initResults(e1, e2, e3, list);
   whenNear(document.getElementById('results')!, () => {
-    load<Stretch>('stretch').then((st) => renderStretch(document.getElementById('results-body')!, st));
+    load<Stretch>('stretch').then((st) => {
+      const body = document.getElementById('results-body')!;
+      renderStretch(body, st);
+      const ptr = replicationPointer(st);
+      if (ptr) document.querySelector('.h3-explo')?.insertAdjacentHTML('beforeend', ptr);
+      // The market mixer has its own page (iteration 6, MUST-1); one sentence and a link stay here.
+      const link = document.createElement('p');
+      link.className = 'mixer-link';
+      link.innerHTML = 'Exploratory: a <a href="#mixer">market mixer</a> varies the share of AI-written bots (separate page).';
+      body.appendChild(link);
+    });
   });
   initMethod(meta, list.length || null, e1, e2, list);
 
   initRouter({ personas: list, e1, e2, e3, meta });
 }
 
-/** The market mixer renders nothing until site/data/mixer.json exists (no placeholder numbers). */
-function initMixer(list: Personas['personas'], windowSteps?: number, nSeeds?: number): void {
-  const host = document.getElementById('mixer')!;
-  whenNear(document.getElementById('crash')!, () => {
-    Promise.all([load<Mixer>('mixer'), load<Stretch>('stretch')]).then(([mx, st]) => {
-      if (!mx || !Array.isArray(mx.cells) || !mx.cells.length) return;
-      // Shock-independent runaways in the A1 prompt-variant pool (no P40 in it), from stretch.json.
-      const a1 = (st?.e2 as { pools?: Record<string, { runaway?: { seeds_pre_or_twin_above?: number[] } }> } | undefined)?.pools?.A1?.runaway?.seeds_pre_or_twin_above;
-      const other = Array.isArray(a1) ? { pool: 'A1', label: st?.pool_labels?.A1, runs: a1.length, of: nSeeds } : null;
-      import('./mixer').then((m) => m.renderMixer(host, mx, list, windowSteps, other));
-    });
-  });
-}
-
 // ---------------------------------------------------------------- hash routes for the bot explorer
-// #bots, #bot/P/P07, #compare/P/P25/P/P33. Anything else is the story page (and may be a section anchor).
+// #bots, #bot/P/P07, #compare/P/P25/P/P33, #mixer (the exploratory market mixer, its own page since
+// iteration 6). Anything else is the story page (and may be a section anchor).
 
-function parse(hash: string): Route | null {
+type AnyRoute = Route | { kind: 'mixer' };
+
+function parse(hash: string): AnyRoute | null {
   const h = decodeURIComponent(hash.replace(/^#/, ''));
   if (h === 'bots') return { kind: 'bots' };
+  if (h === 'mixer') return { kind: 'mixer' };
   let m = /^bot\/([PNC])\/([A-Za-z0-9_-]+)$/.exec(h);
   if (m) return { kind: 'bot', key: `${m[1]}/${m[2]}` };
   m = /^compare\/([PNC])\/([A-Za-z0-9_-]+)\/([PNC])\/([A-Za-z0-9_-]+)$/.exec(h);
@@ -85,6 +84,7 @@ function initRouter(ctx: ExplorerContext): void {
   let inExplorer = false;
   let storyScroll = 0;
   let explorerMod: Promise<typeof import('./explorer')> | null = null;
+  let mixerMod: Promise<typeof import('./mixer')> | null = null;
 
   const go = async (): Promise<void> => {
     const r = parse(window.location.hash);
@@ -106,9 +106,15 @@ function initRouter(ctx: ExplorerContext): void {
     inExplorer = true;
     mainEl.hidden = true;
     ex.hidden = false;
-    if (!explorerMod) explorerMod = import('./explorer');
-    const mod = await explorerMod;
-    await mod.renderExplorer(ex, r, ctx);
+    if (r.kind === 'mixer') {
+      if (!mixerMod) mixerMod = import('./mixer');
+      const mm = await mixerMod;
+      await mm.renderMixerPage(ex, { personas: ctx.personas, e2: ctx.e2 });
+    } else {
+      if (!explorerMod) explorerMod = import('./explorer');
+      const mod = await explorerMod;
+      await mod.renderExplorer(ex, r, ctx);
+    }
     window.scrollTo(0, 0);
     ex.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
   };

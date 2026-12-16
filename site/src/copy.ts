@@ -226,7 +226,10 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
     const model = mn ? esc(mn) : 'one Claude model';
     const month = esc(meta?.generated_month ?? 'the generation month');
     const big = largestCluster(e1, 'N');
-    const pile = isNum(big) && big > 1 ? ` ${cap1(words(big))} of them trade as one.` : '';
+    // Iteration 6 (SHOULD-10): name the cut. The piles are average-linkage clusters cut at a correlation read
+    // from e1.embedding_method ("... (corr 0.5) ..."); "trade as one" overclaimed at that cut.
+    const cut = /corr\s*([0-9.]+)/.exec(e1.embedding_method ?? '')?.[1];
+    const pile = isNum(big) && big > 1 ? ` ${cap1(words(big))} of them fall into one cluster that trades alike${cut ? ` (correlation ${cut} or more)` : ''}.` : '';
     const closed = isNum(cl?.neff)
       ? ` and ${fmt(cl!.neff!, 1)} when they trade with each other`
       : '';
@@ -436,7 +439,7 @@ export function h3PairCopy(e2: E2 | null, badgeOf: (id: string) => string): { se
   // Qualifier from the leave-one-out data (iteration 5b, skeptic phase 13 M2): two tiers. "Erases" only for a
   // bot whose without-CI includes 0; the others "halve" it (40-60% removed) or "cut it by about X%".
   const tiers = looTiers(e2, badgeOf);
-  const qual = tiers ? `, but ${tiers}` : '';
+  const qual = tiers ? `; in an exploratory re-run, ${tiers.replace(/; /g, ' and ')}` : ''; // iteration 6 (MUST-3): say the second half is exploratory
   const sentence = {
     'supported on both': `After the same sell shock, persona-bot markets showed a larger price gap on both pre-registered measures${qual}.`,
     'supported on one (H3)': `After the same sell shock, persona-bot markets showed a larger largest gap, but not a larger gap attributable to the shock${qual}.`,

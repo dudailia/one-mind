@@ -33,8 +33,7 @@ export function initMade(
       : '';
   const nAll = (meta?.pools?.P?.generated ?? 0) + (meta?.pools?.N?.generated ?? 0) + (meta?.pools?.C?.generated ?? 0);
   intro.innerHTML = `
-    <p>Each persona card went to a fresh, independent session with one instruction: write this trader's strategy as one block of Python against a fixed interface. The code is what came back, unedited.${counts} A second pool got the same request with no persona (under “No persona” in the list); a third holds ${classicPool(e1)}. ${nAll ? `<a href="#bots">All ${nAll} bots</a> have a page with their code and how they traded.` : '<a href="#bots">Every bot</a> has a page with its code and how it traded.'}</p>
-    ${e3Sentence(e3)}`;
+    <p>Each persona card went to a fresh, independent session with one instruction: write this trader's strategy as one block of Python against a fixed interface. The code is what came back, unedited.${counts} A second pool got the same request with no persona (under “No persona” in the list); a third holds ${classicPool(e1)}. ${nAll ? `<a href="#bots">All ${nAll} bots</a> have a page with their code and how they traded.` : '<a href="#bots">Every bot</a> has a page with its code and how it traded.'}${e3Sentence(e3)}</p>`;
 
   if (!nP) {
     grid.innerHTML = missing('The persona cards', 'personas.json', 'scripts/aggregate.py');
@@ -224,7 +223,9 @@ function e3Sentence(e3: E3 | null): string {
     );
   if (!parts.length) return '';
   const body = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join('; ')}, and ${parts[parts.length - 1]}`;
-  return `<p class="e3-line">${tag(false)}. Among the persona bots, ${body}. ${source('e3.json', e3)}</p>`;
+  // Iteration 6 (critique round 3, SHOULD-5): the last sentence of the intro paragraph, in body type, with its
+  // source in caption style (it was a Newsreader margin note opening with a large "Exploratory." run-in).
+  return ` Among the persona bots (exploratory), ${body}. <span class="src">${source('e3.json', e3)}</span>`;
 }
 
 function strength(r: number): string {

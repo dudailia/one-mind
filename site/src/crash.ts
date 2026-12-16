@@ -145,7 +145,7 @@ function buildCrash(
           .filter((k) => !failed.has(k))
           .map((k) => `<label><input type="radio" name="pool" value="${k}" ${k === any.pool ? 'checked' : ''}><span>${MARKET_LABEL[k]}</span></label>`)
           .join('')}</fieldset>
-        <div class="scrub"><label for="scrub">Step</label><input id="scrub" type="range" min="0" step="1" /></div>
+        <div class="scrub"><label for="scrub">Step <span class="step-n" data-o="step"></span></label><input id="scrub" type="range" min="0" step="1" /></div>
       </div>
       <dl class="crash-readout" aria-live="off">
         <div><dt>Price</dt><dd data-k="mid"></dd></div>
@@ -228,7 +228,7 @@ function buildCrash(
   let wide = true;
   let perRow = 1;
   const CHART_H_WIDE = 300;
-  const CHART_H_NARROW = 230;
+  const CHART_H_NARROW = 262;
   const LADDER_H_NARROW = 196;
   const setup = (cv: HTMLCanvasElement, c: CanvasRenderingContext2D, h: number): void => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -267,8 +267,36 @@ function buildCrash(
 
     const chart = wide ? { x: 0, y: 0, w: W * 0.7, h: CHART_H_WIDE } : { x: 0, y: 0, w: W, h: CHART_H_NARROW };
 
+    // --- legend layout first (iteration 6, MUST-4): its measured rows set the plot's top margin, so on
+    // phones the legend never sits on the plot. Narrow layouts use shorter labels and start at the left edge.
+    const gh = ghost();
+    ctx.font = font(12, 500);
+    const legendItems: { label: string; kind: 'price' | 'value' | 'shock' | 'gap' | 'ghost' }[] = [
+      { label: 'Price', kind: 'price' },
+      { label: wide ? 'Fundamental value' : 'Value', kind: 'value' },
+      { label: 'Sell shock', kind: 'shock' },
+      { label: wide ? 'Gap from value' : 'Gap', kind: 'gap' },
+      ...(gh ? [{ label: wide ? 'Classic designs, same seed' : 'Classic, same seed', kind: 'ghost' as const }] : []),
+    ];
+    const legendX0 = chart.x + (wide ? 52 : 0);
+    const legendPos: { x: number; row: number }[] = [];
+    {
+      let lx0 = legendX0;
+      let row = 0;
+      for (const it of legendItems) {
+        const w = 22 + ctx.measureText(it.label).width;
+        if (lx0 > legendX0 && lx0 + w > chart.x + chart.w) {
+          lx0 = legendX0;
+          row++;
+        }
+        legendPos.push({ x: lx0, row });
+        lx0 += w + 16;
+      }
+    }
+    const legendRows = (legendPos[legendPos.length - 1]?.row ?? 0) + 1;
+
     // --- price chart
-    const m = { l: 52, r: 10, t: wide ? 30 : 48, b: 26 };
+    const m = { l: 52, r: 10, t: 12 + legendRows * 18, b: 26 };
     const [va, vb] = visible();
     const x = scaleLinear().domain([r.t[va], r.t[vb]]).range([chart.x + m.l, chart.x + chart.w - m.r]);
     const y = scaleLinear().domain([lo - padY, hi + padY]).nice().range([chart.y + chart.h - m.b, chart.y + m.t]);
@@ -320,15 +348,15 @@ function buildCrash(
     }
     ctx.globalAlpha = 1;
 
-    // classic designs, same seed (persona view only): a thin Slate line behind the persona price
-    const gh = ghost();
+    // classic designs, same seed (persona view only): a thin line behind the persona price, drawn only up to
+    // the playhead like the price, and fainter, so it never reads as the subject (iteration 6, SHOULD-5)
     if (gh) {
       ctx.strokeStyle = C['line-b'];
-      ctx.globalAlpha = 0.8;
-      ctx.lineWidth = 1.25;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1;
       ctx.beginPath();
       const t0 = r.t[va];
-      const t1 = r.t[vb];
+      const t1 = Math.min(r.t[vb], r.t[idx]);
       for (let i = 0; i < gh.n; i++) if (gh.r.t[i] >= t0 && gh.r.t[i] <= t1) ctx.lineTo(x(gh.r.t[i]), y(gh.r.mid[i]));
       ctx.stroke();
       ctx.globalAlpha = 1;
@@ -413,43 +441,31 @@ function buildCrash(
       ctx.fillText(text, tx, ty);
     }
 
-    // legend (direct, top-left)
+    // legend (direct, top-left; positions measured above)
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.font = font(12, 500);
-    let lx = chart.x + m.l;
-    let ly = chart.y + 10;
-    const key = (sw: () => void, label: string): void => {
-      if (lx + 22 + ctx.measureText(label).width > chart.x + chart.w) {
-        lx = chart.x + m.l;
-        ly += 18;
+    legendItems.forEach((it, i) => {
+      const lx = legendPos[i].x;
+      const ly = chart.y + 10 + legendPos[i].row * 18;
+      if (it.kind === 'price' || it.kind === 'value' || it.kind === 'ghost') {
+        ctx.strokeStyle = it.kind === 'price' ? C.ink : it.kind === 'value' ? C['ink-2'] : C['line-b'];
+        ctx.lineWidth = it.kind === 'price' ? 2 : 1.5;
+        ctx.setLineDash(it.kind === 'value' ? [5, 4] : []);
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(lx + 16, ly);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else {
+        ctx.fillStyle = it.kind === 'shock' ? C.signal : C.rule;
+        ctx.globalAlpha = it.kind === 'shock' ? 0.35 : 0.45;
+        ctx.fillRect(lx + 2, ly - 6, 12, 12);
+        ctx.globalAlpha = 1;
       }
-      sw();
       ctx.fillStyle = C['ink-2'];
-      ctx.fillText(label, lx + 22, ly);
-      lx += 22 + ctx.measureText(label).width + 16;
-    };
-    const lineKey = (dash: number[], color: string, width: number) => (): void => {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.setLineDash(dash);
-      ctx.beginPath();
-      ctx.moveTo(lx, ly);
-      ctx.lineTo(lx + 16, ly);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    };
-    const boxKey = (color: string, alpha: number) => (): void => {
-      ctx.fillStyle = color;
-      ctx.globalAlpha = alpha;
-      ctx.fillRect(lx + 2, ly - 6, 12, 12);
-      ctx.globalAlpha = 1;
-    };
-    key(lineKey([], C.ink, 2), 'Price');
-    key(lineKey([5, 4], C['ink-2'], 1.5), 'Fundamental value');
-    key(boxKey(C.signal, 0.35), 'Sell shock');
-    key(boxKey(C.rule, 0.45), 'Gap from value');
-    if (gh) key(lineKey([], C['line-b'], 1.5), 'Classic designs, same seed');
+      ctx.fillText(it.label, lx + 22, ly);
+    });
 
     if (wide) drawLadder(ctx, { x: W * 0.74, y: 0, w: W * 0.26, h: CHART_H_WIDE });
     else drawLadder(bctx, { x: 0, y: 0, w: W, h: LADDER_H_NARROW });
@@ -462,6 +478,8 @@ function buildCrash(
     out('gap').textContent = isNum(gap) ? pct(gap, 2) : 'n/a';
     out('bb').textContent = bb ? `${fmt(bb.price, 2)}${bb.owner ? `, ${ownerName(cur, bb.owner)}` : ''}` : 'none';
     scrub.value = String(idx);
+    const stepN = fig.querySelector<HTMLElement>('.step-n');
+    if (stepN) stepN.textContent = isNum(r.t[idx]) ? String(Math.round(r.t[idx])) : '';
   }
 
   function drawLadder(c: CanvasRenderingContext2D, box: { x: number; y: number; w: number; h: number }): void {
@@ -724,7 +742,7 @@ function buildCrash(
       : 'This market has no active bots, only the background liquidity.';
     const run = r.replay_run_id ? `From replay_${esc(cur.pool)}.json, run ${esc(r.replay_run_id)} (exploratory replay of ${esc(r.run_id ?? 'the primary run')}).` : source(`replay_${esc(cur.pool)}.json`, r);
     const g = ghost();
-    const ghostCap = g ? ` The thin blue line is the classic-design market on the same seed (${source(`replay_C.json`, g.r).replace(/^From /, 'from ').replace(/\.$/, '')}).` : '';
+    const ghostCap = g ? ` The thin blue line, drawn up to the playhead, is the classic-design market on the same seed (${source(`replay_C.json`, g.r).replace(/^From /, 'from ').replace(/\.$/, '')}).` : '';
     out('cap').innerHTML = `${MARKET_LABEL[cur.pool]} market${isNum(r.seed) ? `, seed ${r.seed}` : ''}. ${strip} In the book, “maker” is the background market maker; unlabelled levels belong to the background traders.${ghostCap} ${run}`;
     scrub.max = String(cur.n - 1);
   }

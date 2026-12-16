@@ -641,3 +641,73 @@ the round)); `screenshots/readme-hero.png` (1440 light hero, for the README).
 - Heights: 7,768 px at 1440 (+201, from the longer replication and mixer sentences and wider row labels) and 13,041 px at
   390. JS 58.6 KB gzipped in total; console clean. Screenshots: `screenshots/iter5b/1440-light-full.png`,
   `390-light-full.png`, `1440-light-replicate-chart.png`.
+
+## Iteration 6 (16 Dec 2026): critique round 3
+- **Phase 10 removal: the mixer is off the story page (MUST-1).** It now has its own route, `#mixer`. It is loaded on
+  demand (a 3.3 KB gz chunk) and rendered into the explorer container, with "Back to the page" (to
+  `#results-replicate`) and "All bots" links. It is linked from one sentence under the replication module ("Exploratory: a
+  market mixer varies the share of AI-written bots (separate page).") and from the footer. `<div id="mixer">` and
+  `initMixer` are gone.
+  - The recovery chart is deleted; no sentence used it.
+  - The page has three sentences: setup; both pools' medians, ending "in this simulator, not a smooth dose-response
+    from AI share to the largest gap"; and one sentence that reconciles the runaways: "all thirty contained SPQ (P40),
+    but the same runaway also happened in 2 of 50 markets of a prompt-variant pool with no SPQ (…), so it comes from
+    the simulated market maker following orders that rest far from the price (paper, section 5.7)". The back-to-back
+    "every… / not specific" pair is gone, and so is "crash depth".
+  - The runaway counts are neutral `--ink-2` numbers in one row above the plot. There are no Signal triangles, so the
+    page has no red outside the shock.
+  - The chart is 320 px tall (260 on phones) with three gridlines.
+- **Method copy from meta.json (MUST-2).**
+  - Calls: "82 model calls for the pre-registered pools (cap 120), then 146 exploratory calls, 228 in all (raised cap
+    250)". The total is `calls_used + stretch_calls_used`, per the lead's correction that the 250 cap covers all calls.
+  - Limits: "The pre-registered pools come from one model (claude-opus-5-5) in one month (December 2026); the
+    exploratory replication adds claude-haiku-5-5 and claude-sonnet-5-5 pools". The model list comes from
+    `models_by_pool`: P and N are the pre-registered pools, and the other pools supply the extra models.
+  - The tape count, the bootstrap count and "No bot timed out, raised an exception or failed to start on any test tape
+    or in any seed" are now stated once in Method, not under the H1 and H3 charts (SHOULD-3).
+- **H3 chart (MUST-3).**
+  - New `Row.secondary`: hollow dot, `--ink-2` bar, regular-weight `--ink-2` value. Badges keep their jacket colour.
+    The leave-one-out and diagnostic rows use it. The caption starts "Hollow rows are exploratory and post-hoc."
+  - Heading: "…on both pre-registered measures; in an exploratory re-run, removing SPQ erases the difference and
+    removing RTQ or PGX halves it."
+  - The exploratory paragraph ends with the replication pointer, computed from `stretch.json`: "With the same cards in
+    forty new sessions the difference was +0.33 points, against +8.99 here (exploratory; see Does it replicate?)".
+    `main.ts` appends it once stretch.json loads.
+  - The steps sentence and the classic-distress sentence moved into the H3 caption, so the paragraph is shorter.
+- **Phone replay legend (MUST-4).** The legend is laid out and measured before the plot, and the plot's top margin is
+  `12 + rows × 18`. On narrow layouts the legend starts at the left edge and uses short labels ("Value", "Gap",
+  "Classic, same seed"). The narrow canvas is 262 px tall (it was 230), so the plot itself gains about 30 px. At 390 and
+  360 the legend takes two rows and never overlaps the plot.
+- **SHOULD-5.** The classic same-seed line is drawn only up to the playhead, at 1 px and 55% opacity. The caption says
+  so.
+- **SHOULD-6.** On phones, grid lines and the zero line are drawn only inside each row's plot band, with 3 px gaps.
+  Round 2's per-row zero segment ended exactly at the next label, and the full-height grid line at x = 0 still crossed
+  every label, which is why the problem looked like it had come back.
+- **SHOULD-7.** A short sentence in the Method main column: "A sandbox bug found after the pre-registration silenced two
+  persona bots (MKZ, POQ); every primary number on this page comes from the re-run after the fix (H3 effect +14.2 → +9.0
+  points; verdicts unchanged; DEVIATIONS.md)." The before → after detail and the run IDs stay in the margin note.
+- **SHOULD-8.** The replication chart draws the pre-registered P, C and N rows, and the 20-bot P01–P20 and N01–N20
+  references, at reference weight (`secondary`) with a grey "pre-registered" tag. Labels are cut before the first comma
+  or parenthesis. The caption says "Hollow grey rows are the pre-registered bots, for reference."
+- **SHOULD-9.** Hero dek: "Twenty-four of them fall into one cluster that trades alike (correlation 0.5 or more)." The
+  cut is parsed from `e1.embedding_method`.
+- **SHOULD-10.**
+  - The E3 sentence is now the last sentence of the "How they were made" intro paragraph, in body type, starting "Among
+    the persona bots (exploratory), …", with its source in caption style. The Newsreader margin note and its grid are
+    gone.
+  - From 1180 px, figure captions are `height: 0; overflow: visible` grid items. A caption taller than its chart now
+    overhangs into the empty right column of the next block (by about 30 px for H1, H3 and the replication module)
+    instead of pushing that block down. Measured: no collisions.
+- **NICE.**
+  - The scrubber prints the step ("Step 1559", tabular numerals, fixed width).
+  - Footer: "…generated on 16 December 2026, from the runs named in each caption." It also links every bot's page and
+    the mixer.
+- **Not done (NICE or optional):** Speed and Market labels, the twins bracket, a quieter replay strip at 1440, and
+  hiding the replication 20-bot group behind a details element on phones.
+- **Heights:** 7,197 px at 1440 (was 7,768) and 12,112 px at 390 (was 13,041). Results start at y = 5,411 at 390 (was
+  6,726). JS is 59.2 KB gzipped in total (initial about 51 KB; mixer chunk 3.3 KB); CSS is 5.8 KB. The console is clean
+  at 1440 and 390, on the story page and on `#mixer`. No horizontal overflow at 390. Screenshots are in
+  `screenshots/iter6/`.
+- **NEEDS-LEAD (still open):** `SITE_ORIGIN` and `meta.repo_url` are empty. The critique also asks why the Haiku pool
+  has n = 15 of 20 (failed validation, or never traded?). That needs a field, for example
+  `stretch.pools_present_reason` or per-pool `n_excluded_reason`; until then the caption does not explain it.

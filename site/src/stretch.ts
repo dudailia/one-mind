@@ -107,6 +107,7 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
 
   const wrap = document.createElement('div');
   wrap.className = 'result minor stretch';
+  wrap.id = 'results-replicate';
   const pr = st.persona_reproducibility;
   const repro =
     isNum(pr?.same_persona_corr_mean) && isNum(pr?.different_persona_corr_mean)
@@ -115,7 +116,7 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
   const runs = st.source_runs ? Object.values(st.source_runs).filter(Boolean).map(esc).join(' and ') : '';
   wrap.innerHTML = `<div class="col"><h3 class="minor">Does it replicate?${tagEnd(false).replace('exploratory', 'exploratory, not pre-registered')}</h3><p class="lede">${sents.join(' ')}</p></div>
     <div class="chart"></div>
-    <p class="cap">${introText} Twenty-bot pools use persona cards 1 to 20 and compare only with the twenty-bot rows: minds per bot rise as a pool shrinks.${labels.N ? ' “Neutral prompt” is the request with no persona (the plain-prompt bots).' : ''}${quoted ? ` “Be original” rows add the sentence “${esc(quoted)}” to the prompt.` : ''}${repro} These pools do not replace the pre-registered results above. From ${dataLink('stretch.json')}${st.run_id ? `, run ${esc(st.run_id)}` : ''}${runs ? ` (source runs ${runs})` : ''}.</p>`;
+    <p class="cap">${introText} Hollow grey rows are the pre-registered bots, for reference. Twenty-bot pools use persona cards 1 to 20 and compare only with the twenty-bot rows: minds per bot rise as a pool shrinks.${labels.N ? ' “Neutral prompt” is the request with no persona (the plain-prompt bots).' : ''}${quoted ? ` “Be original” rows add the sentence “${esc(quoted)}” to the prompt.` : ''}${repro} These pools do not replace the pre-registered results above. From ${dataLink('stretch.json')}${st.run_id ? `, run ${esc(st.run_id)}` : ''}${runs ? ` (source runs ${runs})` : ''}.</p>`;
   host.appendChild(wrap);
 
   const row = (label: string, p?: SPool): Row => ({
@@ -134,20 +135,24 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
     const short = t.replace(/["“][^"”]+["”]/, '“be original”');
     return cap(short.length > 32 ? short.replace(/\s*\([^)]*\)\s*$/, '') : short);
   };
+  // Pre-registered rows re-plotted here are references (iteration 6, SHOULD-8): reference weight (hollow,
+  // grey) and a "pre-registered" tag, so the new pools are the visible data. Their label is cut before the
+  // first comma or parenthesis (the tag and the group heading carry the rest).
+  const ref = (r: Row): Row => ({ ...r, label: r.label.replace(/\s*[,(].*$/, ''), secondary: true, tag: 'pre-registered' });
   const g40 = [
-    rp.P && row(lab('P', 'Persona card'), rp.P),
+    rp.P && ref(row(lab('P', 'Persona card'), rp.P)),
     rp.P2 && row(lab('P2', 'Persona card, new sessions'), rp.P2),
-    rp.C && row(lab('C', 'Classic designs'), rp.C),
-    rp.N && row(lab('N', 'Neutral prompt'), rp.N),
+    rp.C && ref(row(lab('C', 'Classic designs'), rp.C)),
+    rp.N && ref(row(lab('N', 'Neutral prompt'), rp.N)),
   ].filter(Boolean) as Row[];
   if (g40.length) rows.push({ label: `${isNum(pc.P) ? cap(words(pc.P)) : 'Forty'} bots per pool`, header: true }, ...g40);
   const g20 = [
-    ap['P[1-20]'] && row(lab('P[1-20]', `Persona card, ${mn.P ?? 'original model'}`), ap['P[1-20]']),
+    ap['P[1-20]'] && ref(row(lab('P[1-20]', `Persona card, ${mn.P ?? 'original model'}`), ap['P[1-20]'])),
     mp.PS && row(lab('PS', `Persona card, ${mn.PS ?? 'second model'}`), mp.PS),
     mp.PH && row(lab('PH', `Persona card, ${mn.PH ?? 'third model'}`), mp.PH),
     ap.A1 && row(lab('A1', 'Persona as one line'), ap.A1),
     ap.A2 && row(lab('A2', 'Persona card + “be original”'), ap.A2),
-    ap['N[1-20]'] && row(lab('N[1-20]', 'Neutral prompt'), ap['N[1-20]']),
+    ap['N[1-20]'] && ref(row(lab('N[1-20]', 'Neutral prompt'), ap['N[1-20]'])),
     ap.A3 && row(lab('A3', 'Neutral prompt + “be original”'), ap.A3),
   ].filter(Boolean) as Row[];
   const n20 = pc.PS ?? pc.A1;
@@ -173,3 +178,13 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
 }
 
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** One sentence for the end of the H3 exploratory paragraph (critique round 3, SHOULD-8): the same cards in
+ *  new sessions, persona minus classic on the largest gap, against the pre-registered pool. From stretch.json. */
+export function replicationPointer(st: Stretch | null): string {
+  const d2 = st?.e2?.minus_C?.P2?.max;
+  const d1 = st?.e2?.minus_C?.P?.max;
+  const n = st?.pools_present?.P2;
+  if (!isNum(d2?.point) || !isNum(d1?.point)) return '';
+  return ` With the same cards in ${isNum(n) ? `${words(n)} ` : ''}new sessions the difference was ${signed(d2!.point! * 100, 2)} points, against ${signed(d1!.point! * 100, 2)} here (exploratory; see <a href="#results-replicate">Does it replicate?</a>).`;
+}

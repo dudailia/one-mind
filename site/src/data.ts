@@ -18,6 +18,9 @@ export interface Meta extends Stamped {
   generated_month?: string;
   calls_used?: number;
   call_cap?: number;
+  /** Exploratory (stretch) generation calls; the raised cap stretch_call_cap applies to all calls together. */
+  stretch_calls_used?: number;
+  stretch_call_cap?: number;
   prereg_commit?: string;
   prereg_locked_at?: string;
   pools?: Partial<Record<Pool, { generated?: number; valid?: number; failed?: number }>>;

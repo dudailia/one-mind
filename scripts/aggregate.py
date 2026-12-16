@@ -300,6 +300,13 @@ def main() -> None:
         stretch = {k: v for k, v in st.items() if k != "meta"}
         stretch["generated_at"] = gen_at
         stretch["source_runs"] = {"e1": "e1-stretch", "e2": "e2-stretch"}
+        zv = {}
+        for sec in ("replication", "models", "ablations"):
+            for pl, v in st[sec]["pools"].items():
+                n = st["pools_present"].get(pl, 20 if "[1-20]" in pl else None)
+                if n is not None:
+                    zv[pl] = {"n_bots": n, "excluded_zero_variance": n - v["n_included"]}
+        stretch["zero_variance_excluded"] = zv
         write("stretch.json", rnd(stretch, 4))
 
     tables(meta, e1, e2, e3, mixer, stretch)
