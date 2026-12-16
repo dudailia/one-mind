@@ -10,7 +10,7 @@ for pools P, P without P40 ("P-noP40", capacity unchanged), C, N and background 
 (5000-5019), for three market sizes (background flow and market-maker size x0.5, x1, x2) and three shock sizes (1000,
 2000, 4000 shares over 100 steps). Paired bootstrap of P - C (10,000 resamples, seed 13).
 
-uv run python scripts/sensitivity.py --run-id sensitivity [--part e1 e2] [--workers 7]
+uv run python scripts/sensitivity.py --run-id sensitivity-fix [--part e1 e2] [--workers 7]
 Writes results/<run_id>/sensitivity.json.
 """
 
@@ -129,7 +129,7 @@ def run_e2_part(workers: int, cfg_e2: dict) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-id", default="sensitivity")
+    ap.add_argument("--run-id", default="sensitivity-fix")
     ap.add_argument("--part", nargs="*", default=["e1", "e2"])
     ap.add_argument("--workers", type=int, default=7)
     a = ap.parse_args()

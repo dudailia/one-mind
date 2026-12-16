@@ -1,6 +1,6 @@
 """Render results/sensitivity/sensitivity.json as markdown tables (exploratory, stretch Phase 7).
 
-Usage: uv run python scripts/sensitivity_tables.py [--run-id sensitivity]
+Usage: uv run python scripts/sensitivity_tables.py [--run-id sensitivity-fix]
 Writes results/<run_id>/tables.md. Every number comes from the JSON; nothing is typed by hand.
 """
 
@@ -54,7 +54,7 @@ def render(d: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-id", default="sensitivity")
+    ap.add_argument("--run-id", default="sensitivity-fix")
     a = ap.parse_args()
     d = json.loads((ROOT / "results" / a.run_id / "sensitivity.json").read_text())
     (ROOT / "results" / a.run_id / "tables.md").write_text(render(d))

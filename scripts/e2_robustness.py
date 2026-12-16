@@ -10,7 +10,7 @@ never changes H3/H3b).
    mean max deviation and the 5-step-median measure without that bot, and P − C with P's bot removed (bootstrap as above,
    against the unchanged C runs). A "drop nothing" job reproduces the --e2-run run exactly (checked).
 
-uv run python scripts/e2_robustness.py --e2-run e2-fix --run-id e2-loo [--pools P C N] [--workers 7]
+uv run python scripts/e2_robustness.py --e2-run e2-fix --run-id e2-loo-fix [--pools P C N] [--workers 7]
 Writes results/<run_id>/e2_robustness.json.
 """
 
@@ -83,7 +83,7 @@ def _work(args):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--e2-run", default="e2-fix")
-    ap.add_argument("--run-id", default="e2-loo")
+    ap.add_argument("--run-id", default="e2-loo-fix")
     ap.add_argument("--pools", nargs="*", default=["P", "C", "N"])
     ap.add_argument("--workers", type=int, default=7)
     a = ap.parse_args()

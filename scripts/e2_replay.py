@@ -5,7 +5,7 @@ to. Rebuilds the shock-run markets of the --e2-run run (default e2-fix) (same co
 Default seed: the "typical" P seed, i.e. the seed whose P max deviation is the median over the 50 seeds (the larger of
 the two middle values). Also writes the same seed for C, N and background only.
 
-uv run python scripts/e2_replay.py --e2-run e2-fix --run-id e2-replay [--seed S]
+uv run python scripts/e2_replay.py --e2-run e2-fix --run-id e2-replay-fix [--seed S]
 Writes results/<run_id>/replay_<pool>_<seed>.json.
 """
 
@@ -75,7 +75,7 @@ def replay(pool: str, seed: int, cfg_y: dict, lo: int, hi: int) -> tuple[dict, n
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--e2-run", default="e2-fix")
-    ap.add_argument("--run-id", default="e2-replay")
+    ap.add_argument("--run-id", default="e2-replay-fix")
     ap.add_argument("--seed", type=int)
     a = ap.parse_args()
     src = ROOT / "results" / a.e2_run
