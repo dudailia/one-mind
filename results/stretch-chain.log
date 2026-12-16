@@ -1,0 +1,178 @@
+[12:24:10] uv run python scripts/run_e1.py --run-id e1-stretch --pools P2 PS PH A1 A2 A3
+E1 done in 125s -> /Users/iliaduda/code/one-mind/results/e1-stretch
+[12:26:15] exit 0
+[12:26:15] uv run python scripts/run_e2.py --run-id e2-stretch --pools P2 PS PH A1 A2 A3
+E2 done in 294s -> /Users/iliaduda/code/one-mind/results/e2-stretch
+[12:31:09] exit 0
+[12:31:09] uv run python scripts/analyze_stretch.py --run-id stretch
+{
+ "pools_present": {
+  "A1": 20,
+  "A2": 20,
+  "A3": 20,
+  "C": 40,
+  "N": 40,
+  "P": 40,
+  "P2": 40,
+  "PH": 20,
+  "PS": 20
+ },
+ "median_activity": {
+  "A1": 0.4555666666666667,
+  "P2": 0.08756666666666667,
+  "C": 0.453,
+  "A2": 0.032600000000000004,
+  "A3": 0.9589333333333333,
+  "PS": 0.41856666666666664,
+  "N": 0.9663666666666667,
+  "PH": 0.0912,
+  "P": 0.05176666666666667
+ },
+ "persona_reproducibility": {
+  "n_personas_both_active": 37,
+  "same_persona_corr_mean": 0.3070563515223463,
+  "same_persona_corr_median": 0.17498250154656564,
+  "different_persona_corr_mean": 0.011351295252559162
+ },
+ "replication": {
+  "pools": {
+   "P": 0.753,
+   "P2": 0.686,
+   "N": 0.091,
+   "C": 0.365
+  },
+  "diffs": {
+   "P2 - P": [
+    -0.067,
+    [
+     -0.076,
+     -0.053
+    ]
+   ],
+   "C - P2": [
+    -0.321,
+    [
+     -0.33,
+     -0.308
+    ]
+   ],
+   "P2 - N": [
+    0.595,
+    [
+     0.583,
+     0.603
+    ]
+   ]
+  }
+ },
+ "models": {
+  "pools": {
+   "P[1-20]": 0.95,
+   "P2[1-20]": 0.944,
+   "PS": 0.754,
+   "PH": 0.937
+  },
+  "diffs": {
+   "PS - P[1-20]": [
+    -0.196,
+    [
+     -0.202,
+     -0.188
+    ]
+   ],
+   "PH - P[1-20]": [
+    -0.014,
+    [
+     -0.024,
+     -0.001
+    ]
+   ]
+  }
+ },
+ "ablations": {
+  "pools": {
+   "P[1-20]": 0.95,
+   "N[1-20]": 0.177,
+   "A1": 0.716,
+   "A2": 0.983,
+   "A3": 0.269
+  },
+  "diffs": {
+   "A1 - P[1-20]": [
+    -0.235,
+    [
+     -0.247,
+     -0.227
+    ]
+   ],
+   "A2 - P[1-20]": [
+    0.033,
+    [
+     0.029,
+     0.037
+    ]
+   ],
+   "A3 - N[1-20]": [
+    0.091,
+    [
+     0.086,
+     0.097
+    ]
+   ]
+  }
+ },
+ "e2": {
+  "C": {
+   "max": 0.023,
+   "max_median5": 0.0223,
+   "mean": 0.0062
+  },
+  "N": {
+   "max": 0.0294,
+   "max_median5": 0.0289,
+   "mean": 0.0116
+  },
+  "P": {
+   "max": 0.113,
+   "max_median5": 0.0437,
+   "mean": 0.0041
+  },
+  "none": {
+   "max": 0.0148,
+   "max_median5": 0.0138,
+   "mean": 0.0026
+  },
+  "A1": {
+   "max": 0.2321,
+   "max_median5": 0.2275,
+   "mean": 0.0084
+  },
+  "A2": {
+   "max": 0.0206,
+   "max_median5": 0.0197,
+   "mean": 0.0032
+  },
+  "A3": {
+   "max": 0.0304,
+   "max_median5": 0.0299,
+   "mean": 0.0126
+  },
+  "P2": {
+   "max": 0.0263,
+   "max_median5": 0.0207,
+   "mean": 0.0042
+  },
+  "PH": {
+   "max": 0.0143,
+   "max_median5": 0.0129,
+   "mean": 0.0033
+  },
+  "PS": {
+   "max": 0.022,
+   "max_median5": 0.0212,
+   "mean": 0.0042
+  }
+ }
+}
+[12:31:11] exit 0
+CHAIN DONE

@@ -17,7 +17,8 @@ seed 7) for these comparisons:
   - median activity (share of nonzero 10-step bins) per pool.
 E2: mean max |mid - F|/F, its 5-step rolling-median version, mean deviation over the window, per pool; paired
 bootstrap vs C (10,000 resamples, seed 13). Capacity follows the primary rule (round(4000/n) per bot), so 20-bot pools
-have 200-share limits.
+have 200-share limits. Also per pool: the median over seeds of the max, the seeds whose max exceeds 0.5 (runaway), the
+seeds whose pre-shock max or no-shock-twin max exceeds 0.5, and the mean max without the seeds above 0.5.
 
 uv run python scripts/analyze_stretch.py --run-id stretch
 Writes results/<run_id>/stretch_summary.json.
@@ -40,6 +41,7 @@ from onemind.metrics import behavior_from_positions, bootstrap_neff, ci  # noqa:
 from onemind.runmeta import run_meta  # noqa: E402
 
 MODEL_OF = {"P": "claude-opus-5-5", "P2": "claude-opus-5-5", "PS": "claude-sonnet-5-5", "PH": "claude-haiku-5-5"}  # PF retired (D10)
+RUNAWAY = 0.5  # |mid - F| / F above this is reported as a runaway (mixer.py uses the same threshold)
 
 
 def load_e1(run: str) -> tuple[dict, dict]:
@@ -149,11 +151,22 @@ def main() -> None:
             z = np.load(f)
             dev = np.abs(z["mids"] - z["fund"]) / z["fund"]
             w = slice(s0, s0 + window)
+            dev0 = np.abs(z["mids_noshock"] - z["fund_noshock"]) / z["fund_noshock"]
             e2[p] = {"seeds": z["seeds"].tolist(), "max": dev[:, w].max(1),
                      "max_median5": median_filter(dev, size=(1, 5), mode="nearest")[:, w].max(1),
-                     "mean": dev[:, w].mean(1)}
+                     "mean": dev[:, w].mean(1), "pre_max": dev[:, :s0].max(1), "twin_max": dev0[:, w].max(1)}
     if "C" in e2:
-        out["e2"] = {"pools": {p: {k: float(v[k].mean()) for k in ("max", "max_median5", "mean")} for p, v in e2.items()},
+        def runaway(v: dict) -> dict:
+            big = v["max"] > RUNAWAY
+            return {"seeds_max_above": [int(s) for s, b in zip(v["seeds"], big, strict=True) if b],
+                    "seeds_pre_or_twin_above": [int(s) for s, pr, tw in zip(v["seeds"], v["pre_max"], v["twin_max"], strict=True)
+                                                if pr > RUNAWAY or tw > RUNAWAY],
+                    "max_mean_without_max_above": float(v["max"][~big].mean()) if (~big).any() else None}
+
+        out["e2"] = {"pools": {p: {**{k: float(v[k].mean()) for k in ("max", "max_median5", "mean")},
+                                   "max_median_over_seeds": float(np.median(v["max"])),
+                                   "runaway": runaway(v)} for p, v in e2.items()},
+                     "runaway_threshold": RUNAWAY,
                      "minus_C": {p: {k: boot(v[k] - e2["C"][k]) for k in ("max", "max_median5", "mean")}
                                  for p, v in e2.items() if p != "C" and v["seeds"] == e2["C"]["seeds"]}}
     out["meta"] = run_meta(a.run_id, "stretch", {"bin_size": bin_size}, sorted(have), ROOT)
@@ -168,7 +181,8 @@ def main() -> None:
             show[k] = {"pools": {p: round(v["neff_norm"], 3) for p, v in out[k]["pools"].items()},
                        "diffs": {dd: [round(v["point"], 3), [round(x, 3) for x in v["ci95"]]] for dd, v in out[k]["diffs"].items()}}
     if "e2" in out:
-        show["e2"] = {p: {k: round(v, 4) for k, v in d_.items()} for p, d_ in out["e2"]["pools"].items()}
+        show["e2"] = {p: {k: (round(v, 4) if isinstance(v, float) else v) for k, v in d_.items()}
+                      for p, d_ in out["e2"]["pools"].items()}
     print(json.dumps(show, indent=1))
 
 

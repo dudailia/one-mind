@@ -19,8 +19,8 @@ each pool dislocates after an identical exogenous sell order, over 50 paired see
 rules were pre-registered before any behavior of the generated pools was computed.
 
 The pre-registered "one mind" hypothesis came out **opposite**:
-- The persona bots behave like 27.0 effectively independent minds out of 36 with nonzero binned behavior (N_eff/n 0.75). The classic
-  designs behave like 14.6 out of 40 (0.37).
+- The persona bots behave like 27.9 effectively independent minds out of 37 with nonzero binned behavior (N_eff/n 0.75).
+  The classic designs behave like 14.6 out of 40 (0.36).
 - The collapse appears where we did not pre-register it, in the neutral pool: 40 independent sessions given the same
   plain request produced 3.6 effective minds out of 40, or 6.4 when the bots trade together in a closed market. Most of
   these bots implement the same idea, a passive inventory-skewed market maker. Markets traded by this homogeneous pool
@@ -29,12 +29,15 @@ The pre-registered "one mind" hypothesis came out **opposite**:
 Personas buy diversity (H2 contradicted), but much of it comes from persona bots that rarely trade. Among bots that trade
 most of the time, persona bots are not more diverse than classic designs.
 
-The pre-registered crash-amplification hypothesis was **supported**: mean max |mid − F|/F was 0.165 in persona markets
+The pre-registered crash-amplification hypothesis was **supported**: mean max |mid − F|/F was 0.113 in persona markets
 against 0.023 in classic ones. Exploratory analyses show what it measured, though:
-- the effect is almost entirely one persona bot, a 1970s exchange specialist whose deep "stabilizing" bids become the
-  best bid for about one step when the shock empties the book;
-- without that bot the difference shrinks from 0.142 to 0.003 (95% CI [0.0001, 0.0067]);
-- averaged over the window, persona markets are no further from the fundamental.
+- the effect is almost entirely one persona bot, a 1970s exchange specialist. When the shock empties the bid
+  side, its deep "stabilizing" bids become the best bid; they set the peak in 35 of 50 seeds;
+- without that bot, no difference is detected (P − C goes from +0.090 to −0.000, 95% CI [−0.003, 0.003]);
+- averaged over the window, persona markets are slightly *closer* to the fundamental.
+
+A sandbox bug found after the lock silenced two persona bots in the first primary runs. We fixed it, re-ran both
+experiments under the pre-registered exclusions rule, and report both runs (§5.0). No verdict changed.
 
 In this simulator, what a model writes depends strongly on how it is asked. The homogeneity risk sits in the default
 answer, and a single unusual bot can dominate a market-level metric.
@@ -59,7 +62,8 @@ analysis.
 
 ## 2. Simulator
 - **Order book.** Own implementation, integer ticks (0.01), price-time priority, trades at the resting price; property
-  tests for share and cash conservation, no crossed book, FIFO, and engine-enforced limits (273 tests in the full suite, including sandbox, tape and determinism tests).
+  tests for share and cash conservation, no crossed book, FIFO, and engine-enforced limits (368 tests in the full suite, including sandbox, tape and determinism tests; 3 slow reproduction tests run with
+  `--runslow`).
 - **Fundamental.** Geometric Brownian motion with Poisson jumps (per-step σ = 0.0003, jump rate 0.0005, jump s.d. 1%).
   Bots never observe it.
 - **Background liquidity.** Zero-intelligence traders (Gode and Sunder 1993; Poisson, 8 arrivals per step; 15% market orders; limit prices
@@ -108,51 +112,77 @@ analysis.
   pairs with behavior correlation > 0.9); persona horizon and risk appetite vs behavior features.
 
 ## 5. Results
-All numbers come from `results/aggregate/tables.md` (run ids `e1-main`, `e2-main`) or from the exploratory runs named
-next to them. 95% CIs are paired percentile bootstraps over tapes (E1) or seeds (E2). Every verdict also holds under the
+All numbers come from `results/aggregate/tables.md` (primary run ids `e1-fix`, `e2-fix`; see §5.0) or from the
+exploratory runs named next to them. 95% CIs are paired percentile bootstraps over tapes (E1) or seeds (E2). Every verdict also holds under the
 Bonferroni-adjusted 98.75% CIs. Re-runs of both experiments are identical to the primary runs file for file
 (`results/determinism/`). Bots are not resampled: every CI is conditional on these 40 bots per pool and does not cover
-what another draw of 40 bots from the same model would give. A single bot moves the E2 mean from 0.026 to 0.165.
+what another draw of 40 bots from the same model would give. A single bot moves the E2 mean from 0.023 to 0.113.
+
+### 5.0 A bug found after the lock, and the re-run
+After the primary runs `e1-main` and `e2-main`, a new test found a sandbox bug. numpy imports some of its own modules
+lazily from C code, the first time a bot calls a method such as `.max()` or `.mean()` on an array. In a fresh worker
+process that import went through the bot's restricted `__import__`, which refused it. Two persona bots, P04 and P35,
+caught the resulting exception and ran on as if nothing had happened, which silenced them:
+- in E2, in every P market;
+- in E1, P35 on every tape and P04 on the first tape of each worker process.
+
+No N or C bot was affected. The bug was invisible in validation and in tests, because there numpy's modules were already
+imported. The fix (commit `201fa62`) lets numpy's own submodules load and still refuses every import a bot writes. A
+regression test fails before the fix and passes after it. The pre-registered exclusions rule says that an engine bug is
+fixed and the full experiment re-run, so `e1-fix` and `e2-fix` are the primary runs. Their re-runs with a different
+worker count are identical file for file. `e1-main` and `e2-main` stay in the repository, and the table below compares
+the two (`DEVIATIONS.md`; `scripts/aggregate.py`):
+
+| quantity | before the fix (`e1-main`, `e2-main`) | after the fix (`e1-fix`, `e2-fix`, primary) |
+|---|---|---|
+| E1 N_eff/n: P, N, C | 0.750, 0.091, 0.365 | 0.753, 0.091, 0.365 |
+| E2 mean max deviation: P, C | 0.165, 0.023 | 0.113, 0.023 |
+| E2 P − C | +0.142 [0.097, 0.190] | +0.090 [0.055, 0.128] |
+| H1, H2, H3, H3b | opposite, contradicted, supported, supported | unchanged |
+
+Unsilencing P04 and P35 lowered P's mean crash depth by about a third. We did not run a separate analysis of why; the
+leave-one-out and peak-owner analyses below are all on the fixed runs.
 
 ### 5.1 Pools
-All 120 bots (80 generated, 40 coded by us) passed validation: P 40/40, N 40/40 (one on the automated retry), and C 40/40. Generation used 82 calls,
-and every call reported `claude-opus-5-5`. No bot timed out, raised an exception or failed `__init__` in any primary
-run. Four P bots had zero position change in every 10-step bin (three never traded; P28 traded on 54 steps but was flat at
-every bin edge) and are excluded under the pre-registered zero-variance rule. No N or C bot was.
+All 120 bots (80 generated, 40 coded by us) passed validation: P 40/40, N 40/40 (one on the automated retry), and C
+40/40. Generation used 82 calls, and every call reported `claude-opus-5-5`. No bot timed out, raised an exception or
+failed `__init__` in either primary run. Three P bots had zero position change in every 10-step bin (P10 and P29 never
+traded; P28 traded but was flat at every bin edge) and are excluded under the pre-registered zero-variance rule. No N or
+C bot was.
 
 ### 5.2 E1: effective number of minds (pre-registered)
 
 | pool | bots in matrix | N_eff [95% CI] | N_eff / n [95% CI] | mean pairwise corr. | passive share of fills |
 |---|---|---|---|---|---|
-| P (persona) | 36 | 27.0 [26.0, 27.1] | 0.750 [0.741, 0.752] | 0.013 | 0.70 |
+| P (persona) | 37 | 27.9 [26.7, 27.9] | 0.753 [0.741, 0.755] | 0.012 | 0.71 |
 | N (neutral) | 40 | 3.6 [3.5, 3.7] | 0.091 [0.088, 0.093] | 0.490 | 0.995 |
 | C (classic designs) | 40 | 14.6 [14.3, 14.8] | 0.365 [0.358, 0.371] | 0.018 | 0.22 |
 
 The shuffled null gives N_eff/n ≈ 0.997 for every pool. Almost all of each pool's shortfall from n is therefore
 synchrony, not finite-sample bias.
 
-- **H1 ("one mind": P less diverse than C): opposite.** C − P = −0.385 [−0.389, −0.375]. The persona bots are *more*
+- **H1 ("one mind": P less diverse than C): opposite.** C − P = −0.388 [−0.392, −0.376]. The persona bots are *more*
   diverse than our classic-design benchmark.
-- **H2 ("personas don't buy diversity"): contradicted.** P − N = +0.659 [0.650, 0.662], far above the 0.05 margin.
+- **H2 ("personas don't buy diversity"): contradicted.** P − N = +0.662 [0.650, 0.665], far above the 0.05 margin.
   The pool that collapses is the neutral one: 40 independent sessions given the same plain request wrote bots that mostly
   implement the same idea. All 40 N bots mention inventory or skew in their code, 33 a microprice, 22 a regression
   (keyword counts, exploratory, run `code-keywords`); their code is not identical (mean token 4-gram Jaccard 0.12, against
   0.51 within C). 99.5% of their open-loop fills are passive (53% in the closed loop, where they compete for fills;
-  P 54%, C 39%; `e2-main` closed_loop_neff.passive_mix).
+  P 56%, C 39%; `e2-fix` closed_loop_neff.passive_mix).
 - **Pre-registered sensitivity analyses** all keep the signs and verdicts (`tables.md`): 1-step bins (P 0.914, N 0.062,
-  C 0.503), 50-step bins (0.547, 0.102, 0.213), active bots only (0.710 with 20 P bots, 0.091, 0.340), and dropping
-  mostly-disabled bots (none were). Closed-loop N_eff/n from the E2 runs without the shock gives P 0.612, C 0.278,
-  N 0.160 (N_eff 22.7, 11.1, 6.4).
+  C 0.503), 50-step bins (0.551, 0.102, 0.213), active bots only (0.708, 0.091, 0.340), and dropping mostly-disabled
+  bots (none were). Closed-loop N_eff/n from the E2 runs without the shock gives P 0.635, C 0.278, N 0.160 (N_eff 24.1
+  of 38, 11.1, 6.4).
 
-**What the H1 result rests on (exploratory, post-hoc; `scripts/e1_subsets.py`, run `e1-subsets`).** P's diversity
+**What the H1 result rests on (exploratory, post-hoc; `scripts/e1_subsets.py`, run `e1-subsets-fix`).** P's diversity
 comes largely from bots that rarely trade. The median P bot changes position in 5% of 10-step bins, against 45% for C
 and 97% for N. Four P bots behave like buy-once-and-hold strategies. The "hidden twin" pair P25 × P33 (correlation
 0.98) consists of two such bots: both buy (nearly) their full 100-share limit within the first 20 steps of every tape and then hold. These personas are a retail investor fleeing a collapsing currency and a speculator during hyperinflation; the token 4-gram Jaccard similarity of their code is 0.13. When P is
 restricted to bots above an activity threshold and compared with random size-matched subsets of C above the same
 threshold, the outcome depends on the threshold:
-- **5% activity:** P is clearly more diverse (0.710 vs a C median of 0.485; no C subset reaches P).
-- **20%:** the gap narrows (0.625 vs 0.548; 16% of C subsets reach P).
-- **50%:** no difference is detected (6 P bots, 0.589 vs 0.640; 69% of C subsets reach P).
+- **5% activity:** P is clearly more diverse (0.708 vs a C median of 0.486; no C subset reaches P).
+- **20%:** the gap narrows (0.621 vs 0.543; 14% of C subsets reach P).
+- **50%:** no difference is detected (6 P bots, 0.584 vs 0.636; 69% of C subsets reach P).
 
 Among bots that trade most of the time, the persona bots are not more diverse than the classic designs. N stays far
 below both at every threshold. On the C side, its diversity is partly an artefact of how we built it: the five VAL bots

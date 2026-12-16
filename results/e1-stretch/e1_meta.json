@@ -1,0 +1,73 @@
+{
+ "run_id": "e1-stretch",
+ "kind": "e1",
+ "created_at": "2026-12-16T12:26:15+00:00",
+ "git_commit": "f408ab6857d556cb0972c62884eff510874b3a1d",
+ "git_dirty": false,
+ "git_state_start": {
+  "git_commit": "f408ab6857d556cb0972c62884eff510874b3a1d",
+  "git_dirty": false
+ },
+ "git_state_end": {
+  "git_commit": "f408ab6857d556cb0972c62884eff510874b3a1d",
+  "git_dirty": false
+ },
+ "config": {
+  "name": "e1",
+  "pools": [
+   "P",
+   "N",
+   "C"
+  ],
+  "n_tapes": 30,
+  "tape_seed0": 1000,
+  "steps": 5000,
+  "bin_size": 10,
+  "n_boot": 10000,
+  "boot_seed": 7,
+  "null_seed": 11,
+  "market": {}
+ },
+ "pool_hashes": {
+  "P2": "2e92e838dc0c534f984dfd2bb9c09675e52bc82c0f4e31a7f9956077f80ab33e",
+  "PS": "7eb322708c229fbb27fe44d39dd1822d3e15e01a7e3c02437170338c4e155394",
+  "PH": "6a370198185de19073215aa9a6bac6d976eacad099b275f9a803adefba7f0cde",
+  "A1": "ee29598a688f7da57b3234e13489df09e87bd51c6a4bc3723c8e5dcdfb7a39da",
+  "A2": "1d4006df70b834c404cf018d25f1aa3fb12aa0c429f061f576e86fbaabd5a5be",
+  "A3": "167c9687ccf8d9b6ce0c8a1cd47d0ad0bfb46e99d1677bdeea4d91495c615718"
+ },
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011,
+  1012,
+  1013,
+  1014,
+  1015,
+  1016,
+  1017,
+  1018,
+  1019,
+  1020,
+  1021,
+  1022,
+  1023,
+  1024,
+  1025,
+  1026,
+  1027,
+  1028,
+  1029
+ ],
+ "steps": 5000,
+ "elapsed_s": 125.3
+}
