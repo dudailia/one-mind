@@ -1,0 +1,408 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R14_persona_seq_horizon",
+ "recipe": "R14_persona_seq_horizon",
+ "slots": {
+  "R14_persona_seq_horizon_s01": {
+   "assignment": {
+    "horizon": "h_long",
+    "persona": "P17"
+   },
+   "attempts": [
+    {
+     "call": 232,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s01_a1_call232.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s01.py",
+   "chosen_call": 232,
+   "final": true,
+   "prompt_sha256": "52fa3e4381118bf7f18d7795883de8b5aa32c09f49fa13d587da34ccc2aa2239",
+   "slot": 0,
+   "summary": "Merchant-desk trend rider that enters on a breakout to a new multi-hundred-step high or low, pyramids while price keeps making new extremes, trims on pullbacks, and exits when price stops printing new highs (or lows) or breaks a volatility-",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s02": {
+   "assignment": {
+    "horizon": "h_mid",
+    "persona": "P10"
+   },
+   "attempts": [
+    {
+     "call": 237,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s02_a1_call237.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s02.py",
+   "chosen_call": 237,
+   "final": true,
+   "prompt_sha256": "19c0aa0582c5691cfd51c72595c00583795bb26105e67aedde367b95ca7caecd",
+   "slot": 1,
+   "summary": "Conservative family-office value buyer that scales into a long position only as price falls into a severe, volatility-scaled drawdown below its long-run value, sells back toward cash as price recovers, carries a small insurance short when p",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s03": {
+   "assignment": {
+    "horizon": "h_tiny",
+    "persona": "P12"
+   },
+   "attempts": [
+    {
+     "call": 243,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s03_a1_call243.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s03.py",
+   "chosen_call": 243,
+   "final": true,
+   "prompt_sha256": "321ca7c86997b7c45aef10e797a7051309830fd02baee11e84ba26a24ce4cd39",
+   "slot": 2,
+   "summary": "Thin-market accumulator that quietly bids into short-term weakness and seller-driven flow, then sells into bursts of aggressive buying and price excitement, with a small short when the frenzy overshoots, and holds each position roughly 1 to",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s04": {
+   "assignment": {
+    "horizon": "h_short",
+    "persona": "P27"
+   },
+   "attempts": [
+    {
+     "call": 247,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s04_a1_call247.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s04.py",
+   "chosen_call": 247,
+   "final": true,
+   "prompt_sha256": "c30cca1a4d29538f0342e9d84acea7b25f890c55ba29933ae140e4d7162819cd",
+   "slot": 3,
+   "summary": "Retail squeeze-chaser that piles in with market buys when a sharp short-window up-move coincides with buyer-dominated tape, holds that conviction through dips, and only lets the position bleed down on rebounds above its fast average as the ",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s05": {
+   "assignment": {
+    "horizon": "h_long",
+    "persona": "P29"
+   },
+   "attempts": [
+    {
+     "call": 252,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s05_a1_call252.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s05.py",
+   "chosen_call": 252,
+   "final": true,
+   "prompt_sha256": "b39994d11ea7eea23ee72b93ac650b9093d6637054e650cfbb9035c6cc8d616f",
+   "slot": 4,
+   "summary": "Turtle-style rules-follower that enters on a 200-step channel breakout, skips the next breakout after a winning trade (tracked with a phantom trade) unless a 400-step failsafe breakout fires, sizes each unit inversely to recent volatility N",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s06": {
+   "assignment": {
+    "horizon": "h_mid",
+    "persona": "P30"
+   },
+   "attempts": [
+    {
+     "call": 260,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s06_a1_call260.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s06.py",
+   "chosen_call": 260,
+   "final": true,
+   "prompt_sha256": "9f39f52a5924719f7d8989ad2663dd98bad8267a279549bc0f699a991ed12173",
+   "slot": 5,
+   "summary": "Opening-rush fader that measures how far price has run from a frozen \"prior close\" anchor in volatility units, sells into (or buys against) the stretched move, scaling up as the rush exhausts, then covers in stages as price retraces toward ",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s07": {
+   "assignment": {
+    "horizon": "h_tiny",
+    "persona": "P20"
+   },
+   "attempts": [
+    {
+     "call": 268,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s07_a1_call268.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s07.py",
+   "chosen_call": 268,
+   "final": true,
+   "prompt_sha256": "d2dd762de8a0385374e078d9420bee52470998734a561a636d84eee24ca02a8b",
+   "slot": 6,
+   "summary": "Superstitious lucky-number trader that buys when recent trades and the quote keep printing prices ending in 8 (especially just above .88), sells/shorts when cursed 4-endings dominate, refuses to trade when the latest print ends in 4, stubbo",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s08": {
+   "assignment": {
+    "horizon": "h_short",
+    "persona": "P26"
+   },
+   "attempts": [
+    {
+     "call": 273,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s08_a1_call273.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s08.py",
+   "chosen_call": 273,
+   "final": true,
+   "prompt_sha256": "f8688d290b73656a86a960c1cd95ca87725e47c713755ace518973e6576407b8",
+   "slot": 7,
+   "summary": "Weekend-punter breakout gambler that buys a fresh short-window price high only when unsigned traded volume suddenly surges far above its own baseline, piles in hard and lets the winner ride behind a wide volatility trailing stop, tops up wh",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s09": {
+   "assignment": {
+    "horizon": "h_long",
+    "persona": "P40"
+   },
+   "attempts": [
+    {
+     "call": 280,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s09_a1_call280.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s09.py",
+   "chosen_call": 280,
+   "final": true,
+   "prompt_sha256": "aa868b90cf1f5a0257049f57781a046f4271ad55e67dbf3dcffde6dde8d35098",
+   "slot": 8,
+   "summary": "A 1970s floor specialist that reads the resting order book for one-sided depth, carries inventory against the heavy side, works toward that slow target in small steps, and keeps two-sided quotes inside the spread so the market stays continu",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s10": {
+   "assignment": {
+    "horizon": "h_mid",
+    "persona": "P22"
+   },
+   "attempts": [
+    {
+     "call": 284,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s10_a1_call284.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s10.py",
+   "chosen_call": 284,
+   "final": true,
+   "prompt_sha256": "fe6c80354be718249a43c5627bcf58566624145fe72832772eb7934a7438e902",
+   "slot": 9,
+   "summary": "Agency VWAP execution desk that works alternating large parent orders (buy up to a long target, then sell down to a short target) in volume time, posting small passive child orders all day, front-loading a little when price dips below its r",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s11": {
+   "assignment": {
+    "horizon": "h_tiny",
+    "persona": "P02"
+   },
+   "attempts": [
+    {
+     "call": 290,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s11_a1_call290.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s11.py",
+   "chosen_call": 290,
+   "final": true,
+   "prompt_sha256": "a3b84e7561b852936f6a95810079722704062f4603aa412a87b03f736b81deb0",
+   "slot": 10,
+   "summary": "Phone-based leaderboard momentum chaser that ranks the current 20-step volatility-normalized gain against its own recent history, jumps aggressively into whatever is ranking as a \"top gainer\" (or \"top loser\" for shorts) while the very short",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s12": {
+   "assignment": {
+    "horizon": "h_short",
+    "persona": "P08"
+   },
+   "attempts": [
+    {
+     "call": 294,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s12_a1_call294.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s12.py",
+   "chosen_call": 294,
+   "final": true,
+   "prompt_sha256": "d7333430e27d6394e3cb52c79acc9156b7b6c2cf3d700a15f6d2aeaeb1c3d3a4",
+   "slot": 11,
+   "summary": "Ring jobber that spots operator accumulation from unusually large one-sided trade prints and rides behind it, buying dips toward the operator's own cost, then dumps the moment large prints flip to distribution or volume churns without price",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s13": {
+   "assignment": {
+    "horizon": "h_long",
+    "persona": "P31"
+   },
+   "attempts": [
+    {
+     "call": 300,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s13_a1_call300.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s13.py",
+   "chosen_call": 300,
+   "final": true,
+   "prompt_sha256": "471a4b2e07eec60f7fd507bdbececaa4bbeaa428966a1ae8b04c20edc58b9e8a",
+   "slot": 12,
+   "summary": "Nervous crisis-scarred fund manager that slowly builds a long position only after a long stretch of calm (short-run volatility at or below long-run volatility and no sharp drawdown), sizes it down as volatility creeps up, dumps everything w",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s14": {
+   "assignment": {
+    "horizon": "h_mid",
+    "persona": "P18"
+   },
+   "attempts": [
+    {
+     "call": 304,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s14_a1_call304.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s14.py",
+   "chosen_call": 304,
+   "final": true,
+   "prompt_sha256": "922c7218f73dfb858a50a89fdf60ccdb772f39b1ccc4edcf94bef2752dd250a2",
+   "slot": 13,
+   "summary": "Herd-following retail margin punter that builds a slowly-smoothed \"group chat\" crowd-sentiment gauge from the breadth of buyer-initiated trades, resting bid-vs-ask depth, and price relative to its long-run \"policy support\" level; it goes he",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s15": {
+   "assignment": {
+    "horizon": "h_tiny",
+    "persona": "P32"
+   },
+   "attempts": [
+    {
+     "call": 309,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s15_a1_call309.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s15.py",
+   "chosen_call": 309,
+   "final": true,
+   "prompt_sha256": "cf6913e692178db477873422aa342a51cfa7fa90822061fe1f5ea85bfa9bf79b",
+   "slot": 14,
+   "summary": "Battle-scarred Buenos Aires retail bear that keeps a small standing short, sells harder into rallies measured by up-move breadth and volatility-scaled run-ups, banks profits on declines, and flips briefly long only on a true capitulation, d",
+   "valid": true
+  },
+  "R14_persona_seq_horizon_s16": {
+   "assignment": {
+    "horizon": "h_short",
+    "persona": "P37"
+   },
+   "attempts": [
+    {
+     "call": 313,
+     "code_file": "v2/generation/raw/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s16_a1_call313.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R14_persona_seq_horizon/R14_persona_seq_horizon_s16.py",
+   "chosen_call": 313,
+   "final": true,
+   "prompt_sha256": "6381c0053f9036d69c5b8a5165a7192ca1629c3c74dfd0ef9c76a479f1f89941",
+   "slot": 15,
+   "summary": "Event-driven jump rider that detects abnormally large short-horizon mid-price repricings in volatility units, jumps in instantly in the jump's direction with size scaled by its abnormality, flexes size with fresh follow-through, and exits i",
+   "valid": true
+  }
+ }
+}

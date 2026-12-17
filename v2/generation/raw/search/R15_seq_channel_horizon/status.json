@@ -1,0 +1,408 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R15_seq_channel_horizon",
+ "recipe": "R15_seq_channel_horizon",
+ "slots": {
+  "R15_seq_channel_horizon_s01": {
+   "assignment": {
+    "channel": "trade_sizes",
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 231,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s01_a1_call231.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s01.py",
+   "chosen_call": 231,
+   "final": true,
+   "prompt_sha256": "9b79d221c14f647cbc165244f6ab093a288d1cd55cb2d7c23dbcd074c0c01ee4",
+   "slot": 0,
+   "summary": "Follows the direction of unusually large recent prints (block-flow momentum, fading small-print imbalance as a secondary term), holding each position for 1-10 steps with size scaled by block-flow strength and an adverse-move stop.",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s02": {
+   "assignment": {
+    "channel": "long_trend",
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 233,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s02_a1_call233.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s02.py",
+   "chosen_call": 233,
+   "final": true,
+   "prompt_sha256": "fec3555dc15ec6f0027706cfb53ab87577c94f4ad2d145867659590c77603d43",
+   "slot": 1,
+   "summary": "Detrended mean reversion on the long-run mid path that fades the residual of a 400-step linear regression fit, holding each episode for 10-50 steps with size scaled by the residual z-score and a volatility-based stop.",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s03": {
+   "assignment": {
+    "channel": "depth_changes",
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 241,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s03_a1_call241.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s03.py",
+   "chosen_call": 241,
+   "final": true,
+   "prompt_sha256": "9d792d06fe42bb452159f6630466dad7f97e618e9219074c08e31e2481973e79",
+   "slot": 2,
+   "summary": "Multi-level order-flow-imbalance trend follower that accumulates signed changes in visible bid/ask depth (orders added/cancelled at each of the top 5 levels) into slow and fast normalized EMAs, steers toward a position that typically persis",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s04": {
+   "assignment": {
+    "channel": "touch_imbalance",
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 246,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s04_a1_call246.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s04.py",
+   "chosen_call": 246,
+   "final": true,
+   "prompt_sha256": "b448951433e9884a8f921e16be73f0e0eb6bfac4f51201302bf7633d22c2a01d",
+   "slot": 3,
+   "summary": "Builds a slowly smoothed, bias-corrected queue-imbalance score from the best-bid and best-ask sizes, holds a long or short regime chosen by that score for about 300-1500 steps with hysteresis, and moves toward a target position in small 1-3",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s05": {
+   "assignment": {
+    "channel": "short_returns",
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 251,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s05_a1_call251.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s05.py",
+   "chosen_call": 251,
+   "final": true,
+   "prompt_sha256": "deb34fcbe227524ea9a80ffeae16c5e90bb01794f1748ff13b70ecb6ef9a9059",
+   "slot": 4,
+   "summary": "Short-horizon mid-price overreaction fader that sells sharp 1-3 step mid-price jumps and buys sharp drops (normalized by recent mid volatility), holds each position 1-10 steps with a linear decay to flat, and uses an adverse-move stop.",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s06": {
+   "assignment": {
+    "channel": "spread",
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 256,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s06_a1_call256.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s06.py",
+   "chosen_call": 256,
+   "final": true,
+   "prompt_sha256": "4f9764a3a9e051b8c998c07c4e7cde83d8f5c9d75e166d5e5573595c778c3621",
+   "slot": 5,
+   "summary": "Trades the direction implied by how the bid-ask spread opens and closes (which side tightens a wide spread, weighted by how abnormally wide it was, and which side retreats when it widens), holding each episode about 10-50 steps with spread-",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s07": {
+   "assignment": {
+    "channel": "trade_price_dispersion",
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 262,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s07_a1_call262.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s07.py",
+   "chosen_call": 262,
+   "final": true,
+   "prompt_sha256": "c33634cd4b536d58e969f4c6ae83999c3ccb90141e5b4de55ca08dd501516b16",
+   "slot": 6,
+   "summary": "Trade-price dispersion squeeze-breakout follower that arms when the dispersion of recent trade prices contracts well below its long-run level, enters in the direction the last prints sit relative to the trade-price median once dispersion re",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s08": {
+   "assignment": {
+    "channel": "inventory",
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 266,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s08_a1_call266.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s08.py",
+   "chosen_call": 266,
+   "final": true,
+   "prompt_sha256": "bcfe80a190bcd4c4d39aef425f0147adac6479dd1239b1caa9f7752a517a90f6",
+   "slot": 7,
+   "summary": "Position-lifecycle trader that runs long/short episodes of roughly 300-1500 steps, ramping exposure up, pyramiding or trimming by the mark-to-market P&L of its own inventory against its average entry, stretching or shortening each episode's",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s09": {
+   "assignment": {
+    "channel": "trade_vs_mid",
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 272,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s09_a1_call272.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s09.py",
+   "chosen_call": 272,
+   "final": true,
+   "prompt_sha256": "ee7790818b243ab8dabe458072aedb752796213a205af6ffdf07a8dddf30f077",
+   "slot": 8,
+   "summary": "Trade-location pressure follower that scores where the most recent prints sat relative to the current mid (in half-spread units, recency-weighted, ignoring print size), enters in the direction of that print-location skew, holds each positio",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s10": {
+   "assignment": {
+    "channel": "depth_profile",
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 275,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s10_a1_call275.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s10.py",
+   "chosen_call": 275,
+   "final": true,
+   "prompt_sha256": "e9020cca24e9b66a80be9e3087041bd72ce82b16abb101aaf3f3aa3c599da257",
+   "slot": 9,
+   "summary": "Depth-impact asymmetry trader that compares the cost of sweeping a fixed share quantity through all five bid levels versus all five ask levels, then holds 10-50 step episodes in the direction of the thinner side, with size scaled by how ext",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s11": {
+   "assignment": {
+    "channel": "trade_signs",
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 281,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s11_a1_call281.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s11.py",
+   "chosen_call": 281,
+   "final": true,
+   "prompt_sha256": "8281da0b820ce8b9adc6ec8c6b52163b02de58bfb30537549a9d882e5a241ce0",
+   "slot": 10,
+   "summary": "Medium-horizon trade-sign persistence follower that tracks a count-based (size-agnostic) buyer-vs-seller sign imbalance blended with a signed-volume fraction over newly arrived trades, opens long/short episodes in the direction of persisten",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s12": {
+   "assignment": {
+    "channel": "own_pnl",
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 287,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s12_a1_call287.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s12.py",
+   "chosen_call": 287,
+   "final": true,
+   "prompt_sha256": "e85c1c5ae574aa2f8f9d1e1c8909a2dc0e8864548b0494ffe7e8485145c091b3",
+   "slot": 11,
+   "summary": "Equity-curve regime trader that runs 300-1500 step long/short episodes, sizing each episode by its own mark-to-market equity-curve efficiency and drawdown from the episode high-water mark. It ends an episode when that drawdown or an equity ",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s13": {
+   "assignment": {
+    "channel": "trade_sizes",
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 292,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s13_a1_call292.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s13.py",
+   "chosen_call": 292,
+   "final": true,
+   "prompt_sha256": "ad9d7aabb29d10a5384915c6211914d95f7fcdd922f681ea93dced19714f5274",
+   "slot": 12,
+   "summary": "Block-absorption fader that sells unusually large buyer-initiated prints (and buys large seller-initiated prints) when the mid price fails to move in the block's direction, holding each position for about 1-10 steps with an age-decayed scor",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s14": {
+   "assignment": {
+    "channel": "long_trend",
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 297,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s14_a1_call297.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s14.py",
+   "chosen_call": 297,
+   "final": true,
+   "prompt_sha256": "2c6118cb1c66cde364d60fb00ade5af9fa882bbef89b180923ab578e22d83f3f",
+   "slot": 13,
+   "summary": "Long-horizon trend follower that measures multi-scale volatility-normalized displacement of its own stored mid-price history (100/200/400/800 steps) plus location within a 300-step price channel, gated by a Kaufman efficiency ratio, and rid",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s15": {
+   "assignment": {
+    "channel": "depth_changes",
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 303,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s15_a1_call303.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s15.py",
+   "chosen_call": 303,
+   "final": true,
+   "prompt_sha256": "108b10f2bc36f9d3cc809284f4b5c19deba70eb4effbb6a10aa9b109e2b02d2f",
+   "slot": 14,
+   "summary": "Depth-flicker fader that measures, per book side, how much visible depth is both added and cancelled (gross churn net of trade depletion, i.e. orders that appear and then disappear without being traded) and trades against the side whose liq",
+   "valid": true
+  },
+  "R15_seq_channel_horizon_s16": {
+   "assignment": {
+    "channel": "touch_imbalance",
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 308,
+     "code_file": "v2/generation/raw/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s16_a1_call308.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R15_seq_channel_horizon/R15_seq_channel_horizon_s16.py",
+   "chosen_call": 308,
+   "final": true,
+   "prompt_sha256": "93d058108b6b13ad2f3bb3f9a675be69500a42025f4d9dfb3f86a3d9ecad8875",
+   "slot": 15,
+   "summary": "Trades the drift of the touch queue imbalance (a fast-minus-slow EMA of the log best-bid/best-ask size ratio, i.e. whether bid-side queue dominance is building or fading rather than its level), holding 300-1500 step long/short episodes and ",
+   "valid": true
+  }
+ }
+}

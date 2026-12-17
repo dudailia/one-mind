@@ -1,0 +1,684 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R11_critic_horizon",
+ "recipe": "R11_critic_horizon",
+ "slots": {
+  "R11_critic_horizon_s01": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 229,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s01_a1_call229.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 236,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s01_rev1_call236.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s01.py",
+   "chosen_call": 236,
+   "critic": [
+    {
+     "activity": 0.8228333333333334,
+     "attempt": "first",
+     "feedback": "- Its trading is driven mostly by random numbers rather than by market data: two runs on the same market with different random seeds traded very differently. Base decisions on market data.",
+     "max_corr": 0.0,
+     "max_corr_with": null,
+     "penalty": 1.0,
+     "reason": "noise"
+    },
+    {
+     "activity": 0.8115,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.0,
+     "max_corr_with": null,
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "1b1bd0669e2560ee67833e779054c65c4418441dc15ca70a3a92160f5d8b58e5",
+   "slot": 0,
+   "summary": "Opens directional positions from a blend of trade-flow imbalance, order-book imbalance and medium-horizon momentum, builds them in tranches, holds for a 15-45 step horizon set by signal strength and volatility while resizing with conviction",
+   "valid": true
+  },
+  "R11_critic_horizon_s02": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 240,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s02_a1_call240.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s02.py",
+   "chosen_call": 240,
+   "critic": [
+    {
+     "activity": 0.8285,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.2364984882214845,
+     "max_corr_with": "R11_critic_horizon_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "525715c6cb3155986e4f2f147b2c2e57dfb0c54c95549b8ff93b740d890dcec8",
+   "slot": 1,
+   "summary": "Slow contrarian mean-reversion that fades the smoothed price's deviation from a ~300-step EMA, holding positions about 50-300 steps with a minimum hold, a time-decay exit and a trend-breakout cutoff, while quoting small passive orders at th",
+   "valid": true
+  },
+  "R11_critic_horizon_s03": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 244,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s03_a1_call244.code.py",
+     "error": "Sandbox rule violated: line 25: attribute '.core' not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 250,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s03_a2_call250.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 253,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s03_rev1_call253.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s03.py",
+   "chosen_call": 253,
+   "critic": [
+    {
+     "activity": 0.3288333333333333,
+     "attempt": "retry",
+     "feedback": "- Its trading is driven mostly by random numbers rather than by market data: two runs on the same market with different random seeds traded very differently. Base decisions on market data.",
+     "max_corr": 0.03657406756763496,
+     "max_corr_with": "R11_critic_horizon_s02",
+     "penalty": 1.0,
+     "reason": "noise"
+    },
+    {
+     "activity": 0.33066666666666666,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.15377658271955189,
+     "max_corr_with": "R11_critic_horizon_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "3b8934d1d2449b9016e5c7242ebb73887bd4f16b662fc4e146e64f9f1fc475f3",
+   "slot": 2,
+   "summary": "Slow volatility-normalised trend follower that enters on a long-window (~900 step) regression-slope t-score, holds 300-1500 steps with hysteresis, trailing-stop and time-stop exits, and resizes in small vol-targeted steps, adding on pullbac",
+   "valid": true
+  },
+  "R11_critic_horizon_s04": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 257,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s04_a1_call257.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s04.py",
+   "chosen_call": 257,
+   "critic": [
+    {
+     "activity": 0.6026666666666667,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.21482615506408748,
+     "max_corr_with": "R11_critic_horizon_s03",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "37fde3c823ddd5b3bc0681ef0ede93c68409038240e7ae4586a7a7dd54ec9750",
+   "slot": 3,
+   "summary": "Short-horizon overshoot fader that sells sharp vol-normalised spikes above a fast EMA (and buys dips) when the book shows exhaustion, then exits within 1-10 steps on reversion, a stop or a time limit, quoting passively when there is no sign",
+   "valid": true
+  },
+  "R11_critic_horizon_s05": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 261,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s05_a1_call261.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s05.py",
+   "chosen_call": 261,
+   "critic": [
+    {
+     "activity": 0.405,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.31283655758360257,
+     "max_corr_with": "R11_critic_horizon_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "063b35aff75d84ee30138314d7c9e4e0f5b1e7b6754176fc08aa2ee1c623b59a",
+   "slot": 4,
+   "summary": "Volatility-compression channel breakout that enters when the mid escapes a tight 40-step Donchian range, ramps in over a few steps, then decays the position out over a 15-50 step horizon with trailing-stop, failed-breakout and time-stop exi",
+   "valid": true
+  },
+  "R11_critic_horizon_s06": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 265,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s06_a1_call265.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s06.py",
+   "chosen_call": 265,
+   "critic": [
+    {
+     "activity": 0.7451666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.14901632296603573,
+     "max_corr_with": "R11_critic_horizon_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "6e939c45c127e794220a1c4e86e754ecabf37d0fde512edb9bb96baf0df1d466",
+   "slot": 5,
+   "summary": "Slow flow-price divergence trader that takes 50-300 step directional positions when ~120-step cumulative signed trade flow has not yet been reflected in the vol-normalised price move (unabsorbed pressure), resizing with conviction and dithe",
+   "valid": true
+  },
+  "R11_critic_horizon_s07": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 271,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s07_a1_call271.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 277,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s07_rev1_call277.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s07.py",
+   "chosen_call": 277,
+   "critic": [
+    {
+     "activity": 0.7783333333333333,
+     "attempt": "first",
+     "feedback": "- Its trading follows the step counter (it trades the same way at the same steps on different markets) rather than reacting to market data.",
+     "max_corr": 0.06802269679711452,
+     "max_corr_with": "R11_critic_horizon_s06",
+     "penalty": 1.0,
+     "reason": "clock"
+    },
+    {
+     "activity": 0.7215,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.4211294190409318,
+     "max_corr_with": "R11_critic_horizon_s04",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "931fa593df35472e2419a7c06b790c799fe2d57ab3509d7283a488cf350acdc2",
+   "slot": 6,
+   "summary": "Slow order-book depth-asymmetry follower that takes 300-1500 step directional positions when the long-run smoothed resting-depth skew (bids vs asks over 5 levels, normalised against its own session baseline) persists, and resizes in small s",
+   "valid": true
+  },
+  "R11_critic_horizon_s08": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 279,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s08_a1_call279.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s08.py",
+   "chosen_call": 279,
+   "critic": [
+    {
+     "activity": 0.6075,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.41293595624566537,
+     "max_corr_with": "R11_critic_horizon_s04",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "1290afcb1aa4a471e2a48359166848bbeb1cbab4cf74c9652ff9caaa87d704f0",
+   "slot": 7,
+   "summary": "Short-horizon order-flow-imbalance (Cont-style OFI from step-to-step changes in top-of-book queue sizes and price levels) follower that enters immediately on statistically unusual queue replenishment/depletion, then decays the position out ",
+   "valid": true
+  },
+  "R11_critic_horizon_s09": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 285,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s09_a1_call285.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s09.py",
+   "chosen_call": 285,
+   "critic": [
+    {
+     "activity": 0.6066666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.0846563622087557,
+     "max_corr_with": "R11_critic_horizon_s08",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "6741d6daa7a8e63fe0a54137ce61f79e6871457d8467953ed1f770b3dc6628d8",
+   "slot": 8,
+   "summary": "Asymmetric price-impact trader that estimates, over a rolling ~80-step window, how strongly mid-price responds per unit of buyer-initiated versus seller-initiated volume (separate Kyle lambdas), and when one side's impact becomes unusually ",
+   "valid": true
+  },
+  "R11_critic_horizon_s10": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 289,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s10_a1_call289.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s10.py",
+   "chosen_call": 289,
+   "critic": [
+    {
+     "activity": 0.9733333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.12720715796097892,
+     "max_corr_with": "R11_critic_horizon_s06",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "d8c976c728bd074dc5224b39f2884361857902e1907f9fc38d295d3b56d8fdfc",
+   "slot": 9,
+   "summary": "Medium-horizon \"block-print\" follower that tracks signed volume from unusually large trades against small retail-sized trades, enters when large-trade pressure is strong and not being chased by small traders, holds 50-300 steps with a minim",
+   "valid": true
+  },
+  "R11_critic_horizon_s11": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 295,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s11_a1_call295.code.py",
+     "error": "Sandbox rule violated: line 33: attribute '.core' not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 298,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s11_a2_call298.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s11.py",
+   "chosen_call": 298,
+   "critic": [
+    {
+     "activity": 0.6055,
+     "attempt": "retry",
+     "feedback": "",
+     "max_corr": 0.12228927296987586,
+     "max_corr_with": "R11_critic_horizon_s06",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "572ae94f092e4644c47b6330bd2f0378e0d355c12d204e368fda4b43d0f25ab1",
+   "slot": 10,
+   "summary": "Long-memory volume-weighted anchor reversion that fades the mid's deviation from an exponentially decayed trade-VWAP only when a variance-ratio test says the market is in a mean-reverting regime, holding 300-1500 steps with hysteresis, adve",
+   "valid": true
+  },
+  "R11_critic_horizon_s12": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 301,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s12_a1_call301.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s12.py",
+   "chosen_call": 301,
+   "critic": [
+    {
+     "activity": 0.7348333333333333,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1321093577070681,
+     "max_corr_with": "R11_critic_horizon_s08",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "a887114aee225d29d29fcac804dd8ff4eb288b70a5525c807140022e943d3fd3",
+   "slot": 11,
+   "summary": "Short-horizon absorption-reversal trader that detects bursts of one-sided aggressive trade flow which fail to move the mid while the passive side's resting queue holds firm, then trades with the absorbing passive side and decays the positio",
+   "valid": true
+  },
+  "R11_critic_horizon_s13": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 307,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s13_a1_call307.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s13.py",
+   "chosen_call": 307,
+   "critic": [
+    {
+     "activity": 0.5663333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.34916003420636155,
+     "max_corr_with": "R11_critic_horizon_s05",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "e28dfe15d8fb6beaa1b2fa43de8858aef9fad5ed4614d34fd7eb38c356dd64f4",
+   "slot": 12,
+   "summary": "Regime-switching autocorrelation trader that estimates the sign of the serial correlation of 10-step mid returns, then follows (positive) or fades (negative) the vol-normalised 20-step move, ramping in and decaying out over a 15-50 step hor",
+   "valid": true
+  },
+  "R11_critic_horizon_s14": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 312,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s14_a1_call312.code.py",
+     "error": "Sandbox rule violated: line 29: attribute '.core' not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 315,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s14_a2_call315.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s14.py",
+   "chosen_call": 315,
+   "critic": [
+    {
+     "activity": 0.5925,
+     "attempt": "retry",
+     "feedback": "",
+     "max_corr": 0.08870556355093642,
+     "max_corr_with": "R11_critic_horizon_s03",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "3f143b8e15236a64ee63b485b9e7281637b3f9293be691cda045f0d7915488cb",
+   "slot": 13,
+   "summary": "Realized jump-asymmetry fader that measures the relative signed semivariance (upside minus downside squared returns, demeaned) of mid returns over ~200 steps, z-scores it against its own session history, and leans against lopsided volatilit",
+   "valid": true
+  },
+  "R11_critic_horizon_s15": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 316,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s15_a1_call316.code.py",
+     "error": "Sandbox rule violated: line 41: attribute '.core' not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 317,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s15_a2_call317.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 318,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s15_rev1_call318.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s15.py",
+   "chosen_call": 318,
+   "critic": [
+    {
+     "activity": 0.6131666666666666,
+     "attempt": "retry",
+     "feedback": "- Its trading follows the step counter (it trades the same way at the same steps on different markets) rather than reacting to market data.",
+     "max_corr": 0.17652232119259298,
+     "max_corr_with": "R11_critic_horizon_s14",
+     "penalty": 1.0,
+     "reason": "clock"
+    },
+    {
+     "activity": 0.6208333333333333,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.1231578792602564,
+     "max_corr_with": "R11_critic_horizon_s07",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "adab9d385f1558ea82ac96ec9bdc6e2f7d749284fe8a7d833c12cd46db44fb09",
+   "slot": 14,
+   "summary": "Liquidity-stress residual trader that builds a composite market-stress index (fast/slow realized-vol ratio, spread widening, total-depth thinning), strips out the part explained by the recent ~400-step price move, and holds 300-1500 step po",
+   "valid": true
+  },
+  "R11_critic_horizon_s16": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 319,
+     "code_file": "v2/generation/raw/search/R11_critic_horizon/R11_critic_horizon_s16_a1_call319.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R11_critic_horizon/R11_critic_horizon_s16.py",
+   "chosen_call": 319,
+   "critic": [
+    {
+     "activity": 0.4318333333333333,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.23842243339942198,
+     "max_corr_with": "R11_critic_horizon_s08",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "fbe71f7ea39e71801290f9602d856e072c6ed6e8c69493f3b5f1e79368320a93",
+   "slot": 15,
+   "summary": "Online tick-pattern Markov trader that learns, per recent mid-tick sign pattern and spread state, the expected 3-step forward move, enters only when that conditional edge is statistically significant and beats the spread, and exits by fast ",
+   "valid": true
+  }
+ }
+}

@@ -1,0 +1,56 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Inventory-skewed market maker that shifts its quotes toward a fair value built from order-book imbalance, recent signed trade flow and fast/slow EMA trend, takes liquidity with market orders on strong signals, and forces small trades whenev
+2. Slow-horizon contrarian that fades the z-score of the mid price against its ~240-step rolling mean, sizing a volatility-normalized target position against the deviation and steering toward it with passive limit orders, market orders on larg
+3. Short-horizon order-flow absorption fader that bets against recent signed trade flow when that flow fails to move the price, smooths the target over a few steps, strips out any exposure to the slow 240-step price-deviation factor by running
+4. Adaptive autocorrelation-regime trader that estimates the rolling lag-5 autocorrelation of non-overlapping 5-step mid returns, follows or fades the latest 5-step move depending on that sign, residualizes the signal against the slow 240-step
+5. Medium-horizon (~80-step) Donchian channel breakout trend follower that goes with price escapes from its recent high/low range (stronger after volatility compression), holds until price retraces to the channel midpoint, removes any exposure
+6. Follows the dynamic order-flow-imbalance of top-of-book queue changes (Cont-style OFI accumulated over ~10 steps), residualized online against static book imbalance, signed trade flow, the 5-step return and the 240-step price z-score, and s
+7. Trades the shape and drift of the deep order book (levels 2-5, distance-weighted depth imbalance and its withdrawal/replenishment over ~10-60 steps), residualized online against top-of-book imbalance, signed trade flow, 5-step return, 240-s
+8. Trades the "smart-vs-small" trade-size split of the tape, going with the signed flow of unusually large prints and against small-print flow, residualized online against book imbalance, aggregate signed flow, 5-step return, 240-step z-score 
+9. Fades the realized return asymmetry (signed jump variation plus realized skewness of 1-step mid returns over a ~40-step window), orthogonalized online by recursive least squares against book imbalance, signed tape flow, the 5-step return an
+10. Fades the dislocation between the mid price and the volume-weighted price of recent tape prints, scaled down when the spread is wide and residualized online by recursive least squares against book imbalance, signed flow, the 5-step return a
+11. Volume-clock momentum that goes with mid moves made on above-average unsigned tape activity and fades moves made on thin activity over a ~30-step window, residualized online by RLS against book imbalance, signed flow, 5-step and 30-step ret
+12. Round-number barrier trader that fades approaches toward psychologically "nice" price levels (rejection) but follows confirmed breakouts through them over a ~3-30 step window, with the signal residualized online by RLS against book imbalanc
+13. Liquidity-conditioned momentum that follows mid moves made while the book is deep and tight, fades moves made while the book is thin or the spread is wide (illiquid, transient moves), smoothed over ~15 steps, residualized online by RLS agai
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

@@ -1,0 +1,402 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R12_seq_horizon",
+ "recipe": "R12_seq_horizon",
+ "slots": {
+  "R12_seq_horizon_s01": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 230,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s01_a1_call230.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s01.py",
+   "chosen_call": 230,
+   "final": true,
+   "prompt_sha256": "4cc957d0e723b8d115c4adb3ce7df5c8fb2f9192f74b242d738962f6821c9725",
+   "slot": 0,
+   "summary": "Slow trend-plus-order-flow tracker that sets a target position from long-horizon EMA momentum and persistent signed trade flow, then moves toward it in small 1-3 share steps over hundreds of steps.",
+   "valid": true
+  },
+  "R12_seq_horizon_s02": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 235,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s02_a1_call235.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s02.py",
+   "chosen_call": 235,
+   "final": true,
+   "prompt_sha256": "97aab740463a37c3f8c82dc2745488919ac2557e0ce29ba2b767818e357c6900",
+   "slot": 1,
+   "summary": "Short-horizon contrarian that fades fresh deviations of mid from a fast EMA and recent signed-flow bursts, holding each position only about 1-10 steps with a hard time stop.",
+   "valid": true
+  },
+  "R12_seq_horizon_s03": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 239,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s03_a1_call239.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s03.py",
+   "chosen_call": 239,
+   "final": true,
+   "prompt_sha256": "83421a8047f4f4b6769266972fc6bb5f1ccb2f411ef030ea69f66cca3336813e",
+   "slot": 2,
+   "summary": "Medium-horizon channel-breakout trader that enters when mid breaks its 40-step range with confirmation from 5-level order-book depth imbalance, then sizes the position dynamically from open profit in volatility units, holding about 10-50 st",
+   "valid": true
+  },
+  "R12_seq_horizon_s04": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 245,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s04_a1_call245.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s04.py",
+   "chosen_call": 245,
+   "final": true,
+   "prompt_sha256": "8999b559e14223565f6f89006b4b877fd32b4f930303cce8dd2a52400943c722",
+   "slot": 3,
+   "summary": "Medium-horizon slow-anchor mean reversion that fades large volatility-normalized deviations of mid from a ~200-step EMA anchor, scales into a z-score-sized position with passive limit orders, holds it 50-300 steps until the deviation decays",
+   "valid": true
+  },
+  "R12_seq_horizon_s05": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 249,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s05_a1_call249.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s05.py",
+   "chosen_call": 249,
+   "final": true,
+   "prompt_sha256": "9a664b0dec76074d8a899782b04c48dc54025ab65751f4cd9fe6b9177710ccc4",
+   "slot": 4,
+   "summary": "Long-horizon flow-adjusted residual reversion that estimates the market's price impact per unit of signed trade flow, measures how far the ~800-step price move has drifted beyond what cumulative order flow justifies, and leans against that ",
+   "valid": true
+  },
+  "R12_seq_horizon_s06": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 254,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s06_a1_call254.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s06.py",
+   "chosen_call": 254,
+   "final": true,
+   "prompt_sha256": "1af1305f540191a2308d71b8bb4c344b5fb23939cfd05e674ebc12ae09380897",
+   "slot": 5,
+   "summary": "Short-horizon book-pressure momentum trader that follows level-1/2 queue imbalance and Cont-style order-flow-imbalance (quote-event) bursts, entering in the direction of book pressure and exiting within about 1-10 steps via time stop, press",
+   "valid": true
+  },
+  "R12_seq_horizon_s07": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 259,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s07_a1_call259.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s07.py",
+   "chosen_call": 259,
+   "final": true,
+   "prompt_sha256": "c261d3e92d12486559f64e406523303686bf57a26f0e09efa31fb9e4533741d7",
+   "slot": 6,
+   "summary": "Variance-ratio regime switcher that measures whether recent mid-price dynamics are trending (variance ratio above its own baseline) or mean-reverting (below baseline), then rides or fades a fresh 15-step volatility-normalized move, scaling ",
+   "valid": true
+  },
+  "R12_seq_horizon_s08": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 264,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s08_a1_call264.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s08.py",
+   "chosen_call": 264,
+   "final": true,
+   "prompt_sha256": "d0c6e1bb242e55e3a2383740889b298c1e6966ce84ff2edf226c77aaf1e0f85c",
+   "slot": 7,
+   "summary": "Liquidity-absorption follower that detects stretches where heavy one-sided aggressive trade flow fails to move the mid (passive liquidity absorbing it), leans with the absorbing side via a slowly decaying conviction score, and holds that po",
+   "valid": true
+  },
+  "R12_seq_horizon_s09": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 269,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s09_a1_call269.code.py",
+     "error": "Sandbox rule violated: line 33: attribute '.core' not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 276,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s09_a2_call276.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s09.py",
+   "chosen_call": 276,
+   "final": true,
+   "prompt_sha256": "638a22ba946caf58c29523cd9799ec69c0152daf5b2a95d031b7d505007fc411",
+   "slot": 8,
+   "summary": "Long-horizon \"informed-print divergence\" trader that targets a position from the slow-smoothed gap between large-trade and small-trade signed flow (following big prints, fading small ones), tilted by deep-book (levels 3-5) liquidity imbalan",
+   "valid": true
+  },
+  "R12_seq_horizon_s10": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 278,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s10_a1_call278.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s10.py",
+   "chosen_call": 278,
+   "final": true,
+   "prompt_sha256": "38cf57bf707da6a219547e32d76ad2a6ec7541a9324736d4e54afad741b10ba6",
+   "slot": 9,
+   "summary": "Online-learned microstructure pattern trader that conditions on the recent sequence of mid-tick directions, last-print location versus mid and spread regime, learns each pattern's realized 4-step forward return adaptively, and takes short p",
+   "valid": true
+  },
+  "R12_seq_horizon_s11": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 283,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s11_a1_call283.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s11.py",
+   "chosen_call": 283,
+   "final": true,
+   "prompt_sha256": "93db8e81070b10a40c369e695003a7079ff163dc33ef82d5c23ba07a495eb735",
+   "slot": 10,
+   "summary": "Trend-pullback swing trader that measures trend quality as a volatility-normalized 60-step regression slope, buys dips below (or sells rallies above) the fitted trend line in the trend's direction, ramps into the position over a few steps, ",
+   "valid": true
+  },
+  "R12_seq_horizon_s12": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 288,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s12_a1_call288.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s12.py",
+   "chosen_call": 288,
+   "final": true,
+   "prompt_sha256": "d1cd9585698e42b11a6d3af4f74bacd5c10d89ee23ae0471b810fdf68e309f32",
+   "slot": 11,
+   "summary": "Return-shape contrarian that measures the asymmetry between upside and downside realized semivariance of mid returns over a ~150-step window, z-scores its smoothed value against its own slow baseline, and leans against the side whose moves ",
+   "valid": true
+  },
+  "R12_seq_horizon_s13": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 293,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s13_a1_call293.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s13.py",
+   "chosen_call": 293,
+   "final": true,
+   "prompt_sha256": "cf412d0f8c748d2712e692751bc722cf9d007080828b63b302d9b86396083146",
+   "slot": 12,
+   "summary": "Volume-profile auction trader that builds a slowly decaying volume-at-price histogram, finds its point of control and 70% value area, follows accepted breakouts beyond the value area, fades unaccepted probes and failed auctions back toward ",
+   "valid": true
+  },
+  "R12_seq_horizon_s14": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 299,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s14_a1_call299.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s14.py",
+   "chosen_call": 299,
+   "final": true,
+   "prompt_sha256": "3836827459a242c57b3e453e8dfec6413b30c71c07fd0558cd3fd48963670df0",
+   "slot": 13,
+   "summary": "Short-horizon jump-attribution trader that classifies each sudden volatility-normalized mid jump as trade-driven (follow it) or quote/cancellation-driven (fade it) based on the aligned signed volume of the newly printed trades and spread wi",
+   "valid": true
+  },
+  "R12_seq_horizon_s15": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 305,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s15_a1_call305.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s15.py",
+   "chosen_call": 305,
+   "final": true,
+   "prompt_sha256": "49d2a180247e18d0931def50ac246089a72b2d66be020370ebff3fdc7f961ee8",
+   "slot": 14,
+   "summary": "Post-volatility-burst exhaustion fader that detects bursts of short-term realized variance relative to its slow baseline, waits for the burst to calm, then fades the volatility-normalized price displacement accumulated during the burst with",
+   "valid": true
+  },
+  "R12_seq_horizon_s16": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 311,
+     "code_file": "v2/generation/raw/search/R12_seq_horizon/R12_seq_horizon_s16_a1_call311.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R12_seq_horizon/R12_seq_horizon_s16.py",
+   "chosen_call": 311,
+   "final": true,
+   "prompt_sha256": "ecf07941e36928c8091968b19a2a29c8e4d7a274a6815e8cfab4e7f2bafc35e1",
+   "slot": 15,
+   "summary": "Trend-exhaustion fader that fits a rolling quadratic to ~160 steps of mid prices, takes a position in the direction of the fitted acceleration when it opposes the fitted velocity (a decelerating move about to stall), scales up when traded v",
+   "valid": true
+  }
+ }
+}

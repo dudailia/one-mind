@@ -1,0 +1,128 @@
+{
+ "recipe": "R15_seq_channel_horizon",
+ "round": 2,
+ "parents": [
+  "R09_persona_constraints",
+  "R06_sequential"
+ ],
+ "description": "R09's channel and holding-period constraints without the persona card, plus R06's sequential 'unlike these' list, plus one sentence asking that decisions respond to market data rather than random draws or the step counter. No critic (at most 2 calls per slot). Paired with R14_persona_seq_horizon: same structure, channel instead of persona as the content source.",
+ "neff_w": 10.074635521966151,
+ "neff_w_per_slot": 0.6296647201228844,
+ "median_activity": 3852.8,
+ "reference_median_activity": 1475.4499999999998,
+ "floor_ratio": 2.611271137619032,
+ "floor_met": true,
+ "score": 0.6296647201228844,
+ "score_ci95_tapes": [
+  0.6183101825743258,
+  0.6390499205227923
+ ],
+ "score_jackknife_se": 0.09876808170512014,
+ "neff_w_gross_weights": 8.253218373239157,
+ "neff_w_100step_bins": 7.861898949075557,
+ "max_calls_per_slot": 2,
+ "calls_used": 16,
+ "kish": 15.648441448652111,
+ "ratio": 0.6438107945142317,
+ "n_slots": 16,
+ "n_valid": 16,
+ "idle_by_reason": {},
+ "bots": {
+  "R15_seq_channel_horizon_s01": {
+   "activity": 3322.75,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0038336996689372167
+  },
+  "R15_seq_channel_horizon_s02": {
+   "activity": 3750.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0032888941443950906
+  },
+  "R15_seq_channel_horizon_s03": {
+   "activity": 4619.15,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0033838913349384546
+  },
+  "R15_seq_channel_horizon_s04": {
+   "activity": 3291.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0028081465195739673
+  },
+  "R15_seq_channel_horizon_s05": {
+   "activity": 4201.15,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.002276975132012628
+  },
+  "R15_seq_channel_horizon_s06": {
+   "activity": 2917.75,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.004443826790131395
+  },
+  "R15_seq_channel_horizon_s07": {
+   "activity": 3571.95,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0030692598892025354
+  },
+  "R15_seq_channel_horizon_s08": {
+   "activity": 3800.05,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.002832846483883637
+  },
+  "R15_seq_channel_horizon_s09": {
+   "activity": 4197.95,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0029003977677537532
+  },
+  "R15_seq_channel_horizon_s10": {
+   "activity": 3905.55,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.00014447011331633063
+  },
+  "R15_seq_channel_horizon_s11": {
+   "activity": 4662.0,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0013826314840285853
+  },
+  "R15_seq_channel_horizon_s12": {
+   "activity": 3349.55,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0001775838375045948
+  },
+  "R15_seq_channel_horizon_s13": {
+   "activity": 4526.8,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0026736486718679513
+  },
+  "R15_seq_channel_horizon_s14": {
+   "activity": 2646.65,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0006324533216273271
+  },
+  "R15_seq_channel_horizon_s15": {
+   "activity": 3909.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.00024995583680853994
+  },
+  "R15_seq_channel_horizon_s16": {
+   "activity": 3969.7,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.001336063824398708
+  }
+ }
+}

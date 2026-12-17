@@ -1,0 +1,67 @@
+You are writing the trading strategy for one trader, described below, translated to the market described after the card. Stay true to how this trader thinks, but respect one constraint: the strategy holds a position for about 50 to 300 steps. Its decisions must respond to the market data in the observation, not to random draws or to the step counter.
+
+Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Merchant-desk trend rider that enters on a breakout to a new multi-hundred-step high or low, pyramids while price keeps making new extremes, trims on pullbacks, and exits when price stops printing new highs (or lows) or breaks a volatility-
+2. Conservative family-office value buyer that scales into a long position only as price falls into a severe, volatility-scaled drawdown below its long-run value, sells back toward cash as price recovers, carries a small insurance short when p
+3. Thin-market accumulator that quietly bids into short-term weakness and seller-driven flow, then sells into bursts of aggressive buying and price excitement, with a small short when the frenzy overshoots, and holds each position roughly 1 to
+4. Retail squeeze-chaser that piles in with market buys when a sharp short-window up-move coincides with buyer-dominated tape, holds that conviction through dips, and only lets the position bleed down on rebounds above its fast average as the 
+5. Turtle-style rules-follower that enters on a 200-step channel breakout, skips the next breakout after a winning trade (tracked with a phantom trade) unless a 400-step failsafe breakout fires, sizes each unit inversely to recent volatility N
+6. Opening-rush fader that measures how far price has run from a frozen "prior close" anchor in volatility units, sells into (or buys against) the stretched move, scaling up as the rush exhausts, then covers in stages as price retraces toward 
+7. Superstitious lucky-number trader that buys when recent trades and the quote keep printing prices ending in 8 (especially just above .88), sells/shorts when cursed 4-endings dominate, refuses to trade when the latest print ends in 4, stubbo
+8. Weekend-punter breakout gambler that buys a fresh short-window price high only when unsigned traded volume suddenly surges far above its own baseline, piles in hard and lets the winner ride behind a wide volatility trailing stop, tops up wh
+9. A 1970s floor specialist that reads the resting order book for one-sided depth, carries inventory against the heavy side, works toward that slow target in small steps, and keeps two-sided quotes inside the spread so the market stays continu
+10. Agency VWAP execution desk that works alternating large parent orders (buy up to a long target, then sell down to a short target) in volume time, posting small passive child orders all day, front-loading a little when price dips below its r
+11. Phone-based leaderboard momentum chaser that ranks the current 20-step volatility-normalized gain against its own recent history, jumps aggressively into whatever is ranking as a "top gainer" (or "top loser" for shorts) while the very short
+12. Ring jobber that spots operator accumulation from unusually large one-sided trade prints and rides behind it, buying dips toward the operator's own cost, then dumps the moment large prints flip to distribution or volume churns without price
+13. Nervous crisis-scarred fund manager that slowly builds a long position only after a long stretch of calm (short-run volatility at or below long-run volatility and no sharp drawdown), sizes it down as volatility creeps up, dumps everything w
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Trader:
+  archetype: Retired schoolteacher trading with a group of friends during a market boom
+  era: 2015
+  venue: Shanghai retail brokerage hall and mobile app
+  horizon: days
+  risk appetite: high, borrowed on margin when the group got excited
+  beliefs: The market goes up when the authorities want it to, and the group chat knows first. Buy when everyone is buying and hold through dips because support will come.
+  voice: Everyone in my building bought, how can it fall?
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

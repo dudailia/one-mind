@@ -1,0 +1,593 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R13_critic_strict",
+ "recipe": "R13_critic_strict",
+ "slots": {
+  "R13_critic_strict_s01": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 228,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s01_a1_call228.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s01.py",
+   "chosen_call": 228,
+   "critic": [
+    {
+     "activity": 0.6431666666666667,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.0,
+     "max_corr_with": null,
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "766753e2e01913bf472be27ebc73f62ae997a85cc945f26ba8413e8046f26492",
+   "slot": 0,
+   "summary": "Inventory-skewed market maker that shifts its quotes toward a fair value built from order-book imbalance, recent signed trade flow and fast/slow EMA trend, takes liquidity with market orders on strong signals, and forces small trades whenev",
+   "valid": true
+  },
+  "R13_critic_strict_s02": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 234,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s02_a1_call234.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 238,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s02_rev1_call238.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s02.py",
+   "chosen_call": 234,
+   "critic": [
+    {
+     "activity": 0.8315,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.35) to a strategy already in this market, described as: \"Inventory-skewed market maker that shifts its quotes toward a fair value built from order-book imbalance, recent signed trade flow and fast/slow EMA trend, takes liquidity with market orders on strong signals, and forces small trades whenev\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.35317082050918236,
+     "max_corr_with": "R13_critic_strict_s01",
+     "penalty": 0.053171,
+     "reason": ""
+    },
+    {
+     "activity": 0.9998333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trading follows the step counter (it trades the same way at the same steps on different markets) rather than reacting to market data.",
+     "max_corr": 0.07583473596040187,
+     "max_corr_with": "R13_critic_strict_s01",
+     "penalty": 1.0,
+     "reason": "clock"
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "74338171bca50c9eaacaa30a20ec622c32a2a011e5151b7add3307c8da90f822",
+   "slot": 1,
+   "summary": "Slow-horizon contrarian that fades the z-score of the mid price against its ~240-step rolling mean, sizing a volatility-normalized target position against the deviation and steering toward it with passive limit orders, market orders on larg",
+   "valid": true
+  },
+  "R13_critic_strict_s03": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 242,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s03_a1_call242.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 248,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s03_rev1_call248.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s03.py",
+   "chosen_call": 248,
+   "critic": [
+    {
+     "activity": 0.848,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.77) to a strategy already in this market, described as: \"Slow-horizon contrarian that fades the z-score of the mid price against its ~240-step rolling mean, sizing a volatility-normalized target position against the deviation and steering toward it with passive limit orders, market orders on larg\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7700517650650576,
+     "max_corr_with": "R13_critic_strict_s02",
+     "penalty": 0.470052,
+     "reason": ""
+    },
+    {
+     "activity": 0.898,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.17397295641778057,
+     "max_corr_with": "R13_critic_strict_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "6017384a7d4842b116314bd9988d05dd965af51ecfc3793eb59df7c5453ef5f5",
+   "slot": 2,
+   "summary": "Short-horizon order-flow absorption fader that bets against recent signed trade flow when that flow fails to move the price, smooths the target over a few steps, strips out any exposure to the slow 240-step price-deviation factor by running",
+   "valid": true
+  },
+  "R13_critic_strict_s04": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 255,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s04_a1_call255.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 258,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s04_rev1_call258.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s04.py",
+   "chosen_call": 258,
+   "critic": [
+    {
+     "activity": 0.8183333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.57) to a strategy already in this market, described as: \"Slow-horizon contrarian that fades the z-score of the mid price against its ~240-step rolling mean, sizing a volatility-normalized target position against the deviation and steering toward it with passive limit orders, market orders on larg\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5685819006228806,
+     "max_corr_with": "R13_critic_strict_s02",
+     "penalty": 0.268582,
+     "reason": ""
+    },
+    {
+     "activity": 0.8261666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.41) to a strategy already in this market, described as: \"Short-horizon order-flow absorption fader that bets against recent signed trade flow when that flow fails to move the price, smooths the target over a few steps, strips out any exposure to the slow 240-step price-deviation factor by running\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.40918757516387194,
+     "max_corr_with": "R13_critic_strict_s03",
+     "penalty": 0.109188,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "0d1259869174504a4682a8cdada6bc736e084cac888bd123fefa661aff5fd39f",
+   "slot": 3,
+   "summary": "Adaptive autocorrelation-regime trader that estimates the rolling lag-5 autocorrelation of non-overlapping 5-step mid returns, follows or fades the latest 5-step move depending on that sign, residualizes the signal against the slow 240-step",
+   "valid": true
+  },
+  "R13_critic_strict_s05": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 263,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s05_a1_call263.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s05.py",
+   "chosen_call": 263,
+   "critic": [
+    {
+     "activity": 0.7646666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.17060867001992414,
+     "max_corr_with": "R13_critic_strict_s04",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "05b9b7eaf6640a42b2bc5116ce0dc457bbec739260f05b37d9d8cba62208bc72",
+   "slot": 4,
+   "summary": "Medium-horizon (~80-step) Donchian channel breakout trend follower that goes with price escapes from its recent high/low range (stronger after volatility compression), holds until price retraces to the channel midpoint, removes any exposure",
+   "valid": true
+  },
+  "R13_critic_strict_s06": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 267,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s06_a1_call267.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s06.py",
+   "chosen_call": 267,
+   "critic": [
+    {
+     "activity": 0.8365,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.27022016743196947,
+     "max_corr_with": "R13_critic_strict_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "f778d20b01301ed678243249d72b9ea46312c2b73e2b0cea703f5f9445832a02",
+   "slot": 5,
+   "summary": "Follows the dynamic order-flow-imbalance of top-of-book queue changes (Cont-style OFI accumulated over ~10 steps), residualized online against static book imbalance, signed trade flow, the 5-step return and the 240-step price z-score, and s",
+   "valid": true
+  },
+  "R13_critic_strict_s07": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 270,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s07_a1_call270.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s07.py",
+   "chosen_call": 270,
+   "critic": [
+    {
+     "activity": 0.855,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.27531237400336755,
+     "max_corr_with": "R13_critic_strict_s06",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "cf864ac269de07cc73d2d81f0111ce2b2618d10c0d78b037ac7c015f882289cf",
+   "slot": 6,
+   "summary": "Trades the shape and drift of the deep order book (levels 2-5, distance-weighted depth imbalance and its withdrawal/replenishment over ~10-60 steps), residualized online against top-of-book imbalance, signed trade flow, 5-step return, 240-s",
+   "valid": true
+  },
+  "R13_critic_strict_s08": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 274,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s08_a1_call274.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s08.py",
+   "chosen_call": 274,
+   "critic": [
+    {
+     "activity": 0.8933333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.06437897494496568,
+     "max_corr_with": "R13_critic_strict_s03",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "901a0c49725d913edf2753c1b6362f866ebdb2e09e3ae2265d75d5808290922b",
+   "slot": 7,
+   "summary": "Trades the \"smart-vs-small\" trade-size split of the tape, going with the signed flow of unusually large prints and against small-print flow, residualized online against book imbalance, aggregate signed flow, 5-step return, 240-step z-score ",
+   "valid": true
+  },
+  "R13_critic_strict_s09": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 282,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s09_a1_call282.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s09.py",
+   "chosen_call": 282,
+   "critic": [
+    {
+     "activity": 0.8005,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.18067231005707632,
+     "max_corr_with": "R13_critic_strict_s06",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "98ea76afe29946e2cd5b75fbda2e60279439990ea0256b4f5fdc4f3cc999a698",
+   "slot": 8,
+   "summary": "Fades the realized return asymmetry (signed jump variation plus realized skewness of 1-step mid returns over a ~40-step window), orthogonalized online by recursive least squares against book imbalance, signed tape flow, the 5-step return an",
+   "valid": true
+  },
+  "R13_critic_strict_s10": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 286,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s10_a1_call286.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s10.py",
+   "chosen_call": 286,
+   "critic": [
+    {
+     "activity": 0.741,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.27149395073356475,
+     "max_corr_with": "R13_critic_strict_s04",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "e5ff9d48dc8486d184077e7a0242ff83a1ab03d40f2f51e8ffa2945601656dd6",
+   "slot": 9,
+   "summary": "Fades the dislocation between the mid price and the volume-weighted price of recent tape prints, scaled down when the spread is wide and residualized online by recursive least squares against book imbalance, signed flow, the 5-step return a",
+   "valid": true
+  },
+  "R13_critic_strict_s11": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 291,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s11_a1_call291.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s11.py",
+   "chosen_call": 291,
+   "critic": [
+    {
+     "activity": 0.78,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.0920354191612462,
+     "max_corr_with": "R13_critic_strict_s09",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "4f2e75c52f14d727e03eb4bdc6bc4f56f192c0652698376ef5dfdc1736186906",
+   "slot": 10,
+   "summary": "Volume-clock momentum that goes with mid moves made on above-average unsigned tape activity and fades moves made on thin activity over a ~30-step window, residualized online by RLS against book imbalance, signed flow, 5-step and 30-step ret",
+   "valid": true
+  },
+  "R13_critic_strict_s12": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 296,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s12_a1_call296.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s12.py",
+   "chosen_call": 296,
+   "critic": [
+    {
+     "activity": 0.819,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.15654767634764305,
+     "max_corr_with": "R13_critic_strict_s04",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "effcf63a1fd772fa9c47ddf75433eb03f22aec2194fbd13d37214bbd66981346",
+   "slot": 11,
+   "summary": "Round-number barrier trader that fades approaches toward psychologically \"nice\" price levels (rejection) but follows confirmed breakouts through them over a ~3-30 step window, with the signal residualized online by RLS against book imbalanc",
+   "valid": true
+  },
+  "R13_critic_strict_s13": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 302,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s13_a1_call302.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s13.py",
+   "chosen_call": 302,
+   "critic": [
+    {
+     "activity": 0.8441666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.28985540140851845,
+     "max_corr_with": "R13_critic_strict_s06",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "bcb4741ead209b0ae9906a92cd354cf6c6f8ca14a32c9bc761a25b78de43044b",
+   "slot": 12,
+   "summary": "Liquidity-conditioned momentum that follows mid moves made while the book is deep and tight, fades moves made while the book is thin or the spread is wide (illiquid, transient moves), smoothed over ~15 steps, residualized online by RLS agai",
+   "valid": true
+  },
+  "R13_critic_strict_s14": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 306,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s14_a1_call306.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s14.py",
+   "chosen_call": 306,
+   "critic": [
+    {
+     "activity": 0.8531666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.24142058100654123,
+     "max_corr_with": "R13_critic_strict_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "e30eb31aa34468383084fa1e44a236322398893c3b838f4846f6a2db18a27ce5",
+   "slot": 13,
+   "summary": "Volatility-shock reaction trader that learns online (via RLS with controls for book imbalance, signed flow, 5-step return and 240-step z-score) whether price moves made during short-vs-long realized-volatility surges and spread-widening epi",
+   "valid": true
+  },
+  "R13_critic_strict_s15": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 310,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s15_a1_call310.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s15.py",
+   "chosen_call": 310,
+   "critic": [
+    {
+     "activity": 0.9406666666666667,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1866494713085138,
+     "max_corr_with": "R13_critic_strict_s10",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "2e89fab6796c1db0bdbf4ab308bc40900c4af00b63b436792d58d1e3123aba87",
+   "slot": 14,
+   "summary": "Quote-asymmetry trader that splits each mid move into the part caused by one-sided spread widening (a quote pulled away, expected to refill and revert, so it fades) and the part caused by one-sided spread narrowing (a quote improved aggress",
+   "valid": true
+  },
+  "R13_critic_strict_s16": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 314,
+     "code_file": "v2/generation/raw/search/R13_critic_strict/R13_critic_strict_s16_a1_call314.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R13_critic_strict/R13_critic_strict_s16.py",
+   "chosen_call": 314,
+   "critic": [
+    {
+     "activity": 0.7318333333333333,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1966853789555718,
+     "max_corr_with": "R13_critic_strict_s07",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "e251b4ae4da7d6d9bb757f3727003c56959bb38ecfa4a6bed2229fb0ec2f302c",
+   "slot": 15,
+   "summary": "Long-horizon (300/700/1400-step, skipping the latest 20 steps) volatility-normalized time-series momentum, residualized online by RLS against the 240-step z-score, the 80-step Donchian channel position and the 5-step return, executed passiv",
+   "valid": true
+  }
+ }
+}
