@@ -206,12 +206,21 @@ def cli(argv: list[str] | None = None) -> int:
     sp.add_argument("--json", action="store_true")
     sp.add_argument("--top", type=int, default=5)
     a = ap.parse_args(argv)
-    res = scan_source(Path(a.path).read_text(), top=a.top)
+    src = Path(a.path).read_text()
+    archive = load_archive()
+    # a file that is itself archived (same source text) is not its own neighbour
+    same = [b["key"] for b in archive[1]
+            if b.get("file") and (ROOT / b["file"]).exists() and (ROOT / b["file"]).read_text() == src]
+    res = scan_source(src, top=a.top, archive=archive, exclude=same[0] if same else None)
+    if same:
+        res["excluded_self"] = same[0]
     if a.json:
         print(json.dumps(res, indent=1))
     elif not res["valid"]:
         print(f"invalid strategy: {res['error']}")
     else:
+        if res.get("excluded_self"):
+            print(f"(this file is archived as {res['excluded_self']}; it is left out of its own comparison)\n")
         print(res["explanation"])
         print("\nNearest archived bots:")
         for n in res["neighbours"]:
