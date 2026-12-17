@@ -129,6 +129,20 @@ Closed loop on held-out markets 9500–9549, band-only variant (exploratory) (ru
 
 W2 in the closed loop is an exploratory addition (pre-registered closed-loop pools: W, C, P, N, none).
 
+## Exploratory — top-4 search pools on held-out tapes (run `final-explore-search`; after the primary results)
+
+Same 16 search bots replayed on the held-out tapes, scored with the search formula (floor: C's held-out median activity 1471).
+
+| pool | search S | held-out S | held-out N_eff_w |
+|---|---|---|---|
+| R17_critic_tight (search bots) | 0.844 | 0.844 | 13.51 |
+| R13_critic_strict (search bots) | 0.842 | 0.846 | 13.54 |
+| R11_critic_horizon (search bots) | 0.839 | 0.835 | 13.36 |
+| R12_seq_horizon (search bots) | 0.716 | 0.719 | 11.50 |
+| W, first 16 slots (fresh bots) | – | 0.637 | 10.19 |
+| W2, first 16 slots (fresh bots) | – | 0.693 | 11.08 |
+| C, mean of 200 random 16-bot subsets | – | 0.262 (range 0.070–0.447) | 5.19 |
+
 ## Phase 19 — crowding scanner (research prototype; run `scan-archive`; scan tapes 7000–7009)
 
 Archive: 420 bots (388 active), built n/a at commit n/a. Crowding score = share of the archive's activity-weighted trading done by active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading against it) are reported separately as the mirror score.

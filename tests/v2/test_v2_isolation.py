@@ -11,7 +11,9 @@ EXP = ROOT / "v2" / "experiments"
 # The only v2 code allowed to mention the held-out configuration.
 ALLOWED = {"v2/scripts/final_eval.py", "v2/scripts/final_closed_loop.py",
            # reporter: reads only v2/results/final*/ outputs after they exist (never heldout.yaml or tapes)
-           "v2/scripts/aggregate_v2.py"}
+           "v2/scripts/aggregate_v2.py",
+           # exploratory, written and run after the primary results were committed
+           "v2/scripts/final_explore_search.py"}
 
 
 def _seeds(start: int, n: int) -> set[int]:

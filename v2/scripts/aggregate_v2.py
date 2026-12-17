@@ -192,6 +192,25 @@ def final(L: list[str]) -> dict | None:
     return out
 
 
+def explore_search(L: list[str]) -> dict | None:
+    e = load(R / "final-explore-search" / "summary.json")
+    if not e:
+        return None
+    L += ["## Exploratory — top-4 search pools on held-out tapes (run `final-explore-search`; after the primary results)", "",
+          "Same 16 search bots replayed on the held-out tapes, scored with the search formula (floor: C's held-out median "
+          f"activity {e['c_heldout_median_activity']:.0f}).", "",
+          "| pool | search S | held-out S | held-out N_eff_w |", "|---|---|---|---|"]
+    for rid, v in e["recipes"].items():
+        L.append(f"| {rid} (search bots) | {v['search_score']:.3f} | {v['heldout']['score']:.3f} | {v['heldout']['neff_w']:.2f} |")
+    rf = e["references"]
+    for k, name in (("W_first16", "W, first 16 slots (fresh bots)"), ("W2_first16", "W2, first 16 slots (fresh bots)")):
+        L.append(f"| {name} | – | {rf[k]['score']:.3f} | {rf[k]['neff_w']:.2f} |")
+    L.append(f"| C, mean of 200 random 16-bot subsets | – | {rf['C_random16_mean']['score']:.3f} "
+             f"(range {rf['C_random16_range'][0]:.3f}–{rf['C_random16_range'][1]:.3f}) | {rf['C_random16_mean']['neff_w']:.2f} |")
+    L.append("")
+    return e
+
+
 def scanner(L: list[str]) -> dict | None:
     a = load(R / "scan_archive" / "archive.json")
     s = load(R / "scan_archive" / "scans.json")
@@ -236,12 +255,13 @@ def main() -> None:
     p15 = phase15(L)
     se = search(L)
     fi = final(L)
+    ex = explore_search(L)
     sc = scanner(L)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tables_v2.md").write_text("\n".join(L) + "\n")
     SITE.mkdir(parents=True, exist_ok=True)
     doc = {"model": "claude-opus-5-5", "models_reported": models_reported(), "generated_month": "December 2026",
-           "phase15": p15, "search": se, "final": fi,
+           "phase15": p15, "search": se, "final": fi, "explore_search": ex,
            "scanner_summary": sc and {k: v for k, v in sc.items() if k != "bots"}}
     (SITE / "v2.json").write_text(json.dumps(clean(doc), indent=1, allow_nan=False))
     if sc:
