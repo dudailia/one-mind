@@ -1,0 +1,10 @@
+id: R11_critic_horizon
+round: 2
+parents: [R07_critic, R05_horizon]
+kind: combination
+description: "Critic loop on top of an assigned holding period: each bot gets a horizon bucket and the list of earlier bots, and is revised once on the critic tapes if it is too correlated with an earlier bot (|r| > 0.5), too inactive (< 25% of steps), noise- or clock-driven. Same template as R12_seq_horizon, so the pair isolates the critic."
+rationale: "R07_critic (S 0.669, SE 0.095) and R05_horizon (S 0.627, SE 0.053) were the top two in round 1 and work on different stages, the horizon spreading bots over timescales before writing and the critic removing measured correlation afterwards, so this tests whether they add up. R05's diversity shrank under 100-step bins (N_eff_w 5.82 vs 10.03) while R07's held (9.54 vs 10.70), so the critic may also repair the fragility of horizon alone, which only has four buckets to cycle through at 40 slots."
+params:
+  horizon: true
+  sequential: true
+  critic: {max_corr: 0.5, min_activity: 0.25, revisions: 1}

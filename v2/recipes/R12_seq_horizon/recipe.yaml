@@ -1,0 +1,9 @@
+id: R12_seq_horizon
+round: 2
+parents: [R06_sequential, R05_horizon]
+kind: combination
+description: "Sequential 'unlike these' list plus an assigned holding period, no critic (at most 2 calls per slot). Same template as R11_critic_horizon, so the pair isolates the critic's contribution."
+rationale: "R05_horizon (S 0.627) and R06_sequential (S 0.607) are within one jackknife SE of each other (0.053 and 0.139), and the timescale constraint and the 'unlike these' list should act on different sources of correlation, so this tests the cheap combination without the critic. Compared with R11_critic_horizon it measures what the critic adds at a third of the extra cost, although a gap smaller than about 0.1 between the two would be within round-1 noise."
+params:
+  horizon: true
+  sequential: true

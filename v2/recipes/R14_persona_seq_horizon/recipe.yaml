@@ -1,0 +1,10 @@
+id: R14_persona_seq_horizon
+round: 2
+parents: [R09_persona_constraints, R06_sequential]
+kind: combination
+description: "Persona card plus an assigned holding period plus R06's sequential 'unlike these' list; R09's channel constraint is dropped, and one sentence asks that decisions respond to market data rather than random draws or the step counter. No critic (at most 2 calls per slot)."
+rationale: "R09_persona_constraints (S 0.545) had the lowest ceiling of the top four (12.00 vs about 15.5) and three idle bots (one clock, two noise), while R05_horizon alone scored higher (S 0.627) without the persona and channel, so this keeps the persona as a content source, drops the channel and adds R06_sequential's list (S 0.607) to steer each persona away from earlier bots. The persona list has forty cards, the only shared list that does not cycle at forty slots, so if this recipe is competitive on sixteen slots it is the one most likely to keep supplying distinct starting points in the final pool."
+params:
+  persona: card
+  horizon: true
+  sequential: true

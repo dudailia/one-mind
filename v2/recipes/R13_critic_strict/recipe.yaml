@@ -1,0 +1,9 @@
+id: R13_critic_strict
+round: 2
+parents: [R07_critic, R06_sequential]
+kind: combination
+description: "R07's critic loop with a stricter correlation threshold (|r| > 0.3 instead of 0.5) and R06's more specific 'different information, timescale or reaction' instruction in place of R07's 'make yours different'. One revision, activity threshold unchanged (25% of steps)."
+rationale: "R07_critic had the top score (S 0.669) and its diversity survived both robustness views (N_eff_w 9.07 with gross weights, 9.54 with 100-step bins), but it used only 23 calls for 16 slots (at most 7 revisions or retries), so the 0.5 threshold seldom triggered and a stricter 0.3 threshold should push more bots into revision. R06_sequential's instruction (S 0.607) names concrete ways to differ, which should give those revisions a direction; the activity floor was met by a wide margin in round 1 (R07 median 4286 vs C 1475), so the activity threshold is left as it is."
+params:
+  sequential: true
+  critic: {max_corr: 0.3, min_activity: 0.25, revisions: 1}

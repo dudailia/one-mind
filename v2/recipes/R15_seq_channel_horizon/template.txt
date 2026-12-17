@@ -1,0 +1,10 @@
+Write an intraday trading strategy for this interface whose decisions are driven mainly by {channel}, and which {horizon}. Other inputs may only play a supporting role (for example risk control). Its decisions must respond to the market data in the observation, not to random draws or to the step counter.
+
+Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them, including those that use the same part of the observation: use a different signal from it, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+{earlier}
+
+{activity}
+
+{interface}

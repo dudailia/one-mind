@@ -1,0 +1,10 @@
+id: R15_seq_channel_horizon
+round: 2
+parents: [R09_persona_constraints, R06_sequential]
+kind: combination
+description: "R09's channel and holding-period constraints without the persona card, plus R06's sequential 'unlike these' list, plus one sentence asking that decisions respond to market data rather than random draws or the step counter. No critic (at most 2 calls per slot). Paired with R14_persona_seq_horizon: same structure, channel instead of persona as the content source."
+rationale: "R09_persona_constraints (S 0.545) combined channel and horizon with a persona, and the persona came with three idle bots and a low ceiling (12.00), while the channel-based recipes without sequential context scored lower (R04 0.447, R08 0.509) and lost bots to the noise guard; this keeps channel and horizon as two separate information axes and lets R06_sequential's list (S 0.607) handle bots that land on similar channel and timescale pairs. Against R14 it asks whether an assigned part of the observation or a persona card is the better content source under the same sequential and horizon structure, though a gap below about 0.1 would be within round-1 jackknife noise."
+params:
+  channel: true
+  horizon: true
+  sequential: true
