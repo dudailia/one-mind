@@ -1091,3 +1091,12 @@ new; the result now comes first). Screenshots: `screenshots/iter11/`.
 - The pre-specified secondary table (inside a closed `<details>`) is still 488 px wide on phones and scrolls sideways.
 - The scanner's 1440 master-detail layout and inner-scroll list (open since v2-1) are unchanged.
 - `budget` has no authorized cap; the page prints "647 model calls in all" without "of 700".
+
+### Iteration 11b
+- Budget sentence reads `budget.cap` and `budget.search_cap`: "Part 2 used 647 of 700 authorized model calls (search
+  443, final W 72, final W2 63, final X13 69; the search cap was 520)".
+- Scanner ellipsis uses scanner.json's exact `summary_truncated` flag (384 bots); the length check stays only as a
+  fallback for an archive without the flag (it had marked 385, one summary being exactly 240 characters uncut).
+- Secondary-measures table: compact phone styling (same rules as the closed-loop tables), shorter first header
+  "Unweighted, per bot (part 1)" explained in the caption; 320 px at the 360 viewport (was 488). Screenshots
+  `screenshots/iter11/b-*.png`.

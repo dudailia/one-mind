@@ -19,6 +19,8 @@ interface ScanBot {
   pool: string;
   label?: string;
   summary?: string;
+  /** True when the aggregate cut the summary (scanner.json, iteration 11b). */
+  summary_truncated?: boolean;
   idle?: string;
   activity_frac?: number;
   passive_share?: number;
@@ -146,8 +148,9 @@ export async function renderScanner(el: HTMLElement, key: string | null, ctx: Sc
   }
   const byKey = new Map(bots.map((b) => [b.key, b]));
   footDate(v2?.generated_at);
-  // Truncated summaries (critique v2-2, fix 8): the aggregate cuts long summaries at one fixed length. That length is the
-  // longest summary in the archive when many summaries share it; those get an ellipsis inside the quote.
+  // Truncated summaries (critique v2-2, fix 8): scanner.json's exact summary_truncated flag; the length check below is
+  // only a fallback for an archive built without the flag.
+  hasFlag = bots.some((b) => typeof b.summary_truncated === 'boolean');
   const lens = bots.map((b) => (b.summary ?? '').length);
   const maxLen = Math.max(0, ...lens);
   cutLen = maxLen > 0 && lens.filter((n) => n === maxLen).length > 1 ? maxLen : null;
@@ -334,7 +337,7 @@ function renderList(): void {
   ul.innerHTML = list
     .map((b) => {
       const right = isActive(b) ? fmt(b.crowding, 1) : 'idle';
-      return `<li><a href="#scanner/${esc(b.key)}" tabindex="-1"${b.key === state!.key ? ' aria-current="true"' : ''}><span class="sl-name">${nameHtml(b)}</span><span class="sl-sum">${esc(b.summary ? sum(b.summary) : poolTitle(b.label, b.pool))}</span><span class="sl-c">${esc(right)}</span></a></li>`;
+      return `<li><a href="#scanner/${esc(b.key)}" tabindex="-1"${b.key === state!.key ? ' aria-current="true"' : ''}><span class="sl-name">${nameHtml(b)}</span><span class="sl-sum">${esc(b.summary ? sum(b) : poolTitle(b.label, b.pool))}</span><span class="sl-c">${esc(right)}</span></a></li>`;
     })
     .join('');
   // A search or a pool filter shows every match; the phone collapse applies to the unfiltered list only.
@@ -450,8 +453,13 @@ function withNames(text: string): string {
 }
 
 let cutLen: number | null = null;
-/** A summary as stored, with "…" when it was cut by the aggregate. */
-const sum = (t: string): string => (cutLen !== null && t.length >= cutLen ? `${t.trimEnd()}…` : t);
+let hasFlag = false;
+/** A bot's summary as stored, with "…" when the aggregate cut it. */
+const sum = (b: ScanBot): string => {
+  const t = b.summary ?? '';
+  const cut = hasFlag ? b.summary_truncated === true : cutLen !== null && t.length >= cutLen;
+  return cut ? `${t.trimEnd()}…` : t;
+};
 
 const sideWord = (c: number): string => (c >= 0 ? 'trades with it' : 'trades against it');
 
@@ -460,9 +468,9 @@ function detailHtml(b: ScanBot): string {
   const badge = p ? badgeSvg(esc(p.badge), p.jacket, 64, true, undefined, b.idle === 'zero_variance') : '';
   let summary = '';
   if (b.summary) {
-    if (p) summary = `Written for the persona card “${esc(sum(b.summary))}”.`;
-    else if (isV2(b)) summary = `Its own one-line description: “${esc(sum(b.summary))}”`;
-    else summary = esc(sum(b.summary));
+    if (p) summary = `Written for the persona card “${esc(sum(b))}”.`;
+    else if (isV2(b)) summary = `Its own one-line description: “${esc(sum(b))}”`;
+    else summary = esc(sum(b));
   } else if (b.pool === 'N' || /plain/i.test(b.label ?? '')) summary = 'Written from a plain request with no persona; it carries no description.';
   const page = PART1.has(b.pool) ? ` <a href="${botHref(b.key)}">Open its page in the bot explorer</a>.` : '';
   const active = isActive(b);
@@ -489,7 +497,7 @@ function detailHtml(b: ScanBot): string {
       .map((n) => {
         const o = state!.byKey.get(n.key)!;
         const own = p && o.key !== b.key && personaOf(o)?.id === p.id ? '; its own persona card' : '';
-        return `<li><div class="nb-trace" data-k="${esc(n.key)}"></div><div class="nb-text"><a href="#scanner/${esc(n.key)}">${nameHtml(o)}</a> <span class="nb-c${n.corr < 0 ? ' neg' : ''}">correlation ${esc(signed(n.corr, 2))}, ${sideWord(n.corr)}${own}</span><span class="nb-l">${esc(poolTitle(o.label, o.pool))}${o.summary ? `: ${esc(sum(o.summary))}` : ''}</span></div></li>`;
+        return `<li><div class="nb-trace" data-k="${esc(n.key)}"></div><div class="nb-text"><a href="#scanner/${esc(n.key)}">${nameHtml(o)}</a> <span class="nb-c${n.corr < 0 ? ' neg' : ''}">correlation ${esc(signed(n.corr, 2))}, ${sideWord(n.corr)}${own}</span><span class="nb-l">${esc(poolTitle(o.label, o.pool))}${o.summary ? `: ${esc(sum(o))}` : ''}</span></div></li>`;
       })
       .join('')}</ul>` : `<figure class="scan-fig"><h3 class="scan-h3">Its position</h3><div class="nb-trace solo"></div><figcaption class="cap">Position change since the start of the first scan tape, in shares.</figcaption></figure>`}
     ${active ? `<h3 class="scan-h3">What it trades on</h3><div class="scan-exp"></div><p class="cap">Correlation of its trading with ${words(Object.keys(b.exposures ?? {}).length)} simple market signals, on one scale for every bot in the archive.</p>` : ''}`;

@@ -304,3 +304,5 @@ Requests for the aggregate (iteration 9):
   should print "of 700".
 - scanner.json: summaries cut at 240 characters get "…" on the page; a `summary_truncated` flag (or full summaries)
   would make this exact.
+- Iteration 11b: both requests above are met and read: `budget.cap`, `budget.search_cap`, and scanner.json
+  `bots[].summary_truncated`.

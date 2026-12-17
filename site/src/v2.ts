@@ -147,7 +147,7 @@ export interface V2Data {
   scanner_summary?: { run_id?: string; built_at?: string | null; git_head?: string | null; scan_tapes?: number[]; n_bots?: number; median_crowding_by_pool?: Record<string, number> } | null;
   /** When aggregate_v2.py wrote this file (iteration 11: the footer date on #v2 and the scanner). */
   generated_at?: string;
-  budget?: { total?: number; by_phase?: Record<string, { calls?: number; usage_limit_replies?: number }> } | null;
+  budget?: { total?: number; cap?: number; search_cap?: number; by_phase?: Record<string, { calls?: number; usage_limit_replies?: number }> } | null;
   final_diagnostics?: Record<string, { disabled_bot_tapes?: number; timeouts?: number; exceptions?: number; per_tape_neff_w_median?: number; per_tape_neff_w_min?: number; per_tape_neff_w_max?: number; median_abs_r?: number }> | null;
   /** DV3: the search's resume bug (dv3) and the sensitivity pool from the runner-up recipe (x13). Both exploratory. */
   dv3?: { dv3?: { run_id?: string; recipes?: Record<string, { slot?: string; lost_call?: number; recorded_score?: number; score_with_lost_first_attempt?: number }> }; x13?: X13Block } | null;
@@ -580,12 +580,12 @@ function firstCut(ex: ExploreSearch | null | undefined, pool: string): (ExploreS
   return null;
 }
 
-/** Part 2's model calls in all, from v2.json budget (the authorized cap is not in the file, so it is not printed). */
+/** Part 2's model calls against the authorized cap, from v2.json budget. */
 function budgetTxt(v2: V2Data | null): string {
   const b = v2?.budget;
   if (!b || !isNum(b.total)) return '';
   const parts = Object.entries(b.by_phase ?? {}).filter(([, p]) => isNum(p.calls)).map(([k, p]) => `${esc(k)} ${p.calls}`);
-  return ` Part 2 used ${b.total} model calls in all${parts.length ? ` (${parts.join(', ')})` : ''}; the generated code was never edited.`;
+  return ` Part 2 used ${b.total}${isNum(b.cap) ? ` of ${b.cap} authorized` : ''} model calls${parts.length ? ` (${parts.join(', ')}${isNum(b.search_cap) ? `; the search cap was ${b.search_cap}` : ''})` : ''}; the generated code was never edited.`;
 }
 
 const ordinal = (n: number): string => {
@@ -710,12 +710,12 @@ function finalSection(sec: HTMLElement, v2: V2Data | null, ctx: V2Context, rende
       const cell = (v: number | undefined, d = 2): string => (isNum(v) ? fmt(v, d) : '–');
       const det = document.createElement('details');
       det.className = 'v2-secondary';
-      det.innerHTML = `<summary>Show the pre-specified secondary measures</summary><div class="table-scroll"><table class="sens-table v2-table"><thead><tr><th scope="col">Pool</th><th scope="col">Unweighted minds per bot (part 1’s measure)</th><th scope="col">Volume-weighted</th><th scope="col">Guards off</th><th scope="col">Strict guards</th><th scope="col">Reliability-corrected</th></tr></thead><tbody>${pk2
+      det.innerHTML = `<summary>Show the pre-specified secondary measures</summary><div class="table-scroll"><table class="sens-table v2-table v2-cl-table v2-sec-table"><thead><tr><th scope="col">Pool</th><th scope="col">Unweighted, per bot (part 1)</th><th scope="col">Volume-weighted</th><th scope="col">Guards off</th><th scope="col">Strict guards</th><th scope="col">Reliability-corrected</th></tr></thead><tbody>${pk2
         .map((p) => {
           const u = sd.unweighted_neff_norm_v1_metric?.[p];
           return `<tr><th scope="row">${esc(p)}</th><td class="num">${u ? `${cell(u.neff_norm, 3)} <span class="ci-cell">${cell(u.neff, 1)} of ${isNum(u.n_included) ? u.n_included : '–'}</span>` : '–'}</td><td class="num">${cell(sd.volume_weighted_neff?.[p])}</td><td class="num">${cell(sd.guards_off?.[p]?.neff_w)}</td><td class="num">${cell(sd.strict_guards?.[p]?.neff_w)}</td><td class="num">${cell(sd.disattenuated?.[p])}</td></tr>`;
         })
-        .join('')}</tbody></table></div><p class="cap">Reported, not tested. Pools by letter: ${pk2.map((p) => `${esc(p)}, ${esc(SHORT_POOL[p] ?? p)}`).join('; ')}. From ${dataLink('v2.json')} (final.secondary), run ${esc(run)}.</p>`;
+        .join('')}</tbody></table></div><p class="cap">Reported, not tested. Unweighted, per bot: part 1’s measure, N<sub>eff</sub> divided by the bots included (in brackets: N<sub>eff</sub> of how many). The other columns are weighted N<sub>eff</sub> variants: by traded volume, then activity-weighted with the idle guards off, stricter, or corrected for reliability. Pools by letter: ${pk2.map((p) => `${esc(p)}, ${esc(SHORT_POOL[p] ?? p)}`).join('; ')}. From ${dataLink('v2.json')} (final.secondary), run ${esc(run)}.</p>`;
       sec.appendChild(det);
     }
   }
