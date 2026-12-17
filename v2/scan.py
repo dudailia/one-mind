@@ -141,11 +141,19 @@ def neighbours_and_crowding(x: np.ndarray, X: np.ndarray, bots: list[dict], top:
     crowd = float(100 * w[r > CROWD_R].sum() / w.sum()) if ok else 0.0
     mirror = float(100 * w[r < -CROWD_R].sum() / w.sum()) if ok else 0.0
     order = [i for i in np.argsort(-np.abs(r)) if mask[i]][:top]
-    near = [{"key": bots[i]["key"], "pool": bots[i]["pool"], "label": bots[i].get("label", ""),
-             "summary": bots[i].get("summary", ""), "corr": float(r[i])} for i in order]
+    def entry(i):
+        return {"key": bots[i]["key"], "pool": bots[i]["pool"], "label": bots[i].get("label", ""),
+                "summary": bots[i].get("summary", ""), "corr": float(r[i])}
+
+    near = [entry(i) for i in order]
+    cand = [i for i in range(len(bots)) if mask[i]]
+    same = max(cand, key=lambda i: r[i], default=None)
+    against = min(cand, key=lambda i: r[i], default=None)
     return {"crowding_score": crowd, "mirror_score": mirror, "n_archive": int(mask.sum()),
             "n_active_archive": int(active.sum()), "n_similar": int((r[active] > CROWD_R).sum()) if ok else 0,
-            "n_mirror": int((r[active] < -CROWD_R).sum()) if ok else 0, "neighbours": near}
+            "n_mirror": int((r[active] < -CROWD_R).sum()) if ok else 0, "neighbours": near,
+            "closest_same_side": entry(same) if same is not None and r[same] > 0 else None,
+            "closest_against": entry(against) if against is not None and r[against] < 0 else None}
 
 
 def explain(fp: Fingerprint, nc: dict) -> str:
@@ -157,12 +165,16 @@ def explain(fp: Fingerprint, nc: dict) -> str:
         return f"Not scored as an active strategy: {why}."
     top = max(fp.exposures.items(), key=lambda kv: abs(kv[1]))
     style = ("trades with" if top[1] > 0 else "trades against") + f" {SIGNALS[top[0]]}"
-    n = nc["neighbours"][0] if nc["neighbours"] else None
+
     s = (f"Trades in {100 * fp.activity_frac:.0f}% of steps, {100 * fp.passive_share:.0f}% of its volume passive, "
          f"keeping a nonzero position unchanged for {fp.holding_steps:.0f} step{'s' if round(fp.holding_steps) != 1 else ''} on average. Its strongest link to a simple signal: it {style} "
          f"(correlation {top[1]:+.2f}). ")
-    if n:
-        s += f"Closest archived bot: {n['key']} (correlation {n['corr']:+.2f}). "
+    if nc.get("closest_same_side"):
+        n = nc["closest_same_side"]
+        s += f"Most similar archived bot: {n['key']} (correlation {n['corr']:+.2f}). "
+    if nc.get("closest_against") and nc["closest_against"]["corr"] < -CROWD_R:
+        n = nc["closest_against"]
+        s += f"Strongest counterparty: {n['key']} (correlation {n['corr']:+.2f}). "
     s += (f"Crowding score {nc['crowding_score']:.0f}/100: {nc['n_similar']} of {nc['n_active_archive']} active archived "
           f"bots trade on the same side as it (correlation above {CROWD_R}), weighted by how much they trade.")
     if nc.get("n_mirror"):

@@ -43,6 +43,9 @@ def test_scan_finds_twin_and_scores_crowding(small):
     assert res["crowding_score"] > 0 and res["mirror_score"] > 0
     assert res["crowding_score"] + res["mirror_score"] == pytest.approx(100.0)
     assert "Crowding score" in res["explanation"] and "trade against it" in res["explanation"]
+    assert res["closest_same_side"]["key"] == "A/mom" and res["closest_against"]["key"] == "A/contra"
+    assert "Most similar archived bot: A/mom" in res["explanation"]
+    assert "Strongest counterparty: A/contra" in res["explanation"]
 
 
 def test_scan_excludes_itself_and_reports_idle(small):
