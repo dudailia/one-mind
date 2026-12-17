@@ -28,8 +28,9 @@ never used during the search?
 1. **The search's choice of recipe is not established.** A resume bug in our generator, found by the independent review
    after the final results, redrew one slot of R17's search batch (DV3). With the lost attempt restored, R17's search
    score falls from 0.844 to 0.790, below the runner-up R13 (0.842). Whether the bug-free procedure would still have
-   picked R17 is unknowable. The final test remains a valid test of R17's fresh pool, not of "the search's winner". We
-   generated a fresh 40-bot pool from R13 as a sensitivity check (section 6).
+   picked R17 is unknowable. The final test remains a valid test of R17's fresh pool, not of "the search's winner". A
+   fresh 40-bot pool from R13, declared as a sensitivity check before it was generated, also beats the classic designs
+   by a wide margin: 23.6 against 6.8 (section 6).
 2. **The diversity is diversity by construction.** The winning recipe's critic measured exactly what the test rewards,
    pairwise correlation (on separate markets, against earlier bots only). An exploratory diagnostic shows these bots'
    trades are only weakly tied to price moves: the weakest of any active pool, though above the noise floor. Their
@@ -202,7 +203,24 @@ We do not claim that diversity prevents crashes. In these markets, the diverse p
 forced seller than the classic designs did.
 
 ## 6. Sensitivity to DV3: a fresh pool from R13 (run `final-x13`, exploratory, declared before generation)
-Pending: the X13 pool is being generated with the fixed generator.
+The resume bug (DV3) leaves open whether R17 was the right pick, and on the computable bound R13 would have been
+picked. Before generating anything, we declared a sensitivity check in DV3: a fresh 40-slot pool from R13, generated with
+the fixed generator and evaluated exactly like W.
+
+| pool | N_eff_w | 95% CI | median activity |
+|---|---|---|---|
+| X13 (fresh R13 pool) | 23.61 | [23.34, 23.78] | 4564 |
+| W (fresh R17 pool) | 25.47 | [25.18, 25.63] | 4388 |
+| C | 6.82 | [6.51, 7.16] | 1471 |
+
+Results:
+- X13 − C: +16.79 [16.44, 17.03]. X13 − P: +18.32 [18.05, 18.48]. Both supported, and both hold under the two
+  robustness checks: gross weights +12.57 and +14.08; 100-step bins +13.86 and +14.33.
+- X13 is slightly below W: −1.86 [−2.04, −1.66].
+
+So the held-out conclusion does not depend on which of the two leading critic recipes was picked. Whichever the
+bug-free search would have chosen, its fresh pool beats the classic designs by a wide margin. The usual caveats apply:
+the intervals are over tapes, and each recipe was drawn once (twice for R17).
 
 ## 7. Overfitting, luck and what "different" means (runs `final-explore-search`, `price-response`; exploratory)
 **No tape overfitting.** The same 16 search bots of the top four recipes, replayed on the held-out tapes, score as
@@ -256,9 +274,10 @@ Scores are relative to whatever the archive holds. The site has a "pick a bot, s
 in this simulator only.
 
 ## 9. Budget
-v2 used 578 of the owner's 700 authorized calls before the DV3 sensitivity pool:
+v2 used 647 of the owner's 700 authorized calls:
 - 443 for the search (70 of them usage-limit replies);
 - 72 for W;
-- 63 for W2 (5 usage-limit replies).
+- 63 for W2 (5 usage-limit replies);
+- 69 for the DV3 sensitivity pool X13.
 
 Generated code was never edited. Raw prompts, outputs and the call log are in `v2/generation/raw/`.

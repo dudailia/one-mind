@@ -134,14 +134,14 @@ W2 in the closed loop is an exploratory addition (pre-registered closed-loop poo
 
 ## Call budget (v2/generation/raw/calls.jsonl)
 
-Total v2 calls: 584 of 700 authorized.
+Total v2 calls: 647 of 700 authorized.
 
 | phase | calls | of which usage-limit replies |
 |---|---|---|
 | search | 443 | 70 |
 | final W | 72 | 0 |
 | final W2 | 63 | 5 |
-| final X13 | 6 | 0 |
+| final X13 | 69 | 0 |
 
 ## Exploratory diagnostics of run `final` (from its saved stats and positions)
 
@@ -173,6 +173,23 @@ Search score with the lost first attempt (unrevised) in place of the redrawn slo
 
 - R17_critic_tight (R17_critic_tight_s08, lost call 384): 0.8443 -> 0.7904
 - R16_critic_structured (R16_critic_structured_s10, lost call 385): 0.6842 -> 0.6708
+
+## Exploratory — X13: fresh 40-bot pool from R13_critic_strict on held-out tapes (run `final-x13`; DV3)
+
+| pool | N_eff_w | 95% CI | ceiling | median activity |
+|---|---|---|---|---|
+| X13 | 23.61 | [23.34, 23.78] | 38.95 | 4564 |
+| C | 6.82 | [6.51, 7.16] | 24.36 | 1471 |
+| P | 5.29 | [5.19, 5.39] | 8.75 | 65 |
+| W | 25.47 | [25.18, 25.63] | 39.11 | 4388 |
+
+Activity floor (X13 vs C): met.
+
+| comparison | difference | 95% CI | label | gross weights | 100-step bins |
+|---|---|---|---|---|---|
+| X13 − C | +16.79 | [16.44, 17.03] | supported | supported +12.57 | supported +13.86 |
+| X13 − P | +18.32 | [18.05, 18.48] | supported | supported +14.08 | supported +14.33 |
+| X13 − W | -1.86 | [-2.04, -1.66] | opposite | – | – |
 
 ## Exploratory — do the bots' trades respond to prices? (run `price-response`; scan tapes 7000–7009)
 
