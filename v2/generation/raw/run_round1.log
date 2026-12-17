@@ -200,3 +200,57 @@
   [2026-12-16T21:07:02+00:00] R07_critic/R07_critic_s16 attempt 1: invalid: No Python code block found in the reply.
   [2026-12-16T21:07:07+00:00] R07_critic/R07_critic_s16 attempt 2: invalid: No Python code block found in the reply.
 [2026-12-16T21:07:07+00:00] done; calls used 200/700 (search 200/520)
+[2026-12-16T23:54:40+00:00] search: 4 batches; calls used 200/700 (search 200/520)
+  [2026-12-16T23:55:05+00:00] R09_persona_constraints/R09_persona_constraints_s14 attempt 2: VALID
+  [2026-12-16T23:55:16+00:00] R06_sequential/R06_sequential_s16 attempt 1: VALID
+  [2026-12-16T23:55:23+00:00] R07_critic/R07_critic_s12 attempt 1: VALID
+  [2026-12-16T23:55:23+00:00] R09_persona_constraints/R09_persona_constraints_s16 attempt 1: VALID
+  [2026-12-16T23:55:38+00:00] R10_crowd_aware/R10_crowd_aware_s01 attempt 1: VALID
+  [2026-12-16T23:56:03+00:00] R10_crowd_aware/R10_crowd_aware_s03 attempt 1: VALID
+  [2026-12-16T23:56:17+00:00] R10_crowd_aware/R10_crowd_aware_s02 attempt 1: VALID
+  [2026-12-16T23:56:28+00:00] R10_crowd_aware/R10_crowd_aware_s04 attempt 1: invalid: Sandbox rule violated: line 109: global/nonlocal not allowed
+  [2026-12-16T23:56:46+00:00] R10_crowd_aware/R10_crowd_aware_s05 attempt 1: VALID
+  [2026-12-16T23:56:47+00:00] R10_crowd_aware/R10_crowd_aware_s06 attempt 1: VALID
+  [2026-12-16T23:56:52+00:00] R10_crowd_aware/R10_crowd_aware_s04 attempt 2: VALID
+  [2026-12-16T23:57:03+00:00] R07_critic/R07_critic_s12 revision: valid=True chosen=True
+  [2026-12-16T23:57:25+00:00] R10_crowd_aware/R10_crowd_aware_s08 attempt 1: VALID
+  [2026-12-16T23:57:44+00:00] R10_crowd_aware/R10_crowd_aware_s10 attempt 1: VALID
+  [2026-12-16T23:57:50+00:00] R10_crowd_aware/R10_crowd_aware_s07 attempt 1: VALID
+  [2026-12-16T23:57:50+00:00] R10_crowd_aware/R10_crowd_aware_s09 attempt 1: VALID
+  [2026-12-16T23:58:24+00:00] R10_crowd_aware/R10_crowd_aware_s11 attempt 1: VALID
+  [2026-12-16T23:58:35+00:00] R10_crowd_aware/R10_crowd_aware_s13 attempt 1: VALID
+  [2026-12-16T23:58:50+00:00] R10_crowd_aware/R10_crowd_aware_s12 attempt 1: VALID
+  [2026-12-16T23:59:00+00:00] R10_crowd_aware/R10_crowd_aware_s15 attempt 1: VALID
+  [2026-12-16T23:59:12+00:00] R10_crowd_aware/R10_crowd_aware_s14 attempt 1: VALID
+  [2026-12-16T23:59:40+00:00] R10_crowd_aware/R10_crowd_aware_s16 attempt 1: VALID
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/iliaduda/code/one-mind/v2/gen.py", line 502, in <module>
+    main()
+  File "/Users/iliaduda/code/one-mind/v2/gen.py", line 498, in main
+    raise SystemExit(run(a.phase, a.recipes, a.pool, a.slots, a.workers))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iliaduda/code/one-mind/v2/gen.py", line 418, in run
+    f.result()
+  File "/Users/iliaduda/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/iliaduda/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/iliaduda/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/iliaduda/code/one-mind/v2/gen.py", line 387, in run_sequential
+    self.run_slot(k)
+  File "/Users/iliaduda/code/one-mind/v2/gen.py", line 324, in run_slot
+    assert prior["prompt_sha256"] == entry["prompt_sha256"], f"{sid}: prompt changed on resume"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: R07_critic_s13: prompt changed on resume
+[2026-12-17T00:00:07+00:00] search: 1 batches; calls used 222/700 (search 222/520)
+  [2026-12-17T00:00:42+00:00] R07_critic/R07_critic_s13 attempt 1: VALID
+  [2026-12-17T00:01:38+00:00] R07_critic/R07_critic_s13 revision: valid=True chosen=True
+  [2026-12-17T00:02:28+00:00] R07_critic/R07_critic_s14 attempt 1: VALID
+  [2026-12-17T00:03:29+00:00] R07_critic/R07_critic_s15 attempt 1: VALID
+  [2026-12-17T00:04:14+00:00] R07_critic/R07_critic_s16 attempt 1: VALID
+[2026-12-17T00:04:14+00:00] done; calls used 227/700 (search 227/520)

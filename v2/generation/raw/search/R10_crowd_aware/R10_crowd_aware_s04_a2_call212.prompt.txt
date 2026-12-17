@@ -1,0 +1,216 @@
+Write an intraday trading strategy for this interface. Most other strategies in this market were written by AI assistants, and they tend to do the same few things: follow short-term momentum, revert to a moving average, or quote both sides symmetrically around the mid. Their trades are therefore highly correlated. Write a strategy whose trades are not correlated with that crowd, while still being a coherent strategy that reacts to market data.
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.
+
+A previous attempt at this task produced the code below, which failed automated validation with this error:
+
+Sandbox rule violated: line 109: global/nonlocal not allowed
+
+Previous code:
+```python
+# Strategy: Fades order flow that is being absorbed (heavy signed volume that fails to move price), tilted by deep-book support and by distance to the exchange price band, trading one-sided toward a target position.
+import math
+import numpy as np
+
+
+class Strategy:
+    def __init__(self, params: dict):
+        self.tick = float(params.get("tick_size", 0.01))
+        self.max_pos = int(params.get("max_position", 100))
+        self.max_q = int(params.get("max_order_qty", 10))
+        self.max_orders = int(params.get("max_orders_per_tick", 10))
+        self.ref = None
+        self.ref_alpha = 2.0 / 301.0
+        self.sig = 0.0
+        self.sig_alpha = 0.3
+        self.last_pos = None
+        self.idle = 0
+        self.flip = 1
+
+    def _rp(self, p):
+        return round(round(p / self.tick) * self.tick, 2)
+
+    def _absorption(self, prices, vols):
+        n = min(len(prices), len(vols))
+        if n < 8:
+            return 0.0
+        p = np.asarray(prices[-n:], dtype=float)
+        v = np.asarray(vols[-n:], dtype=float)
+        if not np.all(np.isfinite(p)) or not np.all(np.isfinite(v)):
+            return 0.0
+        w = min(20, n - 1)
+        dv = v[-w:]
+        tot = float(np.sum(np.abs(dv)))
+        if tot <= 0:
+            return 0.0
+        flow = float(np.sum(dv)) / tot
+        diffs = np.diff(p)
+        sigma = float(np.std(diffs)) + 0.5 * self.tick
+        dp_z = (p[-1] - p[-1 - w]) / (sigma * math.sqrt(w))
+        if abs(flow) < 1e-9:
+            return 0.0
+        # efficiency: how much of the expected move the flow actually produced
+        eff = dp_z * (1.0 if flow > 0 else -1.0) / 1.0
+        absorbed = min(max(1.0 - eff, 0.0), 1.0)
+        return -flow * absorbed
+
+    def _deep_book(self, bids, asks):
+        bd = sum(float(q) for _, q in bids[1:5]) if len(bids) > 1 else 0.0
+        ad = sum(float(q) for _, q in asks[1:5]) if len(asks) > 1 else 0.0
+        s = bd + ad
+        if s <= 0:
+            return 0.0
+        return (bd - ad) / s
+
+    def on_tick(self, obs: dict) -> list:
+        try:
+            return self._on_tick(obs)
+        except Exception:
+            return []
+
+    def _on_tick(self, obs):
+        pos = int(obs.get("position", 0))
+        mid = obs.get("mid")
+        bids = obs.get("bids") or []
+        asks = obs.get("asks") or []
+        best_bid = obs.get("best_bid")
+        best_ask = obs.get("best_ask")
+        if mid is None or not math.isfinite(float(mid)) or float(mid) <= 0:
+            return []
+        mid = float(mid)
+        if best_bid is None or not math.isfinite(float(best_bid)) or float(best_bid) <= 0:
+            best_bid = mid - self.tick
+        if best_ask is None or not math.isfinite(float(best_ask)) or float(best_ask) <= 0:
+            best_ask = mid + self.tick
+        best_bid = float(best_bid)
+        best_ask = float(best_ask)
+
+        # activity tracking
+        if self.last_pos is None or pos != self.last_pos:
+            self.idle = 0
+        else:
+            self.idle += 1
+        self.last_pos = pos
+
+        # reference price estimate (exchange band anchor)
+        if self.ref is None:
+            self.ref = mid
+        else:
+            self.ref += self.ref_alpha * (mid - self.ref)
+
+        A = self._absorption(obs.get("trade_prices") or [], obs.get("trade_volumes") or [])
+        D = self._deep_book(bids, asks)
+        dev = (mid - self.ref) / (0.05 * self.ref) if self.ref > 0 else 0.0
+        B = -min(max((abs(dev) - 0.6) / 0.4, 0.0), 1.0) * (1.0 if dev > 0 else -1.0)
+
+        raw = 0.7 * A + 0.3 * D + B
+        self.sig += self.sig_alpha * (raw - self.sig)
+
+        tgt = max(-1.0, min(1.0, 1.5 * self.sig)) * self.max_pos
+        target = int(round(tgt / 5.0)) * 5
+        target = max(-self.max_pos, min(self.max_pos, target))
+
+        buy_room = self.max_pos - pos
+        sell_room = self.max_pos + pos
+        orders = []
+        spread_ticks = int(round((best_ask - best_bid) / self.tick))
+
+        def add(side, typ, qty, price=None):
+            nonlocal buy_room, sell_room
+            if len(orders) >= self.max_orders:
+                return
+            qty = int(min(qty, self.max_q))
+            if side == "buy":
+                qty = min(qty, buy_room)
+            else:
+                qty = min(qty, sell_room)
+            if qty <= 0:
+                return
+            o = {"side": side, "type": typ, "qty": qty}
+            if typ == "limit":
+                if price is None or price <= 0:
+                    return
+                o["price"] = self._rp(price)
+            orders.append(o)
+            if side == "buy":
+                buy_room -= qty
+            else:
+                sell_room -= qty
+
+        diff = target - pos
+        if diff != 0:
+            side = "buy" if diff > 0 else "sell"
+            remaining = abs(diff)
+            if abs(diff) >= 30 or self.idle >= 2:
+                q = min(remaining, self.max_q if abs(diff) >= 30 else 4)
+                add(side, "market", q)
+                remaining -= q
+            if remaining > 0:
+                if side == "buy":
+                    px = best_bid + (self.tick if spread_ticks > 2 else 0.0)
+                else:
+                    px = best_ask - (self.tick if spread_ticks > 2 else 0.0)
+                q = min(remaining, self.max_q)
+                add(side, "limit", q, px)
+                remaining -= q
+                if remaining > 0:
+                    px2 = best_bid if side == "buy" else best_ask
+                    add(side, "limit", min(remaining, self.max_q), px2)
+        else:
+            lean = raw if abs(raw) > 0.05 else 0.0
+            if self.idle >= 2:
+                if lean != 0.0:
+                    side = "buy" if lean > 0 else "sell"
+                else:
+                    side = "buy" if self.flip > 0 else "sell"
+                    self.flip = -self.flip
+                add(side, "market", 2)
+            else:
+                if lean != 0.0:
+                    side = "buy" if lean > 0 else "sell"
+                    px = best_bid if side == "buy" else best_ask
+                    add(side, "limit", 3, px)
+
+        return orders
+
+```
+
+Reply with one Python code block that contains the complete corrected code, and nothing else. Do not use any tools.

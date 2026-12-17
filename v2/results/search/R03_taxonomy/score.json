@@ -1,0 +1,125 @@
+{
+ "recipe": "R03_taxonomy",
+ "round": 1,
+ "parents": [],
+ "description": "A strategy family assigned from a written taxonomy of distinct families, plus the activity requirement.",
+ "neff_w": 6.562985877664153,
+ "neff_w_per_slot": 0.4101866173540096,
+ "median_activity": 4217.1,
+ "reference_median_activity": 1475.4499999999998,
+ "floor_ratio": 2.858178860686571,
+ "floor_met": true,
+ "score": 0.4101866173540096,
+ "score_ci95_tapes": [
+  0.3989376882250576,
+  0.42056744628925286
+ ],
+ "score_jackknife_se": 0.09952150614467119,
+ "neff_w_gross_weights": 5.278513731612774,
+ "neff_w_100step_bins": 5.6678227443784035,
+ "max_calls_per_slot": 2,
+ "calls_used": 17,
+ "kish": 15.320820095097103,
+ "ratio": 0.4283704029501925,
+ "n_slots": 16,
+ "n_valid": 16,
+ "idle_by_reason": {},
+ "bots": {
+  "R03_taxonomy_s01": {
+   "activity": 4504.25,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.00017225416589662426
+  },
+  "R03_taxonomy_s02": {
+   "activity": 2949.25,
+   "idle_reason": "",
+   "self_agreement": 0.9999886764207973,
+   "clock_agreement": 0.008565535066246065
+  },
+  "R03_taxonomy_s03": {
+   "activity": 4149.95,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0014580826024833016
+  },
+  "R03_taxonomy_s04": {
+   "activity": 4740.95,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0012519428795035438
+  },
+  "R03_taxonomy_s05": {
+   "activity": 4353.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0019459215961984304
+  },
+  "R03_taxonomy_s06": {
+   "activity": 1891.35,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.005320274169672629
+  },
+  "R03_taxonomy_s07": {
+   "activity": 2773.25,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.4985841512974751
+  },
+  "R03_taxonomy_s08": {
+   "activity": 4349.2,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.005509748064841384
+  },
+  "R03_taxonomy_s09": {
+   "activity": 4174.85,
+   "idle_reason": "",
+   "self_agreement": 0.9948502932731518,
+   "clock_agreement": -0.0021203336759988553
+  },
+  "R03_taxonomy_s10": {
+   "activity": 2591.35,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.00011674526192728918
+  },
+  "R03_taxonomy_s11": {
+   "activity": 4124.15,
+   "idle_reason": "",
+   "self_agreement": 0.9999996899510236,
+   "clock_agreement": 0.0020252774692577145
+  },
+  "R03_taxonomy_s12": {
+   "activity": 4256.25,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.005069956758545309
+  },
+  "R03_taxonomy_s13": {
+   "activity": 4457.8,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0030736625200056735
+  },
+  "R03_taxonomy_s14": {
+   "activity": 4177.95,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0029156543939426118
+  },
+  "R03_taxonomy_s15": {
+   "activity": 4432.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0012700648715756146
+  },
+  "R03_taxonomy_s16": {
+   "activity": 4554.75,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.005862413290547601
+  }
+ }
+}

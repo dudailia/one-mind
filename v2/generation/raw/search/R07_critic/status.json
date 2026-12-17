@@ -464,7 +464,50 @@
   },
   "R07_critic_s12": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 202,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s12_a1_call202.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 208,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s12_rev1_call208.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s12.py",
+   "chosen_call": 208,
+   "critic": [
+    {
+     "activity": 0.9085,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.53) to a strategy already in this market, described as: \"Slow variance-ratio regime trader that measures, over a ~200-step window of mids, whether 10-step aggregated returns are persistent (variance ratio > 1) or mean-reverting (< 1), then follows or fades the volatility-normalized 30-step price \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5297179646012646,
+     "max_corr_with": "R07_critic_s09",
+     "penalty": 0.029718,
+     "reason": ""
+    },
+    {
+     "activity": 0.787,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.116615028979123,
+     "max_corr_with": "R07_critic_s05",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
    "discarded_usage_limit_attempts": [
     {
      "call": 170,
@@ -483,12 +526,58 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "5fbf3609e381de07192828aedc8a2eb564673c3a62e10d945c3285407b5151c8",
-   "slot": 11
+   "slot": 11,
+   "summary": "Quote-revision and tape-tick divergence trader that ignores price trends entirely and instead tracks two fast microstructure signals, one-sided best-quote revisions (passive repricing on one side of the book while the other side stays put) ",
+   "valid": true
   },
   "R07_critic_s13": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 223,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s13_a1_call223.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 224,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s13_rev1_call224.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s13.py",
+   "chosen_call": 224,
+   "critic": [
+    {
+     "activity": 0.8028333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.53) to a strategy already in this market, described as: \"Regime-switching Bollinger/Donchian trader that fades price deviations from an adaptive EMA when the market is range-bound, flips to trend-following breakout positioning when a volatility-normalized trend is strong, and executes toward that\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5322467820749617,
+     "max_corr_with": "R07_critic_s02",
+     "penalty": 0.032247,
+     "reason": ""
+    },
+    {
+     "activity": 0.67,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.14029389082462326,
+     "max_corr_with": "R07_critic_s05",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
    "discarded_usage_limit_attempts": [
     {
      "call": 177,
@@ -507,12 +596,39 @@
      "valid": false
     }
    ],
-   "prompt_sha256": "5fbf3609e381de07192828aedc8a2eb564673c3a62e10d945c3285407b5151c8",
-   "slot": 12
+   "final": true,
+   "prompt_sha256": "e0ae7d330fd35b1aa24a66d184a0cf9ce41c084df406378c9b8cd8dedee1eea5",
+   "slot": 12,
+   "summary": "Realized-higher-moment trader that measures the rolling skewness and kurtosis of one-step mid changes, leans contrarian to the return distribution's asymmetry (short when upside moves are lottery-like large jumps, long when downside crashes",
+   "valid": true
   },
   "R07_critic_s14": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 225,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s14_a1_call225.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s14.py",
+   "chosen_call": 225,
+   "critic": [
+    {
+     "activity": 0.6663333333333333,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.2959668236076066,
+     "max_corr_with": "R07_critic_s09",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
    "discarded_usage_limit_attempts": [
     {
      "call": 185,
@@ -531,12 +647,39 @@
      "valid": false
     }
    ],
-   "prompt_sha256": "5fbf3609e381de07192828aedc8a2eb564673c3a62e10d945c3285407b5151c8",
-   "slot": 13
+   "final": true,
+   "prompt_sha256": "aa30d4d3412fb47b3225abbaf235e1fff19490bec6e1115a13eeb6db34e95943",
+   "slot": 13,
+   "summary": "Dominant-cycle phase trader that finds the strongest short-term price oscillation with a windowed FFT of detrended mids, fits its amplitude and phase by least squares, and positions for the cycle's projected quarter-period move, scaled by s",
+   "valid": true
   },
   "R07_critic_s15": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 226,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s15_a1_call226.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s15.py",
+   "chosen_call": 226,
+   "critic": [
+    {
+     "activity": 0.9611666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.49422639019548625,
+     "max_corr_with": "R07_critic_s09",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
    "discarded_usage_limit_attempts": [
     {
      "call": 193,
@@ -555,12 +698,39 @@
      "valid": false
     }
    ],
-   "prompt_sha256": "5fbf3609e381de07192828aedc8a2eb564673c3a62e10d945c3285407b5151c8",
-   "slot": 14
+   "final": true,
+   "prompt_sha256": "2523815a9e48268fb74ac51ffc207be0dcddc279b071cebc743a74a9ff11f17e",
+   "slot": 14,
+   "summary": "Adaptive Kalman local-linear-trend tracker that fuses each step's mid and the volume-weighted price of newly printed trades into a level-plus-slope state estimate (with innovation-driven process-noise inflation), follows the volatility-norm",
+   "valid": true
   },
   "R07_critic_s16": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 227,
+     "code_file": "v2/generation/raw/search/R07_critic/R07_critic_s16_a1_call227.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R07_critic/R07_critic_s16.py",
+   "chosen_call": 227,
+   "critic": [
+    {
+     "activity": 0.9745,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.3044034264222213,
+     "max_corr_with": "R07_critic_s05",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
    "discarded_usage_limit_attempts": [
     {
      "call": 199,
@@ -579,8 +749,11 @@
      "valid": false
     }
    ],
-   "prompt_sha256": "5fbf3609e381de07192828aedc8a2eb564673c3a62e10d945c3285407b5151c8",
-   "slot": 15
+   "final": true,
+   "prompt_sha256": "b7f924dac4b4d4cae6a36e5f206b48c3b16c7130d2c3800cdb901c81ddaba263",
+   "slot": 15,
+   "summary": "Online variable-order Markov (n-gram) tick-pattern forecaster that symbolizes each step into a discrete state of recent up/flat/down mid moves plus the tape's signed-flow direction, learns with exponential forgetting the mean forward 3-step",
+   "valid": true
   }
  }
 }

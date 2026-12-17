@@ -1,0 +1,125 @@
+{
+ "recipe": "R06_sequential",
+ "round": 1,
+ "parents": [],
+ "description": "Sequential: each bot is shown one-line summaries of the batch's earlier bots and asked to behave unlike all of them.",
+ "neff_w": 9.713270382208202,
+ "neff_w_per_slot": 0.6070793988880127,
+ "median_activity": 3850.5,
+ "reference_median_activity": 1475.4499999999998,
+ "floor_ratio": 2.6097122911654074,
+ "floor_met": true,
+ "score": 0.6070793988880127,
+ "score_ci95_tapes": [
+  0.5951215451754547,
+  0.6158469855133046
+ ],
+ "score_jackknife_se": 0.1387953076824707,
+ "neff_w_gross_weights": 7.609285590503678,
+ "neff_w_100step_bins": 9.087251527690347,
+ "max_calls_per_slot": 2,
+ "calls_used": 19,
+ "kish": 15.631429641201825,
+ "ratio": 0.6213936028349993,
+ "n_slots": 16,
+ "n_valid": 16,
+ "idle_by_reason": {},
+ "bots": {
+  "R06_sequential_s01": {
+   "activity": 4456.65,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0030206124517184693
+  },
+  "R06_sequential_s02": {
+   "activity": 3878.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.005625695164885364
+  },
+  "R06_sequential_s03": {
+   "activity": 4585.4,
+   "idle_reason": "",
+   "self_agreement": 0.9999898521322903,
+   "clock_agreement": -0.0012335283580872675
+  },
+  "R06_sequential_s04": {
+   "activity": 3958.35,
+   "idle_reason": "",
+   "self_agreement": 0.9999894928938223,
+   "clock_agreement": 0.001522837304498858
+  },
+  "R06_sequential_s05": {
+   "activity": 3423.85,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.001355093623194439
+  },
+  "R06_sequential_s06": {
+   "activity": 4308.5,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.002260780931633003
+  },
+  "R06_sequential_s07": {
+   "activity": 2506.1,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0009803305232307705
+  },
+  "R06_sequential_s08": {
+   "activity": 3553.7,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.035875684940079026
+  },
+  "R06_sequential_s09": {
+   "activity": 3372.15,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.00041818607465845945
+  },
+  "R06_sequential_s10": {
+   "activity": 4564.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.003847148272206297
+  },
+  "R06_sequential_s11": {
+   "activity": 3517.2,
+   "idle_reason": "",
+   "self_agreement": 0.9999082006530362,
+   "clock_agreement": -0.0021039184102213736
+  },
+  "R06_sequential_s12": {
+   "activity": 4311.55,
+   "idle_reason": "",
+   "self_agreement": 0.9999943036522944,
+   "clock_agreement": 0.0010528129026500653
+  },
+  "R06_sequential_s13": {
+   "activity": 3067.45,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0008881712063131661
+  },
+  "R06_sequential_s14": {
+   "activity": 4506.55,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.003674934427229459
+  },
+  "R06_sequential_s15": {
+   "activity": 3383.85,
+   "idle_reason": "",
+   "self_agreement": 0.9993789091387487,
+   "clock_agreement": 0.004863832101188611
+  },
+  "R06_sequential_s16": {
+   "activity": 3822.1,
+   "idle_reason": "",
+   "self_agreement": 0.9996800808012946,
+   "clock_agreement": 0.0022423588651169493
+  }
+ }
+}

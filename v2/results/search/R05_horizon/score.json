@@ -1,0 +1,125 @@
+{
+ "recipe": "R05_horizon",
+ "round": 1,
+ "parents": [],
+ "description": "Hard constraint on holding period per bot (four buckets from a few steps to over a thousand).",
+ "neff_w": 10.028842778929162,
+ "neff_w_per_slot": 0.6268026736830726,
+ "median_activity": 3319.6,
+ "reference_median_activity": 1475.4499999999998,
+ "floor_ratio": 2.249889864109255,
+ "floor_met": true,
+ "score": 0.6268026736830726,
+ "score_ci95_tapes": [
+  0.6182540815491429,
+  0.6340281028246993
+ ],
+ "score_jackknife_se": 0.053016217415610016,
+ "neff_w_gross_weights": 6.076553978354451,
+ "neff_w_100step_bins": 5.822584087834761,
+ "max_calls_per_slot": 2,
+ "calls_used": 18,
+ "kish": 15.44510360028955,
+ "ratio": 0.649321819941768,
+ "n_slots": 16,
+ "n_valid": 16,
+ "idle_by_reason": {},
+ "bots": {
+  "R05_horizon_s01": {
+   "activity": 4322.45,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.003309618341364244
+  },
+  "R05_horizon_s02": {
+   "activity": 2313.6,
+   "idle_reason": "",
+   "self_agreement": 0.6810242781177185,
+   "clock_agreement": -0.00045845512744756506
+  },
+  "R05_horizon_s03": {
+   "activity": 4151.1,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.007003037502703557
+  },
+  "R05_horizon_s04": {
+   "activity": 3979.25,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.14987210888306504
+  },
+  "R05_horizon_s05": {
+   "activity": 2474.95,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0028525509932786283
+  },
+  "R05_horizon_s06": {
+   "activity": 2837.6,
+   "idle_reason": "",
+   "self_agreement": 0.9820905963171758,
+   "clock_agreement": -0.0029337305305441224
+  },
+  "R05_horizon_s07": {
+   "activity": 3216.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0012369502138253321
+  },
+  "R05_horizon_s08": {
+   "activity": 3306.1,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.17743745797558402
+  },
+  "R05_horizon_s09": {
+   "activity": 3193.75,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.00392708777384013
+  },
+  "R05_horizon_s10": {
+   "activity": 4150.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0057641551887517295
+  },
+  "R05_horizon_s11": {
+   "activity": 3561.45,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.003966671188488101
+  },
+  "R05_horizon_s12": {
+   "activity": 3817.2,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.3873328151016002
+  },
+  "R05_horizon_s13": {
+   "activity": 3389.65,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.005365489870691451
+  },
+  "R05_horizon_s14": {
+   "activity": 2698.75,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0005050520414499621
+  },
+  "R05_horizon_s15": {
+   "activity": 2403.6,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.10398502814804142
+  },
+  "R05_horizon_s16": {
+   "activity": 3333.1,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0007492437941697978
+  }
+ }
+}

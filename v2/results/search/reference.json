@@ -1,0 +1,786 @@
+{
+ "search_tapes": [
+  7000,
+  7001,
+  7002,
+  7003,
+  7004,
+  7005,
+  7006,
+  7007,
+  7008,
+  7009,
+  7010,
+  7011,
+  7012,
+  7013,
+  7014,
+  7015,
+  7016,
+  7017,
+  7018,
+  7019
+ ],
+ "pools": {
+  "C": {
+   "neff_w": 7.343030449346561,
+   "kish": 24.432089616149078,
+   "ratio": 0.3005486049172387,
+   "median_activity": 1475.4499999999998,
+   "n_slots": 40,
+   "n_valid": 40,
+   "idle_by_reason": {},
+   "bots": {
+    "C01": {
+     "activity": 2337.35,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0037727719588830076
+    },
+    "C02": {
+     "activity": 899.6,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0001540852792764911
+    },
+    "C03": {
+     "activity": 392.55,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.002805271754314563
+    },
+    "C04": {
+     "activity": 211.0,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0028077390037734287
+    },
+    "C05": {
+     "activity": 99.0,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.001429621684359997
+    },
+    "C06": {
+     "activity": 2838.15,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0019448303892149355
+    },
+    "C07": {
+     "activity": 1625.75,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0009261828190058508
+    },
+    "C08": {
+     "activity": 829.3,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0006582413180510397
+    },
+    "C09": {
+     "activity": 420.25,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.003491001214039423
+    },
+    "C10": {
+     "activity": 197.45,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0003139953678349347
+    },
+    "C11": {
+     "activity": 2149.35,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0014030031385830716
+    },
+    "C12": {
+     "activity": 878.3,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.004504238163145916
+    },
+    "C13": {
+     "activity": 453.25,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.002614356723199996
+    },
+    "C14": {
+     "activity": 236.95,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.002135030121298015
+    },
+    "C15": {
+     "activity": 109.0,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0005421941115168606
+    },
+    "C16": {
+     "activity": 3275.8,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.00012358194513005383
+    },
+    "C17": {
+     "activity": 1693.55,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0017274561717034325
+    },
+    "C18": {
+     "activity": 1369.35,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0024491232097465674
+    },
+    "C19": {
+     "activity": 516.2,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0012277276030516386
+    },
+    "C20": {
+     "activity": 141.5,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0010622685920211638
+    },
+    "C21": {
+     "activity": 1581.55,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.002170678545257307
+    },
+    "C22": {
+     "activity": 673.0,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0005888815193682474
+    },
+    "C23": {
+     "activity": 138.5,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0020317121810008807
+    },
+    "C24": {
+     "activity": 93.0,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.004435953322139867
+    },
+    "C25": {
+     "activity": 85.85,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0011973032704397598
+    },
+    "C26": {
+     "activity": 3443.05,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.00011056302463719148
+    },
+    "C27": {
+     "activity": 3194.85,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.00047879710946283744
+    },
+    "C28": {
+     "activity": 2469.5,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0008834323044875852
+    },
+    "C29": {
+     "activity": 2373.3,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0003520288226828851
+    },
+    "C30": {
+     "activity": 2268.55,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0009154192168148331
+    },
+    "C31": {
+     "activity": 2298.7,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0011607199972742347
+    },
+    "C32": {
+     "activity": 3581.1,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0020034313237612994
+    },
+    "C33": {
+     "activity": 2997.2,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0021183894048335304
+    },
+    "C34": {
+     "activity": 516.3,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.005544656960127224
+    },
+    "C35": {
+     "activity": 163.4,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0028251519233446114
+    },
+    "C36": {
+     "activity": 3865.0,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -2.4557171659825442e-05
+    },
+    "C37": {
+     "activity": 3109.65,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0058447008165692215
+    },
+    "C38": {
+     "activity": 2606.1,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0018571303181888436
+    },
+    "C39": {
+     "activity": 3001.7,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.005022455958355474
+    },
+    "C40": {
+     "activity": 2484.8,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0012379682558830414
+    }
+   },
+   "neff_w_per_slot": 0.183575761233664
+  },
+  "P": {
+   "neff_w": 5.293066422842962,
+   "kish": 8.806912303826657,
+   "ratio": 0.6010127318450863,
+   "median_activity": 64.7,
+   "n_slots": 40,
+   "n_valid": 40,
+   "idle_by_reason": {
+    "clock": 3,
+    "noise": 1,
+    "zero_variance": 2
+   },
+   "bots": {
+    "P01": {
+     "activity": 3145.95,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0025682307688507976
+    },
+    "P02": {
+     "activity": 103.3,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0011524997902721485
+    },
+    "P03": {
+     "activity": 14.4,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0021531909849161123
+    },
+    "P04": {
+     "activity": 2734.4,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0016780645215466767
+    },
+    "P05": {
+     "activity": 13.35,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.2732824059868596
+    },
+    "P06": {
+     "activity": 163.55,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0012092498574423234
+    },
+    "P07": {
+     "activity": 26.95,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.002728115629685403
+    },
+    "P08": {
+     "activity": 7.1,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.014704115650990487
+    },
+    "P09": {
+     "activity": 206.5,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0028902537363848816
+    },
+    "P10": {
+     "activity": 0.0,
+     "idle_reason": "zero_variance",
+     "self_agreement": NaN,
+     "clock_agreement": NaN
+    },
+    "P11": {
+     "activity": 133.15,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0033343724537866397
+    },
+    "P12": {
+     "activity": 290.55,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.011151145551118081
+    },
+    "P13": {
+     "activity": 17.1,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0060403393128299065
+    },
+    "P14": {
+     "activity": 16.95,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.004504127602703174
+    },
+    "P15": {
+     "activity": 771.25,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.004302695233180508
+    },
+    "P16": {
+     "activity": 3164.25,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0028329937811428364
+    },
+    "P17": {
+     "activity": 463.15,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.00102761825955793
+    },
+    "P18": {
+     "activity": 2.55,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.13931809492809016
+    },
+    "P19": {
+     "activity": 0.3,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.002690816723304179
+    },
+    "P20": {
+     "activity": 323.15,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.008091947061956496
+    },
+    "P21": {
+     "activity": 777.0,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0031862500877548466
+    },
+    "P22": {
+     "activity": 70.85,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.3925675569473499
+    },
+    "P23": {
+     "activity": 18.1,
+     "idle_reason": "clock",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.6291787546965121
+    },
+    "P24": {
+     "activity": 1930.1,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.005865476444599749
+    },
+    "P25": {
+     "activity": 16.45,
+     "idle_reason": "clock",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.9931947111883215
+    },
+    "P26": {
+     "activity": 15.75,
+     "idle_reason": "noise",
+     "self_agreement": 0.3464847958871273,
+     "clock_agreement": -0.005222307901754709
+    },
+    "P27": {
+     "activity": 4.45,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.1144350393505387
+    },
+    "P28": {
+     "activity": 2.55,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0
+    },
+    "P29": {
+     "activity": 0.0,
+     "idle_reason": "zero_variance",
+     "self_agreement": NaN,
+     "clock_agreement": NaN
+    },
+    "P30": {
+     "activity": 1.95,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.07181913435046025
+    },
+    "P31": {
+     "activity": 2.8,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0
+    },
+    "P32": {
+     "activity": 221.8,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.004650311672998389
+    },
+    "P33": {
+     "activity": 2.0,
+     "idle_reason": "clock",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.9999999999999568
+    },
+    "P34": {
+     "activity": 77.45,
+     "idle_reason": "",
+     "self_agreement": 0.5498719266428963,
+     "clock_agreement": 0.2524320914708008
+    },
+    "P35": {
+     "activity": 0.8,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0
+    },
+    "P36": {
+     "activity": 375.2,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0026980781187220084
+    },
+    "P37": {
+     "activity": 69.4,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.004663890163403827
+    },
+    "P38": {
+     "activity": 60.0,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.353980401883105
+    },
+    "P39": {
+     "activity": 2182.75,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.004274110402798607
+    },
+    "P40": {
+     "activity": 3223.45,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0002468606188617603
+    }
+   },
+   "neff_w_per_slot": 0.13232666057107406
+  },
+  "N": {
+   "neff_w": 3.486172584791615,
+   "kish": 39.53142861353484,
+   "ratio": 0.08818736653494007,
+   "median_activity": 4002.075,
+   "n_slots": 40,
+   "n_valid": 40,
+   "idle_by_reason": {},
+   "bots": {
+    "N01": {
+     "activity": 4021.8,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.001351955196678969
+    },
+    "N02": {
+     "activity": 3936.5,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0020856457187216015
+    },
+    "N03": {
+     "activity": 4122.75,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.001193373077195319
+    },
+    "N04": {
+     "activity": 3899.75,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0010479529130610332
+    },
+    "N05": {
+     "activity": 4073.65,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.006230831994721875
+    },
+    "N06": {
+     "activity": 4057.35,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.005281904286798021
+    },
+    "N07": {
+     "activity": 3765.8,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.008220781476497959
+    },
+    "N08": {
+     "activity": 3320.2,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0015000852899515699
+    },
+    "N09": {
+     "activity": 3043.5,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0024866597186768945
+    },
+    "N10": {
+     "activity": 4006.6,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.002104449993001077
+    },
+    "N11": {
+     "activity": 3269.35,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.006528139085548667
+    },
+    "N12": {
+     "activity": 4127.6,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.004325678595403017
+    },
+    "N13": {
+     "activity": 3885.85,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0007259204662036486
+    },
+    "N14": {
+     "activity": 3125.1,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.00543284518518256
+    },
+    "N15": {
+     "activity": 4354.2,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0034010809957277332
+    },
+    "N16": {
+     "activity": 3997.55,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0010817844219396116
+    },
+    "N17": {
+     "activity": 4162.1,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0023451699182501597
+    },
+    "N18": {
+     "activity": 3818.15,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0021410592799812186
+    },
+    "N19": {
+     "activity": 4341.9,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.003134527752256853
+    },
+    "N20": {
+     "activity": 4214.05,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0052795605888805875
+    },
+    "N21": {
+     "activity": 4249.5,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.00038131886384342963
+    },
+    "N22": {
+     "activity": 3764.0,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0045915826976236146
+    },
+    "N23": {
+     "activity": 3797.2,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0026996859939487474
+    },
+    "N24": {
+     "activity": 2613.65,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0017066982460671497
+    },
+    "N25": {
+     "activity": 4130.25,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.00259111621244592
+    },
+    "N26": {
+     "activity": 3957.5,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0021446365222546316
+    },
+    "N27": {
+     "activity": 3711.25,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.005192294039782699
+    },
+    "N28": {
+     "activity": 4183.6,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0042420472169672156
+    },
+    "N29": {
+     "activity": 4177.05,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0030451962497580485
+    },
+    "N30": {
+     "activity": 2812.75,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0001504393853419734
+    },
+    "N31": {
+     "activity": 4164.35,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0013222121536772024
+    },
+    "N32": {
+     "activity": 4291.85,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0011982881353576034
+    },
+    "N33": {
+     "activity": 3799.25,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.00015680026899874864
+    },
+    "N34": {
+     "activity": 4132.25,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0027221830035704248
+    },
+    "N35": {
+     "activity": 3137.5,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0043576871274004355
+    },
+    "N36": {
+     "activity": 4055.2,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0005719238834813804
+    },
+    "N37": {
+     "activity": 4136.8,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.001069298043443832
+    },
+    "N38": {
+     "activity": 3903.4,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.0030526102562515446
+    },
+    "N39": {
+     "activity": 3655.95,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": 0.0063393238901318805
+    },
+    "N40": {
+     "activity": 4062.2,
+     "idle_reason": "",
+     "self_agreement": 1.0,
+     "clock_agreement": -0.00029411060197461993
+    }
+   },
+   "neff_w_per_slot": 0.08715431461979037
+  }
+ }
+}

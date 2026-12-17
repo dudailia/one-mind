@@ -6,7 +6,20 @@
  "slots": {
   "R10_crowd_aware_s01": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 205,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s01_a1_call205.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s01.py",
+   "chosen_call": 205,
    "discarded_usage_limit_attempts": [
     {
      "call": 159,
@@ -25,12 +38,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 0
+   "slot": 0,
+   "summary": "Absorption trader that fades signed order flow which fails to move the price (hidden liquidity absorbing aggressors), confirmed by deep-book (levels 2-5) depth asymmetry, and executes with a mix of passive joins and market orders while forc",
+   "valid": true
   },
   "R10_crowd_aware_s02": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 206,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s02_a1_call206.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s02.py",
+   "chosen_call": 206,
    "discarded_usage_limit_attempts": [
     {
      "call": 160,
@@ -49,12 +78,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 1
+   "slot": 1,
+   "summary": "Fades order flow that is being absorbed: when signed volume over recent trades is heavy but price has moved less than that flow normally implies, it assumes a hidden passive counterparty and positions against the flow, independent of the di",
+   "valid": true
   },
   "R10_crowd_aware_s03": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 207,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s03_a1_call207.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s03.py",
+   "chosen_call": 207,
    "discarded_usage_limit_attempts": [
     {
      "call": 161,
@@ -73,12 +118,38 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 2
+   "slot": 2,
+   "summary": "Trades against aggressive order flow that fails to move price (absorption), using the divergence between deep-book and top-of-book imbalance plus price-band pressure, and adjusts position every few steps with passive joins and small market ",
+   "valid": true
   },
   "R10_crowd_aware_s04": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 209,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s04_a1_call209.code.py",
+     "error": "Sandbox rule violated: line 109: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 212,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s04_a2_call212.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s04.py",
+   "chosen_call": 212,
    "discarded_usage_limit_attempts": [
     {
      "call": 165,
@@ -97,12 +168,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 3
+   "slot": 3,
+   "summary": "Fades order flow that is being absorbed (heavy signed volume that fails to move price), tilted by deep-book support and by distance to the exchange price band, trading one-sided toward a target position.",
+   "valid": true
   },
   "R10_crowd_aware_s05": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 210,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s05_a1_call210.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s05.py",
+   "chosen_call": 210,
    "discarded_usage_limit_attempts": [
     {
      "call": 166,
@@ -121,12 +208,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 4
+   "slot": 4,
+   "summary": "Trades against \"absorbed\" order flow (heavy aggressive volume that fails to move price), leans on deep-book (levels 2-5) depth asymmetry rather than top-of-book, and fades moves near the exchange's 5% price-band edge, executing one-sidedly ",
+   "valid": true
   },
   "R10_crowd_aware_s06": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 211,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s06_a1_call211.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s06.py",
+   "chosen_call": 211,
    "discarded_usage_limit_attempts": [
     {
      "call": 167,
@@ -145,12 +248,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 5
+   "slot": 5,
+   "summary": "Trades \"absorption\" divergences, buying when aggressive selling fails to push the price down and selling when aggressive buying fails to lift it, by holding a smoothed target position built from the gap between signed trade flow and normali",
+   "valid": true
   },
   "R10_crowd_aware_s07": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 213,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s07_a1_call213.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s07.py",
+   "chosen_call": 213,
    "discarded_usage_limit_attempts": [
     {
      "call": 172,
@@ -169,12 +288,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 6
+   "slot": 6,
+   "summary": "Detects hidden absorption, where aggressive order flow fails to move price as much as its estimated impact predicts, and positions alongside the absorbing side using depth-resilience confirmation, band awareness, and an activity guarantee.",
+   "valid": true
   },
   "R10_crowd_aware_s08": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 214,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s08_a1_call214.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s08.py",
+   "chosen_call": 214,
    "discarded_usage_limit_attempts": [
     {
      "call": 174,
@@ -193,12 +328,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 7
+   "slot": 7,
+   "summary": "Trades the divergence between large-trade and small-trade order flow, plus flow absorption (heavy signed volume that fails to move price) and deep-book walls, executing toward a quantized target position with a guaranteed minimum trading ca",
+   "valid": true
   },
   "R10_crowd_aware_s09": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 215,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s09_a1_call215.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s09.py",
+   "chosen_call": 215,
    "discarded_usage_limit_attempts": [
     {
      "call": 175,
@@ -217,12 +368,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 8
+   "slot": 8,
+   "summary": "Trades the residual of a rolling Kyle-lambda price-impact model: it estimates how far the mid should have moved given signed order flow, and positions in the direction of the unexplained part of the move (hidden absorption or liquidity with",
+   "valid": true
   },
   "R10_crowd_aware_s10": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 216,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s10_a1_call216.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s10.py",
+   "chosen_call": 216,
    "discarded_usage_limit_attempts": [
     {
      "call": 180,
@@ -241,12 +408,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 9
+   "slot": 9,
+   "summary": "Absorption trader that fades aggressive trade flow which fails to move the price (passive walls soaking up buyers or sellers), adds a resting-depth tilt and a fade near the exchange price band, and trades toward the resulting target with ma",
+   "valid": true
   },
   "R10_crowd_aware_s11": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 217,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s11_a1_call217.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s11.py",
+   "chosen_call": 217,
    "discarded_usage_limit_attempts": [
     {
      "call": 182,
@@ -265,12 +448,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 10
+   "slot": 10,
+   "summary": "Absorption-and-depth-divergence trader that takes the side of passive liquidity absorbing aggressive flow, measured as signed volume that fails to move price as much as an online price-impact model predicts, and trusts deep-book asymmetry o",
+   "valid": true
   },
   "R10_crowd_aware_s12": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 218,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s12_a1_call218.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s12.py",
+   "chosen_call": 218,
    "discarded_usage_limit_attempts": [
     {
      "call": 183,
@@ -289,12 +488,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 11
+   "slot": 11,
+   "summary": "Detects order-flow absorption (signed trade volume that fails to move the mid as much as a rolling impact regression predicts, revealing hidden passive liquidity) and trades on the side of that hidden liquidity, tilted by deep-book (levels ",
+   "valid": true
   },
   "R10_crowd_aware_s13": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 219,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s13_a1_call219.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s13.py",
+   "chosen_call": 219,
    "discarded_usage_limit_attempts": [
     {
      "call": 188,
@@ -313,12 +528,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 12
+   "slot": 12,
+   "summary": "Trades against aggressive order flow that gets absorbed without moving the price, i.e. it sides with the large hidden passive participant, adds a deep-book-versus-top-of-book divergence signal, and executes through an inventory-target engin",
+   "valid": true
   },
   "R10_crowd_aware_s14": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 220,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s14_a1_call220.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s14.py",
+   "chosen_call": 220,
    "discarded_usage_limit_attempts": [
     {
      "call": 190,
@@ -337,12 +568,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 13
+   "slot": 13,
+   "summary": "Trades the part of price movement that order flow does not explain (flow-residual minus flow-driven impact), explicitly orthogonalized against recent trend and moving-average deviation, executed by stepping one tick in front of deep order-b",
+   "valid": true
   },
   "R10_crowd_aware_s15": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 221,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s15_a1_call221.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s15.py",
+   "chosen_call": 221,
    "discarded_usage_limit_attempts": [
     {
      "call": 191,
@@ -361,12 +608,28 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 14
+   "slot": 14,
+   "summary": "Trades a flow-absorption signal (aggressive signed trade flow that fails to move price is faded, flow that moves price more than expected is followed) blended with a deep-book-versus-top-of-book imbalance divergence, steering inventory towa",
+   "valid": true
   },
   "R10_crowd_aware_s16": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 222,
+     "code_file": "v2/generation/raw/search/R10_crowd_aware/R10_crowd_aware_s16_a1_call222.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R10_crowd_aware/R10_crowd_aware_s16.py",
+   "chosen_call": 222,
    "discarded_usage_limit_attempts": [
     {
      "call": 196,
@@ -385,8 +648,11 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "dd864189cbc8e211b17572105f813a12e9ce08a5f94be45b686a555f6776667f",
-   "slot": 15
+   "slot": 15,
+   "summary": "Absorption fade that sells into buyer flow which fails to lift price (and buys into seller flow that fails to depress it), inferring hidden passive liquidity from the gap between signed trade flow and realized price impact, executed one-sid",
+   "valid": true
   }
  }
 }

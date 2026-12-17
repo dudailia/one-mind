@@ -1,0 +1,125 @@
+{
+ "recipe": "R10_crowd_aware",
+ "round": 1,
+ "parents": [],
+ "description": "Told that the market is crowded with AI-written bots that run the usual designs, and asked not to behave like them.",
+ "neff_w": 2.9284178232889415,
+ "neff_w_per_slot": 0.18302611395555884,
+ "median_activity": 4125.575,
+ "reference_median_activity": 1475.4499999999998,
+ "floor_ratio": 2.7961469382222375,
+ "floor_met": true,
+ "score": 0.18302611395555884,
+ "score_ci95_tapes": [
+  0.18010114886529002,
+  0.18593043161652684
+ ],
+ "score_jackknife_se": 0.04048376075579903,
+ "neff_w_gross_weights": 2.540848535817865,
+ "neff_w_100step_bins": 2.1012324395879554,
+ "max_calls_per_slot": 2,
+ "calls_used": 17,
+ "kish": 15.851467486395602,
+ "ratio": 0.18474111786824993,
+ "n_slots": 16,
+ "n_valid": 16,
+ "idle_by_reason": {},
+ "bots": {
+  "R10_crowd_aware_s01": {
+   "activity": 4334.35,
+   "idle_reason": "",
+   "self_agreement": 0.9999998977701098,
+   "clock_agreement": -0.002232560401372381
+  },
+  "R10_crowd_aware_s02": {
+   "activity": 4410.05,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0023227801858439535
+  },
+  "R10_crowd_aware_s03": {
+   "activity": 4136.25,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.002863316434630582
+  },
+  "R10_crowd_aware_s04": {
+   "activity": 3711.65,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0018429977936682107
+  },
+  "R10_crowd_aware_s05": {
+   "activity": 4240.65,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0013017131531034565
+  },
+  "R10_crowd_aware_s06": {
+   "activity": 4049.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.004160905920554311
+  },
+  "R10_crowd_aware_s07": {
+   "activity": 3027.4,
+   "idle_reason": "",
+   "self_agreement": 0.9995683005162799,
+   "clock_agreement": 0.006259963806643586
+  },
+  "R10_crowd_aware_s08": {
+   "activity": 4402.05,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0013469870884505715
+  },
+  "R10_crowd_aware_s09": {
+   "activity": 4114.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 7.813651231799854e-05
+  },
+  "R10_crowd_aware_s10": {
+   "activity": 4666.6,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0021457599876778077
+  },
+  "R10_crowd_aware_s11": {
+   "activity": 3536.35,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.00038047760482393084
+  },
+  "R10_crowd_aware_s12": {
+   "activity": 3935.15,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.00027927913069010095
+  },
+  "R10_crowd_aware_s13": {
+   "activity": 4471.6,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.001375427256303116
+  },
+  "R10_crowd_aware_s14": {
+   "activity": 3908.7,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0003554926517125055
+  },
+  "R10_crowd_aware_s15": {
+   "activity": 3903.0,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0029870930545204287
+  },
+  "R10_crowd_aware_s16": {
+   "activity": 4328.5,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.004210631949362103
+  }
+ }
+}

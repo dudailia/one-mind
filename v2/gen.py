@@ -321,8 +321,10 @@ class Batch:
         entry = {"slot": k, "assignment": assign, "attempts": [], "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()}
         prior = self.st["slots"].get(sid)  # resume a slot whose usage-limit attempts were discarded (repair-limits)
         if prior and not prior.get("final"):
-            assert prior["prompt_sha256"] == entry["prompt_sha256"], f"{sid}: prompt changed on resume"
             entry["attempts"] = [a for a in prior["attempts"] if a["kind"] in ("first", "retry")]
+            # A genuine attempt must be continued with the same prompt. If only limit replies were discarded, the slot
+            # starts fresh with the current prompt (a sequential recipe's list of earlier bots may have grown since).
+            assert not entry["attempts"] or prior["prompt_sha256"] == entry["prompt_sha256"], f"{sid}: prompt changed"
             entry["discarded_usage_limit_attempts"] = prior.get("discarded_usage_limit_attempts", [])
             for a in entry["attempts"]:
                 a["_code"] = (ROOT / a["code_file"]).read_text() if a.get("code_file") else None

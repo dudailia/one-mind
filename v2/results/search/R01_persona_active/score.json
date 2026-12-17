@@ -1,0 +1,127 @@
+{
+ "recipe": "R01_persona_active",
+ "round": 1,
+ "parents": [],
+ "description": "v1's persona card prompt plus an explicit activity requirement (tests whether the persona bots were diverse but idle).",
+ "neff_w": 7.499290729007324,
+ "neff_w_per_slot": 0.46870567056295775,
+ "median_activity": 3283.375,
+ "reference_median_activity": 1475.4499999999998,
+ "floor_ratio": 2.225338032464672,
+ "floor_met": true,
+ "score": 0.46870567056295775,
+ "score_ci95_tapes": [
+  0.4590720529373426,
+  0.4774820903772293
+ ],
+ "score_jackknife_se": 0.11571312756596493,
+ "neff_w_gross_weights": 4.647970356120155,
+ "neff_w_100step_bins": 5.386107827071065,
+ "max_calls_per_slot": 2,
+ "calls_used": 17,
+ "kish": 14.433279241786092,
+ "ratio": 0.5195832910442119,
+ "n_slots": 16,
+ "n_valid": 16,
+ "idle_by_reason": {
+  "noise": 1
+ },
+ "bots": {
+  "R01_persona_active_s01": {
+   "activity": 3043.75,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.004365154597054801
+  },
+  "R01_persona_active_s02": {
+   "activity": 3355.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.4207330938214831
+  },
+  "R01_persona_active_s03": {
+   "activity": 3285.5,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.004921290897965389
+  },
+  "R01_persona_active_s04": {
+   "activity": 2800.35,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0010327421912703614
+  },
+  "R01_persona_active_s05": {
+   "activity": 2575.55,
+   "idle_reason": "",
+   "self_agreement": 0.959258019093081,
+   "clock_agreement": 0.003324611384282094
+  },
+  "R01_persona_active_s06": {
+   "activity": 4679.15,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.001460609509666729
+  },
+  "R01_persona_active_s07": {
+   "activity": 3281.25,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.009789344670002262
+  },
+  "R01_persona_active_s08": {
+   "activity": 4368.8,
+   "idle_reason": "",
+   "self_agreement": 0.9906966730362223,
+   "clock_agreement": -0.0029425422109679886
+  },
+  "R01_persona_active_s09": {
+   "activity": 3411.85,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.040075306196642395
+  },
+  "R01_persona_active_s10": {
+   "activity": 4092.45,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.002892079571236145
+  },
+  "R01_persona_active_s11": {
+   "activity": 3926.8,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0023631616855817844
+  },
+  "R01_persona_active_s12": {
+   "activity": 3804.65,
+   "idle_reason": "noise",
+   "self_agreement": 0.018405527691290897,
+   "clock_agreement": 0.0005082623879855281
+  },
+  "R01_persona_active_s13": {
+   "activity": 3102.25,
+   "idle_reason": "",
+   "self_agreement": 0.9912023524242929,
+   "clock_agreement": 0.0051732145572328464
+  },
+  "R01_persona_active_s14": {
+   "activity": 4074.05,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0014164142016477473
+  },
+  "R01_persona_active_s15": {
+   "activity": 2764.55,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0051873220949026225
+  },
+  "R01_persona_active_s16": {
+   "activity": 2244.1,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0023024685058417437
+  }
+ }
+}

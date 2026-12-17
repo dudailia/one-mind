@@ -366,7 +366,20 @@
   },
   "R06_sequential_s16": {
    "assignment": {},
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 201,
+     "code_file": "v2/generation/raw/search/R06_sequential/R06_sequential_s16_a1_call201.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R06_sequential/R06_sequential_s16.py",
+   "chosen_call": 201,
    "discarded_usage_limit_attempts": [
     {
      "call": 154,
@@ -385,8 +398,11 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "a79b2df71919ebee42bd99c3f7a8ea1d5dc8fc61c2563d8176554997d34aae31",
-   "slot": 15
+   "slot": 15,
+   "summary": "Round-number price-grid magnet that leans toward the nearest psychologically salient price level (a fixed grid of round prices such as multiples of 0.25), using a sawtooth sin-shaped target inventory driven only by where the mid sits betwee",
+   "valid": true
   }
  }
 }

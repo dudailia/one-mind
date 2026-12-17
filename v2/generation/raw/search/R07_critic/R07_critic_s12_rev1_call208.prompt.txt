@@ -1,0 +1,225 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each); make yours different from them.
+
+Strategies already in the market:
+1. Signal-skewed market maker that blends order-book imbalance, signed trade flow and short-term momentum into a target inventory, quotes passively around the microprice with inventory skew, and uses small market orders to chase the target and
+2. Regime-switching Bollinger/Donchian trader that fades price deviations from an adaptive EMA when the market is range-bound, flips to trend-following breakout positioning when a volatility-normalized trend is strong, and executes toward that
+3. Flow-absorption residual trader that learns online how much FLSH's price should move per unit of signed tape flow (Kyle-lambda regression), goes long when selling is absorbed or price rises without buyers (and short in the mirror case), ort
+4. Online recursive-least-squares forecaster that learns, with exponential forgetting, how lagged volatility-normalized returns at several horizons, tape-VWAP deviation, deep-book (levels 2-5) depth asymmetry and spread shocks predict the next
+5. High-frequency residual-reversion trader that fades only the part of the very-fast (few-step) price displacement that is orthogonal to the slow EMA deviation, learned online by regression, so it trades short-lived overshoots independently o
+6. Auction-market-profile trader that builds fast and slow decayed volume-at-price profiles from the tape, derives the point of control and 70% value area, fades probes outside value that the market rejects, follows breakouts that are accepted
+7. Self-exciting (Hawkes-style) trade-intensity trader that tracks decaying buy and sell arrival intensities from the tape, rides the excited side while overall order-flow intensity is accelerating, and fades the burst's price displacement onc
+8. Online logistic order-flow-imbalance classifier that computes Cont-style best-quote OFI at several horizons plus level-1 queue imbalance, learns by SGD the probability that the mid rises over the next few steps, and continuously steers its 
+9. Slow variance-ratio regime trader that measures, over a ~200-step window of mids, whether 10-step aggregated returns are persistent (variance ratio > 1) or mean-reverting (< 1), then follows or fades the volatility-normalized 30-step price 
+10. Trade-size segmentation trader that splits each new tape print into "block" versus "retail" trades by an adaptive size threshold, follows the decayed signed flow of large blocks while fading the decayed signed flow of small retail prints, i
+11. Liquidity-wall trader that diffs successive 5-level book snapshots to find large, persistent resting orders, leans toward nearby support walls and away from nearby resistance walls, and switches to following the break when a wall is traded 
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.
+
+A previous attempt produced the strategy below. It is valid code, but an automated check on a test market found a problem:
+
+- Its trades are highly similar (correlation 0.53) to a strategy already in this market, described as: "Slow variance-ratio regime trader that measures, over a ~200-step window of mids, whether 10-step aggregated returns are persistent (variance ratio > 1) or mean-reverting (< 1), then follows or fades the volatility-normalized 30-step price ". Make it react to different information or on a different timescale.
+
+Previous code:
+```python
+# Strategy: Adaptive two-state Kalman (local-linear-trend) filter on the microprice that estimates latent fair value and drift, trades toward a target set by the statistically gated drift forecast minus a mean-reversion pull to the filtered level, and shifts weight between trend and reversion according to how well the filter currently fits (normalized innovation energy).
+import math
+import numpy as np
+
+
+class Strategy:
+    def __init__(self, params: dict):
+        self.tick = float(params.get("tick_size", 0.01))
+        self.max_pos = int(params.get("max_position", 100))
+        self.max_q = int(params.get("max_order_qty", 10))
+        self.max_orders = int(params.get("max_orders_per_tick", 10))
+        self.x = None                      # [level, velocity]
+        self.P = None
+        self.s2 = (self.tick * 2.0) ** 2   # per-step variance of mid changes
+        self.prev_mid = None
+        self.nis = 1.0                     # EWMA normalized innovation squared
+        self.last_pos = None
+        self.idle = 0
+        self.horizon = 20.0
+
+    def _micro(self, obs):
+        bids = obs.get("bids") or []
+        asks = obs.get("asks") or []
+        mid = float(obs.get("mid", 0.0))
+        if bids and asks:
+            bp, bq = float(bids[0][0]), float(bids[0][1])
+            ap, aq = float(asks[0][0]), float(asks[0][1])
+            if bq + aq > 0:
+                return (bp * aq + ap * bq) / (bq + aq)
+        return mid
+
+    def _clip_qty(self, side, qty, pos):
+        if side == "buy":
+            qty = min(qty, self.max_pos - pos)
+        else:
+            qty = min(qty, self.max_pos + pos)
+        return int(max(0, min(qty, self.max_q)))
+
+    def on_tick(self, obs: dict) -> list:
+        mid = float(obs.get("mid", 0.0))
+        pos = int(obs.get("position", 0))
+        if not (mid > 0) or math.isnan(mid):
+            return []
+        z = self._micro(obs)
+        if not (z > 0) or math.isnan(z):
+            z = mid
+
+        # activity bookkeeping
+        if self.last_pos is not None and pos == self.last_pos:
+            self.idle += 1
+        else:
+            self.idle = 0
+        self.last_pos = pos
+
+        # volatility estimate
+        if self.prev_mid is not None:
+            d = mid - self.prev_mid
+            self.s2 = 0.95 * self.s2 + 0.05 * d * d
+        self.prev_mid = mid
+        s2 = max(self.s2, (0.5 * self.tick) ** 2)
+        sig = math.sqrt(s2)
+
+        # Kalman filter: local linear trend
+        if self.x is None:
+            self.x = np.array([z, 0.0])
+            self.P = np.array([[s2, 0.0], [0.0, s2 * 0.01]])
+            return []
+
+        F = np.array([[1.0, 1.0], [0.0, 1.0]])
+        Q = np.array([[0.3 * s2, 0.0], [0.0, 0.002 * s2]])
+        x = F.dot(self.x)
+        P = F.dot(self.P).dot(F.T) + Q
+        r = 0.7 * s2
+        y = z - x[0]
+        S = P[0, 0] + r
+        K = P[:, 0] / S
+        x = x + K * y
+        P = P - np.outer(K, P[0, :])
+        P = 0.5 * (P + P.T)
+        self.x = x
+        self.P = P
+        self.nis = 0.9 * self.nis + 0.1 * min(y * y / S, 25.0)
+
+        level, vel = float(x[0]), float(x[1])
+        vel_sd = math.sqrt(max(P[1, 1], 1e-12))
+        vel_t = vel / vel_sd
+
+        # signals
+        trend = vel * self.horizon / sig                # expected move over horizon in sigmas
+        trend = max(-3.0, min(3.0, trend))
+        gate = min(1.0, abs(vel_t) / 2.0)
+        dev = (z - level) / sig
+        dev = max(-4.0, min(4.0, dev))
+
+        # model fit: high NIS -> regime shifts / jumps -> favour trend
+        fit = max(0.0, min(1.0, (self.nis - 0.8) / 1.5))
+        w_trend = 0.6 + 0.8 * fit
+        w_rev = 0.5 * (1.0 - fit) + 0.1
+
+        score = w_trend * gate * trend - w_rev * dev
+        target = int(round(self.max_pos * math.tanh(score)))
+        target = max(-self.max_pos, min(self.max_pos, target))
+
+        orders = []
+        bb = float(obs.get("best_bid", 0.0) or 0.0)
+        ba = float(obs.get("best_ask", 0.0) or 0.0)
+        if not (bb > 0):
+            bb = mid - self.tick
+        if not (ba > 0) or ba <= bb:
+            ba = bb + self.tick
+        diff = target - pos
+
+        if abs(diff) >= 4:
+            side = "buy" if diff > 0 else "sell"
+            q = self._clip_qty(side, abs(diff), pos)
+            if q > 0:
+                orders.append({"side": side, "type": "market", "qty": q})
+            rem = abs(diff) - q
+            if rem > 0:
+                q2 = self._clip_qty(side, rem, pos + (q if side == "buy" else -q))
+                if q2 > 0:
+                    px = bb if side == "buy" else ba
+                    orders.append({"side": side, "type": "limit",
+                                   "price": round(px, 2), "qty": q2})
+        elif diff != 0:
+            side = "buy" if diff > 0 else "sell"
+            q = self._clip_qty(side, abs(diff), pos)
+            if q > 0:
+                if self.idle >= 2:
+                    orders.append({"side": side, "type": "market", "qty": q})
+                else:
+                    px = bb if side == "buy" else ba
+                    orders.append({"side": side, "type": "limit",
+                                   "price": round(px, 2), "qty": q})
+        else:
+            if self.idle >= 2:
+                side = "buy" if (vel > 0 or pos <= -self.max_pos + 1) else "sell"
+                if pos >= self.max_pos - 1:
+                    side = "sell"
+                q = self._clip_qty(side, 1, pos)
+                if q > 0:
+                    orders.append({"side": side, "type": "market", "qty": q})
+
+        # passive two-sided liquidity around fair value, skewed by target gap
+        fair = level + vel
+        half = max(self.tick, 0.5 * (ba - bb))
+        skew = -0.5 * half * (pos - target) / max(1.0, self.max_pos / 4.0)
+        bid_px = min(bb, math.floor((fair - half + skew) / self.tick) * self.tick)
+        ask_px = max(ba, math.ceil((fair + half + skew) / self.tick) * self.tick)
+        if len(orders) < self.max_orders - 1:
+            qb = self._clip_qty("buy", 2, pos)
+            qa = self._clip_qty("sell", 2, pos)
+            if qb > 0 and bid_px > 0:
+                orders.append({"side": "buy", "type": "limit",
+                               "price": round(bid_px, 2), "qty": qb})
+            if qa > 0 and ask_px > 0:
+                orders.append({"side": "sell", "type": "limit",
+                               "price": round(ask_px, 2), "qty": qa})
+
+        return orders[: self.max_orders]
+
+```
+
+Revise the strategy to fix the problem while keeping it a coherent strategy. Reply with one Python code block that contains the complete revised code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

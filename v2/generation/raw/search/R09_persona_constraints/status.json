@@ -368,8 +368,20 @@
       "claude-opus-5-5"
      ],
      "valid": false
+    },
+    {
+     "call": 204,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s14_a2_call204.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
     }
    ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s14.py",
+   "chosen_call": 204,
    "discarded_usage_limit_attempts": [
     {
      "call": 156,
@@ -380,8 +392,11 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "8f977c7c6cfd86ac8dd130e16064e410331ada7b096d2190d8391b61ca90c9fe",
-   "slot": 13
+   "slot": 13,
+   "summary": "A conservative long-only family-office strategy that keeps a tiny watch position, buys only after a clear drawdown once seller-initiated flow starts to exhaust, holds the purchase for about 10 to 50 steps while trimming against short-term t",
+   "valid": true
   },
   "R09_persona_constraints_s15": {
    "assignment": {
@@ -415,7 +430,20 @@
     "horizon": "h_tiny",
     "persona": "P06"
    },
-   "attempts": [],
+   "attempts": [
+    {
+     "call": 203,
+     "code_file": "v2/generation/raw/search/R09_persona_constraints/R09_persona_constraints_s16_a1_call203.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R09_persona_constraints/R09_persona_constraints_s16.py",
+   "chosen_call": 203,
    "discarded_usage_limit_attempts": [
     {
      "call": 155,
@@ -434,8 +462,11 @@
      "valid": false
     }
    ],
+   "final": true,
    "prompt_sha256": "9ea8e5f7154e147bfefca4bbeb0a858bd364d244ab28ae8e0b27e86069bac8f4",
-   "slot": 15
+   "slot": 15,
+   "summary": "Reads the five-level book as a \"liquidity candle\" \u2014 heavy deep bids after a fall (a long lower shadow) signal buyers returning and are bought, three successive strengthening bid-heavy bodies with rising price signal exhaustion and are faded",
+   "valid": true
   }
  }
 }
