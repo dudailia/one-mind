@@ -241,13 +241,15 @@ or from trades that bear little relation to prices.
 | W2 | 0.073 | 0.014 |
 
 The noise floor, from the same statistic with randomized signs, is about 0.02. W's and W2's trades respond to prices,
-but less than any other active pool's; W2, the most diverse, responds least. Neither predicts the next move beyond the
+but less than any other active pool's; W2, the most diverse, responds least. This is not a property of critic recipes as
+such: the R13 pool X13 (critic threshold 0.3 instead of 0.2) responds to prices about as strongly as the plain-prompt
+bots (0.195) while still reaching 23.6 effective minds. Neither predicts the next move beyond the
 noise floor. This diagnostic covers only mid-price returns, not order-book or trade-flow features, which many of these
 bots say they read.
 
 **Different from each other, not from everything.** The critic compares each new bot only with the earlier bots of
 its own batch. Against the scanner's full archive, W's median crowding score is 0.0, but its most crowded bot scores
-10.6, among the most crowded in the archive (highest 11.3, 10th highest 10.3), and its nearest neighbours come from
+10.5, among the ten most crowded in the archive (highest 10.7, 10th highest 9.6), and its nearest neighbours come from
 other pools.
 
 The honest description of W is therefore **behaviorally uncorrelated**, not "genuinely different strategies". Many of the
@@ -259,16 +261,16 @@ If behavior can be measured and fed back, the same measurement can be offered to
 prototype, `onemind scan path/to/strategy.py`, does three things:
 - replays a strategy on ten search tapes;
 - fingerprints it: activity, passive share, holding time, and correlation with five simple signals;
-- compares it with 660 archived bots from parts 1 and 2 (625 active; 400 from part 2), built at commit `72c4ef2`.
+- compares it with 700 archived bots from parts 1 and 2 (665 active; 440 from part 2), built at commit `803f3cf`.
 
 It reports the nearest neighbours and a crowding score: the activity-weighted share of the archive's trading done by
 bots whose behavior correlates above +0.5 with it. Bots below −0.5, which trade against it, are reported separately.
 
 Median crowding by pool:
-- plain-prompt bots 6.6;
-- the "be original" ablation 3.4;
-- classic designs 0.3;
-- W and W2 0.0.
+- plain-prompt bots 6.1;
+- the "be original" ablation 3.1;
+- classic designs 0.4;
+- W, W2 and X13 0.0.
 
 Scores are relative to whatever the archive holds. The site has a "pick a bot, see its crowd" page. Research prototype,
 in this simulator only.

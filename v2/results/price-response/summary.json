@@ -14,7 +14,7 @@
   7009
  ],
  "archive_run_id": "scan-archive",
- "archive_git_head": "72c4ef2",
+ "archive_git_head": "803f3cf",
  "pools": {
   "A1": {
    "n_active": 18,
@@ -201,6 +201,12 @@
    "median_max_abs_price_corr": 0.07252413252625158,
    "median_abs_next_bin_corr": 0.013731944447781499,
    "noise_floor_median": 0.020019642568897236
+  },
+  "X13": {
+   "n_active": 40,
+   "median_max_abs_price_corr": 0.19474687068135438,
+   "median_abs_next_bin_corr": 0.029974572257361436,
+   "noise_floor_median": 0.016839267477295534
   }
  }
 }

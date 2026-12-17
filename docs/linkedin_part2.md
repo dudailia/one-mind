@@ -45,7 +45,7 @@ Simulation only, claude-opus-5-5, December 2026. Code and raw outputs are in the
 <!-- post C -->
 If everyone asks the same AI model for a trading strategy, how would you know your bot is crowded?
 
-I built a research prototype: `onemind scan strategy.py`. It replays a strategy in my simulator and compares its behavior with 660 archived bots. It names the nearest neighbours and gives a crowding score: the share of the archive's trading done by bots that buy when yours buys.
+I built a research prototype: `onemind scan strategy.py`. It replays a strategy in my simulator and compares its behavior with 700 archived bots. It names the nearest neighbours and gives a crowding score: the share of the archive's trading done by bots that buy when yours buys.
 
 It came out of ONE MIND part 2. Asked plainly, one model wrote near-copies: 3.6 independent traders out of 40. In an automated search over prompts, the recipes that fed measurements back scored highest: show the model what earlier bots do, check each new bot's similarity, ask for a revision. On held-out markets, 40 fresh bots from such a recipe behaved like 25.5 independent traders, against 6.8 for 40 classic designs.
 

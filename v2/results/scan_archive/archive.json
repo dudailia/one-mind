@@ -1,7 +1,7 @@
 {
  "run_id": "scan-archive",
- "built_at": "2026-12-17T10:37:45+00:00",
- "git_head": "72c4ef2",
+ "built_at": "2026-12-17T11:59:16+00:00",
+ "git_head": "803f3cf",
  "pools": [
   "A1",
   "A2",
@@ -33,7 +33,8 @@
   "R19_seq_structured",
   "R20_seq_horizon_structured",
   "W",
-  "W2"
+  "W2",
+  "X13"
  ],
  "scan_tapes": [
   7000,
@@ -15132,7 +15133,7 @@
   {
    "key": "W/W01",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Inventory-skewed passive market maker that leans its quotes on top-of-book imbalance and recent signed trade flow, fades large deviations from a slow EMA, and crosses the spread with small market orders whenever it has been idle for two ste",
    "file": "v2/bots/final/W/W01.py",
    "fingerprint": {
@@ -15158,7 +15159,7 @@
   {
    "key": "W/W02",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o",
    "file": "v2/bots/final/W/W02.py",
    "fingerprint": {
@@ -15184,7 +15185,7 @@
   {
    "key": "W/W03",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c",
    "file": "v2/bots/final/W/W03.py",
    "fingerprint": {
@@ -15210,7 +15211,7 @@
   {
    "key": "W/W04",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Slow anchor-reversion trader that tracks its own estimate of the exchange's ~300-step reference price, z-scores the mid's deviation from it against that deviation's long-run history, and works a contrarian position toward the anchor with in",
    "file": "v2/bots/final/W/W04.py",
    "fingerprint": {
@@ -15236,7 +15237,7 @@
   {
    "key": "W/W05",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward ",
    "file": "v2/bots/final/W/W05.py",
    "fingerprint": {
@@ -15262,7 +15263,7 @@
   {
    "key": "W/W06",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Book-event order-flow-imbalance trader that measures multi-level queue additions and cancellations (Cont-style OFI) each step, smooths them over a ~3-step horizon, strips out the part explained by the mid's recent 10-step move, and holds a ",
    "file": "v2/bots/final/W/W06.py",
    "fingerprint": {
@@ -15288,7 +15289,7 @@
   {
    "key": "W/W07",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Block-absorption fader that watches unusually large individual prints, waits 3 steps, and only when the price fails to follow the block (absorbed by hidden liquidity) or the touch immediately refills, takes a fixed-lifetime contrarian bet a",
    "file": "v2/bots/final/W/W07.py",
    "fingerprint": {
@@ -15314,7 +15315,7 @@
   {
    "key": "W/W08",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Trend-orthogonal liquidity-shape trader that measures the bid/ask cost-to-walk asymmetry of the 5-level book, regresses out the part explained by the mid's fast/slow EMA spread and 5-step return over a rolling ~200-step window, and trades o",
    "file": "v2/bots/final/W/W08.py",
    "fingerprint": {
@@ -15340,7 +15341,7 @@
   {
    "key": "W/W09",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Trade-size-asymmetry trader that compares the buy/sell imbalance in trade COUNT against the imbalance in trade VOLUME over the last 50 prints (stealthy order-splitting versus large one-off prints), regresses out the part explained by the mi",
    "file": "v2/bots/final/W/W09.py",
    "fingerprint": {
@@ -15366,7 +15367,7 @@
   {
    "key": "W/W10",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Volume-profile magnet trader that builds a slowly decaying volume-at-price histogram from newly printed trades, measures the asymmetry of traded volume just above versus just below the current price (price is drawn toward the denser nearby ",
    "file": "v2/bots/final/W/W10.py",
    "fingerprint": {
@@ -15392,7 +15393,7 @@
   {
    "key": "W/W11",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Asymmetric-impact liquidity trader that fits separate exponentially weighted Kyle-lambda price-impact coefficients for buyer-initiated and seller-initiated volume, reads a lopsided impact (one side of the book giving way more easily) as lat",
    "file": "v2/bots/final/W/W11.py",
    "fingerprint": {
@@ -15418,7 +15419,7 @@
   {
    "key": "W/W12",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Activity-conditioned move trader that infers how many new prints arrived each step (trade-arrival intensity and volume versus its own slow baseline) and rides the recent 4-step mid move when it happened on a surge of activity but fades it w",
    "file": "v2/bots/final/W/W12.py",
    "fingerprint": {
@@ -15444,7 +15445,7 @@
   {
    "key": "W/W13",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Round-number level trader that infers a volatility-scaled psychological price grid, bets on rejection when the mid nears an untested grid line, and switches to riding confirmed breakouts (or fading failed ones) after a grid line is crossed.",
    "file": "v2/bots/final/W/W13.py",
    "fingerprint": {
@@ -15470,7 +15471,7 @@
   {
    "key": "W/W14",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Trend-orthogonal realized-skew contrarian that measures the upside-vs-downside semivariance asymmetry of mid returns over a ~40-step window, regresses out the part explained by the window's net return, a fast/slow EMA spread and the 5-step ",
    "file": "v2/bots/final/W/W14.py",
    "fingerprint": {
@@ -15496,7 +15497,7 @@
   {
    "key": "W/W15",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Trend-orthogonal quote-event trader that splits each step's best-bid/best-ask moves into inside-improvement and quote-withdrawal components, strips out (via rolling exponentially weighted regression) everything explained by the mid's own 1/",
    "file": "v2/bots/final/W/W15.py",
    "fingerprint": {
@@ -15522,7 +15523,7 @@
   {
    "key": "W/W16",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Liquidity-conditioned jump trader that z-scores each step's mid move against robust bipower volatility, rides large moves that happen while the book was deep and tight beforehand (informed repricing), fades large moves that happen right aft",
    "file": "v2/bots/final/W/W16.py",
    "fingerprint": {
@@ -15548,7 +15549,7 @@
   {
    "key": "W/W17",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Unabsorbed flow-surprise trader that reconstructs each step's new signed trade volume, fits a rolling AR(3) Yule-Walker model of that flow, builds a decaying score that rides unpredictable flow innovations and fades predictable flow, strips",
    "file": "v2/bots/final/W/W17.py",
    "fingerprint": {
@@ -15574,7 +15575,7 @@
   {
    "key": "W/W18",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Trade-sign run-length hazard trader that learns, with decaying counts, how likely a run of same-signed prints of each length is to continue, rides runs whose current length historically tends to persist and fades runs whose length historica",
    "file": "v2/bots/final/W/W18.py",
    "fingerprint": {
@@ -15600,7 +15601,7 @@
   {
    "key": "W/W19",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Trend-orthogonal Donchian-shape contrarian that measures where the mid sits inside its 80-step high/low channel, uses a rolling exponentially weighted regression to strip out everything explained by the fast/slow EMA spread, the 10-step ret",
    "file": "v2/bots/final/W/W19.py",
    "fingerprint": {
@@ -15626,7 +15627,7 @@
   {
    "key": "W/W20",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Trade-through/price-improvement trader that reconstructs each step's new prints, scores where each print landed relative to the prevailing quotes (buyers walking through the ask or sellers getting filled inside the spread read as hidden bul",
    "file": "v2/bots/final/W/W20.py",
    "fingerprint": {
@@ -15652,7 +15653,7 @@
   {
    "key": "W/W21",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Regime-conditional drift learner that classifies each step by market condition (spread tight/normal/wide, 5-level depth thin/thick, fast-vs-slow volatility calm/excited, and the sign of the slow 30-step trend), learns with decaying statisti",
    "file": "v2/bots/final/W/W21.py",
    "fingerprint": {
@@ -15678,7 +15679,7 @@
   {
    "key": "W/W22",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Trend-orthogonal spectral cycle-phase trader that finds the dominant 12-80 step oscillation in mid returns with a rolling periodogram, projects the next quarter-cycle from a fitted sinusoid, then strips out (via rolling exponentially weight",
    "file": "v2/bots/final/W/W22.py",
    "fingerprint": {
@@ -15704,7 +15705,7 @@
   {
    "key": "W/W23",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Own-fill toxicity learner that measures the 8-step markout of its own small passive fills to learn whether counterparties are informed or noise, turns recent fill flow into a toxicity-signed signal, strips out (via rolling exponentially wei",
    "file": "v2/bots/final/W/W23.py",
    "fingerprint": {
@@ -15730,7 +15731,7 @@
   {
    "key": "W/W24",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Slow book-tilt drift learner that tracks the 30-step trend in bid-vs-ask 5-level depth, spread compression and slow tilt level, learns online via recursive least squares how these predict the next 15-step mid return, strips out everything e",
    "file": "v2/bots/final/W/W24.py",
    "fingerprint": {
@@ -15756,7 +15757,7 @@
   {
    "key": "W/W25",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Symbolic mid-move pattern learner that encodes the last four mid-price moves as up/flat/down symbols, learns with decaying statistics the volatility-normalized 3-step forward return after each pattern (backing off to 2-move patterns when da",
    "file": "v2/bots/final/W/W25.py",
    "fingerprint": {
@@ -15782,7 +15783,7 @@
   {
    "key": "W/W26",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Volume-clock trend trader that rebuilds the newly printed trades each step, samples price in volume time (VWAP bars that close after an adaptive amount of traded shares), measures the slow t-stat trend of the last dozen volume bars, strips ",
    "file": "v2/bots/final/W/W26.py",
    "fingerprint": {
@@ -15808,7 +15809,7 @@
   {
    "key": "W/W27",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Trend-orthogonal volatility-squeeze box trader that detects range compression (20-step mid range far below its long-run median), builds a raw signal that fades price toward the centre of the compressed box, rides the first decisive breakout",
    "file": "v2/bots/final/W/W27.py",
    "fingerprint": {
@@ -15834,7 +15835,7 @@
   {
    "key": "W/W28",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Hidden-accumulation flow-divergence trader that reconstructs newly printed signed trade volume, measures 60-step cumulative order flow, strips out (via rolling exponentially weighted regression) everything explained by the 60-step mid retur",
    "file": "v2/bots/final/W/W28.py",
    "fingerprint": {
@@ -15860,7 +15861,7 @@
   {
    "key": "W/W29",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Trend-orthogonal book-gap-shape learner that reads price holes behind the touch and touch-queue thinness versus deeper levels, learns via forgetting-factor RLS how they predict the next 15-step mid return (with 1/3/10-step returns and VWAP ",
    "file": "v2/bots/final/W/W29.py",
    "fingerprint": {
@@ -15886,7 +15887,7 @@
   {
    "key": "W/W30",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Nonlinear analog forecaster that finds past moments whose multi-scale (1/2/4/8-step) volatility-normalized return shape and vol-ratio most resemble the present (k-nearest-neighbour on a delay embedding), predicts the next 5-step move from w",
    "file": "v2/bots/final/W/W30.py",
    "fingerprint": {
@@ -15912,7 +15913,7 @@
   {
    "key": "W/W31",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Learns a Bouchaud-style impact kernel online by recursive least squares, mapping current and lagged per-step reconstructed signed trade flow onto each step's mid change, then sums the kernel-implied impact over the last 10 steps and compare",
    "file": "v2/bots/final/W/W31.py",
    "fingerprint": {
@@ -15938,7 +15939,7 @@
   {
    "key": "W/W32",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Slow parabolic-curvature trader that fits a rolling quadratic to the last 60 mid prices, z-scores the fitted acceleration, strips out everything explained by short-horizon reversal cues (3-step return, trade-VWAP stretch), the 10-step retur",
    "file": "v2/bots/final/W/W32.py",
    "fingerprint": {
@@ -15964,7 +15965,7 @@
   {
    "key": "W/W33",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Volatility-dynamics learner that uses recursive least squares to learn how the regime of realized volatility (fast/slow vol ratio, its recent change, and their interaction with recent moves) predicts the next 10-step volatility-normalized r",
    "file": "v2/bots/final/W/W33.py",
    "fingerprint": {
@@ -15990,7 +15991,7 @@
   {
    "key": "W/W34",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Roll-autocovariance regime flow trader that measures the serial covariance of consecutive trade-price changes (bid-ask-bounce noise versus informed continuation) from reconstructed new prints, rides decayed signed print flow when price chan",
    "file": "v2/bots/final/W/W34.py",
    "fingerprint": {
@@ -16016,7 +16017,7 @@
   {
    "key": "W/W35",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Quiet-touch queue-race trader that rebuilds each step's new prints and touch cancellations, estimates how many steps the best bid and ask queues (and first two levels) would take to run out at their side-specific depletion rates, updates th",
    "file": "v2/bots/final/W/W35.py",
    "fingerprint": {
@@ -16042,7 +16043,7 @@
   {
    "key": "W/W36",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Clock-seasonality trader that learns, via forgetting-factor recursive least squares, whether the absolute session step number (sin/cos phases at several incommensurate periods) predicts the next 10-step volatility-normalized mid return afte",
    "file": "v2/bots/final/W/W36.py",
    "fingerprint": {
@@ -16068,7 +16069,7 @@
   {
    "key": "W/W37",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Record-statistics trader that counts how often the mid sets fresh rolling highs versus fresh lows and how recently its 25/100-step extremes occurred, learns online via recursive least squares how these extreme-timing features predict the ne",
    "file": "v2/bots/final/W/W37.py",
    "fingerprint": {
@@ -16094,7 +16095,7 @@
   {
    "key": "W/W38",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Hawkes-style trade-arrival decomposition trader that fits online self- and cross-excitation of buy and sell print counts, rides the exogenous (unexplained-by-history) arrival imbalance, fades self-excited herding cascades in proportion to t",
    "file": "v2/bots/final/W/W38.py",
    "fingerprint": {
@@ -16120,7 +16121,7 @@
   {
    "key": "W/W39",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Defended-level resilience trader that tracks how long each best-bid/best-ask price has survived and how much opposing print volume and queue refills it absorbed, leans toward the side with the stronger defended touch, rides the break once a",
    "file": "v2/bots/final/W/W39.py",
    "fingerprint": {
@@ -16146,7 +16147,7 @@
   {
    "key": "W/W40",
    "pool": "W",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W: R17_critic_tight",
    "summary": "Book-liquidity migration trader that tracks the 5-level size-weighted centroid of resting liquidity, goes long when that centroid shifts up faster than the mid over ~20 steps (and short when it shifts down faster), regresses out 1/3/10-step",
    "file": "v2/bots/final/W/W40.py",
    "fingerprint": {
@@ -16172,7 +16173,7 @@
   {
    "key": "W2/W201",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Blends order-book depth imbalance, recent signed trade flow and short-horizon mean reversion into a target inventory, quotes passively around a skewed fair value, and crosses the spread with small market orders when the signal is strong or ",
    "file": "v2/bots/final/W2/W201.py",
    "fingerprint": {
@@ -16198,7 +16199,7 @@
   {
    "key": "W2/W202",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market",
    "file": "v2/bots/final/W2/W202.py",
    "fingerprint": {
@@ -16224,7 +16225,7 @@
   {
    "key": "W2/W203",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Volatility-scaled liquidity provider that ignores trends, order-book depth and trade flow, quoting two-sided around the mid with widths set by spread and realised tick volatility, skewing quotes by inventory, unwinding positions on a short ",
    "file": "v2/bots/final/W2/W203.py",
    "fingerprint": {
@@ -16250,7 +16251,7 @@
   {
    "key": "W2/W204",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Fast block-print follower that detects newly printed trades each step, keeps only unusually large prints (above the rolling 70th percentile of trade size), accumulates their signed relative size into a short-lived (~5-step half-life) impuls",
    "file": "v2/bots/final/W2/W204.py",
    "fingerprint": {
@@ -16276,7 +16277,7 @@
   {
    "key": "W2/W205",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Fast quote-driven-move fader that measures the mid's volatility-normalised 8-step return, discounts the part explained by same-direction signed trade flow, and holds a short-lived contrarian inventory against unexplained price moves, rebala",
    "file": "v2/bots/final/W2/W205.py",
    "fingerprint": {
@@ -16302,7 +16303,7 @@
   {
    "key": "W2/W206",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Fast order-flow-imbalance (OFI) momentum trader that measures quote-driven supply/demand pressure from step-to-step changes in prices and sizes at the top three book levels (not depth levels, trade prints or price trends), normalises it by ",
    "file": "v2/bots/final/W2/W206.py",
    "fingerprint": {
@@ -16328,7 +16329,7 @@
   {
    "key": "W2/W207",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Trade-impact-asymmetry trader that measures, over a ~60-trade window, whether buyer-initiated prints move the price more than seller-initiated prints (a sign of informed buying or selling), removes the part explained by drift and by a slow ",
    "file": "v2/bots/final/W2/W207.py",
    "fingerprint": {
@@ -16354,7 +16355,7 @@
   {
    "key": "W2/W208",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Jump-shape asymmetry trader that fades the gap between size-weighted and count-weighted up/down mid-move asymmetry over a 30-step window, orthogonalised online against EMA-crossover trend, 8-step and 30-step returns so it carries no linear ",
    "file": "v2/bots/final/W2/W208.py",
    "fingerprint": {
@@ -16380,7 +16381,7 @@
   {
    "key": "W2/W209",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Online-learned microstructure predictor that regresses 10-step-ahead normalised mid returns on tape-to-quote dislocation, print-intensity and spread-shock features with trend controls, then trades only the trend-orthogonal part of the forec",
    "file": "v2/bots/final/W2/W209.py",
    "fingerprint": {
@@ -16406,7 +16407,7 @@
   {
    "key": "W2/W210",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Builds a slowly decaying volume-at-price profile from newly printed trades, measures the mid's dislocation from the profile's volume-weighted median in value-area units, uses online recursive least squares to remove the part explained by EM",
    "file": "v2/bots/final/W2/W210.py",
    "fingerprint": {
@@ -16432,7 +16433,7 @@
   {
    "key": "W2/W211",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Autocorrelation-regime switcher that estimates the fast EWMA serial correlation of mid-price changes, compares it to its own slow long-run norm, and follows the last few steps' move when returns are unusually persistent but fades it when th",
    "file": "v2/bots/final/W2/W211.py",
    "fingerprint": {
@@ -16458,7 +16459,7 @@
   {
    "key": "W2/W212",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Book-shape trader that measures where resting liquidity sits within each side of the book (deep levels 3-5 versus shallow levels 1-2), residualises this deep-vs-shallow shape asymmetry against top-of-book imbalance, total depth imbalance, s",
    "file": "v2/bots/final/W2/W212.py",
    "fingerprint": {
@@ -16484,7 +16485,7 @@
   {
    "key": "W2/W213",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Medium-horizon (60-step) price/flow divergence trader that compares cumulative signed trade volume against the volatility-normalised mid move, removes via online RLS the part explained by EMA trend and 8/30-step returns, and holds inventory",
    "file": "v2/bots/final/W2/W213.py",
    "fingerprint": {
@@ -16510,7 +16511,7 @@
   {
    "key": "W2/W214",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Round-number magnet trader that learns online how the mid's periodic position within fine price grids (0.05/0.10/0.25/0.50) predicts 5-step returns, then strips every trace of trend, Donchian-breakout and recent-return exposure from that fo",
    "file": "v2/bots/final/W2/W214.py",
    "fingerprint": {
@@ -16536,7 +16537,7 @@
   {
    "key": "W2/W215",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Adaptive cycle-phase trader that fits a local linear trend plus a sinusoid to the recent mid-price path for several candidate periods (12-64 steps), selects the period with the strongest cycle-to-noise ratio, forecasts the purely cyclical p",
    "file": "v2/bots/final/W2/W215.py",
    "fingerprint": {
@@ -16562,7 +16563,7 @@
   {
    "key": "W2/W216",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Book-sparseness trader that measures the asymmetry in sweep cost and price-level spacing between bid and ask ladders, residualises it online against top-of-book and depth imbalance, short returns, trend and trade flow, learns by RLS how tha",
    "file": "v2/bots/final/W2/W216.py",
    "fingerprint": {
@@ -16588,7 +16589,7 @@
   {
    "key": "W2/W217",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Small-print contrarian that isolates the signed flow of unusually small trades, strips out (via online RLS) the part explained by total flow, recent returns and EMA trend, learns online how that residual predicts 15-step mid returns, and tr",
    "file": "v2/bots/final/W2/W217.py",
    "fingerprint": {
@@ -16614,7 +16615,7 @@
   {
    "key": "W2/W218",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Metaorder-run trader that reads the sign sequence of newly printed trades (same-sign run length, sign-persistence regime, count-vs-volume disagreement), learns online by RLS how these predict 20-step mid returns, then strips via a second on",
    "file": "v2/bots/final/W2/W218.py",
    "fingerprint": {
@@ -16640,7 +16641,7 @@
   {
    "key": "W2/W219",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Reference-anchor band trader that tracks the exchange's ~300-step average-trade-price reference, measures the mid's volatility-scaled dislocation from it plus a nonlinear band-edge proximity term, strips trend/return exposure by online RLS,",
    "file": "v2/bots/final/W2/W219.py",
    "fingerprint": {
@@ -16666,7 +16667,7 @@
   {
    "key": "W2/W220",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Volatility-compression/stall regime trader that learns online (RLS) how the short-vs-long realised-volatility squeeze, quote-stall duration, regime-conditioned direction of the last mid change, and spread shocks predict 20-step volatility-n",
    "file": "v2/bots/final/W2/W220.py",
    "fingerprint": {
@@ -16692,7 +16693,7 @@
   {
    "key": "W2/W221",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Liquidity-resilience asymmetry trader that measures how fast resting depth near the touch refills on each side after trades consume it, residualises that refill asymmetry against top-of-book imbalance, trade flow, short returns and EMA tren",
    "file": "v2/bots/final/W2/W221.py",
    "fingerprint": {
@@ -16718,7 +16719,7 @@
   {
    "key": "W2/W222",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Quote-penetration trader that detects newly printed trades executing through or inside the prior step's quotes (sweeps, inside-spread prints, touch-depletion), residualises these urgency signals online against trend, returns, total flow and",
    "file": "v2/bots/final/W2/W222.py",
    "fingerprint": {
@@ -16744,7 +16745,7 @@
   {
    "key": "W2/W223",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Quote-tenure asymmetry trader that tracks how long the best bid and best ask have each held their price and which side moves its quote on its own, strips trend, return and top-of-book-imbalance exposure from these features with online RLS, ",
    "file": "v2/bots/final/W2/W223.py",
    "fingerprint": {
@@ -16770,7 +16771,7 @@
   {
    "key": "W2/W224",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Swing-structure trader that builds volatility-scaled zigzag pivots from the mid path, scores proximity to repeatedly-tested support/resistance clusters, confirmed breaks of multiply-tested levels, leg retracement and leg-exhaustion, strips ",
    "file": "v2/bots/final/W2/W224.py",
    "fingerprint": {
@@ -16796,7 +16797,7 @@
   {
    "key": "W2/W225",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Volume-clock momentum trader that samples the mid in adaptive volume bars (trade-activity time instead of clock time), builds volume-time momentum, volume-time variance-ratio regime and intrabar-drift features, strips their clock-time trend",
    "file": "v2/bots/final/W2/W225.py",
    "fingerprint": {
@@ -16822,7 +16823,7 @@
   {
    "key": "W2/W226",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Coarse-grained return-pattern Markov forecaster: it classifies the last three 4-step mid moves (up/flat/down, volatility-thresholded) together with the spread regime into one of 54 discrete states, learns online with decay and shrinkage the",
    "file": "v2/bots/final/W2/W226.py",
    "fingerprint": {
@@ -16848,7 +16849,7 @@
   {
    "key": "W2/W227",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Aggressor-urgency-premium trader that measures how far buyer-initiated versus seller-initiated prints execute beyond the prevailing mid (in half-spread units), residualises that urgency asymmetry online against trend, returns and signed flo",
    "file": "v2/bots/final/W2/W227.py",
    "fingerprint": {
@@ -16874,7 +16875,7 @@
   {
    "key": "W2/W228",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Slow volume-climax exhaustion trader that scores 30-step vol-normalised mid moves by how abnormal their unsigned print volume was (fade heavy-volume moves, follow light-volume moves), strips all linear 8/30-step return and EMA-trend exposur",
    "file": "v2/bots/final/W2/W228.py",
    "fingerprint": {
@@ -16900,7 +16901,7 @@
   {
    "key": "W2/W229",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Hidden-liquidity absorption trader that detects iceberg-style absorption (new prints at the prior touch that exceed the displayed size while that quote still holds), builds a decaying bid-vs-ask absorption imbalance, strips trend/return/flo",
    "file": "v2/bots/final/W2/W229.py",
    "fingerprint": {
@@ -16926,7 +16927,7 @@
   {
    "key": "W2/W230",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Higher-moment shape trader that measures the realised skewness, tail asymmetry (largest up-move vs largest down-move), up/down semivariance ratio and kurtosis-scaled skew of 1-step mid changes over a long 120-step window, strips trend/retur",
    "file": "v2/bots/final/W2/W230.py",
    "fingerprint": {
@@ -16952,7 +16953,7 @@
   {
    "key": "W2/W231",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Tick-rule/aggressor disagreement trader that splits newly printed trades into contra-tick (aggressor sign opposes the price tick), with-tick and zero-tick flow, residualises the contra-tick and zero-tick flow online against total signed flo",
    "file": "v2/bots/final/W2/W231.py",
    "fingerprint": {
@@ -16978,7 +16979,7 @@
   {
    "key": "W2/W232",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Probe-markout toxicity trader that rests tiny 1-share probe quotes at the touch only to sample counterparties, measures each probe fill's drift-adjusted 10-step markout per side, forms a buy-side vs sell-side adverse-selection asymmetry, st",
    "file": "v2/bots/final/W2/W232.py",
    "fingerprint": {
@@ -17004,7 +17005,7 @@
   {
    "key": "W2/W233",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Lagged-return echo trader that learns online (RLS) how delayed mid-price moves from 30-120 steps ago predict the next 10-step volatility-normalised return, controlling for recent 8/30-step returns and EMA trend so only the delayed-echo comp",
    "file": "v2/bots/final/W2/W233.py",
    "fingerprint": {
@@ -17030,7 +17031,7 @@
   {
    "key": "W2/W234",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Algorithmic-clip fingerprint trader that detects metaorder child orders from the exact-size signature of new trade prints (spikes in the trade-size histogram and same-size same-sign echoes), residualises that clip flow online against total ",
    "file": "v2/bots/final/W2/W234.py",
    "fingerprint": {
@@ -17056,7 +17057,7 @@
   {
    "key": "W2/W235",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Trade-arrival excitation trader that tracks buy and sell print arrivals with Hawkes-style decaying kernels at three timescales, learns online which side's activity tends to bring more buying or selling over the next few steps, measures buy-",
    "file": "v2/bots/final/W2/W235.py",
    "fingerprint": {
@@ -17082,7 +17083,7 @@
   {
    "key": "W2/W236",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Nonparametric analog forecaster that matches the current standardized market state against its own history of past states with a k-nearest-neighbour kernel, predicts the 10-step volatility-normalised return, strips out via online RLS the pa",
    "file": "v2/bots/final/W2/W236.py",
    "fingerprint": {
@@ -17108,7 +17109,7 @@
   {
    "key": "W2/W237",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Liquidity-withdrawal conditioned move trader that follows 15-step volatility-normalised mid moves made while total resting book depth was draining (and fades those made while depth was building), uses spread widening during the move as a se",
    "file": "v2/bots/final/W2/W237.py",
    "fingerprint": {
@@ -17134,7 +17135,7 @@
   {
    "key": "W2/W238",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Aggressor price-location trader that measures whether buyer-initiated volume prints near the low or the high of the recent trade-price range (dip-accumulation versus chasing), residualises that location score online against trend, returns a",
    "file": "v2/bots/final/W2/W238.py",
    "fingerprint": {
@@ -17160,7 +17161,7 @@
   {
    "key": "W2/W239",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Queue-depletion race trader that estimates, from each side's recent aggressor arrival rate and the resting queue at the touch, which best quote is expected to be exhausted first and how soon, strips the linear top-of-book-imbalance/flow/ret",
    "file": "v2/bots/final/W2/W239.py",
    "fingerprint": {
@@ -17186,7 +17187,7 @@
   {
    "key": "W2/W240",
    "pool": "W2",
-   "label": "v2 final: R17_critic_tight",
+   "label": "v2 final W2: R17_critic_tight",
    "summary": "Session-clock seasonality trader that learns online, with decay and shrinkage, the average volatility-normalised 5-step mid return in each phase bucket of several step-count cycles (20/50/120 steps), weights each cycle by its own realised f",
    "file": "v2/bots/final/W2/W240.py",
    "fingerprint": {
@@ -17207,6 +17208,1046 @@
     "idle_reason": ""
    },
    "activity": 4627.8,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1301",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Combines top-of-book depth imbalance with recent signed trade flow into a short-horizon fair-value signal, steers inventory toward a signal-proportional target with small market orders, and quotes skewed passive limit orders around the fair",
+   "file": "v2/bots/final/X13/X1301.py",
+   "fingerprint": {
+    "activity": 3076.2,
+    "activity_frac": 0.61524,
+    "passive_share": 0.6776213657164397,
+    "mean_abs_position": 5.51148,
+    "holding_steps": 1.6169012146027595,
+    "exposures": {
+     "short_momentum": 0.07962792187134697,
+     "long_trend": -0.026169297001648533,
+     "order_flow": 0.14773559713946335,
+     "touch_imbalance": 0.15276887894323463,
+     "spread": -0.002072410488695406
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.006045162973733732,
+    "idle_reason": ""
+   },
+   "activity": 3076.2,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1302",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or",
+   "file": "v2/bots/final/X13/X1302.py",
+   "fingerprint": {
+    "activity": 3704.0,
+    "activity_frac": 0.7408,
+    "passive_share": 0.11666291403982788,
+    "mean_abs_position": 43.01368,
+    "holding_steps": 1.3499700973196325,
+    "exposures": {
+     "short_momentum": -0.6455328119347454,
+     "long_trend": 0.021898342558816047,
+     "order_flow": -0.41177069918454245,
+     "touch_imbalance": -0.34433915676161336,
+     "spread": 0.018490334307425874
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.0024448581174827152,
+    "idle_reason": ""
+   },
+   "activity": 3704.0,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1303",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Inventory-neutral spread-capture market maker that quotes passive bids and asks at or inside the touch, skews quotes and sizes against its inventory, widens in volatile bursts, and flattens fill-driven inventory within ~10 steps using small",
+   "file": "v2/bots/final/X13/X1303.py",
+   "fingerprint": {
+    "activity": 3652.3,
+    "activity_frac": 0.73046,
+    "passive_share": 0.9704757445292073,
+    "mean_abs_position": 7.51204,
+    "holding_steps": 1.3591425326519024,
+    "exposures": {
+     "short_momentum": -0.35805667334798585,
+     "long_trend": 0.029792631866586382,
+     "order_flow": -0.281831264191909,
+     "touch_imbalance": -0.15576682310541295,
+     "spread": 0.016289107619902102
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.011716862808361149,
+    "idle_reason": ""
+   },
+   "activity": 3652.3,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1304",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Event-driven short-horizon breakout trader that enters only when the mid breaks out of its prior 20-step range during a short-term volatility expansion, holds a strength-sized position briefly, then unwinds on a fixed ~12-step clock regardl",
+   "file": "v2/bots/final/X13/X1304.py",
+   "fingerprint": {
+    "activity": 3482.9,
+    "activity_frac": 0.69658,
+    "passive_share": 0.0,
+    "mean_abs_position": 27.37708,
+    "holding_steps": 1.3152942662288456,
+    "exposures": {
+     "short_momentum": 0.4239230107538142,
+     "long_trend": -0.011774105386424394,
+     "order_flow": 0.2995817667497453,
+     "touch_imbalance": 0.2436856771416604,
+     "spread": -0.02915351444865848
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.007213725141044572,
+    "idle_reason": ""
+   },
+   "activity": 3482.9,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1305",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Absorption fader that measures, over a ~25-step window, how much signed trade flow was NOT reflected in the mid's movement (flow residual after a rolling regression on price change) and leans against that unexplained flow, stepping inventor",
+   "file": "v2/bots/final/X13/X1305.py",
+   "fingerprint": {
+    "activity": 4434.9,
+    "activity_frac": 0.8869799999999999,
+    "passive_share": 0.0,
+    "mean_abs_position": 36.75128,
+    "holding_steps": 1.125886686067661,
+    "exposures": {
+     "short_momentum": 0.11358165202120464,
+     "long_trend": 0.03623152275696628,
+     "order_flow": 0.03719235340864948,
+     "touch_imbalance": -0.05859481952009855,
+     "spread": -0.004566701264668139
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.0013901483045516293,
+    "idle_reason": ""
+   },
+   "activity": 4434.9,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1306",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Deep-book liquidity-shift trader that tracks the distance-weighted bid/ask depth imbalance of book levels 2-5 only (ignoring the touch, trade prints and price levels), trades the short-term change of that imbalance against its own slow base",
+   "file": "v2/bots/final/X13/X1306.py",
+   "fingerprint": {
+    "activity": 4807.7,
+    "activity_frac": 0.96154,
+    "passive_share": 0.11110966894500068,
+    "mean_abs_position": 38.21262,
+    "holding_steps": 1.0382086927393015,
+    "exposures": {
+     "short_momentum": -0.27488304424604004,
+     "long_trend": 0.0002173214357570824,
+     "order_flow": -0.1808422371855645,
+     "touch_imbalance": -0.286370446301177,
+     "spread": 0.006516477172659853
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.007095968938257041,
+    "idle_reason": ""
+   },
+   "activity": 4807.7,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1307",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Adaptive short-horizon regime trader that measures the recent lag-1 autocorrelation of mid returns (as a t-statistic over ~40 steps) and follows the last ~4-step move when returns are trending or fades it when they are reverting, tracking a",
+   "file": "v2/bots/final/X13/X1307.py",
+   "fingerprint": {
+    "activity": 3994.5,
+    "activity_frac": 0.7989,
+    "passive_share": 0.018140611500122507,
+    "mean_abs_position": 14.12736,
+    "holding_steps": 1.2435930424042816,
+    "exposures": {
+     "short_momentum": -0.31039068121036145,
+     "long_trend": -0.0031402972354083384,
+     "order_flow": -0.19681770248647568,
+     "touch_imbalance": -0.14599884619431752,
+     "spread": 0.036877422625273
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.0011254146004823242,
+    "idle_reason": ""
+   },
+   "activity": 3994.5,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1308",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Medium-horizon trend follower that builds a volume-weighted trade-print price series, goes with the volatility-normalised crossover of its ~25-step and ~120-step EMAs, and steps inventory toward a smooth momentum target with small market or",
+   "file": "v2/bots/final/X13/X1308.py",
+   "fingerprint": {
+    "activity": 3506.5,
+    "activity_frac": 0.7013,
+    "passive_share": 0.0,
+    "mean_abs_position": 78.06866,
+    "holding_steps": 1.4258189926247784,
+    "exposures": {
+     "short_momentum": 0.11273999967236786,
+     "long_trend": -0.016797991839667258,
+     "order_flow": 0.07971699997848401,
+     "touch_imbalance": 0.09568161350968582,
+     "spread": 0.010641326922195151
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.0008457977276672956,
+    "idle_reason": ""
+   },
+   "activity": 3506.5,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1309",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Stress-regime timer that ignores price direction entirely and builds a market-stress score from the ratio of fast (~8-step) to slow (~80-step) realized volatility, spread widening versus its norm, and thinning of total five-level book depth",
+   "file": "v2/bots/final/X13/X1309.py",
+   "fingerprint": {
+    "activity": 4593.2,
+    "activity_frac": 0.91864,
+    "passive_share": 0.0,
+    "mean_abs_position": 41.75018,
+    "holding_steps": 1.0870252469813393,
+    "exposures": {
+     "short_momentum": 0.015704559878859266,
+     "long_trend": 0.008098584270086097,
+     "order_flow": 0.003869432979186964,
+     "touch_imbalance": -0.01568789833291094,
+     "spread": -0.15681531294304413
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.0004505753183772714,
+    "idle_reason": ""
+   },
+   "activity": 4593.2,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1310",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Block-print informed-flow follower that isolates only unusually large trades (above a rolling 85th-percentile size), accumulates their size-weighted direction in a ~10-step decaying memory normalised by its own variability, and steps invent",
+   "file": "v2/bots/final/X13/X1310.py",
+   "fingerprint": {
+    "activity": 4907.8,
+    "activity_frac": 0.98156,
+    "passive_share": 0.0,
+    "mean_abs_position": 35.67638,
+    "holding_steps": 1.0177365385010162,
+    "exposures": {
+     "short_momentum": 0.22912775828823434,
+     "long_trend": -0.01731296740888226,
+     "order_flow": 0.19465008264738154,
+     "touch_imbalance": 0.15980966815193828,
+     "spread": 0.0027072811987577743
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.002594209039147345,
+    "idle_reason": ""
+   },
+   "activity": 4907.8,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1311",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Quote-revision decomposition trader that splits each step's touch movement into liquidity-provision improvements (bid stepping up / ask stepping down) which it follows and liquidity-withdrawal retreats (bid pulling down / ask pulling up) wh",
+   "file": "v2/bots/final/X13/X1311.py",
+   "fingerprint": {
+    "activity": 4838.8,
+    "activity_frac": 0.9677600000000001,
+    "passive_share": 0.4115157388491496,
+    "mean_abs_position": 33.94198,
+    "holding_steps": 1.0329658880160038,
+    "exposures": {
+     "short_momentum": 0.2237273254769562,
+     "long_trend": 0.0007063113615989625,
+     "order_flow": 0.1390674263166561,
+     "touch_imbalance": 0.016543191350241484,
+     "spread": -0.010120708101199534
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.0010985375483375352,
+    "idle_reason": ""
+   },
+   "activity": 4838.8,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1312",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Realized-skewness reversal trader that estimates the third moment of ~60-step mid log-returns, fades the lopsidedness of the return distribution (buys after crash-like negatively skewed tails, sells after spike-like positively skewed tails)",
+   "file": "v2/bots/final/X13/X1312.py",
+   "fingerprint": {
+    "activity": 4336.2,
+    "activity_frac": 0.86724,
+    "passive_share": 0.3809223707354698,
+    "mean_abs_position": 41.52062,
+    "holding_steps": 1.151858662507856,
+    "exposures": {
+     "short_momentum": -0.05063295310142766,
+     "long_trend": 7.038058962870754e-05,
+     "order_flow": -0.01504707241140835,
+     "touch_imbalance": -0.05210309757527328,
+     "spread": 0.01746407522926439
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.008286537688702605,
+    "idle_reason": ""
+   },
+   "activity": 4336.2,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1313",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Round-number level trader that treats price-grid \"magnet\" levels as support/resistance, going long when the smoothed mid sits just above the nearest round level and short just below it, with conviction fading toward mid-cell, stepping inven",
+   "file": "v2/bots/final/X13/X1313.py",
+   "fingerprint": {
+    "activity": 4893.1,
+    "activity_frac": 0.97862,
+    "passive_share": 0.0,
+    "mean_abs_position": 50.50802,
+    "holding_steps": 1.0216229548631095,
+    "exposures": {
+     "short_momentum": -0.10999229405964098,
+     "long_trend": 0.0019333917629038334,
+     "order_flow": -0.07784456063568009,
+     "touch_imbalance": -0.04972041834581661,
+     "spread": 0.005127844276506542
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.002475789153887378,
+    "idle_reason": ""
+   },
+   "activity": 4893.1,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1314",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Volume-profile acceptance trader that builds a slowly decaying traded-volume-at-price histogram from newly printed trades (~250-step memory), finds its point of control and the profile density at the current price, mean-reverts toward the p",
+   "file": "v2/bots/final/X13/X1314.py",
+   "fingerprint": {
+    "activity": 4474.8,
+    "activity_frac": 0.8949600000000001,
+    "passive_share": 0.4391771223601116,
+    "mean_abs_position": 14.86352,
+    "holding_steps": 1.1155198741381704,
+    "exposures": {
+     "short_momentum": 0.09431659290727554,
+     "long_trend": -0.02812211136676844,
+     "order_flow": 0.04085398811828385,
+     "touch_imbalance": 0.05536182227599447,
+     "spread": 0.01236879156741421
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.003497585565423004,
+    "idle_reason": ""
+   },
+   "activity": 4474.8,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1315",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Short-horizon flow-burst fader that measures the acceleration of signed trade flow (a ~2-step flow EMA minus its ~40-step baseline, normalised by its own variability), leans against sudden flow bursts expecting transient impact to revert, r",
+   "file": "v2/bots/final/X13/X1315.py",
+   "fingerprint": {
+    "activity": 4818.3,
+    "activity_frac": 0.9636600000000001,
+    "passive_share": 0.21122136511065046,
+    "mean_abs_position": 24.42532,
+    "holding_steps": 1.0372201649553947,
+    "exposures": {
+     "short_momentum": -0.33541966124333733,
+     "long_trend": 0.01033821354874361,
+     "order_flow": -0.30392869461467503,
+     "touch_imbalance": -0.11364351726651598,
+     "spread": 0.024120737768976525
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.007311184119441311,
+    "idle_reason": ""
+   },
+   "activity": 4818.3,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1316",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Volume-conditioned return trader that weights each step's volatility-normalised mid return by how abnormal its unsigned traded volume was (versus a ~60-step baseline), follows moves that happened on heavy volume and fades moves made on thin",
+   "file": "v2/bots/final/X13/X1316.py",
+   "fingerprint": {
+    "activity": 4723.3,
+    "activity_frac": 0.94466,
+    "passive_share": 0.0,
+    "mean_abs_position": 30.34208,
+    "holding_steps": 1.0555650575105828,
+    "exposures": {
+     "short_momentum": 0.12021957204719594,
+     "long_trend": -0.008489409657838697,
+     "order_flow": 0.10534795378295721,
+     "touch_imbalance": 0.10173923904328738,
+     "spread": 0.004681047227502885
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.0022245665338149856,
+    "idle_reason": ""
+   },
+   "activity": 4723.3,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1317",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Touch-queue depletion trader that measures how bid and ask queue sizes change while the best prices stay fixed (queue building vs. eroding, ignoring price moves, trade prints and deeper levels), turns the net erosion pressure into a ~3-step",
+   "file": "v2/bots/final/X13/X1317.py",
+   "fingerprint": {
+    "activity": 4309.7,
+    "activity_frac": 0.8619399999999999,
+    "passive_share": 0.003566321319130308,
+    "mean_abs_position": 18.03464,
+    "holding_steps": 1.112568047337278,
+    "exposures": {
+     "short_momentum": 0.14745620494021822,
+     "long_trend": -0.004616362219314965,
+     "order_flow": 0.12945472582201364,
+     "touch_imbalance": 0.06110282628489786,
+     "spread": 0.0022445008176324396
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.009167677101857327,
+    "idle_reason": ""
+   },
+   "activity": 4309.7,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1318",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Sweep-cost asymmetry trader that prices out how far the mid would be pushed by marching a fixed 30-share order through each side of the five-level book (using level prices and gaps, not just depth counts), leans toward the side that is chea",
+   "file": "v2/bots/final/X13/X1318.py",
+   "fingerprint": {
+    "activity": 4782.5,
+    "activity_frac": 0.9565,
+    "passive_share": 0.08810750710473948,
+    "mean_abs_position": 25.6814,
+    "holding_steps": 1.045248773058047,
+    "exposures": {
+     "short_momentum": -0.19091909079103664,
+     "long_trend": 0.010539137783385057,
+     "order_flow": -0.1314175887372738,
+     "touch_imbalance": 0.1714738201858536,
+     "spread": 0.03634421912078916
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.00022395521274266706,
+    "idle_reason": ""
+   },
+   "activity": 4782.5,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1319",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Trade-size-asymmetry trader that compares the average print size of buyer- vs seller-initiated trades (following the side trading in bigger clips) while fading lopsided print counts (crowds of small orders), runs the combined signal through",
+   "file": "v2/bots/final/X13/X1319.py",
+   "fingerprint": {
+    "activity": 4546.3,
+    "activity_frac": 0.9092600000000001,
+    "passive_share": 0.0,
+    "mean_abs_position": 56.0792,
+    "holding_steps": 1.097635105155737,
+    "exposures": {
+     "short_momentum": -0.16642334890410748,
+     "long_trend": 0.040521489570062255,
+     "order_flow": -0.13966883309659384,
+     "touch_imbalance": -0.2145168804368802,
+     "spread": 0.007033821909870495
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.012930701157591824,
+    "idle_reason": ""
+   },
+   "activity": 4546.3,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1320",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Slow spectral cycle-phase trader that detrends a 160-step log-mid window, uses an FFT to find the dominant 20-80 step oscillations, fits their amplitude and phase by least squares, extrapolates the cycle 10 steps ahead, and smoothly steers ",
+   "file": "v2/bots/final/X13/X1320.py",
+   "fingerprint": {
+    "activity": 3691.5,
+    "activity_frac": 0.7383,
+    "passive_share": 0.09040176869711063,
+    "mean_abs_position": 12.05702,
+    "holding_steps": 1.3262640919745508,
+    "exposures": {
+     "short_momentum": -0.020870788637786044,
+     "long_trend": 0.008229080692609175,
+     "order_flow": -0.03771120353465734,
+     "touch_imbalance": -0.03531610881564807,
+     "spread": 0.010452488544235907
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.005162594264576212,
+    "idle_reason": ""
+   },
+   "activity": 3691.5,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1321",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Trend-pullback trader that uses a ~60-step volatility-normalised drift score to define the prevailing direction, then sizes in only when a short ~5-step pullback moves against that drift (buy dips in uptrends, sell rallies in downtrends), c",
+   "file": "v2/bots/final/X13/X1321.py",
+   "fingerprint": {
+    "activity": 2894.1,
+    "activity_frac": 0.57882,
+    "passive_share": 0.12884814506149456,
+    "mean_abs_position": 2.20288,
+    "holding_steps": 1.2988861386138615,
+    "exposures": {
+     "short_momentum": -0.13124597120655865,
+     "long_trend": -0.013897644221726431,
+     "order_flow": -0.08001071803984114,
+     "touch_imbalance": -0.04859165695768419,
+     "spread": 0.008037271740278632
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.0038723203047380554,
+    "idle_reason": ""
+   },
+   "activity": 2894.1,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1322",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Price-gap reversal trader that detects abnormally large single-step mid jumps (graded by volatility-normalised size and amplified when they occur in a widened spread), accumulates them into a decaying \"unfilled gap\" memory with a ~17-step h",
+   "file": "v2/bots/final/X13/X1322.py",
+   "fingerprint": {
+    "activity": 2806.5,
+    "activity_frac": 0.5613,
+    "passive_share": 0.4405660091506833,
+    "mean_abs_position": 17.63292,
+    "holding_steps": 1.773623336000582,
+    "exposures": {
+     "short_momentum": -0.34118375716147664,
+     "long_trend": 0.01929345966933235,
+     "order_flow": -0.17408910231178593,
+     "touch_imbalance": -0.19904420755048913,
+     "spread": 0.0009734261735613295
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.008498509857712852,
+    "idle_reason": ""
+   },
+   "activity": 2806.5,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1323",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Impact-asymmetry trader that estimates separate Kyle-lambda price-impact coefficients for buyer- and seller-initiated volume via a decaying two-factor regression of mid returns on newly printed signed flow, and leans toward the side where t",
+   "file": "v2/bots/final/X13/X1323.py",
+   "fingerprint": {
+    "activity": 3664.4,
+    "activity_frac": 0.73288,
+    "passive_share": 0.24937644124429384,
+    "mean_abs_position": 17.77322,
+    "holding_steps": 1.3610587060259682,
+    "exposures": {
+     "short_momentum": 0.03580053524809319,
+     "long_trend": 0.0057749280248666915,
+     "order_flow": 0.0819912068373524,
+     "touch_imbalance": -0.014106373287317986,
+     "spread": -0.013460249999454214
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.00655849214629883,
+    "idle_reason": ""
+   },
+   "activity": 3664.4,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1324",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Online recursive-least-squares microstructure forecaster that learns how trade-print location inside the spread, book-sweeping prints, spread changes and the last 1-step return predict the next 3-step mid move, while neutralising any slow E",
+   "file": "v2/bots/final/X13/X1324.py",
+   "fingerprint": {
+    "activity": 4837.0,
+    "activity_frac": 0.9674,
+    "passive_share": 0.0,
+    "mean_abs_position": 17.26058,
+    "holding_steps": 1.0312130427437067,
+    "exposures": {
+     "short_momentum": 0.13355494089506442,
+     "long_trend": -0.028956970112687726,
+     "order_flow": 0.15317390947651585,
+     "touch_imbalance": 0.22243025168281544,
+     "spread": -0.012939583843655256
+    },
+    "self_agreement": 0.9999890694246343,
+    "clock_agreement": 0.0007669621734975527,
+    "idle_reason": ""
+   },
+   "activity": 4837.0,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1325",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Execution-conditional iceberg tracker that measures, at each unchanged best bid/ask, how much of the touch queue was refilled beyond what trade prints consumed (hidden reloading liquidity vs. levels that fail under execution), accumulates t",
+   "file": "v2/bots/final/X13/X1325.py",
+   "fingerprint": {
+    "activity": 4908.2,
+    "activity_frac": 0.98164,
+    "passive_share": 0.0,
+    "mean_abs_position": 32.43566,
+    "holding_steps": 1.0167728674203493,
+    "exposures": {
+     "short_momentum": 0.2918438883878335,
+     "long_trend": -0.006441563911824044,
+     "order_flow": 0.2398871739355196,
+     "touch_imbalance": 0.09350328630605949,
+     "spread": -0.013664595510350921
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.004526590824792463,
+    "idle_reason": ""
+   },
+   "activity": 4908.2,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1326",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Slow price-curvature trader that fits a rolling quadratic to the last 150 log-mid prices, turns the fitted curvature (long-horizon acceleration or deceleration of the price path) into a heavily smoothed t-statistic, and steers inventory tow",
+   "file": "v2/bots/final/X13/X1326.py",
+   "fingerprint": {
+    "activity": 3046.0,
+    "activity_frac": 0.6092,
+    "passive_share": 0.7490568168102693,
+    "mean_abs_position": 71.42284,
+    "holding_steps": 1.6388467874794068,
+    "exposures": {
+     "short_momentum": 0.026906330065898845,
+     "long_trend": -0.07367630634755387,
+     "order_flow": -0.007230727348777033,
+     "touch_imbalance": 0.026907868476629754,
+     "spread": 0.012819798265788114
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.011514665669555729,
+    "idle_reason": ""
+   },
+   "activity": 3046.0,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1327",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Tick-rule/aggressor divergence trader that isolates \"against-the-tick\" prints (buyer-initiated trades printing on downticks, seller-initiated trades printing on upticks, read as hidden accumulation/distribution), accumulates their size in a",
+   "file": "v2/bots/final/X13/X1327.py",
+   "fingerprint": {
+    "activity": 4750.5,
+    "activity_frac": 0.9501,
+    "passive_share": 0.13918472076095592,
+    "mean_abs_position": 39.18538,
+    "holding_steps": 1.0516883447019447,
+    "exposures": {
+     "short_momentum": 0.09712953220816992,
+     "long_trend": -0.023470533663695507,
+     "order_flow": 0.07011949331436644,
+     "touch_imbalance": 0.11309934642643592,
+     "spread": 0.00127509873321954
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.011362133808554513,
+    "idle_reason": ""
+   },
+   "activity": 4750.5,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1328",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Multi-scale context learner that classifies the market by the signs of its volatility-normalised 8-step and 32-step mid moves, learns online (decayed, drift-neutral) which of the 9 joint contexts precede positive or negative 8-step forward ",
+   "file": "v2/bots/final/X13/X1328.py",
+   "fingerprint": {
+    "activity": 4559.4,
+    "activity_frac": 0.9118799999999999,
+    "passive_share": 0.3914317853419421,
+    "mean_abs_position": 29.37886,
+    "holding_steps": 1.0931860609831985,
+    "exposures": {
+     "short_momentum": -0.09242565936233665,
+     "long_trend": -0.02600251071981694,
+     "order_flow": -0.081731488388577,
+     "touch_imbalance": -0.05998932650893211,
+     "spread": -0.002163576845595699
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.001460864622682973,
+    "idle_reason": ""
+   },
+   "activity": 4559.4,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1329",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Renko-brick run learner that converts the mid into volatility-scaled price bricks (event time, ~10-20 steps per brick), learns online (decayed, drift-neutral, shrunk to a pooled estimate) whether brick runs of a given length and formation s",
+   "file": "v2/bots/final/X13/X1329.py",
+   "fingerprint": {
+    "activity": 2370.8,
+    "activity_frac": 0.47416,
+    "passive_share": 0.0,
+    "mean_abs_position": 15.19464,
+    "holding_steps": 2.051127819548872,
+    "exposures": {
+     "short_momentum": 0.14730201005554397,
+     "long_trend": -0.02500033188922174,
+     "order_flow": 0.0771014854609094,
+     "touch_imbalance": 0.07505057751560444,
+     "spread": -0.013522721692794991
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.0038668295694602307,
+    "idle_reason": ""
+   },
+   "activity": 2370.8,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1330",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Fast extreme-recency (Aroon-style) timing trader that measures steps since the latest 12- and 24-step mid highs versus lows, projects out any component explained by the slow EMA-deviation of price, learns online (decayed, drift-neutral, shr",
+   "file": "v2/bots/final/X13/X1330.py",
+   "fingerprint": {
+    "activity": 4777.2,
+    "activity_frac": 0.95544,
+    "passive_share": 0.32671987900494864,
+    "mean_abs_position": 37.76034,
+    "holding_steps": 1.043888947984257,
+    "exposures": {
+     "short_momentum": 0.14058502967685527,
+     "long_trend": 0.0010001719273013104,
+     "order_flow": 0.12462218791837207,
+     "touch_imbalance": 0.07920700017102189,
+     "spread": -0.010992655288788991
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.000448050944572525,
+    "idle_reason": ""
+   },
+   "activity": 4777.2,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1331",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Volatility-feedback learner that uses decayed recursive least squares to learn how the 10-step change in log realized volatility, alone and interacted with the sign of the move it accompanied, predicts the next 10-step mid return, while con",
+   "file": "v2/bots/final/X13/X1331.py",
+   "fingerprint": {
+    "activity": 4314.5,
+    "activity_frac": 0.8629,
+    "passive_share": 0.23945535489385308,
+    "mean_abs_position": 23.6335,
+    "holding_steps": 1.1565047354285445,
+    "exposures": {
+     "short_momentum": -0.002389963077213789,
+     "long_trend": 0.002108402123760514,
+     "order_flow": -0.008472903669002822,
+     "touch_imbalance": -0.015443213783006116,
+     "spread": 0.01374404517303489
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.011156984688931991,
+    "idle_reason": ""
+   },
+   "activity": 4314.5,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1332",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Trade-sign run learner that tracks the length and clip-size of the current run of same-aggressor trade prints (in trade/event time), learns online with decay and drift-neutral, mirrored and shrunk statistics whether runs of each length/size",
+   "file": "v2/bots/final/X13/X1332.py",
+   "fingerprint": {
+    "activity": 4907.3,
+    "activity_frac": 0.98146,
+    "passive_share": 0.0970320442212274,
+    "mean_abs_position": 8.89268,
+    "holding_steps": 1.0178688907281255,
+    "exposures": {
+     "short_momentum": 0.058427836130745724,
+     "long_trend": -0.009455297630064398,
+     "order_flow": 0.03925440014064938,
+     "touch_imbalance": 0.01628363445229061,
+     "spread": 0.008125879320861088
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.00017552020147907477,
+    "idle_reason": ""
+   },
+   "activity": 4907.3,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1333",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Online ternary state-transition learner that classifies each step by the joint pattern of the last two tick-signs of the mid and the direction of the latest spread change, learns with decayed, mirrored, drift-neutral statistics which of the",
+   "file": "v2/bots/final/X13/X1333.py",
+   "fingerprint": {
+    "activity": 4856.4,
+    "activity_frac": 0.9712799999999999,
+    "passive_share": 0.37033294575789455,
+    "mean_abs_position": 19.85754,
+    "holding_steps": 1.0294788375839488,
+    "exposures": {
+     "short_momentum": -0.26153765456803996,
+     "long_trend": -0.005507778997468573,
+     "order_flow": -0.14366364265754764,
+     "touch_imbalance": -0.04395854661168054,
+     "spread": -0.007636661019284996
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.0036426141161986516,
+    "idle_reason": ""
+   },
+   "activity": 4856.4,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1334",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Print-range accumulation/distribution divergence trader that locates each step's mid within the high-low range of newly printed trades (a Chaikin-style close-location value, ignoring trade signs), builds a volume-weighted A/D line, strips o",
+   "file": "v2/bots/final/X13/X1334.py",
+   "fingerprint": {
+    "activity": 4870.7,
+    "activity_frac": 0.97414,
+    "passive_share": 0.4980655420580665,
+    "mean_abs_position": 42.87804,
+    "holding_steps": 1.025481524344879,
+    "exposures": {
+     "short_momentum": 0.01974193057925798,
+     "long_trend": 0.012359927383569393,
+     "order_flow": -0.02147542079022877,
+     "touch_imbalance": -0.08763855885070382,
+     "spread": 0.009304359128016595
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.006117070605272248,
+    "idle_reason": ""
+   },
+   "activity": 4870.7,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1335",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Own-fill adverse-selection learner that quotes passively at or inside the touch, infers its own passive fills from position changes, scores each side's fills by drift-neutral 6-step markouts, and then holds or adds to fills on the side whos",
+   "file": "v2/bots/final/X13/X1335.py",
+   "fingerprint": {
+    "activity": 3985.8,
+    "activity_frac": 0.7971600000000001,
+    "passive_share": 0.5766559440035622,
+    "mean_abs_position": 38.36314,
+    "holding_steps": 1.2528828851661302,
+    "exposures": {
+     "short_momentum": 0.007412995730687714,
+     "long_trend": -0.09722793881164786,
+     "order_flow": -0.004738787918198041,
+     "touch_imbalance": 0.022892922181321763,
+     "spread": -0.010523407360603167
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.0056883181569254565,
+    "idle_reason": ""
+   },
+   "activity": 3985.8,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1336",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Short-horizon analog-forecasting (k-nearest-neighbour) trader that matches the last ~8 steps of volatility-normalised mid-return shape against a decayed, mirror-augmented library, learns 3-step-ahead outcomes after stripping out anything ex",
+   "file": "v2/bots/final/X13/X1336.py",
+   "fingerprint": {
+    "activity": 4790.5,
+    "activity_frac": 0.9581,
+    "passive_share": 0.0010874601658613157,
+    "mean_abs_position": 18.26636,
+    "holding_steps": 1.0396452347023417,
+    "exposures": {
+     "short_momentum": -0.20353715635431302,
+     "long_trend": -0.009726523597217164,
+     "order_flow": -0.1185871643987332,
+     "touch_imbalance": -0.09187901612810866,
+     "spread": 0.005955130124313339
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.007470860819458242,
+    "idle_reason": ""
+   },
+   "activity": 4790.5,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1337",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Slow diffusion-regime trader that estimates over ~256 steps whether 8/16/32-step mid returns scale super- or sub-diffusively (Lo-MacKinlay variance-ratio z-scores) and uses that regime to either follow or fade the volatility-normalised 80-s",
+   "file": "v2/bots/final/X13/X1337.py",
+   "fingerprint": {
+    "activity": 4142.5,
+    "activity_frac": 0.8285,
+    "passive_share": 0.5023726074250867,
+    "mean_abs_position": 51.79316,
+    "holding_steps": 1.2047838041706207,
+    "exposures": {
+     "short_momentum": -0.09658078997571712,
+     "long_trend": 0.052414376059374344,
+     "order_flow": -0.04637342944868874,
+     "touch_imbalance": -0.06419071040958496,
+     "spread": -0.003496518411103535
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.009992872428753744,
+    "idle_reason": ""
+   },
+   "activity": 4142.5,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1338",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Spread-conditioned return learner that splits each step's volatility-normalised mid move by whether it happened in a tight or wide spread versus the spread's norm, learns online (decayed, drift-neutral ridge with a slow-EMA-deviation contro",
+   "file": "v2/bots/final/X13/X1338.py",
+   "fingerprint": {
+    "activity": 4906.3,
+    "activity_frac": 0.98126,
+    "passive_share": 0.4205825248246333,
+    "mean_abs_position": 19.86796,
+    "holding_steps": 1.0151207589378184,
+    "exposures": {
+     "short_momentum": -0.0377501113065283,
+     "long_trend": -0.006002682384726475,
+     "order_flow": -0.0277364891851238,
+     "touch_imbalance": -0.001164985089050372,
+     "spread": -0.007304021823196623
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": -0.009950527289646318,
+    "idle_reason": ""
+   },
+   "activity": 4906.3,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1339",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Trade-VWAP anchoring trader that measures how far the mid has drifted from the volume-weighted price of the last 50 prints, strips out the part explained by the recent 12-step move via a decayed online regression (so it is orthogonal to bre",
+   "file": "v2/bots/final/X13/X1339.py",
+   "fingerprint": {
+    "activity": 4706.8,
+    "activity_frac": 0.9413600000000001,
+    "passive_share": 0.21232288583733488,
+    "mean_abs_position": 19.36656,
+    "holding_steps": 1.061730528316558,
+    "exposures": {
+     "short_momentum": -0.3386015162171513,
+     "long_trend": -0.009772049828283948,
+     "order_flow": -0.1478521352139009,
+     "touch_imbalance": -0.07930245739449554,
+     "spread": 0.010763779028202877
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.005618703498152201,
+    "idle_reason": ""
+   },
+   "activity": 4706.8,
+   "idle_reason": ""
+  },
+  {
+   "key": "X13/X1340",
+   "pool": "X13",
+   "label": "v2 final X13: R13_critic_strict",
+   "summary": "Fast strided ordinal-pattern learner that ranks the mid at 2-step intervals over the last 6 steps, learns online (decayed, mirror-augmented, drift-neutral, residualised against slow 200-step and medium EMA deviations and short momentum) whi",
+   "file": "v2/bots/final/X13/X1340.py",
+   "fingerprint": {
+    "activity": 4779.4,
+    "activity_frac": 0.95588,
+    "passive_share": 0.19536872848649212,
+    "mean_abs_position": 11.33502,
+    "holding_steps": 1.0421631927893573,
+    "exposures": {
+     "short_momentum": -0.11079952270894042,
+     "long_trend": -0.004942046615842146,
+     "order_flow": -0.06535780068900383,
+     "touch_imbalance": -0.05819172951318678,
+     "spread": 0.003089525341899673
+    },
+    "self_agreement": 1.0,
+    "clock_agreement": 0.014403388115799073,
+    "idle_reason": ""
+   },
+   "activity": 4779.4,
    "idle_reason": ""
   }
  ]

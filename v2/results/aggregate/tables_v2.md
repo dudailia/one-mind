@@ -228,44 +228,46 @@ Per active bot: largest abs correlation of its 10-step position change with the 
 | R20_seq_horizon_structured | 16 | 0.245 | 0.042 | 0.019 |
 | W | 40 | 0.114 | 0.022 | 0.018 |
 | W2 | 40 | 0.073 | 0.014 | 0.020 |
+| X13 | 40 | 0.195 | 0.030 | 0.017 |
 
 ## Phase 19 — crowding scanner (research prototype; run `scan-archive`; scan tapes 7000–7009)
 
-Archive: 660 bots (625 active), built 2026-12-17T10:37:45+00:00 at commit 72c4ef2; 400 of them from part 2. Crowding score = share of the archive's activity-weighted trading done by active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading against it) are reported separately as the mirror score.
+Archive: 700 bots (665 active), built 2026-12-17T11:59:16+00:00 at commit 803f3cf; 440 of them from part 2. Crowding score = share of the archive's activity-weighted trading done by active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading against it) are reported separately as the mirror score.
 
 | pool | active bots | median crowding score | max crowding score |
 |---|---|---|---|
-| A1 | 18 | 0.0 | 6.7 |
+| A1 | 18 | 0.0 | 6.1 |
 | A2 | 19 | 0.0 | 2.6 |
-| A3 | 20 | 3.4 | 8.3 |
-| C | 40 | 0.3 | 7.3 |
-| N | 40 | 6.6 | 10.5 |
-| P | 33 | 0.0 | 10.3 |
-| P2 | 33 | 0.0 | 10.6 |
+| A3 | 20 | 3.1 | 7.7 |
+| C | 40 | 0.4 | 7.1 |
+| N | 40 | 6.1 | 9.6 |
+| P | 33 | 0.0 | 9.8 |
+| P2 | 33 | 0.0 | 10.2 |
 | PH | 13 | 0.0 | 0.2 |
-| PS | 20 | 0.0 | 10.8 |
-| R01_persona_active | 15 | 0.7 | 11.3 |
-| R02_plain_active | 16 | 5.6 | 9.9 |
-| R03_taxonomy | 15 | 2.0 | 9.3 |
-| R04_channel | 15 | 1.0 | 6.2 |
-| R05_horizon | 16 | 0.3 | 6.2 |
-| R06_sequential | 16 | 0.6 | 8.5 |
-| R07_critic | 16 | 0.3 | 6.8 |
-| R08_factorial | 14 | 0.1 | 2.5 |
-| R09_persona_constraints | 13 | 0.1 | 8.3 |
-| R10_crowd_aware | 16 | 3.8 | 9.3 |
-| R11_critic_horizon | 16 | 0.0 | 1.8 |
-| R12_seq_horizon | 13 | 0.0 | 2.0 |
-| R13_critic_strict | 16 | 0.5 | 7.4 |
-| R14_persona_seq_horizon | 16 | 0.0 | 8.6 |
-| R15_seq_channel_horizon | 16 | 0.0 | 4.6 |
-| R16_critic_structured | 16 | 0.5 | 8.9 |
-| R17_critic_tight | 16 | 0.3 | 8.7 |
-| R18_seq_horizon_guarded | 16 | 1.0 | 10.6 |
-| R19_seq_structured | 16 | 2.3 | 11.3 |
-| R20_seq_horizon_structured | 16 | 0.3 | 10.3 |
-| W | 40 | 0.0 | 10.6 |
-| W2 | 40 | 0.0 | 9.5 |
+| PS | 20 | 0.0 | 10.5 |
+| R01_persona_active | 15 | 0.7 | 10.7 |
+| R02_plain_active | 16 | 5.3 | 9.2 |
+| R03_taxonomy | 15 | 2.0 | 8.9 |
+| R04_channel | 15 | 0.9 | 5.9 |
+| R05_horizon | 16 | 0.2 | 5.8 |
+| R06_sequential | 16 | 0.6 | 7.9 |
+| R07_critic | 16 | 0.3 | 6.4 |
+| R08_factorial | 14 | 0.1 | 2.7 |
+| R09_persona_constraints | 13 | 0.1 | 7.7 |
+| R10_crowd_aware | 16 | 3.7 | 9.3 |
+| R11_critic_horizon | 16 | 0.0 | 1.7 |
+| R12_seq_horizon | 13 | 0.0 | 1.8 |
+| R13_critic_strict | 16 | 0.6 | 6.9 |
+| R14_persona_seq_horizon | 16 | 0.0 | 8.3 |
+| R15_seq_channel_horizon | 16 | 0.0 | 4.9 |
+| R16_critic_structured | 16 | 0.5 | 8.3 |
+| R17_critic_tight | 16 | 0.3 | 8.1 |
+| R18_seq_horizon_guarded | 16 | 0.9 | 9.9 |
+| R19_seq_structured | 16 | 2.3 | 10.6 |
+| R20_seq_horizon_structured | 16 | 0.3 | 9.6 |
+| W | 40 | 0.0 | 10.5 |
+| W2 | 40 | 0.0 | 9.1 |
+| X13 | 40 | 0.0 | 9.7 |
 
-Highest crowding score in the archive: 11.3; 10th highest: 10.3.
+Highest crowding score in the archive: 10.7; 10th highest: 9.6.
 
