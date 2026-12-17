@@ -104,20 +104,20 @@ different, beating the classic pool C on activity-weighted N_eff on held-out dat
 - [x] 8–12 reproducible generation recipes in `v2/recipes/`, each as code plus template (persona + activity requirement; taxonomy draw; observation focus; sequential "unlike these"; critic loop; horizon / holding-period constraints; …).
 
 ## Phase 17 — Search
-- [ ] Round 1: 16 bots per recipe on search tapes. Score: activity-weighted N_eff/n with the activity floor.
-- [ ] Keep the top 4; a `recipe-designer` subagent proposes mutations and combinations (sees only recipes and search-tape scores, never held-out data). Rounds 2 and 3.
-- [ ] Log every recipe, score and bot. At most 520 calls for the search.
+- [x] Round 1: 16 bots per recipe on search tapes. Score: activity-weighted N_eff/n with the activity floor.
+- [x] Keep the top 4; a `recipe-designer` subagent proposes mutations and combinations (sees only recipes and search-tape scores, never held-out data). Rounds 2 and 3.
+- [x] Log every recipe, score and bot. At most 520 calls for the search.
 
 ## Phase 18 — Final evaluation
-- [ ] Winning recipe → fresh 40 bots → held-out tapes, plus the closed-loop shock test on the fixed engine. Compare against P, N and C with CIs. If the winner does not beat C, say so plainly.
+- [x] Winning recipe → fresh 40 bots → held-out tapes, plus the closed-loop shock test on the fixed engine. Compare against P, N and C with CIs. If the winner does not beat C, say so plainly.
 
 ## Phase 19 — Crowding scanner (research prototype)
-- [ ] `onemind scan path/to/strategy.py`: sandboxed run on the standard tapes → behavior fingerprint, nearest neighbours among all archived bots, crowding score with a plain-English explanation. Library API, CLI, tests.
-- [ ] Site page: interactive demo over precomputed scans of archived bots ("pick a bot, see its crowd"), labelled as a research prototype.
+- [x] `onemind scan path/to/strategy.py`: sandboxed run on the standard tapes → behavior fingerprint, nearest neighbours among all archived bots, crowding score with a plain-English explanation. Library API, CLI, tests.
+- [x] Site page: interactive demo over precomputed scans of archived bots ("pick a bot, see its crowd"), labelled as a research prototype.
 
 ## Phase 20 — Site and launch
 - [ ] "Part 2: can we fix it?" page in the existing design system; two designer → design-critic rounds.
-- [ ] Paper addendum, three part-2 LinkedIn variants (≤ 1,300 characters, honest), updated pitch with the scanner as the wedge (claims labelled as hypotheses).
+- [x] Paper addendum, three part-2 LinkedIn variants (≤ 1,300 characters, honest), updated pitch with the scanner as the wedge (claims labelled as hypotheses).
 
 ## Phase 21 — Skeptic review of v2
 - [ ] Overfitting to search tapes, any held-out leak into the search, the recipe-designer seeing what it shouldn't, cherry-picked recipes, numbers not traceable to tables. Fix, then update "Read this first".
