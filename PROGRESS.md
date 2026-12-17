@@ -3,7 +3,7 @@
 ## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
 **v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
 (no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
-for v2 (D12). Current v2 phase: 18 (final). Search done; winner R17_critic_tight committed (b927b94). Pool W generating (`v2/generation/raw/run_final_W.log`; resume with `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase final --recipes R17_critic_tight --pool W --slots 40`). Then W2 if its worst case (120) fits, `final_eval.py`, closed loops, scan-archive rebuild, aggregate. Site iteration 9 (designer) in progress. Details in the "v2" section below.
+for v2 (D12). Current v2 phase: 20 (site + launch). Phases 14–19 done. Final result (run `final`): W (R17, 40 fresh bots) N_eff_w 25.47 vs C 6.82, P 5.29 — H4, H5 supported and robust; W2 32.52. Closed loop: W − C locked −0.0054 [−0.0110, 0.0001] (no difference detected), band-only −0.0077 [−0.0090, −0.0064]. Scanner archive rebuilt (660 bots). Next: designer iteration 10 (running) → design-critic v2-2 → fixes; paper addendum `docs/paper_addendum_v2.md`, `docs/linkedin_part2.md`, pitch update; then Phase 21 skeptic. Calls: 578/700. Details in the "v2" section below.
 
 **Latest (pre-posting robustness check, owner request; exploratory, run `e1-activity`, commit ff2fe77):** does the
 persona-vs-plain gap survive removing or down-weighting rarely trading bots? **Per bot, yes; weighted by trading, it
@@ -258,7 +258,7 @@ uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
   tight 0.844 (SE 0.051), R16 0.684, R18 0.544, R20 0.538, R19 0.420. Winner by the locked rule (highest S; all 20
   eligible, 257 calls left): **R17_critic_tight**, S 0.844 — R13 0.842 and R11 0.839 are within noise of it.
   winner.json committed at b927b94 before any held-out data. DV2 (W2 seed :final2 in gen.py) logged.
-- **Phase 18 IN PROGRESS:
+- **Phase 18 DONE** (W 40/40, W2 40/40; runs final, final-cl, final-cl-band, final-explore-search; see v2/results/aggregate/tables_v2.md). Original plan:
   `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase final --recipes <winner> --pool W --slots 40`, then W2 if
   its worst case fits (gen.py needs the ":final2" recipe seed for pool W2: log as DV2), `final_eval.py --run-id final`,
   `final_closed_loop.py --run-id final-cl` and `--run-id final-cl-band --variant band_only`, `aggregate_v2.py`.
