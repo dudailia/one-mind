@@ -105,27 +105,27 @@ Secondary:
 
 Closed loop on held-out markets 9500–9549, locked v2 engine (run `final-cl`; secondary):
 
-| pool | mean max dev | vs C | closed-loop N_eff_w |
-|---|---|---|---|
-| W | 0.0310 | -0.0054 [-0.0110, 0.0001] | 26.06 |
-| C | 0.0364 | n/a  | 6.92 |
-| P | 0.0366 | 0.0002 [-0.0042, 0.0047] | 7.04 |
-| N | 0.0679 | 0.0315 [0.0274, 0.0356] | 6.19 |
-| none | 0.0154 | -0.0210 [-0.0248, -0.0172] | n/a |
-| W2 | 0.0194 | -0.0171 [-0.0219, -0.0120] | 30.58 |
+| pool | mean max dev | vs C | excess over no-shock twin | shock shares filled (of 2000) | recovery steps | closed-loop N_eff_w |
+|---|---|---|---|---|---|---|
+| W | 0.0310 | -0.0054 [-0.0110, 0.0001] | 0.0200 | 1104 | 271 | 26.06 |
+| C | 0.0364 | n/a  | 0.0199 | 1478 | 174 | 6.92 |
+| P | 0.0366 | 0.0002 [-0.0042, 0.0047] | 0.0201 | 1878 | 229 | 7.04 |
+| N | 0.0679 | 0.0315 [0.0274, 0.0356] | 0.0191 | 1567 | 623 | 6.19 |
+| none | 0.0154 | -0.0210 [-0.0248, -0.0172] | 0.0086 | 1872 | 216 | n/a |
+| W2 | 0.0194 | -0.0171 [-0.0219, -0.0120] | 0.0082 | 1272 | 292 | 30.58 |
 
 W2 in the closed loop is an exploratory addition (pre-registered closed-loop pools: W, C, P, N, none).
 
 Closed loop on held-out markets 9500–9549, band-only variant (exploratory) (run `final-cl-band`; secondary):
 
-| pool | mean max dev | vs C | closed-loop N_eff_w |
-|---|---|---|---|
-| W | 0.0163 | -0.0077 [-0.0090, -0.0064] | 25.91 |
-| C | 0.0240 | n/a  | 7.04 |
-| P | 0.0368 | 0.0129 [0.0106, 0.0149] | 7.00 |
-| N | 0.0305 | 0.0065 [0.0051, 0.0079] | 5.38 |
-| none | 0.0150 | -0.0090 [-0.0100, -0.0079] | n/a |
-| W2 | 0.0144 | -0.0096 [-0.0108, -0.0083] | 29.95 |
+| pool | mean max dev | vs C | excess over no-shock twin | shock shares filled (of 2000) | recovery steps | closed-loop N_eff_w |
+|---|---|---|---|---|---|---|
+| W | 0.0163 | -0.0077 [-0.0090, -0.0064] | 0.0056 | 1150 | 365 | 25.91 |
+| C | 0.0240 | n/a  | 0.0070 | 1568 | 200 | 7.04 |
+| P | 0.0368 | 0.0129 [0.0106, 0.0149] | 0.0256 | 1891 | 243 | 7.00 |
+| N | 0.0305 | 0.0065 [0.0051, 0.0079] | 0.0106 | 2000 | 455 | 5.38 |
+| none | 0.0150 | -0.0090 [-0.0100, -0.0079] | 0.0082 | 1872 | 227 | n/a |
+| W2 | 0.0144 | -0.0096 [-0.0108, -0.0083] | 0.0036 | 1255 | 322 | 29.95 |
 
 W2 in the closed loop is an exploratory addition (pre-registered closed-loop pools: W, C, P, N, none).
 

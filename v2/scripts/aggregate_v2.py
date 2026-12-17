@@ -177,11 +177,13 @@ def final(L: list[str]) -> dict | None:
         if not c:
             continue
         L += [f"Closed loop on held-out markets 9500–9549, {label} (run `{run}`; secondary):", "",
-              "| pool | mean max dev | vs C | closed-loop N_eff_w |", "|---|---|---|---|"]
+              "| pool | mean max dev | vs C | excess over no-shock twin | shock shares filled (of 2000) | recovery steps | "
+              "closed-loop N_eff_w |", "|---|---|---|---|---|---|---|"]
         for p, v in c["aggregate"].items():
             d = c["max_dev_vs_C"].get(f"{p}-C")
             ne = c["closed_loop_neff_w"].get(p)
             L.append(f"| {p} | {v['max_dev_mean']:.4f} | {f(d and d['point'], 4)} {ci(d['ci95'], 4) if d else ''} | "
+                     f"{v['excess_max_dev_mean']:.4f} | {v['shock_filled_mean']:.0f} | {v['recovery_mean']:.0f} | "
                      f"{f(ne and ne['neff_w'], 2)} |")
         if "W2" in c["aggregate"]:
             L.append("")

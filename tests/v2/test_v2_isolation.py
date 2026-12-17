@@ -35,8 +35,8 @@ def test_seed_sets_disjoint_and_new():
             assert not (a & b)
 
 
-# seed numbers as whole integers only (not digits inside a decimal such as 33.9544)
-HELD_RE = __import__("re").compile(r"held[\s_\-]?out|(?<![\d.])9[05]\d\d(?![\d.])", __import__("re").I)
+# seed numbers as whole integers only (not digits inside a decimal such as 33.9544; "9000." at a sentence end matches)
+HELD_RE = __import__("re").compile(r"held[\s_\-]?out|(?<![\d.])9[05]\d\d(?!\d|\.\d)", __import__("re").I)
 # Prose documents may describe the held-out design; recipes, templates, code and search outputs may not mention it.
 DOC_OK = {"v2/PREREGISTRATION_v2.md", "v2/README.md", "v2/DEVIATIONS_v2.md"}
 
@@ -49,8 +49,9 @@ def test_only_final_eval_reads_heldout():
         rel = str(f.relative_to(ROOT))
         if f.name == "heldout.yaml" or rel in ALLOWED or rel in DOC_OK:
             continue
-        if rel.startswith(("v2/generation/raw", "v2/bots", "v2/results/final", "v2/results/aggregate", "v2/docs",
-                           "v2/site")):
+        if rel == "v2/results/aggregate/tables_v2.md":  # the reporter's output (reads final outputs only)
+            continue
+        if rel.startswith(("v2/generation/raw", "v2/bots", "v2/results/final", "v2/docs", "v2/site")):
             continue
         if HELD_RE.search(f.read_text(errors="ignore")):
             offenders.append(rel)
