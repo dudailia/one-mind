@@ -129,6 +129,16 @@ Closed loop on held-out markets 9500–9549, band-only variant (exploratory) (ru
 
 W2 in the closed loop is an exploratory addition (pre-registered closed-loop pools: W, C, P, N, none).
 
+## Exploratory diagnostics of run `final` (from its saved stats and positions)
+
+| pool | disabled bot-tapes | timeouts | exceptions | per-tape N_eff_w, median [min, max] | median pairwise abs(r) | share of pairs abs(r) > 0.5 |
+|---|---|---|---|---|---|---|
+| W | 0 | 0 | 0 | 23.95 [22.82, 25.00] | 0.034 | 0.009 |
+| C | 0 | 0 | 0 | 6.41 [5.81, 8.72] | 0.070 | 0.046 |
+| P | 0 | 0 | 0 | 5.21 [4.70, 5.91] | 0.013 | 0.007 |
+| N | 0 | 0 | 0 | 3.46 [3.00, 3.91] | 0.498 | 0.495 |
+| W2 | 0 | 0 | 0 | 29.87 [28.88, 30.66] | 0.018 | 0.003 |
+
 ## Exploratory — top-4 search pools on held-out tapes (run `final-explore-search`; after the primary results)
 
 Same 16 search bots replayed on the held-out tapes, scored with the search formula (floor: C's held-out median activity 1471).

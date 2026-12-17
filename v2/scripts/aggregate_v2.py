@@ -192,6 +192,44 @@ def final(L: list[str]) -> dict | None:
     return out
 
 
+def diagnostics(L: list[str]) -> dict | None:
+    """Exploratory diagnostics of run `final` (computed from its saved stats and positions; not pre-registered)."""
+    from v2 import metrics as M
+
+    fs = load(R / "final" / "final_summary.json")
+    if not fs:
+        return None
+    out = {}
+    L += ["## Exploratory diagnostics of run `final` (from its saved stats and positions)", "",
+          "| pool | disabled bot-tapes | timeouts | exceptions | per-tape N_eff_w, median [min, max] | median pairwise abs(r) | "
+          "share of pairs abs(r) > 0.5 |", "|---|---|---|---|---|---|---|"]
+    for p in fs["pools"]:
+        st = load(R / "final" / f"stats_{p}.json")
+        vals = [v for d in st.values() for v in d.values()]
+        dis = sum(v["disabled_at"] >= 0 for v in vals)
+        to, ex = sum(v["timeouts"] for v in vals), sum(v["exceptions"] for v in vals)
+        f_pos = R / "final" / f"positions_{p}.npz"
+        if not f_pos.exists():
+            continue
+        pos = np.load(f_pos)["pos_a"]
+        act = M.trade_steps(pos).astype(float)
+        beh = M.behavior(pos, 10)
+        idle = np.array([bool(fs["pools"][p]["bots"][b]["idle_reason"]) for b in fs["pools"][p]["bots"]])
+        per = [M.weighted_neff([beh[t]], act[t:t + 1], idle)[0] for t in range(pos.shape[0])]
+        B = np.vstack(beh)[:, ~idle]
+        B = B[:, B.std(axis=0) > 0]
+        r = np.abs(np.corrcoef(B.T)[np.triu_indices(B.shape[1], 1)])
+        out[p] = {"disabled_bot_tapes": int(dis), "timeouts": int(to), "exceptions": int(ex),
+                  "per_tape_neff_w_median": float(np.median(per)), "per_tape_neff_w_min": float(min(per)),
+                  "per_tape_neff_w_max": float(max(per)), "median_abs_r": float(np.median(r)),
+                  "share_abs_r_gt_0_5": float(np.mean(r > 0.5))}
+        o = out[p]
+        L.append(f"| {p} | {dis} | {to} | {ex} | {o['per_tape_neff_w_median']:.2f} [{o['per_tape_neff_w_min']:.2f}, "
+                 f"{o['per_tape_neff_w_max']:.2f}] | {o['median_abs_r']:.3f} | {o['share_abs_r_gt_0_5']:.3f} |")
+    L.append("")
+    return out
+
+
 def explore_search(L: list[str]) -> dict | None:
     e = load(R / "final-explore-search" / "summary.json")
     if not e:
@@ -255,13 +293,14 @@ def main() -> None:
     p15 = phase15(L)
     se = search(L)
     fi = final(L)
+    dg = diagnostics(L)
     ex = explore_search(L)
     sc = scanner(L)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tables_v2.md").write_text("\n".join(L) + "\n")
     SITE.mkdir(parents=True, exist_ok=True)
     doc = {"model": "claude-opus-5-5", "models_reported": models_reported(), "generated_month": "December 2026",
-           "phase15": p15, "search": se, "final": fi, "explore_search": ex,
+           "phase15": p15, "search": se, "final": fi, "final_diagnostics": dg, "explore_search": ex,
            "scanner_summary": sc and {k: v for k, v in sc.items() if k != "bots"}}
     (SITE / "v2.json").write_text(json.dumps(clean(doc), indent=1, allow_nan=False))
     if sc:
