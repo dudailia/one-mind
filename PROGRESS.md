@@ -3,7 +3,7 @@
 ## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
 **v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
 (no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
-for v2 (D12). Current v2 phase: 17 (search; round 1 done, round 2 being designed); Phases 14–16 done. Details in the "v2" section below.
+for v2 (D12). Current v2 phase: 17 round 3 (R16–R20 generating; then score, `leaderboard --round 3`, `select`, commit winner.json BEFORE pool W). Phases 14–16 done; Part 2 + scanner site pages built (designer iter 8), design-critic round v2-1 running. Details in the "v2" section below.
 
 **Latest (pre-posting robustness check, owner request; exploratory, run `e1-activity`, commit ff2fe77):** does the
 persona-vs-plain gap survive removing or down-weighting rarely trading bots? **Per bot, yes; weighted by trading, it
@@ -251,6 +251,13 @@ uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
   (`v2/results/search/leaderboard.md`): R07 critic 0.669 (SE 0.095), R05 horizon 0.627, R06 sequential 0.607, R09
   persona+constraints 0.545, … R02 plain+activity 0.211, R10 crowd-aware 0.183 (telling the model to avoid the crowd's
   designs gave the least diverse pool). Reference on search tapes: C N_eff_w 7.34 (floor: median activity 1475), P 5.29,
-  N 3.49. Every recipe met the activity floor. Round 2: recipe-designer writing R11–R15.
+  N 3.49. Every recipe met the activity floor.
+- **Phase 17 round 2 DONE** (R11–R15 by recipe-designer; search 319/520): R13 critic strict 0.842 (SE 0.044), R11 critic
+  + horizon 0.839, R12 seq + horizon 0.716, R07 0.669, R14 0.642, R15 0.630.
+- **Phase 17 round 3 IN PROGRESS:** R16–R20 committed (3e598bb) before generation; log `v2/generation/raw/run_round3.log`.
+  Next: score R16–R20, `leaderboard --round 3`, `select` → commit `v2/results/search/winner.json` (+ MANIFEST) → Phase 18:
+  `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase final --recipes <winner> --pool W --slots 40`, then W2 if
+  its worst case fits (gen.py needs the ":final2" recipe seed for pool W2: log as DV2), `final_eval.py --run-id final`,
+  `final_closed_loop.py --run-id final-cl` and `--run-id final-cl-band --variant band_only`, `aggregate_v2.py`.
   Resume generation: `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase search --workers 4 --recipes <ids>`
   (completed slots skipped). Scoring: `v2/scripts/score_search.py score <ids>`, `leaderboard --round N`, `select`.
