@@ -73,7 +73,7 @@ def collect() -> list[dict]:
             for sid, e in sorted(st["slots"].items()):
                 if e.get("valid"):
                     bots.append({"key": f"{st['pool']}/{sid}", "pool": st["pool"],
-                                 "label": f"v2 {phase}: {st['recipe']}", "summary": e.get("summary", ""),
+                                 "label": (f"v2 final {st['pool']}: {st['recipe']}" if phase == "final" else f"v2 {phase}: {st['recipe']}"), "summary": e.get("summary", ""),
                                  "file": e["bot_file"]})
     return bots
 
