@@ -1,0 +1,127 @@
+{
+ "recipe": "R17_critic_tight",
+ "round": 3,
+ "parents": [
+  "R13_critic_strict"
+ ],
+ "description": "R13_critic_strict with only the critic's correlation threshold changed, from |r| > 0.3 to |r| > 0.2; template identical to R13 (and R06), activity threshold (25% of steps) and one revision unchanged. A dose-response test of the critic threshold.",
+ "neff_w": 13.508080560306091,
+ "neff_w_per_slot": 0.8442550350191307,
+ "median_activity": 4026.725,
+ "reference_median_activity": 1475.4499999999998,
+ "floor_ratio": 2.7291504286827752,
+ "floor_met": true,
+ "score": 0.8442550350191307,
+ "score_ci95_tapes": [
+  0.8361098430744691,
+  0.8481394435078271
+ ],
+ "score_jackknife_se": 0.050659520817971884,
+ "neff_w_gross_weights": 11.582762784220824,
+ "neff_w_100step_bins": 13.576327029509013,
+ "max_calls_per_slot": 3,
+ "calls_used": 23,
+ "kish": 15.495406491406518,
+ "ratio": 0.8717474154548599,
+ "n_slots": 16,
+ "n_valid": 16,
+ "idle_by_reason": {},
+ "bots": {
+  "R17_critic_tight_s01": {
+   "activity": 3969.95,
+   "idle_reason": "",
+   "self_agreement": 0.9510990840273185,
+   "clock_agreement": 0.0010916327874564197
+  },
+  "R17_critic_tight_s02": {
+   "activity": 3351.1,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0007846262513737843
+  },
+  "R17_critic_tight_s03": {
+   "activity": 4160.95,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0005281139893566296
+  },
+  "R17_critic_tight_s04": {
+   "activity": 3969.8,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0008975378395059639
+  },
+  "R17_critic_tight_s05": {
+   "activity": 3777.4,
+   "idle_reason": "",
+   "self_agreement": 0.9757271942856357,
+   "clock_agreement": -0.00014036565475728074
+  },
+  "R17_critic_tight_s06": {
+   "activity": 3085.1,
+   "idle_reason": "",
+   "self_agreement": 0.7443886461662215,
+   "clock_agreement": -0.0038493271883629555
+  },
+  "R17_critic_tight_s07": {
+   "activity": 4447.05,
+   "idle_reason": "",
+   "self_agreement": 0.960846817425183,
+   "clock_agreement": 0.0013567793535721917
+  },
+  "R17_critic_tight_s08": {
+   "activity": 3142.9,
+   "idle_reason": "",
+   "self_agreement": 0.9793878996634041,
+   "clock_agreement": 0.00022831565647483238
+  },
+  "R17_critic_tight_s09": {
+   "activity": 4764.65,
+   "idle_reason": "",
+   "self_agreement": 0.997767292297838,
+   "clock_agreement": -0.0018868044351416295
+  },
+  "R17_critic_tight_s10": {
+   "activity": 4527.4,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0017520833858122636
+  },
+  "R17_critic_tight_s11": {
+   "activity": 4228.5,
+   "idle_reason": "",
+   "self_agreement": 0.987769783841493,
+   "clock_agreement": -0.006608431592937065
+  },
+  "R17_critic_tight_s12": {
+   "activity": 2304.35,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.007183762538827412
+  },
+  "R17_critic_tight_s13": {
+   "activity": 4143.0,
+   "idle_reason": "",
+   "self_agreement": 0.994912776595759,
+   "clock_agreement": 0.0004973259521005807
+  },
+  "R17_critic_tight_s14": {
+   "activity": 4083.5,
+   "idle_reason": "",
+   "self_agreement": 0.9485452509317505,
+   "clock_agreement": -0.004590982993154391
+  },
+  "R17_critic_tight_s15": {
+   "activity": 2592.45,
+   "idle_reason": "",
+   "self_agreement": 0.9999097816281778,
+   "clock_agreement": -0.0021519793617931506
+  },
+  "R17_critic_tight_s16": {
+   "activity": 4296.85,
+   "idle_reason": "",
+   "self_agreement": 0.996595128910046,
+   "clock_agreement": -0.008907339150512297
+  }
+ }
+}

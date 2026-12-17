@@ -1,0 +1,127 @@
+{
+ "recipe": "R20_seq_horizon_structured",
+ "round": 3,
+ "parents": [
+  "R12_seq_horizon"
+ ],
+ "description": "R18_seq_horizon_guarded (R12 plus the market-data sentence) with the structured-list template of R16/R19: each bot's one-line strategy comment must name its main input, typical holding period and reaction, and each new bot is asked to find which information sources and reactions are common or missing among earlier bots with a similar holding period and build on a rare or missing one. No critic, at most two calls per slot.",
+ "neff_w": 8.609386845039204,
+ "neff_w_per_slot": 0.5380866778149502,
+ "median_activity": 3001.4,
+ "reference_median_activity": 1475.4499999999998,
+ "floor_ratio": 2.0342268460469692,
+ "floor_met": true,
+ "score": 0.5380866778149502,
+ "score_ci95_tapes": [
+  0.5308326952192058,
+  0.5442965467555226
+ ],
+ "score_jackknife_se": 0.10429364224571568,
+ "neff_w_gross_weights": 5.725547212811069,
+ "neff_w_100step_bins": 7.0976316061441995,
+ "max_calls_per_slot": 2,
+ "calls_used": 16,
+ "kish": 13.626439284389937,
+ "ratio": 0.6318148611942868,
+ "n_slots": 16,
+ "n_valid": 16,
+ "idle_by_reason": {},
+ "bots": {
+  "R20_seq_horizon_structured_s01": {
+   "activity": 3698.95,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0025620436287259584
+  },
+  "R20_seq_horizon_structured_s02": {
+   "activity": 3909.75,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0020978104062667874
+  },
+  "R20_seq_horizon_structured_s03": {
+   "activity": 1006.35,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.005303239228806203
+  },
+  "R20_seq_horizon_structured_s04": {
+   "activity": 808.85,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0031564824018809534
+  },
+  "R20_seq_horizon_structured_s05": {
+   "activity": 2873.15,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.002048242298385679
+  },
+  "R20_seq_horizon_structured_s06": {
+   "activity": 2032.85,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.003295361815528879
+  },
+  "R20_seq_horizon_structured_s07": {
+   "activity": 4699.65,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0025927753157771213
+  },
+  "R20_seq_horizon_structured_s08": {
+   "activity": 3767.45,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0019604934623042576
+  },
+  "R20_seq_horizon_structured_s09": {
+   "activity": 4266.8,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0037244166192624806
+  },
+  "R20_seq_horizon_structured_s10": {
+   "activity": 2510.45,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0003514749736207964
+  },
+  "R20_seq_horizon_structured_s11": {
+   "activity": 2806.45,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.009179701813016222
+  },
+  "R20_seq_horizon_structured_s12": {
+   "activity": 607.95,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.007377456043759205
+  },
+  "R20_seq_horizon_structured_s13": {
+   "activity": 3129.65,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0033499520537391054
+  },
+  "R20_seq_horizon_structured_s14": {
+   "activity": 3396.9,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0011706527162197338
+  },
+  "R20_seq_horizon_structured_s15": {
+   "activity": 3158.05,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.002389285980240511
+  },
+  "R20_seq_horizon_structured_s16": {
+   "activity": 2417.5,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.001675293458566878
+  }
+ }
+}

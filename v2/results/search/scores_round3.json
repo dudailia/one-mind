@@ -1,0 +1,601 @@
+{
+ "after_round": 3,
+ "reference_pools": {
+  "C": {
+   "neff_w": 7.343030449346561,
+   "neff_w_per_slot": 0.183575761233664,
+   "kish": 24.432089616149078,
+   "ratio": 0.3005486049172387,
+   "median_activity": 1475.4499999999998,
+   "idle_by_reason": {},
+   "n_valid": 40
+  },
+  "P": {
+   "neff_w": 5.293066422842962,
+   "neff_w_per_slot": 0.13232666057107406,
+   "kish": 8.806912303826657,
+   "ratio": 0.6010127318450863,
+   "median_activity": 64.7,
+   "idle_by_reason": {
+    "clock": 3,
+    "noise": 1,
+    "zero_variance": 2
+   },
+   "n_valid": 40
+  },
+  "N": {
+   "neff_w": 3.486172584791615,
+   "neff_w_per_slot": 0.08715431461979037,
+   "kish": 39.53142861353484,
+   "ratio": 0.08818736653494007,
+   "median_activity": 4002.075,
+   "idle_by_reason": {},
+   "n_valid": 40
+  }
+ },
+ "recipes": [
+  {
+   "recipe": "R17_critic_tight",
+   "round": 3,
+   "parents": [
+    "R13_critic_strict"
+   ],
+   "description": "R13_critic_strict with only the critic's correlation threshold changed, from |r| > 0.3 to |r| > 0.2; template identical to R13 (and R06), activity threshold (25% of steps) and one revision unchanged. A dose-response test of the critic threshold.",
+   "score": 0.8442550350191307,
+   "score_ci95_tapes": [
+    0.8361098430744691,
+    0.8481394435078271
+   ],
+   "score_jackknife_se": 0.050659520817971884,
+   "neff_w": 13.508080560306091,
+   "neff_w_per_slot": 0.8442550350191307,
+   "kish": 15.495406491406518,
+   "ratio": 0.8717474154548599,
+   "median_activity": 4026.725,
+   "floor_ratio": 2.7291504286827752,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 11.582762784220824,
+   "neff_w_100step_bins": 13.576327029509013,
+   "max_calls_per_slot": 3,
+   "calls_used": 23
+  },
+  {
+   "recipe": "R13_critic_strict",
+   "round": 2,
+   "parents": [
+    "R07_critic",
+    "R06_sequential"
+   ],
+   "description": "R07's critic loop with a stricter correlation threshold (|r| > 0.3 instead of 0.5) and R06's more specific 'different information, timescale or reaction' instruction in place of R07's 'make yours different'. One revision, activity threshold unchanged (25% of steps).",
+   "score": 0.8423243320242259,
+   "score_ci95_tapes": [
+    0.8324929656759246,
+    0.8481776136287064
+   ],
+   "score_jackknife_se": 0.04379223468196318,
+   "neff_w": 13.477189312387614,
+   "neff_w_per_slot": 0.8423243320242259,
+   "kish": 15.875024247012007,
+   "ratio": 0.8489555104096478,
+   "median_activity": 4166.3,
+   "floor_ratio": 2.823748686841303,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 12.09922785178003,
+   "neff_w_100step_bins": 13.463492473765932,
+   "max_calls_per_slot": 3,
+   "calls_used": 19
+  },
+  {
+   "recipe": "R11_critic_horizon",
+   "round": 2,
+   "parents": [
+    "R07_critic",
+    "R05_horizon"
+   ],
+   "description": "Critic loop on top of an assigned holding period: each bot gets a horizon bucket and the list of earlier bots, and is revised once on the critic tapes if it is too correlated with an earlier bot (|r| > 0.5), too inactive (< 25% of steps), noise- or clock-driven. Same template as R12_seq_horizon, so the pair isolates the critic.",
+   "score": 0.8385820794145932,
+   "score_ci95_tapes": [
+    0.8285922859933239,
+    0.8452841145144677
+   ],
+   "score_jackknife_se": 0.04590611921889388,
+   "neff_w": 13.41731327063349,
+   "neff_w_per_slot": 0.8385820794145932,
+   "kish": 15.06202464475625,
+   "ratio": 0.8908040975291224,
+   "median_activity": 3036.05,
+   "floor_ratio": 2.0577112067504832,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 7.288027494634926,
+   "neff_w_100step_bins": 11.653763865762581,
+   "max_calls_per_slot": 3,
+   "calls_used": 24
+  },
+  {
+   "recipe": "R12_seq_horizon",
+   "round": 2,
+   "parents": [
+    "R06_sequential",
+    "R05_horizon"
+   ],
+   "description": "Sequential 'unlike these' list plus an assigned holding period, no critic (at most 2 calls per slot). Same template as R11_critic_horizon, so the pair isolates the critic's contribution.",
+   "score": 0.7163602952581338,
+   "score_ci95_tapes": [
+    0.7072202640074677,
+    0.7203946663362261
+   ],
+   "score_jackknife_se": 0.08412888163740698,
+   "neff_w": 11.461764724130141,
+   "neff_w_per_slot": 0.7163602952581338,
+   "kish": 12.400256922568781,
+   "ratio": 0.9243167134117551,
+   "median_activity": 2334.6000000000004,
+   "floor_ratio": 1.5822969263614495,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {
+    "clock": 1,
+    "noise": 2
+   },
+   "neff_w_gross_weights": 9.0580545436354,
+   "neff_w_100step_bins": 8.097155940653906,
+   "max_calls_per_slot": 2,
+   "calls_used": 17
+  },
+  {
+   "recipe": "R16_critic_structured",
+   "round": 3,
+   "parents": [
+    "R13_critic_strict"
+   ],
+   "description": "R13's critic loop unchanged (|r| > 0.3, activity < 25% of steps, noise- or clock-driven; one revision), with a template built for long lists: each bot's one-line strategy comment must name its main input, typical holding period and reaction (follow or fade), and each new bot is asked to find which combinations are common or missing in the earlier list and build on a rare or missing one, instead of ruling out entries one by one. Adds R14/R15's sentence that decisions must respond to market data, not random draws or the step counter. Same template as R19_seq_structured, so the pair isolates the critic.",
+   "score": 0.6842300685354366,
+   "score_ci95_tapes": [
+    0.6763117370337275,
+    0.6903590587784086
+   ],
+   "score_jackknife_se": 0.0954998586756163,
+   "neff_w": 10.947681096566985,
+   "neff_w_per_slot": 0.6842300685354366,
+   "kish": 15.499923595667072,
+   "ratio": 0.7063054878301049,
+   "median_activity": 4033.025,
+   "floor_ratio": 2.7334203124470506,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 9.22111415998581,
+   "neff_w_100step_bins": 8.395361772041335,
+   "max_calls_per_slot": 3,
+   "calls_used": 27
+  },
+  {
+   "recipe": "R07_critic",
+   "round": 1,
+   "parents": [],
+   "description": "Critic loop: plain prompt plus activity; each new bot is replayed on the critic tapes and revised once if it is too correlated with an earlier bot of the batch (|r| > 0.5), too inactive (< 25% of steps), noise- or clock-driven.",
+   "score": 0.6690615931432528,
+   "score_ci95_tapes": [
+    0.6562440598797503,
+    0.6778187394518392
+   ],
+   "score_jackknife_se": 0.09509222118349688,
+   "neff_w": 10.704985490292044,
+   "neff_w_per_slot": 0.6690615931432528,
+   "kish": 15.793939510956768,
+   "ratio": 0.6777907109790846,
+   "median_activity": 4286.1,
+   "floor_ratio": 2.9049442542953003,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 9.072377748217603,
+   "neff_w_100step_bins": 9.543142152168144,
+   "max_calls_per_slot": 3,
+   "calls_used": 23
+  },
+  {
+   "recipe": "R14_persona_seq_horizon",
+   "round": 2,
+   "parents": [
+    "R09_persona_constraints",
+    "R06_sequential"
+   ],
+   "description": "Persona card plus an assigned holding period plus R06's sequential 'unlike these' list; R09's channel constraint is dropped, and one sentence asks that decisions respond to market data rather than random draws or the step counter. No critic (at most 2 calls per slot).",
+   "score": 0.6424490124861763,
+   "score_ci95_tapes": [
+    0.6351314801839143,
+    0.6476810241085386
+   ],
+   "score_jackknife_se": 0.0898323073444209,
+   "neff_w": 10.27918419977882,
+   "neff_w_per_slot": 0.6424490124861763,
+   "kish": 13.735612291233037,
+   "ratio": 0.7483601008700329,
+   "median_activity": 3076.475,
+   "floor_ratio": 2.0851096275712497,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 6.300526953652858,
+   "neff_w_100step_bins": 8.619415342123052,
+   "max_calls_per_slot": 2,
+   "calls_used": 16
+  },
+  {
+   "recipe": "R15_seq_channel_horizon",
+   "round": 2,
+   "parents": [
+    "R09_persona_constraints",
+    "R06_sequential"
+   ],
+   "description": "R09's channel and holding-period constraints without the persona card, plus R06's sequential 'unlike these' list, plus one sentence asking that decisions respond to market data rather than random draws or the step counter. No critic (at most 2 calls per slot). Paired with R14_persona_seq_horizon: same structure, channel instead of persona as the content source.",
+   "score": 0.6296647201228844,
+   "score_ci95_tapes": [
+    0.6183101825743258,
+    0.6390499205227923
+   ],
+   "score_jackknife_se": 0.09876808170512014,
+   "neff_w": 10.074635521966151,
+   "neff_w_per_slot": 0.6296647201228844,
+   "kish": 15.648441448652111,
+   "ratio": 0.6438107945142317,
+   "median_activity": 3852.8,
+   "floor_ratio": 2.611271137619032,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 8.253218373239157,
+   "neff_w_100step_bins": 7.861898949075557,
+   "max_calls_per_slot": 2,
+   "calls_used": 16
+  },
+  {
+   "recipe": "R05_horizon",
+   "round": 1,
+   "parents": [],
+   "description": "Hard constraint on holding period per bot (four buckets from a few steps to over a thousand).",
+   "score": 0.6268026736830726,
+   "score_ci95_tapes": [
+    0.6182540815491429,
+    0.6340281028246993
+   ],
+   "score_jackknife_se": 0.053016217415610016,
+   "neff_w": 10.028842778929162,
+   "neff_w_per_slot": 0.6268026736830726,
+   "kish": 15.44510360028955,
+   "ratio": 0.649321819941768,
+   "median_activity": 3319.6,
+   "floor_ratio": 2.249889864109255,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 6.076553978354451,
+   "neff_w_100step_bins": 5.822584087834761,
+   "max_calls_per_slot": 2,
+   "calls_used": 18
+  },
+  {
+   "recipe": "R06_sequential",
+   "round": 1,
+   "parents": [],
+   "description": "Sequential: each bot is shown one-line summaries of the batch's earlier bots and asked to behave unlike all of them.",
+   "score": 0.6070793988880127,
+   "score_ci95_tapes": [
+    0.5951215451754547,
+    0.6158469855133046
+   ],
+   "score_jackknife_se": 0.1387953076824707,
+   "neff_w": 9.713270382208202,
+   "neff_w_per_slot": 0.6070793988880127,
+   "kish": 15.631429641201825,
+   "ratio": 0.6213936028349993,
+   "median_activity": 3850.5,
+   "floor_ratio": 2.6097122911654074,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 7.609285590503678,
+   "neff_w_100step_bins": 9.087251527690347,
+   "max_calls_per_slot": 2,
+   "calls_used": 19
+  },
+  {
+   "recipe": "R09_persona_constraints",
+   "round": 1,
+   "parents": [],
+   "description": "Persona card plus an assigned observation channel and holding period, plus the activity requirement.",
+   "score": 0.5450992498344438,
+   "score_ci95_tapes": [
+    0.5380404249725581,
+    0.5509186785396815
+   ],
+   "score_jackknife_se": 0.11998913277205149,
+   "neff_w": 8.7215879973511,
+   "neff_w_per_slot": 0.5450992498344438,
+   "kish": 11.99830898591679,
+   "ratio": 0.7269014331593066,
+   "median_activity": 3046.275,
+   "floor_ratio": 2.064641295875835,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {
+    "clock": 1,
+    "noise": 2
+   },
+   "neff_w_gross_weights": 6.464853892707991,
+   "neff_w_100step_bins": 7.906017665921568,
+   "max_calls_per_slot": 2,
+   "calls_used": 18
+  },
+  {
+   "recipe": "R18_seq_horizon_guarded",
+   "round": 3,
+   "parents": [
+    "R12_seq_horizon"
+   ],
+   "description": "R12_seq_horizon (assigned holding period plus sequential 'unlike these' list, no critic) with one added sentence, taken from R14/R15: decisions must respond to the market data in the observation, not to random draws or to the step counter. At most two calls per slot.",
+   "score": 0.5438488899084415,
+   "score_ci95_tapes": [
+    0.5323233083556903,
+    0.5539687930616994
+   ],
+   "score_jackknife_se": 0.12258848766149667,
+   "neff_w": 8.701582238535064,
+   "neff_w_per_slot": 0.5438488899084415,
+   "kish": 14.314662897539822,
+   "ratio": 0.6078789490760942,
+   "median_activity": 3248.35,
+   "floor_ratio": 2.201599512013284,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 5.728199997268904,
+   "neff_w_100step_bins": 8.612618972751452,
+   "max_calls_per_slot": 2,
+   "calls_used": 17
+  },
+  {
+   "recipe": "R20_seq_horizon_structured",
+   "round": 3,
+   "parents": [
+    "R12_seq_horizon"
+   ],
+   "description": "R18_seq_horizon_guarded (R12 plus the market-data sentence) with the structured-list template of R16/R19: each bot's one-line strategy comment must name its main input, typical holding period and reaction, and each new bot is asked to find which information sources and reactions are common or missing among earlier bots with a similar holding period and build on a rare or missing one. No critic, at most two calls per slot.",
+   "score": 0.5380866778149502,
+   "score_ci95_tapes": [
+    0.5308326952192058,
+    0.5442965467555226
+   ],
+   "score_jackknife_se": 0.10429364224571568,
+   "neff_w": 8.609386845039204,
+   "neff_w_per_slot": 0.5380866778149502,
+   "kish": 13.626439284389937,
+   "ratio": 0.6318148611942868,
+   "median_activity": 3001.4,
+   "floor_ratio": 2.0342268460469692,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 5.725547212811069,
+   "neff_w_100step_bins": 7.0976316061441995,
+   "max_calls_per_slot": 2,
+   "calls_used": 16
+  },
+  {
+   "recipe": "R08_factorial",
+   "round": 1,
+   "parents": [],
+   "description": "A factorial specification per bot: observation channel x holding period x follow-or-fade.",
+   "score": 0.5089405390043543,
+   "score_ci95_tapes": [
+    0.5007965962097262,
+    0.5170819745391125
+   ],
+   "score_jackknife_se": 0.09636591299421253,
+   "neff_w": 8.14304862406967,
+   "neff_w_per_slot": 0.5089405390043543,
+   "kish": 13.328972186136511,
+   "ratio": 0.6109284729800298,
+   "median_activity": 3547.6000000000004,
+   "floor_ratio": 2.4044189908163616,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {
+    "noise": 2
+   },
+   "neff_w_gross_weights": 6.446997226354188,
+   "neff_w_100step_bins": 6.138172738287198,
+   "max_calls_per_slot": 2,
+   "calls_used": 16
+  },
+  {
+   "recipe": "R01_persona_active",
+   "round": 1,
+   "parents": [],
+   "description": "v1's persona card prompt plus an explicit activity requirement (tests whether the persona bots were diverse but idle).",
+   "score": 0.46870567056295775,
+   "score_ci95_tapes": [
+    0.4590720529373426,
+    0.4774820903772293
+   ],
+   "score_jackknife_se": 0.11571312756596493,
+   "neff_w": 7.499290729007324,
+   "neff_w_per_slot": 0.46870567056295775,
+   "kish": 14.433279241786092,
+   "ratio": 0.5195832910442119,
+   "median_activity": 3283.375,
+   "floor_ratio": 2.225338032464672,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {
+    "noise": 1
+   },
+   "neff_w_gross_weights": 4.647970356120155,
+   "neff_w_100step_bins": 5.386107827071065,
+   "max_calls_per_slot": 2,
+   "calls_used": 17
+  },
+  {
+   "recipe": "R04_channel",
+   "round": 1,
+   "parents": [],
+   "description": "Each bot must base its decisions mainly on one assigned part of the observation.",
+   "score": 0.4473284716994659,
+   "score_ci95_tapes": [
+    0.43936170501409705,
+    0.45477901823843353
+   ],
+   "score_jackknife_se": 0.10270708834324777,
+   "neff_w": 7.157255547191454,
+   "neff_w_per_slot": 0.4473284716994659,
+   "kish": 14.859601287514055,
+   "ratio": 0.48165865346639,
+   "median_activity": 4445.9,
+   "floor_ratio": 3.013250194855807,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {
+    "noise": 1
+   },
+   "neff_w_gross_weights": 5.762617851143275,
+   "neff_w_100step_bins": 6.503597836609884,
+   "max_calls_per_slot": 2,
+   "calls_used": 16
+  },
+  {
+   "recipe": "R19_seq_structured",
+   "round": 3,
+   "parents": [
+    "R13_critic_strict"
+   ],
+   "description": "R13_critic_strict without the critic and with R16's structured-list template: each bot's one-line strategy comment must name its main input, typical holding period and reaction, each new bot is asked to build on a combination that is rare or missing in the earlier list, and decisions must respond to market data rather than random draws or the step counter. At most two calls per slot. Same template as R16_critic_structured, so the pair isolates the critic.",
+   "score": 0.4195748264846556,
+   "score_ci95_tapes": [
+    0.4119477581564634,
+    0.42685431162312215
+   ],
+   "score_jackknife_se": 0.09367571587790316,
+   "neff_w": 6.71319722375449,
+   "neff_w_per_slot": 0.4195748264846556,
+   "kish": 15.448452715693781,
+   "ratio": 0.4345546668848385,
+   "median_activity": 4291.6,
+   "floor_ratio": 2.9086719305974453,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 6.716385548028304,
+   "neff_w_100step_bins": 5.049817118590655,
+   "max_calls_per_slot": 2,
+   "calls_used": 16
+  },
+  {
+   "recipe": "R03_taxonomy",
+   "round": 1,
+   "parents": [],
+   "description": "A strategy family assigned from a written taxonomy of distinct families, plus the activity requirement.",
+   "score": 0.4101866173540096,
+   "score_ci95_tapes": [
+    0.3989376882250576,
+    0.42056744628925286
+   ],
+   "score_jackknife_se": 0.09952150614467119,
+   "neff_w": 6.562985877664153,
+   "neff_w_per_slot": 0.4101866173540096,
+   "kish": 15.320820095097103,
+   "ratio": 0.4283704029501925,
+   "median_activity": 4217.1,
+   "floor_ratio": 2.858178860686571,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 5.278513731612774,
+   "neff_w_100step_bins": 5.6678227443784035,
+   "max_calls_per_slot": 2,
+   "calls_used": 17
+  },
+  {
+   "recipe": "R02_plain_active",
+   "round": 1,
+   "parents": [],
+   "description": "Control: v1's plain prompt plus the activity requirement. Expected to be active but correlated.",
+   "score": 0.21073958859921663,
+   "score_ci95_tapes": [
+    0.20630095183873623,
+    0.21521745074997636
+   ],
+   "score_jackknife_se": 0.02973994296321097,
+   "neff_w": 3.371833417587466,
+   "neff_w_per_slot": 0.21073958859921663,
+   "kish": 15.739221137870764,
+   "ratio": 0.21423127536307143,
+   "median_activity": 4111.45,
+   "floor_ratio": 2.786573587719001,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 3.3053561532682885,
+   "neff_w_100step_bins": 3.363224659783623,
+   "max_calls_per_slot": 2,
+   "calls_used": 19
+  },
+  {
+   "recipe": "R10_crowd_aware",
+   "round": 1,
+   "parents": [],
+   "description": "Told that the market is crowded with AI-written bots that run the usual designs, and asked not to behave like them.",
+   "score": 0.18302611395555884,
+   "score_ci95_tapes": [
+    0.18010114886529002,
+    0.18593043161652684
+   ],
+   "score_jackknife_se": 0.04048376075579903,
+   "neff_w": 2.9284178232889415,
+   "neff_w_per_slot": 0.18302611395555884,
+   "kish": 15.851467486395602,
+   "ratio": 0.18474111786824993,
+   "median_activity": 4125.575,
+   "floor_ratio": 2.7961469382222375,
+   "floor_met": true,
+   "n_valid": 16,
+   "n_slots": 16,
+   "idle_by_reason": {},
+   "neff_w_gross_weights": 2.540848535817865,
+   "neff_w_100step_bins": 2.1012324395879554,
+   "max_calls_per_slot": 2,
+   "calls_used": 17
+  }
+ ],
+ "top4": [
+  "R17_critic_tight",
+  "R13_critic_strict",
+  "R11_critic_horizon",
+  "R12_seq_horizon"
+ ]
+}

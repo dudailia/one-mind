@@ -1,0 +1,211 @@
+{
+ "winner": "R17_critic_tight",
+ "score": 0.8442550350191307,
+ "calls_used_total": 443,
+ "budget_left": 257,
+ "eligible": [
+  "R17_critic_tight",
+  "R13_critic_strict",
+  "R11_critic_horizon",
+  "R12_seq_horizon",
+  "R16_critic_structured",
+  "R07_critic",
+  "R14_persona_seq_horizon",
+  "R15_seq_channel_horizon",
+  "R05_horizon",
+  "R06_sequential",
+  "R09_persona_constraints",
+  "R18_seq_horizon_guarded",
+  "R20_seq_horizon_structured",
+  "R08_factorial",
+  "R01_persona_active",
+  "R04_channel",
+  "R19_seq_structured",
+  "R03_taxonomy",
+  "R02_plain_active",
+  "R10_crowd_aware"
+ ],
+ "ineligible": [],
+ "all_scores": [
+  {
+   "recipe": "R17_critic_tight",
+   "round": 3,
+   "score": 0.8442550350191307,
+   "score_jackknife_se": 0.050659520817971884,
+   "neff_w": 13.508080560306091,
+   "median_activity": 4026.725,
+   "floor_met": true
+  },
+  {
+   "recipe": "R13_critic_strict",
+   "round": 2,
+   "score": 0.8423243320242259,
+   "score_jackknife_se": 0.04379223468196318,
+   "neff_w": 13.477189312387614,
+   "median_activity": 4166.3,
+   "floor_met": true
+  },
+  {
+   "recipe": "R11_critic_horizon",
+   "round": 2,
+   "score": 0.8385820794145932,
+   "score_jackknife_se": 0.04590611921889388,
+   "neff_w": 13.41731327063349,
+   "median_activity": 3036.05,
+   "floor_met": true
+  },
+  {
+   "recipe": "R12_seq_horizon",
+   "round": 2,
+   "score": 0.7163602952581338,
+   "score_jackknife_se": 0.08412888163740698,
+   "neff_w": 11.461764724130141,
+   "median_activity": 2334.6000000000004,
+   "floor_met": true
+  },
+  {
+   "recipe": "R16_critic_structured",
+   "round": 3,
+   "score": 0.6842300685354366,
+   "score_jackknife_se": 0.0954998586756163,
+   "neff_w": 10.947681096566985,
+   "median_activity": 4033.025,
+   "floor_met": true
+  },
+  {
+   "recipe": "R07_critic",
+   "round": 1,
+   "score": 0.6690615931432528,
+   "score_jackknife_se": 0.09509222118349688,
+   "neff_w": 10.704985490292044,
+   "median_activity": 4286.1,
+   "floor_met": true
+  },
+  {
+   "recipe": "R14_persona_seq_horizon",
+   "round": 2,
+   "score": 0.6424490124861763,
+   "score_jackknife_se": 0.0898323073444209,
+   "neff_w": 10.27918419977882,
+   "median_activity": 3076.475,
+   "floor_met": true
+  },
+  {
+   "recipe": "R15_seq_channel_horizon",
+   "round": 2,
+   "score": 0.6296647201228844,
+   "score_jackknife_se": 0.09876808170512014,
+   "neff_w": 10.074635521966151,
+   "median_activity": 3852.8,
+   "floor_met": true
+  },
+  {
+   "recipe": "R05_horizon",
+   "round": 1,
+   "score": 0.6268026736830726,
+   "score_jackknife_se": 0.053016217415610016,
+   "neff_w": 10.028842778929162,
+   "median_activity": 3319.6,
+   "floor_met": true
+  },
+  {
+   "recipe": "R06_sequential",
+   "round": 1,
+   "score": 0.6070793988880127,
+   "score_jackknife_se": 0.1387953076824707,
+   "neff_w": 9.713270382208202,
+   "median_activity": 3850.5,
+   "floor_met": true
+  },
+  {
+   "recipe": "R09_persona_constraints",
+   "round": 1,
+   "score": 0.5450992498344438,
+   "score_jackknife_se": 0.11998913277205149,
+   "neff_w": 8.7215879973511,
+   "median_activity": 3046.275,
+   "floor_met": true
+  },
+  {
+   "recipe": "R18_seq_horizon_guarded",
+   "round": 3,
+   "score": 0.5438488899084415,
+   "score_jackknife_se": 0.12258848766149667,
+   "neff_w": 8.701582238535064,
+   "median_activity": 3248.35,
+   "floor_met": true
+  },
+  {
+   "recipe": "R20_seq_horizon_structured",
+   "round": 3,
+   "score": 0.5380866778149502,
+   "score_jackknife_se": 0.10429364224571568,
+   "neff_w": 8.609386845039204,
+   "median_activity": 3001.4,
+   "floor_met": true
+  },
+  {
+   "recipe": "R08_factorial",
+   "round": 1,
+   "score": 0.5089405390043543,
+   "score_jackknife_se": 0.09636591299421253,
+   "neff_w": 8.14304862406967,
+   "median_activity": 3547.6000000000004,
+   "floor_met": true
+  },
+  {
+   "recipe": "R01_persona_active",
+   "round": 1,
+   "score": 0.46870567056295775,
+   "score_jackknife_se": 0.11571312756596493,
+   "neff_w": 7.499290729007324,
+   "median_activity": 3283.375,
+   "floor_met": true
+  },
+  {
+   "recipe": "R04_channel",
+   "round": 1,
+   "score": 0.4473284716994659,
+   "score_jackknife_se": 0.10270708834324777,
+   "neff_w": 7.157255547191454,
+   "median_activity": 4445.9,
+   "floor_met": true
+  },
+  {
+   "recipe": "R19_seq_structured",
+   "round": 3,
+   "score": 0.4195748264846556,
+   "score_jackknife_se": 0.09367571587790316,
+   "neff_w": 6.71319722375449,
+   "median_activity": 4291.6,
+   "floor_met": true
+  },
+  {
+   "recipe": "R03_taxonomy",
+   "round": 1,
+   "score": 0.4101866173540096,
+   "score_jackknife_se": 0.09952150614467119,
+   "neff_w": 6.562985877664153,
+   "median_activity": 4217.1,
+   "floor_met": true
+  },
+  {
+   "recipe": "R02_plain_active",
+   "round": 1,
+   "score": 0.21073958859921663,
+   "score_jackknife_se": 0.02973994296321097,
+   "neff_w": 3.371833417587466,
+   "median_activity": 4111.45,
+   "floor_met": true
+  },
+  {
+   "recipe": "R10_crowd_aware",
+   "round": 1,
+   "score": 0.18302611395555884,
+   "score_jackknife_se": 0.04048376075579903,
+   "neff_w": 2.9284178232889415,
+   "median_activity": 4125.575,
+   "floor_met": true
+  }
+ ]
+}

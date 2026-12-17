@@ -1,0 +1,127 @@
+{
+ "recipe": "R16_critic_structured",
+ "round": 3,
+ "parents": [
+  "R13_critic_strict"
+ ],
+ "description": "R13's critic loop unchanged (|r| > 0.3, activity < 25% of steps, noise- or clock-driven; one revision), with a template built for long lists: each bot's one-line strategy comment must name its main input, typical holding period and reaction (follow or fade), and each new bot is asked to find which combinations are common or missing in the earlier list and build on a rare or missing one, instead of ruling out entries one by one. Adds R14/R15's sentence that decisions must respond to market data, not random draws or the step counter. Same template as R19_seq_structured, so the pair isolates the critic.",
+ "neff_w": 10.947681096566985,
+ "neff_w_per_slot": 0.6842300685354366,
+ "median_activity": 4033.025,
+ "reference_median_activity": 1475.4499999999998,
+ "floor_ratio": 2.7334203124470506,
+ "floor_met": true,
+ "score": 0.6842300685354366,
+ "score_ci95_tapes": [
+  0.6763117370337275,
+  0.6903590587784086
+ ],
+ "score_jackknife_se": 0.0954998586756163,
+ "neff_w_gross_weights": 9.22111415998581,
+ "neff_w_100step_bins": 8.395361772041335,
+ "max_calls_per_slot": 3,
+ "calls_used": 27,
+ "kish": 15.499923595667072,
+ "ratio": 0.7063054878301049,
+ "n_slots": 16,
+ "n_valid": 16,
+ "idle_by_reason": {},
+ "bots": {
+  "R16_critic_structured_s01": {
+   "activity": 4091.45,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0019466743636183841
+  },
+  "R16_critic_structured_s02": {
+   "activity": 1560.3,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0045497937652994765
+  },
+  "R16_critic_structured_s03": {
+   "activity": 3987.2,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0037509792989564926
+  },
+  "R16_critic_structured_s04": {
+   "activity": 4162.85,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0015064514545800659
+  },
+  "R16_critic_structured_s05": {
+   "activity": 4198.65,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0006246655104059348
+  },
+  "R16_critic_structured_s06": {
+   "activity": 4762.05,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.007475086478869264
+  },
+  "R16_critic_structured_s07": {
+   "activity": 3724.5,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.004843669638236766
+  },
+  "R16_critic_structured_s08": {
+   "activity": 4424.65,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.00230706046787953
+  },
+  "R16_critic_structured_s09": {
+   "activity": 4083.1,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.002448129086565057
+  },
+  "R16_critic_structured_s10": {
+   "activity": 3690.6,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0018801560977124434
+  },
+  "R16_critic_structured_s11": {
+   "activity": 3525.4,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0038105121441441253
+  },
+  "R16_critic_structured_s12": {
+   "activity": 4060.5,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.002595712195901057
+  },
+  "R16_critic_structured_s13": {
+   "activity": 3935.0,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0006606617247240495
+  },
+  "R16_critic_structured_s14": {
+   "activity": 4885.25,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": 0.0019686227252346997
+  },
+  "R16_critic_structured_s15": {
+   "activity": 3746.75,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.0018157421758845254
+  },
+  "R16_critic_structured_s16": {
+   "activity": 4005.55,
+   "idle_reason": "",
+   "self_agreement": 1.0,
+   "clock_agreement": -0.00015744395794225222
+  }
+ }
+}
