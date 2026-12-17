@@ -37,3 +37,8 @@ and count toward both caps, as designed.
 Note on the winner: R17_critic_tight is sequential with a critic and makes no per-slot assignment, so its recipe seed
 does not change any prompt; W2 differs from W only through fresh model sampling and its own sequence of earlier bots.
 W2 was generated after W and before any held-out evaluation; its slots are named W201–W240.
+
+## Added exploratory analysis: W2 in the closed-loop runs (2026-12-17)
+The pre-registered closed-loop pools are W, C, P, N and background-only. W2 (the replication pool) was added to both
+closed-loop runs (`final-cl`, `final-cl-band`) as an exploratory comparison; it is reported with that label and is not
+part of any pre-registered secondary measure.

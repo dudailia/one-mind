@@ -272,7 +272,7 @@
   "models_reported": [
    "claude-opus-5-5"
   ],
-  "n_search_calls": 431,
+  "n_search_calls": 443,
   "n_usage_limit": 70,
   "reference": {
    "C": {
@@ -1036,8 +1036,241 @@
     "neff_w_per_slot": 0.08715431461979037
    }
   },
-  "winner": null,
+  "winner": {
+   "winner": "R17_critic_tight",
+   "score": 0.8442550350191307,
+   "calls_used_total": 443,
+   "budget_left": 257,
+   "eligible": [
+    "R17_critic_tight",
+    "R13_critic_strict",
+    "R11_critic_horizon",
+    "R12_seq_horizon",
+    "R16_critic_structured",
+    "R07_critic",
+    "R14_persona_seq_horizon",
+    "R15_seq_channel_horizon",
+    "R05_horizon",
+    "R06_sequential",
+    "R09_persona_constraints",
+    "R18_seq_horizon_guarded",
+    "R20_seq_horizon_structured",
+    "R08_factorial",
+    "R01_persona_active",
+    "R04_channel",
+    "R19_seq_structured",
+    "R03_taxonomy",
+    "R02_plain_active",
+    "R10_crowd_aware"
+   ],
+   "ineligible": [],
+   "all_scores": [
+    {
+     "recipe": "R17_critic_tight",
+     "round": 3,
+     "score": 0.8442550350191307,
+     "score_jackknife_se": 0.050659520817971884,
+     "neff_w": 13.508080560306091,
+     "median_activity": 4026.725,
+     "floor_met": true
+    },
+    {
+     "recipe": "R13_critic_strict",
+     "round": 2,
+     "score": 0.8423243320242259,
+     "score_jackknife_se": 0.04379223468196318,
+     "neff_w": 13.477189312387614,
+     "median_activity": 4166.3,
+     "floor_met": true
+    },
+    {
+     "recipe": "R11_critic_horizon",
+     "round": 2,
+     "score": 0.8385820794145932,
+     "score_jackknife_se": 0.04590611921889388,
+     "neff_w": 13.41731327063349,
+     "median_activity": 3036.05,
+     "floor_met": true
+    },
+    {
+     "recipe": "R12_seq_horizon",
+     "round": 2,
+     "score": 0.7163602952581338,
+     "score_jackknife_se": 0.08412888163740698,
+     "neff_w": 11.461764724130141,
+     "median_activity": 2334.6000000000004,
+     "floor_met": true
+    },
+    {
+     "recipe": "R16_critic_structured",
+     "round": 3,
+     "score": 0.6842300685354366,
+     "score_jackknife_se": 0.0954998586756163,
+     "neff_w": 10.947681096566985,
+     "median_activity": 4033.025,
+     "floor_met": true
+    },
+    {
+     "recipe": "R07_critic",
+     "round": 1,
+     "score": 0.6690615931432528,
+     "score_jackknife_se": 0.09509222118349688,
+     "neff_w": 10.704985490292044,
+     "median_activity": 4286.1,
+     "floor_met": true
+    },
+    {
+     "recipe": "R14_persona_seq_horizon",
+     "round": 2,
+     "score": 0.6424490124861763,
+     "score_jackknife_se": 0.0898323073444209,
+     "neff_w": 10.27918419977882,
+     "median_activity": 3076.475,
+     "floor_met": true
+    },
+    {
+     "recipe": "R15_seq_channel_horizon",
+     "round": 2,
+     "score": 0.6296647201228844,
+     "score_jackknife_se": 0.09876808170512014,
+     "neff_w": 10.074635521966151,
+     "median_activity": 3852.8,
+     "floor_met": true
+    },
+    {
+     "recipe": "R05_horizon",
+     "round": 1,
+     "score": 0.6268026736830726,
+     "score_jackknife_se": 0.053016217415610016,
+     "neff_w": 10.028842778929162,
+     "median_activity": 3319.6,
+     "floor_met": true
+    },
+    {
+     "recipe": "R06_sequential",
+     "round": 1,
+     "score": 0.6070793988880127,
+     "score_jackknife_se": 0.1387953076824707,
+     "neff_w": 9.713270382208202,
+     "median_activity": 3850.5,
+     "floor_met": true
+    },
+    {
+     "recipe": "R09_persona_constraints",
+     "round": 1,
+     "score": 0.5450992498344438,
+     "score_jackknife_se": 0.11998913277205149,
+     "neff_w": 8.7215879973511,
+     "median_activity": 3046.275,
+     "floor_met": true
+    },
+    {
+     "recipe": "R18_seq_horizon_guarded",
+     "round": 3,
+     "score": 0.5438488899084415,
+     "score_jackknife_se": 0.12258848766149667,
+     "neff_w": 8.701582238535064,
+     "median_activity": 3248.35,
+     "floor_met": true
+    },
+    {
+     "recipe": "R20_seq_horizon_structured",
+     "round": 3,
+     "score": 0.5380866778149502,
+     "score_jackknife_se": 0.10429364224571568,
+     "neff_w": 8.609386845039204,
+     "median_activity": 3001.4,
+     "floor_met": true
+    },
+    {
+     "recipe": "R08_factorial",
+     "round": 1,
+     "score": 0.5089405390043543,
+     "score_jackknife_se": 0.09636591299421253,
+     "neff_w": 8.14304862406967,
+     "median_activity": 3547.6000000000004,
+     "floor_met": true
+    },
+    {
+     "recipe": "R01_persona_active",
+     "round": 1,
+     "score": 0.46870567056295775,
+     "score_jackknife_se": 0.11571312756596493,
+     "neff_w": 7.499290729007324,
+     "median_activity": 3283.375,
+     "floor_met": true
+    },
+    {
+     "recipe": "R04_channel",
+     "round": 1,
+     "score": 0.4473284716994659,
+     "score_jackknife_se": 0.10270708834324777,
+     "neff_w": 7.157255547191454,
+     "median_activity": 4445.9,
+     "floor_met": true
+    },
+    {
+     "recipe": "R19_seq_structured",
+     "round": 3,
+     "score": 0.4195748264846556,
+     "score_jackknife_se": 0.09367571587790316,
+     "neff_w": 6.71319722375449,
+     "median_activity": 4291.6,
+     "floor_met": true
+    },
+    {
+     "recipe": "R03_taxonomy",
+     "round": 1,
+     "score": 0.4101866173540096,
+     "score_jackknife_se": 0.09952150614467119,
+     "neff_w": 6.562985877664153,
+     "median_activity": 4217.1,
+     "floor_met": true
+    },
+    {
+     "recipe": "R02_plain_active",
+     "round": 1,
+     "score": 0.21073958859921663,
+     "score_jackknife_se": 0.02973994296321097,
+     "neff_w": 3.371833417587466,
+     "median_activity": 4111.45,
+     "floor_met": true
+    },
+    {
+     "recipe": "R10_crowd_aware",
+     "round": 1,
+     "score": 0.18302611395555884,
+     "score_jackknife_se": 0.04048376075579903,
+     "neff_w": 2.9284178232889415,
+     "median_activity": 4125.575,
+     "floor_met": true
+    }
+   ]
+  },
   "recipes": [
+   {
+    "recipe": "R17_critic_tight",
+    "round": 3,
+    "parents": [
+     "R13_critic_strict"
+    ],
+    "description": "R13_critic_strict with only the critic's correlation threshold changed, from |r| > 0.3 to |r| > 0.2; template identical to R13 (and R06), activity threshold (25% of steps) and one revision unchanged. A dose-response test of the critic threshold.",
+    "score": 0.8442550350191307,
+    "score_jackknife_se": 0.050659520817971884,
+    "score_ci95_tapes": [
+     0.8361098430744691,
+     0.8481394435078271
+    ],
+    "neff_w": 13.508080560306091,
+    "kish": 15.495406491406518,
+    "median_activity": 4026.725,
+    "floor_met": true,
+    "n_valid": 16,
+    "n_slots": 16,
+    "idle_by_reason": {},
+    "neff_w_100step_bins": 13.576327029509013,
+    "neff_w_gross_weights": 11.582762784220824
+   },
    {
     "recipe": "R13_critic_strict",
     "round": 2,
@@ -1112,6 +1345,29 @@
     },
     "neff_w_100step_bins": 8.097155940653906,
     "neff_w_gross_weights": 9.0580545436354
+   },
+   {
+    "recipe": "R16_critic_structured",
+    "round": 3,
+    "parents": [
+     "R13_critic_strict"
+    ],
+    "description": "R13's critic loop unchanged (|r| > 0.3, activity < 25% of steps, noise- or clock-driven; one revision), with a template built for long lists: each bot's one-line strategy comment must name its main input, typical holding period and reaction (follow or fade), and each new bot is asked to find which combinations are common or missing in the earlier list and build on a rare or missing one, instead of ruling out entries one by one. Adds R14/R15's sentence that decisions must respond to market data, not random draws or the step counter. Same template as R19_seq_structured, so the pair isolates the critic.",
+    "score": 0.6842300685354366,
+    "score_jackknife_se": 0.0954998586756163,
+    "score_ci95_tapes": [
+     0.6763117370337275,
+     0.6903590587784086
+    ],
+    "neff_w": 10.947681096566985,
+    "kish": 15.499923595667072,
+    "median_activity": 4033.025,
+    "floor_met": true,
+    "n_valid": 16,
+    "n_slots": 16,
+    "idle_by_reason": {},
+    "neff_w_100step_bins": 8.395361772041335,
+    "neff_w_gross_weights": 9.22111415998581
    },
    {
     "recipe": "R07_critic",
@@ -1249,6 +1505,52 @@
     "neff_w_gross_weights": 6.464853892707991
    },
    {
+    "recipe": "R18_seq_horizon_guarded",
+    "round": 3,
+    "parents": [
+     "R12_seq_horizon"
+    ],
+    "description": "R12_seq_horizon (assigned holding period plus sequential 'unlike these' list, no critic) with one added sentence, taken from R14/R15: decisions must respond to the market data in the observation, not to random draws or to the step counter. At most two calls per slot.",
+    "score": 0.5438488899084415,
+    "score_jackknife_se": 0.12258848766149667,
+    "score_ci95_tapes": [
+     0.5323233083556903,
+     0.5539687930616994
+    ],
+    "neff_w": 8.701582238535064,
+    "kish": 14.314662897539822,
+    "median_activity": 3248.35,
+    "floor_met": true,
+    "n_valid": 16,
+    "n_slots": 16,
+    "idle_by_reason": {},
+    "neff_w_100step_bins": 8.612618972751452,
+    "neff_w_gross_weights": 5.728199997268904
+   },
+   {
+    "recipe": "R20_seq_horizon_structured",
+    "round": 3,
+    "parents": [
+     "R12_seq_horizon"
+    ],
+    "description": "R18_seq_horizon_guarded (R12 plus the market-data sentence) with the structured-list template of R16/R19: each bot's one-line strategy comment must name its main input, typical holding period and reaction, and each new bot is asked to find which information sources and reactions are common or missing among earlier bots with a similar holding period and build on a rare or missing one. No critic, at most two calls per slot.",
+    "score": 0.5380866778149502,
+    "score_jackknife_se": 0.10429364224571568,
+    "score_ci95_tapes": [
+     0.5308326952192058,
+     0.5442965467555226
+    ],
+    "neff_w": 8.609386845039204,
+    "kish": 13.626439284389937,
+    "median_activity": 3001.4,
+    "floor_met": true,
+    "n_valid": 16,
+    "n_slots": 16,
+    "idle_by_reason": {},
+    "neff_w_100step_bins": 7.0976316061441995,
+    "neff_w_gross_weights": 5.725547212811069
+   },
+   {
     "recipe": "R08_factorial",
     "round": 1,
     "parents": [],
@@ -1318,6 +1620,29 @@
     "neff_w_gross_weights": 5.762617851143275
    },
    {
+    "recipe": "R19_seq_structured",
+    "round": 3,
+    "parents": [
+     "R13_critic_strict"
+    ],
+    "description": "R13_critic_strict without the critic and with R16's structured-list template: each bot's one-line strategy comment must name its main input, typical holding period and reaction, each new bot is asked to build on a combination that is rare or missing in the earlier list, and decisions must respond to market data rather than random draws or the step counter. At most two calls per slot. Same template as R16_critic_structured, so the pair isolates the critic.",
+    "score": 0.4195748264846556,
+    "score_jackknife_se": 0.09367571587790316,
+    "score_ci95_tapes": [
+     0.4119477581564634,
+     0.42685431162312215
+    ],
+    "neff_w": 6.71319722375449,
+    "kish": 15.448452715693781,
+    "median_activity": 4291.6,
+    "floor_met": true,
+    "n_valid": 16,
+    "n_slots": 16,
+    "idle_by_reason": {},
+    "neff_w_100step_bins": 5.049817118590655,
+    "neff_w_gross_weights": 6.716385548028304
+   },
+   {
     "recipe": "R03_taxonomy",
     "round": 1,
     "parents": [],
@@ -1382,7 +1707,558 @@
    }
   ]
  },
- "final": null,
+ "final": {
+  "run_id": "final",
+  "tapes": "held-out tapes, seeds 9000-9029 (30 x 5000 steps)",
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "guards": {
+   "winner": "R17_critic_tight",
+   "binding_changed_since_lock": [
+    "v2/gen.py"
+   ],
+   "head": "01252154a2d6d4017d5df4abd9bae8d96090b6b4"
+  },
+  "pools": {
+   "W": {
+    "neff_w": 25.46955803141494,
+    "kish": 39.11068967420067,
+    "ratio": 0.6512173076870058,
+    "median_activity": 4387.866666666667,
+    "neff_w_ci95": [
+     25.180849573883005,
+     25.62722987416893
+    ],
+    "n_slots": 40,
+    "n_valid": 40,
+    "idle_by_reason": {}
+   },
+   "C": {
+    "neff_w": 6.82419579567198,
+    "kish": 24.364395841793524,
+    "ratio": 0.2800888575273465,
+    "median_activity": 1471.05,
+    "neff_w_ci95": [
+     6.513556205653896,
+     7.161368391145086
+    ],
+    "n_slots": 40,
+    "n_valid": 40,
+    "idle_by_reason": {}
+   },
+   "P": {
+    "neff_w": 5.293419299112645,
+    "kish": 8.752037385355374,
+    "ratio": 0.6048213765597057,
+    "median_activity": 65.01666666666667,
+    "neff_w_ci95": [
+     5.192466376067482,
+     5.393976311871345
+    ],
+    "n_slots": 40,
+    "n_valid": 40,
+    "idle_by_reason": {
+     "zero_variance": 2,
+     "noise": 1,
+     "clock": 3
+    }
+   },
+   "N": {
+    "neff_w": 3.4923428911052428,
+    "kish": 39.5285160621967,
+    "ratio": 0.08834996197707413,
+    "median_activity": 3996.6,
+    "neff_w_ci95": [
+     3.4047318876060233,
+     3.5753299975993587
+    ],
+    "n_slots": 40,
+    "n_valid": 40,
+    "idle_by_reason": {}
+   },
+   "W2": {
+    "neff_w": 32.524734495315876,
+    "kish": 39.150394730413694,
+    "ratio": 0.8307638969997224,
+    "median_activity": 4657.05,
+    "neff_w_ci95": [
+     32.267930039834916,
+     32.57735994372017
+    ],
+    "n_slots": 40,
+    "n_valid": 40,
+    "idle_by_reason": {}
+   }
+  },
+  "primary": {
+   "activity_floor": {
+    "W": 4387.866666666667,
+    "C": 1471.05,
+    "met": true
+   },
+   "H4_W_vs_C": {
+    "point": 18.64536223574296,
+    "ci95": [
+     18.274571806861687,
+     18.88144250143625
+    ],
+    "ci_bonferroni_97_5": [
+     18.22419938606946,
+     18.915021966542948
+    ],
+    "label": "supported"
+   },
+   "H5_W_vs_P": {
+    "point": 20.176138732302295,
+    "ci95": [
+     19.885060156237998,
+     20.335721578292123
+    ],
+    "ci_bonferroni_97_5": [
+     19.85053206355419,
+     20.36185956954319
+    ],
+    "label": "supported"
+   },
+   "W_beats_both": true
+  },
+  "robustness": {
+   "H4_W_vs_C": {
+    "gross_change_weights": {
+     "point": 15.953546150361738,
+     "ci95": [
+      15.62559420439837,
+      16.1737548367476
+     ],
+     "ci_bonferroni_97_5": [
+      15.581119636287012,
+      16.21555461384521
+     ],
+     "label": "supported"
+    },
+    "bins_100": {
+     "point": 17.084552788473903,
+     "ci95": [
+      16.121531328390677,
+      17.22729587705283
+     ],
+     "ci_bonferroni_97_5": [
+      16.023834663203097,
+      17.28530715404922
+     ],
+     "label": "supported"
+    },
+    "final_label": "supported"
+   },
+   "H5_W_vs_P": {
+    "gross_change_weights": {
+     "point": 17.464876362216913,
+     "ci95": [
+      17.163984210680606,
+      17.664422380582387
+     ],
+     "ci_bonferroni_97_5": [
+      17.1204031260256,
+      17.696709169953472
+     ],
+     "label": "supported"
+    },
+    "bins_100": {
+     "point": 17.55104485267229,
+     "ci95": [
+      16.53728918425984,
+      17.75305643571101
+     ],
+     "ci_bonferroni_97_5": [
+      16.43643956470337,
+      17.831299309496984
+     ],
+     "label": "supported"
+    },
+    "final_label": "supported"
+   },
+   "ratio_W_minus_C": {
+    "point": 0.3711284501596593,
+    "ci95": [
+     0.3570773767567678,
+     0.381084914148664
+    ],
+    "qualifier_required": false
+   }
+  },
+  "secondary": {
+   "W_vs_N": {
+    "point": 21.9772151403097,
+    "ci95": [
+     21.690030031729,
+     22.13082055037375
+    ],
+    "ci_bonferroni_97_5": [
+     21.653272607580913,
+     22.160328541496444
+    ],
+    "label": "supported"
+   },
+   "unweighted_neff_norm_v1_metric": {
+    "W": {
+     "neff": 26.43279982113669,
+     "n_included": 40,
+     "neff_norm": 0.6608199955284173,
+     "mean_corr": 0.007744549288536431,
+     "n_bots": 40
+    },
+    "C": {
+     "neff": 14.643872244458619,
+     "n_included": 40,
+     "neff_norm": 0.36609680611146544,
+     "mean_corr": 0.018052643107293074,
+     "n_bots": 40
+    },
+    "P": {
+     "neff": 28.651827025151515,
+     "n_included": 38,
+     "neff_norm": 0.753995448030303,
+     "mean_corr": 0.012265428519099284,
+     "n_bots": 40
+    },
+    "N": {
+     "neff": 3.557251096647999,
+     "n_included": 40,
+     "neff_norm": 0.08893127741619997,
+     "mean_corr": 0.49533260775859683,
+     "n_bots": 40
+    },
+    "W2": {
+     "neff": 33.271258433573166,
+     "n_included": 40,
+     "neff_norm": 0.8317814608393291,
+     "mean_corr": 0.004841023585935348,
+     "n_bots": 40
+    }
+   },
+   "volume_weighted_neff": {
+    "W": 22.844909285870628,
+    "C": 8.062041085622608,
+    "P": 5.925475967970741,
+    "N": 3.3192807378297498,
+    "W2": 29.724584677945465
+   },
+   "guards_off": {
+    "W": {
+     "neff_w": 25.46955803141494,
+     "median_activity": 4387.866666666667
+    },
+    "C": {
+     "neff_w": 6.82419579567198,
+     "median_activity": 1471.05
+    },
+    "P": {
+     "neff_w": 5.318004138403528,
+     "median_activity": 65.01666666666667
+    },
+    "N": {
+     "neff_w": 3.4923428911052428,
+     "median_activity": 3996.6
+    },
+    "W2": {
+     "neff_w": 32.524734495315876,
+     "median_activity": 4657.05
+    }
+   },
+   "strict_guards": {
+    "W": {
+     "neff_w": 25.46955803141494,
+     "median_activity": 4387.866666666667
+    },
+    "C": {
+     "neff_w": 6.82419579567198,
+     "median_activity": 1471.05
+    },
+    "P": {
+     "neff_w": 5.180727597037807,
+     "median_activity": 15.700000000000001
+    },
+    "N": {
+     "neff_w": 3.4923428911052428,
+     "median_activity": 3996.6
+    },
+    "W2": {
+     "neff_w": 32.524734495315876,
+     "median_activity": 4657.05
+    }
+   },
+   "disattenuated": {
+    "W": 25.469486419553974,
+    "C": 6.824195795671988,
+    "P": 5.293155445566988,
+    "N": 3.492342891105242,
+    "W2": 32.45304141697529
+   },
+   "overfitting_check": {
+    "winner_search_score": 0.8442550350191307,
+    "W_heldout_score": 0.6367389507853736
+   },
+   "W2_vs_C": {
+    "point": 25.700538699643896,
+    "ci95": [
+     25.30675598347126,
+     25.86700262981457
+    ],
+    "ci_bonferroni_97_5": [
+     25.25970825625303,
+     25.896966652685766
+    ],
+    "label": "supported"
+   },
+   "W2_vs_P": {
+    "point": 27.23131519620323,
+    "ci95": [
+     27.000599717827306,
+     27.26121474795969
+    ],
+    "ci_bonferroni_97_5": [
+     26.976769130050045,
+     27.27376819300229
+    ],
+    "label": "supported"
+   }
+  },
+  "final-cl": {
+   "label": "locked v2 engine",
+   "aggregate": {
+    "W": {
+     "max_dev_mean": 0.03097893935418059,
+     "max_dev_median": 0.024816719502229356,
+     "excess_max_dev_mean": 0.020019318326449684,
+     "recovery_mean": 271.2,
+     "shock_filled_mean": 1103.98,
+     "init_failed_total": 0
+    },
+    "C": {
+     "max_dev_mean": 0.03642448316777675,
+     "max_dev_median": 0.03394762766628508,
+     "excess_max_dev_mean": 0.01985494664053336,
+     "recovery_mean": 173.8,
+     "shock_filled_mean": 1478.46,
+     "init_failed_total": 0
+    },
+    "P": {
+     "max_dev_mean": 0.03658409466505461,
+     "max_dev_median": 0.038423982449382374,
+     "excess_max_dev_mean": 0.02009194007394838,
+     "recovery_mean": 229.36,
+     "shock_filled_mean": 1877.7,
+     "init_failed_total": 0
+    },
+    "N": {
+     "max_dev_mean": 0.0678796766700515,
+     "max_dev_median": 0.06866244649651901,
+     "excess_max_dev_mean": 0.019106405631276503,
+     "recovery_mean": 622.92,
+     "shock_filled_mean": 1567.46,
+     "init_failed_total": 0
+    },
+    "none": {
+     "max_dev_mean": 0.015418584532451006,
+     "max_dev_median": 0.014230687473345015,
+     "excess_max_dev_mean": 0.008589408348680123,
+     "recovery_mean": 216.4,
+     "shock_filled_mean": 1872.12,
+     "init_failed_total": 0
+    },
+    "W2": {
+     "max_dev_mean": 0.019368138664499802,
+     "max_dev_median": 0.01482350144861943,
+     "excess_max_dev_mean": 0.008241953034073516,
+     "recovery_mean": 292.22,
+     "shock_filled_mean": 1272.12,
+     "init_failed_total": 0
+    }
+   },
+   "vs_C": {
+    "W-C": {
+     "point": -0.005445543813596157,
+     "ci95": [
+      -0.010957202052365642,
+      0.00013479052952230074
+     ]
+    },
+    "P-C": {
+     "point": 0.00015961149727785958,
+     "ci95": [
+      -0.004158247906667163,
+      0.004690534330563221
+     ]
+    },
+    "N-C": {
+     "point": 0.031455193502274756,
+     "ci95": [
+      0.02742517666451077,
+      0.03556026620125492
+     ]
+    },
+    "none-C": {
+     "point": -0.02100589863532575,
+     "ci95": [
+      -0.02477638219673355,
+      -0.017154476031250525
+     ]
+    },
+    "W2-C": {
+     "point": -0.01705634450327695,
+     "ci95": [
+      -0.021948327446893384,
+      -0.011987591463601071
+     ]
+    }
+   },
+   "neff_w": {
+    "W": {
+     "neff_w": 26.058141272635797,
+     "kish": 39.44738376967329,
+     "median_activity_per_3000_steps": 2694.26
+    },
+    "C": {
+     "neff_w": 6.921073193667566,
+     "kish": 27.422922829043806,
+     "median_activity_per_3000_steps": 768.54
+    },
+    "P": {
+     "neff_w": 7.041867495294714,
+     "kish": 9.461038476460214,
+     "median_activity_per_3000_steps": 65.59
+    },
+    "N": {
+     "neff_w": 6.193459322442273,
+     "kish": 32.23501467608489,
+     "median_activity_per_3000_steps": 657.86
+    },
+    "W2": {
+     "neff_w": 30.57762746023129,
+     "kish": 39.620117437231585,
+     "median_activity_per_3000_steps": 2784.4
+    }
+   }
+  },
+  "final-cl-band": {
+   "label": "band-only variant (exploratory)",
+   "aggregate": {
+    "W": {
+     "max_dev_mean": 0.016305868661875732,
+     "max_dev_median": 0.015510937172987392,
+     "excess_max_dev_mean": 0.005578981555249091,
+     "recovery_mean": 365.2,
+     "shock_filled_mean": 1150.16,
+     "init_failed_total": 0
+    },
+    "C": {
+     "max_dev_mean": 0.02397799009458929,
+     "max_dev_median": 0.02383905969637724,
+     "excess_max_dev_mean": 0.006962899650418238,
+     "recovery_mean": 200.22,
+     "shock_filled_mean": 1568.32,
+     "init_failed_total": 0
+    },
+    "P": {
+     "max_dev_mean": 0.03682857017032705,
+     "max_dev_median": 0.03865628340543839,
+     "excess_max_dev_mean": 0.025607948802111036,
+     "recovery_mean": 243.08,
+     "shock_filled_mean": 1891.28,
+     "init_failed_total": 0
+    },
+    "N": {
+     "max_dev_mean": 0.030492329798229637,
+     "max_dev_median": 0.030533234919619356,
+     "excess_max_dev_mean": 0.0105593088632246,
+     "recovery_mean": 454.88,
+     "shock_filled_mean": 2000.0,
+     "init_failed_total": 0
+    },
+    "none": {
+     "max_dev_mean": 0.014993320438471881,
+     "max_dev_median": 0.014231804473900173,
+     "excess_max_dev_mean": 0.008165848902236596,
+     "recovery_mean": 226.66,
+     "shock_filled_mean": 1871.82,
+     "init_failed_total": 0
+    },
+    "W2": {
+     "max_dev_mean": 0.014412326460974907,
+     "max_dev_median": 0.01367706387274066,
+     "excess_max_dev_mean": 0.0035691267786156565,
+     "recovery_mean": 321.72,
+     "shock_filled_mean": 1254.6,
+     "init_failed_total": 0
+    }
+   },
+   "vs_C": {
+    "W-C": {
+     "point": -0.007672121432713553,
+     "ci95": [
+      -0.00896199790220835,
+      -0.006386511459221275
+     ]
+    },
+    "P-C": {
+     "point": 0.012850580075737764,
+     "ci95": [
+      0.01061951256769357,
+      0.014856065892711469
+     ]
+    },
+    "N-C": {
+     "point": 0.0065143397036403535,
+     "ci95": [
+      0.005147609096962926,
+      0.007865943588360699
+     ]
+    },
+    "none-C": {
+     "point": -0.008984669656117399,
+     "ci95": [
+      -0.010027374722684682,
+      -0.007891174059684813
+     ]
+    },
+    "W2-C": {
+     "point": -0.009565663633614378,
+     "ci95": [
+      -0.010754022690766776,
+      -0.008315783291539185
+     ]
+    }
+   },
+   "neff_w": {
+    "W": {
+     "neff_w": 25.914013451954155,
+     "kish": 39.483187282718085,
+     "median_activity_per_3000_steps": 2690.29
+    },
+    "C": {
+     "neff_w": 7.0440783681010934,
+     "kish": 27.389571174791595,
+     "median_activity_per_3000_steps": 789.12
+    },
+    "P": {
+     "neff_w": 6.996657075911009,
+     "kish": 9.42211687045337,
+     "median_activity_per_3000_steps": 64.55
+    },
+    "N": {
+     "neff_w": 5.378624366758141,
+     "kish": 31.347689892612927,
+     "median_activity_per_3000_steps": 688.3199999999999
+    },
+    "W2": {
+     "neff_w": 29.953504863188595,
+     "kish": 39.60024817754838,
+     "median_activity_per_3000_steps": 2785.13
+    }
+   }
+  }
+ },
  "scanner_summary": {
   "run_id": "scan-archive",
   "built_at": null,

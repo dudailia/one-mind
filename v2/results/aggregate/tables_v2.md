@@ -27,22 +27,32 @@ Locked engine, pool N: 49 of 50 seeds with max deviation above 0.05.
 
 ## Phase 17 — search (search tapes 7000–7019 only)
 
-Search calls: 287 of 520 (including 47 usage-limit replies, DV1). Recipes scored: 10.
+Search calls: 443 of 520 (including 70 usage-limit replies: no model ran; they count toward the cap; DV1). Recipes scored: 20.
 
 S = activity-weighted N_eff / 16 × min(1, median activity / C's median activity). SE = leave-one-bot-out jackknife.
 
 | rank | recipe | round | S | SE | N_eff_w | ceiling | median activity | N_eff_w (100-step bins) | valid |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | R07_critic | 1 | 0.669 | 0.095 | 10.70 | 15.79 | 4286 | 9.54 | 16/16 |
-| 2 | R05_horizon | 1 | 0.627 | 0.053 | 10.03 | 15.45 | 3320 | 5.82 | 16/16 |
-| 3 | R06_sequential | 1 | 0.607 | 0.139 | 9.71 | 15.63 | 3850 | 9.09 | 16/16 |
-| 4 | R09_persona_constraints | 1 | 0.545 | 0.120 | 8.72 | 12.00 | 3046 | 7.91 | 16/16 |
-| 5 | R08_factorial | 1 | 0.509 | 0.096 | 8.14 | 13.33 | 3548 | 6.14 | 16/16 |
-| 6 | R01_persona_active | 1 | 0.469 | 0.116 | 7.50 | 14.43 | 3283 | 5.39 | 16/16 |
-| 7 | R04_channel | 1 | 0.447 | 0.103 | 7.16 | 14.86 | 4446 | 6.50 | 16/16 |
-| 8 | R03_taxonomy | 1 | 0.410 | 0.100 | 6.56 | 15.32 | 4217 | 5.67 | 16/16 |
-| 9 | R02_plain_active | 1 | 0.211 | 0.030 | 3.37 | 15.74 | 4111 | 3.36 | 16/16 |
-| 10 | R10_crowd_aware | 1 | 0.183 | 0.040 | 2.93 | 15.85 | 4126 | 2.10 | 16/16 |
+| 1 | R17_critic_tight | 3 | 0.844 | 0.051 | 13.51 | 15.50 | 4027 | 13.58 | 16/16 |
+| 2 | R13_critic_strict | 2 | 0.842 | 0.044 | 13.48 | 15.88 | 4166 | 13.46 | 16/16 |
+| 3 | R11_critic_horizon | 2 | 0.839 | 0.046 | 13.42 | 15.06 | 3036 | 11.65 | 16/16 |
+| 4 | R12_seq_horizon | 2 | 0.716 | 0.084 | 11.46 | 12.40 | 2335 | 8.10 | 16/16 |
+| 5 | R16_critic_structured | 3 | 0.684 | 0.095 | 10.95 | 15.50 | 4033 | 8.40 | 16/16 |
+| 6 | R07_critic | 1 | 0.669 | 0.095 | 10.70 | 15.79 | 4286 | 9.54 | 16/16 |
+| 7 | R14_persona_seq_horizon | 2 | 0.642 | 0.090 | 10.28 | 13.74 | 3076 | 8.62 | 16/16 |
+| 8 | R15_seq_channel_horizon | 2 | 0.630 | 0.099 | 10.07 | 15.65 | 3853 | 7.86 | 16/16 |
+| 9 | R05_horizon | 1 | 0.627 | 0.053 | 10.03 | 15.45 | 3320 | 5.82 | 16/16 |
+| 10 | R06_sequential | 1 | 0.607 | 0.139 | 9.71 | 15.63 | 3850 | 9.09 | 16/16 |
+| 11 | R09_persona_constraints | 1 | 0.545 | 0.120 | 8.72 | 12.00 | 3046 | 7.91 | 16/16 |
+| 12 | R18_seq_horizon_guarded | 3 | 0.544 | 0.123 | 8.70 | 14.31 | 3248 | 8.61 | 16/16 |
+| 13 | R20_seq_horizon_structured | 3 | 0.538 | 0.104 | 8.61 | 13.63 | 3001 | 7.10 | 16/16 |
+| 14 | R08_factorial | 1 | 0.509 | 0.096 | 8.14 | 13.33 | 3548 | 6.14 | 16/16 |
+| 15 | R01_persona_active | 1 | 0.469 | 0.116 | 7.50 | 14.43 | 3283 | 5.39 | 16/16 |
+| 16 | R04_channel | 1 | 0.447 | 0.103 | 7.16 | 14.86 | 4446 | 6.50 | 16/16 |
+| 17 | R19_seq_structured | 3 | 0.420 | 0.094 | 6.71 | 15.45 | 4292 | 5.05 | 16/16 |
+| 18 | R03_taxonomy | 1 | 0.410 | 0.100 | 6.56 | 15.32 | 4217 | 5.67 | 16/16 |
+| 19 | R02_plain_active | 1 | 0.211 | 0.030 | 3.37 | 15.74 | 4111 | 3.36 | 16/16 |
+| 20 | R10_crowd_aware | 1 | 0.183 | 0.040 | 2.93 | 15.85 | 4126 | 2.10 | 16/16 |
 
 Reference pools on the search tapes (40 bots each):
 
@@ -52,33 +62,92 @@ Reference pools on the search tapes (40 bots each):
 | P | 5.29 | 8.81 | 65 |
 | N | 3.49 | 39.53 | 4002 |
 
-## Phase 18 — final evaluation on held-out tapes
+Winner (highest S among recipes eligible for 40 slots): **R17_critic_tight**, S 0.844.
 
-Pending.
+## Phase 18 — final evaluation on held-out tapes (run `final`; tapes 9000–9029; pre-registered)
 
-## Phase 19 — crowding scanner (research prototype; scan tapes 7000–7009)
+Winning recipe: **R17_critic_tight**; pool W = 40 fresh bots.
 
-Archive: 420 bots (388 active). Crowding score = share of the archive's activity-weighted trading done by active bots with |correlation| > 0.5 with the scanned bot (0–100).
+| pool | N_eff_w | 95% CI | ceiling | N_eff_w / ceiling | median activity | valid | idle |
+|---|---|---|---|---|---|---|---|
+| W | 25.47 | [25.18, 25.63] | 39.11 | 0.651 | 4388 | 40/40 | {} |
+| C | 6.82 | [6.51, 7.16] | 24.36 | 0.280 | 1471 | 40/40 | {} |
+| P | 5.29 | [5.19, 5.39] | 8.75 | 0.605 | 65 | 40/40 | {'zero_variance': 2, 'noise': 1, 'clock': 3} |
+| N | 3.49 | [3.40, 3.58] | 39.53 | 0.088 | 3997 | 40/40 | {} |
+| W2 | 32.52 | [32.27, 32.58] | 39.15 | 0.831 | 4657 | 40/40 | {} |
+
+Activity floor: W median 4388 vs C median 1471: met.
+
+| test | difference | 95% CI | 97.5% CI | label | after robustness checks |
+|---|---|---|---|---|---|
+| H4: W − C | +18.65 | [18.27, 18.88] | [18.22, 18.92] | supported | supported |
+| H5: W − P | +20.18 | [19.89, 20.34] | [19.85, 20.36] | supported | supported |
+
+W beats both C and P: yes.
+
+Robustness (same bootstrap): gross-change weights / 100-step bins:
+
+- H4_W_vs_C: gross weights +15.95 [15.63, 16.17] (supported); 100-step bins +17.08 [16.12, 17.23] (supported)
+- H5_W_vs_P: gross weights +17.46 [17.16, 17.66] (supported); 100-step bins +17.55 [16.54, 17.75] (supported)
+- N_eff_w / ceiling, W − C: +0.371 [0.357, 0.381]; qualifier required: no
+
+Secondary:
+
+- W − N: +21.98 [21.69, 22.13] (supported)
+- unweighted N_eff/n (v1 metric): W 26.43 of 40 (0.661), C 14.64 of 40 (0.366), P 28.65 of 38 (0.754), N 3.56 of 40 (0.089), W2 33.27 of 40 (0.832)
+- volume-weighted N_eff: W 22.84, C 8.06, P 5.93, N 3.32, W2 29.72
+- guards off: W 25.47, C 6.82, P 5.32, N 3.49, W2 32.52
+- strict guards (noise 0.8, clock 0.2): W 25.47, C 6.82, P 5.18, N 3.49, W2 32.52
+- reliability-corrected: W 25.47, C 6.82, P 5.29, N 3.49, W2 32.45
+- overfitting check: winner's search score 0.844; W's held-out score 0.637
+- replication W2_vs_C: +25.70 [25.31, 25.87] (supported)
+- replication W2_vs_P: +27.23 [27.00, 27.26] (supported)
+
+Closed loop on held-out markets 9500–9549, locked v2 engine (run `final-cl`; secondary):
+
+| pool | mean max dev | vs C | closed-loop N_eff_w |
+|---|---|---|---|
+| W | 0.0310 | -0.0054 [-0.0110, 0.0001] | 26.06 |
+| C | 0.0364 | n/a  | 6.92 |
+| P | 0.0366 | 0.0002 [-0.0042, 0.0047] | 7.04 |
+| N | 0.0679 | 0.0315 [0.0274, 0.0356] | 6.19 |
+| none | 0.0154 | -0.0210 [-0.0248, -0.0172] | n/a |
+| W2 | 0.0194 | -0.0171 [-0.0219, -0.0120] | 30.58 |
+
+Closed loop on held-out markets 9500–9549, band-only variant (exploratory) (run `final-cl-band`; secondary):
+
+| pool | mean max dev | vs C | closed-loop N_eff_w |
+|---|---|---|---|
+| W | 0.0163 | -0.0077 [-0.0090, -0.0064] | 25.91 |
+| C | 0.0240 | n/a  | 7.04 |
+| P | 0.0368 | 0.0129 [0.0106, 0.0149] | 7.00 |
+| N | 0.0305 | 0.0065 [0.0051, 0.0079] | 5.38 |
+| none | 0.0150 | -0.0090 [-0.0100, -0.0079] | n/a |
+| W2 | 0.0144 | -0.0096 [-0.0108, -0.0083] | 29.95 |
+
+## Phase 19 — crowding scanner (research prototype; run `scan-archive`; scan tapes 7000–7009)
+
+Archive: 420 bots (388 active), built n/a at commit n/a. Crowding score = share of the archive's activity-weighted trading done by active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading against it) are reported separately as the mirror score.
 
 | pool | active bots | median crowding score |
 |---|---|---|
 | A1 | 18 | 0.0 |
 | A2 | 19 | 0.0 |
 | A3 | 20 | 6.3 |
-| C | 40 | 0.6 |
+| C | 40 | 0.4 |
 | N | 40 | 12.7 |
 | P | 33 | 0.0 |
 | P2 | 33 | 0.0 |
 | PH | 13 | 0.0 |
 | PS | 20 | 0.0 |
-| R01_persona_active | 15 | 2.2 |
+| R01_persona_active | 15 | 1.3 |
 | R02_plain_active | 16 | 10.8 |
-| R03_taxonomy | 15 | 2.4 |
-| R04_channel | 15 | 1.8 |
+| R03_taxonomy | 15 | 1.9 |
+| R04_channel | 15 | 0.5 |
 | R05_horizon | 16 | 0.1 |
 | R06_sequential | 16 | 0.5 |
 | R07_critic | 16 | 0.4 |
-| R08_factorial | 14 | 0.4 |
+| R08_factorial | 14 | 0.2 |
 | R09_persona_constraints | 13 | 0.0 |
-| R10_crowd_aware | 16 | 6.8 |
+| R10_crowd_aware | 16 | 5.4 |
 
