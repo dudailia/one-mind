@@ -2443,6 +2443,41 @@ table.v2-table .ci-cell::after {
     white-space: normal;
   }
 }
+/* Iteration 10: the context that travels with the held-out headline. Same definition-list form as H4/H5 above,
+   with a wider term column; the tests themselves follow at body size. */
+.v2-context {
+  margin-top: 18px;
+}
+.v2-context > div {
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+}
+.v2-context dd {
+  font-size: 1rem;
+}
+.v2-tests {
+  margin-top: 26px;
+  max-width: var(--measure);
+}
+.v2-tests p {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+.v2-explore {
+  margin-top: clamp(36px, 4vw, 48px);
+}
+@media (max-width: 520px) {
+  .v2-context > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* The one-line outcome on the story page's part 2 entry: body type, not the bold status style. */
+.next-part .v2-status.v2-outcome,
+.v2-page .v2-status.v2-outcome {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
 /* The status line under the #v2 heading while the held-out test has not run (critique v2-1, fix 3). */
 .v2-status {
   font-family: var(--sans);

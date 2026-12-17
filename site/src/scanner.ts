@@ -98,7 +98,8 @@ function poolTitle(label: string | undefined, pool: string): string {
   let m = /^v2 search: (.+)$/.exec(l);
   if (m) return `Part 2 search batch ${recipeName(m[1])}`;
   m = /^v2 final: (.+)$/.exec(l);
-  if (m) return `Part 2 held-out pool, recipe ${recipeName(m[1])}`;
+  // W and W2 share one label (the same recipe), so the pool id names which draw it is (iteration 10).
+  if (m) return `Part 2 held-out pool ${pool}${pool === 'W2' ? ', second draw' : ''}, recipe ${recipeName(m[1])}`;
   return cap1(l.replace(/\s*\(v1\)$/, ' (part 1)'));
 }
 /** Short pool words for a bot's name: "persona replication", "persona, Sonnet". */
@@ -113,6 +114,8 @@ function displayName(b: ScanBot, withBadge = true): string {
   if (p) return `${withBadge ? `${p.badge} ` : ''}${id}${b.pool === 'P' ? '' : ` (${poolShort(b)})`}`;
   const m = /^(R\d+_[A-Za-z0-9_]+?)_s(\d+)$/.exec(id);
   if (m) return `${recipeName(m[1])}, bot ${Number(m[2])}`;
+  // Held-out pools W and W2 (iteration 10): the bare id ("W03") does not say which pool it is.
+  if (/^v2 final/.test(b.label ?? '')) return `${id} (held-out pool ${b.pool})`;
   if (!PART1.has(b.pool) && !isV2(b)) return `${id} (${poolShort(b)})`;
   return id;
 }

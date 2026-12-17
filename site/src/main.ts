@@ -8,6 +8,8 @@ import { renderStretch, replicationPointer, type Stretch } from './stretch';
 import { initMethod } from './method';
 import { looShare, nPrimary, setPrimaryCount } from './copy';
 import type { ExplorerContext, Route } from './explorer';
+import { storyOutcome } from './outcome';
+import type { V2Data } from './v2';
 
 async function main(): Promise<void> {
   if (import.meta.env.DEV && FIXTURES) {
@@ -61,15 +63,20 @@ async function main(): Promise<void> {
     });
   });
   initMethod(meta, list.length || null, e1, e2, list);
-  // Part 2 entry (critique v2-1, fix 3): a status line generated from v2.json while the held-out test has not run.
-  // Loaded only near the section; once `final` exists the line stays hidden and part 2's own page carries the verdict.
+  // Part 2 entry: while the held-out test has not run, a status line (critique v2-1, fix 3); once v2.json has a `final`
+  // block, a one-line outcome generated from it (iteration 10, outcome.ts). Loaded only near the section.
   const part2 = document.getElementById('part-2');
   if (part2) {
     whenNear(part2, () => {
-      load<{ final?: unknown; search?: unknown }>('v2').then((v2) => {
+      load<V2Data>('v2').then((v2) => {
         const el = document.getElementById('part2-status');
-        if (!el || !v2 || v2.final) return;
-        el.textContent = 'The held-out test has not run yet.';
+        if (!el || !v2) return;
+        const line = storyOutcome(v2);
+        if (line) {
+          el.innerHTML = line;
+          el.classList.add('v2-outcome');
+        } else if (!v2.final) el.textContent = 'The held-out test has not run yet.';
+        else return;
         el.hidden = false;
       });
     });

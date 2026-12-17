@@ -939,3 +939,74 @@ No new tokens, no new motion. The one device (the pit badge) now appears where i
 Build passes check-dist: JS 79.5 KB gz total; initial 52.8 KB; lazy chunks v2 10.8, scanner 8.0. CSS 7.4 KB.
 Console: 0 errors, 0 warnings on every route, width and mode shot. No horizontal overflow at 360 on `#v2`,
 `#scanner/P/P40` or the story page. Screenshots in `screenshots/iter9/`.
+
+## Iteration 10 (17 Dec 2026): the held-out result lands
+
+Inputs: v2.json now has a real `final` block (run `final`; closed loop `final-cl` secondary and `final-cl-band`
+exploratory, each with `w2_exploratory`), a new `explore_search` block (run `final-explore-search`, exploratory) and
+the complete scanner archive (run `scan-archive`, `built_at` and `git_head` filled). Every sentence below was checked
+against v2/results/aggregate/tables_v2.md. No new tokens, no new motion, no red.
+
+### What changed
+1. **Verdict block on `#v2`.** The heading is still chosen from the H4 x H5 label table (moved to `src/outcome.ts`,
+   shared with the story page). With the real labels it reads "On held-out market paths, the winning recipe’s fresh
+   pool behaved like more independent traders than the classic designs and the persona bots." (3 lines at 1440, no
+   qualifier: `qualifier_required` is false and both robustness labels are "supported").
+   Directly under it, one lede with the numbers and the attribution ("In this simulator, with bots written by
+   claude-opus-5-5 in December 2026: ... 25.5 ..., the forty classic designs like 6.8 and the forty persona bots from
+   part 1 like 5.3"), then a four-item definition list in the same form as the H4/H5 list at the top of the page:
+   - *How the diversity was made*: a feedback loop, not a better prompt. Each bot was told what the earlier bots do;
+     an automated critic replayed it on separate test markets and asked for one revision if it correlated above 0.2
+     with an earlier bot or traded on fewer than 25% of steps. The threshold, the activity cut and "one revision" are
+     parsed from the recipe descriptions in `search.recipes` (winner and its parents, `outcome.ts mechanism()`); the
+     "29 of 40 slots revised" count is not in v2.json, so it is not shown. Ends with the plain prompt: forty bots
+     behaved like 3.5 ("still writes a monoculture").
+   - *What the intervals cover*: market tapes, not draws of bots; W2 (32.5) is the evidence on bot-sample variation;
+     "Two draws are still only two."
+   - *How lucky the search was*: same 16 search bots 0.844 on search, 0.844 held out (difference under one jackknife
+     SE, so "did not overfit"), fresh batches 0.637 (W first 16) and 0.693 (W2 first 16), both more than one SE below,
+     so "a lucky draw of bots". Each verdict word is chosen by a comparison against the recipe's own jackknife SE.
+   - *What was not measured*: uncorrelated position changes only; profit and economic sense not measured.
+   The H4/H5 paragraphs (labels verbatim, CIs, Bonferroni CIs, both checks) follow at body size. The qualifier line now
+   says that the qualifier is not required, and (only when H4 is supported) what that means.
+2. **New exploratory figure**, "The search score, re-checked on held-out tapes (exploratory, post-hoc)": hollow dots
+   for held-out S, ticks for the same bots' search S, fresh 16-slot cuts of W and W2, and the classic designs' random
+   16-bot subsets (dot = mean, bar = full range, the caption says it is not a CI). The caption also prints the
+   pre-registered overfitting check (0.844 vs 0.637). This replaces the iteration 9 overfitting paragraph.
+3. **Closed loop.** A generated reading above the tables: locked engine W − C −0.54 points (95% CI −1.10 to 0.01),
+   "The interval includes zero: no difference detected."; band-only variant −0.77 (−0.90 to −0.64), "stayed closer to
+   value". When the locked interval spans zero: "So this is not evidence that diverse bots prevent crashes". W2 rows
+   carry "(exploratory)" from `w2_exploratory`, with one sentence saying why. Differences now print at two decimals:
+   at one decimal the locked interval read "−1.1 to 0.0" and hid that it reaches zero.
+4. **Captions.** Pools caption shortened (it ran into the next figure's margin caption at 1440): validity once for all
+   pools, idle bots only where present, plus `guards.binding_changed_since_lock` ("v2/gen.py", logged in
+   DEVIATIONS_v2.md). "95% CI over held-out market tapes, not over draws of bots" in both chart captions.
+5. **Story page and `#v2` top.** The pending line is replaced by a one-line outcome from `storyOutcome()`: "Result, in
+   this simulator, with an automated diversity critic in the loop: the winning recipe’s 40 fresh bots written by
+   claude-opus-5-5 behaved like 25.5 ..., against 6.8 ... and 5.3 ... (H4 supported, H5 supported; run final).
+   Forty plain-prompt bots, with no recipe, still behave like 3.5." Serif body type (the bold status style was for a
+   status, not a result). The same line sits under the `#v2` h1, pointing to the last section. Same sentence shape for
+   any label pair.
+6. **Stale tense.** Search: "rounds 1, 2 and 3" (no "so far" once a winner exists), "used 443 model calls", and the
+   noise sentence adds "The held-out test below bears this out" only when a fresh cut scored below the search batch.
+   Phase 15: the band-only closed loop "is also reported" (was "will be"). Intro: part 1's 3.6 is labelled "on its
+   unweighted measure", so it does not read as a contradiction of the held-out 3.5.
+7. **Scanner.** The archive line now reads "Archive run scan-archive, built 2026-12-17 at commit 72c4ef2. It holds
+   part 1’s three pools, six part 1 replication pools, twenty part 2 search batches (R01 to R20) and the held-out
+   test’s two fresh pools, 660 bots in all." (the "not scanned yet" and "held-out pools do not exist yet" notes no
+   longer render; their code stays as the honest fallback). W and W2 share one label in scanner.json, so the pool
+   title uses the pool id ("Part 2 held-out pool W2, second draw, recipe R17 critic tight") and their bots read
+   "W03 (held-out pool W)".
+
+### Symmetry check
+`node scripts/make-v2-mock.mjs null` + `?mock=v2` on the dev server: the null heading is 3 lines ("... was not
+detectably more diverse than the classic designs, but more diverse than the persona bots."), the context list, the
+tests and the closed-loop reading render in the same places and type. Screenshot
+`screenshots/iter10/FIXTURE-v2-final-null-1440-light.png` (synthetic values, banner on). Found and fixed through it:
+the "qualifier not required" sentence claimed "W’s lead" in a null.
+
+### Checks
+Build passes check-dist: JS 83.0 KB gz total; initial 54.0 KB (outcome.ts adds about 1.2 KB); lazy v2 13.1, scanner
+8.0. CSS 7.5 KB. Console: 0 errors, 0 warnings in all 21 shots. No horizontal overflow at 1440 or 390.
+Screenshots: `screenshots/iter10/` (v2 full, v2-final clip, v2-top fold, entry clip, scanner full; 1440 and 390,
+light and dark; story full 1440 light; the null fixture).
