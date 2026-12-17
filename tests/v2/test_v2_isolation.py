@@ -9,7 +9,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "v2" / "experiments"
 # The only v2 code allowed to mention the held-out configuration.
-ALLOWED = {"v2/scripts/final_eval.py", "v2/scripts/final_closed_loop.py"}
+ALLOWED = {"v2/scripts/final_eval.py", "v2/scripts/final_closed_loop.py",
+           # reporter: reads only v2/results/final*/ outputs after they exist (never heldout.yaml or tapes)
+           "v2/scripts/aggregate_v2.py"}
 
 
 def _seeds(start: int, n: int) -> set[int]:
@@ -31,7 +33,8 @@ def test_seed_sets_disjoint_and_new():
             assert not (a & b)
 
 
-HELD_RE = __import__("re").compile(r"held[\s_\-]?out|\b9[05]\d\d\b", __import__("re").I)
+# seed numbers as whole integers only (not digits inside a decimal such as 33.9544)
+HELD_RE = __import__("re").compile(r"held[\s_\-]?out|(?<![\d.])9[05]\d\d(?![\d.])", __import__("re").I)
 # Prose documents may describe the held-out design; recipes, templates, code and search outputs may not mention it.
 DOC_OK = {"v2/PREREGISTRATION_v2.md", "v2/README.md", "v2/DEVIATIONS_v2.md"}
 
@@ -44,7 +47,8 @@ def test_only_final_eval_reads_heldout():
         rel = str(f.relative_to(ROOT))
         if f.name == "heldout.yaml" or rel in ALLOWED or rel in DOC_OK:
             continue
-        if rel.startswith(("v2/generation/raw", "v2/bots", "v2/results/final", "v2/docs", "v2/site")):
+        if rel.startswith(("v2/generation/raw", "v2/bots", "v2/results/final", "v2/results/aggregate", "v2/docs",
+                           "v2/site")):
             continue
         if HELD_RE.search(f.read_text(errors="ignore")):
             offenders.append(rel)
