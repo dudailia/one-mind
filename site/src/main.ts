@@ -6,7 +6,7 @@ import { initCrash } from './crash';
 import { initResults } from './results';
 import { renderStretch, replicationPointer, type Stretch } from './stretch';
 import { initMethod } from './method';
-import { looShare, nPrimary, setPrimaryCount } from './copy';
+import { footDate, looShare, nPrimary, setPrimaryCount } from './copy';
 import type { ExplorerContext, Route } from './explorer';
 import { storyOutcome } from './outcome';
 import type { V2Data } from './v2';
@@ -70,6 +70,7 @@ async function main(): Promise<void> {
     whenNear(part2, () => {
       load<V2Data>('v2').then((v2) => {
         const el = document.getElementById('part2-status');
+        footDate(v2?.generated_at);
         if (!el || !v2) return;
         const line = storyOutcome(v2);
         if (line) {

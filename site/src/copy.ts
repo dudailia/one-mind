@@ -492,3 +492,11 @@ export const POOL_NAME: Record<string, string> = {
   C: 'Classic designs',
   none: 'No active bots',
 };
+
+/** Part 2's data date in the footer (critique v2-2, fix 8): #v2 and the scanner fill it from v2.json generated_at.
+ *  Once filled it stays, and it is true on every route. */
+export function footDate(iso?: string): void {
+  const el = document.querySelector<HTMLElement>('#foot .foot-v2');
+  const d = dateOnly(iso);
+  if (el && d) el.textContent = `; part 2’s data on ${d}`;
+}

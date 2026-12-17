@@ -290,3 +290,17 @@ Requests for the aggregate (iteration 9):
    "Crowding score" lead so the split still works.
 6. Neighbours are ranked by |correlation|, so a bot's "closest archived bot" in the explanation can be a counterparty in
    principle; the site labels each neighbour "trades with it" / "trades against it" by sign.
+
+### Iteration 11 (v2.json fields the site now reads)
+- `generated_at`: footer date for part 2 (all routes, once v2.json has loaded).
+- `dv3.dv3.recipes[<winner>]`: `recorded_score`, `score_with_lost_first_attempt`, `slot`; `dv3.dv3.run_id`.
+- `dv3.x13`: `run_id`, `recipe`, `activity_floor_met`, `pools.X13` (`neff_w`, `neff_w_ci95`, `kish`, `n_valid`,
+  `n_idle`), `pools.C`, `tests.X13_vs_C` (with `gross_change_weights`, `bins_100` labels), `tests.X13_vs_W`.
+- `price_response`: `run_id`, `scan_tapes`, `pools.<id>.median_max_abs_price_corr`, `noise_floor_median`,
+  `median_abs_next_bin_corr`, `noise_floor_next_bin` (the next-bin sentence renders only when this exists).
+- `final["final-cl" | "final-cl-band"].aggregate.<pool>`: `excess_max_dev_mean`, `shock_filled_mean`, `recovery_mean`.
+- `final_diagnostics.<pool>`: `disabled_bot_tapes`, `timeouts`, `exceptions` (caption: "none was disabled ...").
+- `budget.total`, `budget.by_phase.<phase>.calls`. Request: add the authorized cap (e.g. `budget.cap`) if the page
+  should print "of 700".
+- scanner.json: summaries cut at 240 characters get "…" on the page; a `summary_truncated` flag (or full summaries)
+  would make this exact.

@@ -80,7 +80,7 @@ export function mechanism(v2: V2Data | null): Mechanism | null {
 
 // ---------------------------------------------------------------- the verdict heading (H4 x H5 table)
 
-const SUBJ = 'On held-out market paths, the winning recipe’s fresh pool';
+const SUBJ = 'On held-out market paths, the selected recipe’s fresh pool';
 const H4_PRED: Record<string, string> = {
   supported: 'behaved like more independent traders than the classic designs',
   opposite: 'behaved like fewer independent traders than the classic designs',
@@ -112,8 +112,10 @@ export function mechanismShort(m: Mechanism | null): string {
   return `with the winning prompt recipe (${esc(recipeName(m.winner))})`;
 }
 
-/** One-line outcome for the story page's "Part 2" entry, or null while the held-out test has not run. The same sentence
- *  shape for every label pair: the numbers, then the labels word for word. */
+/** The outcome paragraph for the story page's "Part 2" entry, or null while the held-out test has not run.
+ *  Iteration 11 (critique v2-2, fix 5): first in the entry, at body size; the model and month; the measure named on
+ *  the plain-prompt number (part 1 printed 3.6 unweighted for the same bots); what the intervals cover; profit not
+ *  measured; and DV3. The labels are printed word for word, the same sentence shape for every label pair. */
 export function storyOutcome(v2: V2Data | null): string | null {
   const f = v2?.final;
   const pools = f?.pools;
@@ -123,10 +125,14 @@ export function storyOutcome(v2: V2Data | null): string | null {
   if (!f || !f.primary || !isNum(W?.neff_w) || !isNum(C?.neff_w) || !isNum(P?.neff_w)) return null;
   const l4 = f.primary.H4_W_vs_C?.label ?? 'label missing';
   const l5 = f.primary.H5_W_vs_P?.label ?? 'label missing';
+  const labels = l4 === l5 ? `both pre-registered tests ${esc(l4)}` : `pre-registered tests: H4 ${esc(l4)}, H5 ${esc(l5)}`;
   const models = (v2?.models_reported ?? []).filter((x) => typeof x === 'string' && x);
-  const who = models.length ? ` written by ${esc(models.join(' and '))}` : '';
-  const n = isNum(W!.n_slots) ? `${W!.n_slots} ` : '';
+  const who = models.length ? `, with bots written by ${esc(models.join(' and '))}${v2?.generated_month ? ` in ${esc(v2.generated_month)}` : ''}` : '';
+  const n = isNum(W!.n_slots) ? `${words(W!.n_slots)} ` : '';
   const N = pools?.N;
-  const plain = isNum(N?.neff_w) ? ` ${isNum(N!.n_slots) ? `${cap1(words(N!.n_slots))} plain-prompt` : 'Plain-prompt'} bots, with no recipe, still behave like ${fmt(N!.neff_w, 1)}.` : '';
-  return `Result, in this simulator, ${mechanismShort(mechanism(v2))}: the winning recipe’s ${n}fresh bots${who} behaved like ${fmt(W!.neff_w, 1)} independent traders, against ${fmt(C!.neff_w, 1)} for the classic designs and ${fmt(P!.neff_w, 1)} for the persona bots (H4 ${esc(l4)}, H5 ${esc(l5)}; run ${esc(f.run_id ?? 'not recorded')}).${plain}`;
+  const plain = isNum(N?.neff_w) ? ` ${isNum(N!.n_slots) ? `${cap1(words(N!.n_slots))} plain-prompt` : 'Plain-prompt'} bots, with no recipe, still behave like ${fmt(N!.neff_w, 1)} on part 2’s activity-weighted measure.` : '';
+  // DV3: the search's pick is not established; the runner-up's fresh pool (exploratory).
+  const X = v2?.dv3?.x13?.pools?.X13;
+  const dv3 = v2?.dv3?.dv3 && isNum(X?.neff_w) ? ` A generator bug found in review means the search might have picked the runner-up recipe instead; a fresh pool from it reached ${fmt(X!.neff_w, 1)} (exploratory).` : '';
+  return `In this simulator${who}: ${n}fresh bots from the selected recipe, made ${mechanismShort(mechanism(v2))}, behaved like ${fmt(W!.neff_w, 1)} independent traders on held-out market paths, against ${fmt(C!.neff_w, 1)} for the classic designs and ${fmt(P!.neff_w, 1)} for the persona bots, ${labels} (run ${esc(f.run_id ?? 'not recorded')}).${plain}${dv3} Intervals cover market paths, not which bots were drawn; profit was not measured.`;
 }

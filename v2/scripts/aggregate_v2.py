@@ -213,7 +213,7 @@ def budget(L: list[str]) -> dict:
     for k, d in by.items():
         L.append(f"| {k} | {d['calls']} | {d['usage_limit_replies']} |")
     L.append("")
-    return {"total": len(calls), "by_phase": by}
+    return {"total": len(calls), "cap": 700, "search_cap": 520, "by_phase": by}
 
 
 def diagnostics(L: list[str]) -> dict | None:
@@ -333,7 +333,15 @@ def scanner(L: list[str]) -> dict | None:
         x = X[:500, j].astype(float)  # first scan tape (500 bins): cumulative position change, every 5th bin
         trace = np.round(np.cumsum(x)[::5], 1).tolist()
         fp = b["fingerprint"]
+        full = ""
+        fp_ = ROOT / b["file"] if b.get("file") else None
+        if fp_ and fp_.exists():
+            for line in fp_.read_text().splitlines()[:5]:
+                if line.strip().lower().startswith("# strategy:"):
+                    full = line.strip().split(":", 1)[1].strip()
+                    break
         bots.append({"key": b["key"], "pool": b["pool"], "label": b["label"], "summary": b["summary"],
+                     "summary_truncated": len(full) > len(b["summary"]),
                      "idle": fp["idle_reason"], "activity_frac": round(fp["activity_frac"], 3),
                      "passive_share": round(fp["passive_share"], 3), "holding_steps": round(fp["holding_steps"], 1),
                      "exposures": {k: round(v, 3) for k, v in fp["exposures"].items()},

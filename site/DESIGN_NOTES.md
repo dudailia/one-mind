@@ -1010,3 +1010,84 @@ Build passes check-dist: JS 83.0 KB gz total; initial 54.0 KB (outcome.ts adds a
 8.0. CSS 7.5 KB. Console: 0 errors, 0 warnings in all 21 shots. No horizontal overflow at 1440 or 390.
 Screenshots: `screenshots/iter10/` (v2 full, v2-final clip, v2-top fold, entry clip, scanner full; 1440 and 390,
 light and dark; story full 1440 light; the null fixture).
+
+## Iteration 11 (17 Dec 2026): critique round v2-2 (final data), DV3, price response
+
+Inputs: critique "Round v2-2 (final data)" (8 fixes), the regenerated v2.json (`dv3`, `price_response` with
+`noise_floor_next_bin`, closed-loop `excess_max_dev_mean` / `shock_filled_mean` / `recovery_mean`,
+`final_diagnostics`, `budget`, `generated_at`), the rebuilt scanner.json (700 bots), tables_v2.md and
+docs/paper_addendum_v2.md, plus the lead's mid-iteration correction (six points, after the skeptic's re-review). No new
+tokens, no new motion, no red. Every new number is read from v2.json (or e2.json for the shock size).
+
+### Page order on `#v2` (fix 2)
+h1, intro lede, one prose paragraph with H4, H5, the measure and the floor (the bold-label list is gone), then the
+held-out test: verdict h3, the numbers lede (simulator, model, month, recipe, run), and the pools chart directly under
+it. Verdict at y = 615 at 1440 (was 3,497) and 796 at 390 (was 5,406); pools chart at 937 / 1,220. Then the simulator
+check and the search follow as "how we got here". The top "Result, ..." line is removed (remove 1).
+
+### What changed, by item
+1. **Two 0.637s (fix 1).** The re-check figure prints the fresh cuts at four decimals (W first 16: 0.6371; W2: 0.6925).
+   Its lead paragraph says: "The pre-registered overfitting check is a different comparison: the search score, 0.8443
+   (16 bots), against the full 40-bot pool’s held-out score, 0.6367 (final.secondary, run final). It is not the
+   first-16 cut drawn here, and because this score falls as a pool grows, part of that drop is pool size."
+2. **Critic targets the metric (fix 3)**, in the diversity paragraph: "The critic screens for exactly what this measure
+   counts, the correlation between bots. So the held-out test shows that the screen carries over to new market paths;
+   it does not show that the model writes from more independent ideas, and the critic only checked each bot against
+   earlier bots in its own batch." The scanner pointer (W03) sits under "What different means".
+3. **DV3, next to the result (brief).** Bold lead "The search’s choice of R17 is not established.", the score 0.844 →
+   0.790 below the runner-up R13 at 0.842, "On that computable bound, R13 would have been picked" (lead's point 6),
+   "valid test of R17’s fresh pool, not of the search’s choice". Then "Exploratory, declared in DV3 before it was
+   generated": X13 23.6 vs C 6.8, X13 − C +16.79 (16.44 to 17.03) supported and under both checks, X13 − W −1.86,
+   "small next to the 7.06 between W and W2, two draws of the same recipe" (lead's point 5; computed from unrounded
+   values, the tables' rounded 32.52 − 25.47 gives 7.05). X13 is a hollow row with an "exploratory" tag in the pools
+   chart. The search section's winner sentence points to DV3.
+4. **Closed loop (fix 4, lead's point 4).** Locked-engine paragraph ends at "no difference detected". Next paragraph:
+   shock's own part the same for both (2.00% against 1.99%), "so W’s lower peak comes from calmer markets before the
+   shock, not from absorbing it"; fewer of the seller’s 2000 shares filled (1104 vs 1478), slower recovery (271 vs
+   174 steps). The band-only variant has its own paragraph starting "Exploratory, post-hoc." No causal story for the
+   fills, nothing about W2 "showing the same pattern". Conclusion: "So there is no evidence here that diverse bots
+   absorb shocks better; in these markets the diverse pool filled less of a forced seller’s order than the classic
+   designs did." Tables: pool letters as row heads, columns Largest gap / Minus C, points (95% CI) / Shock’s own part /
+   Shares filled / Recovery steps; closed-loop minds moved to the caption; W2 under an "Exploratory addition" row in
+   Slate at regular weight.
+5. **Entry and top line (fix 5).** Story entry: the outcome paragraph first, at body size and face; "with bots written
+   by claude-opus-5-5 in December 2026"; labels as "both pre-registered tests supported (run final)"; "3.5 on part 2’s
+   activity-weighted measure"; a DV3 sentence (the runner-up's fresh pool reached 23.6, exploratory); "Intervals cover
+   market paths, not which bots were drawn; profit was not measured." The "shown in the same place whether it is a win
+   or not" sentence is gone; "genuinely different" became "trade actively and do not move together".
+6. **H5 depends on the measure (fix 6)**, after H5: persona 0.754 of 38 included bots vs W 0.661 of 40 on part 1's
+   unweighted measure; the reason is generated from median activity (65 vs 4388 steps per tape).
+7. **Phone tables and the 1440 collision (fix 7).** Closed-loop tables are 320 px at the 360 viewport (measured: box
+   320, scroll 320) and 350 at 390. The C subset's range moved into the row label ("C, mean (range 0.070 to 0.447)"),
+   value "0.262".
+8. **Ellipsis, date, exploratory order (fix 8).** Scanner summaries cut by the aggregate end in "…" inside the quote
+   (cut length = the longest summary length, when many summaries share it: 240, 385 summaries). Footer: "generated on
+   16 December 2026; part 2’s data on 17 December 2026" from v2.json `generated_at`, filled by #v2, the scanner and
+   the story page once v2.json loads. The luck paragraph now starts "Exploratory, after the primary results:" and
+   lives with the re-check figure (it was a third telling of "fresh bots scored lower"; the search section's copy of it
+   is gone too, remove 4). Removed: "W beats both C and P: yes" (remove 3), the robustness numbers in the H4/H5 prose
+   (remove 5; they are in the differences chart).
+9. **Price response (new, exploratory), with the lead's points 1–3.** "What “different” means here": a six-row hollow
+   dot chart (C, X13, N, P, W, W2; tick = each pool's noise floor), then: W2 0.073 "the weakest of all 32 pools in the
+   archive", W 0.114 "third weakest" (rank computed; never "less than any other pool"), against C 0.249 and N 0.189;
+   "the evidence is mixed": X13 0.195 and 23.6 minds, but R13's search batch 0.126 vs R17's 0.130. Next-bin numbers
+   only with their own floor (`noise_floor_next_bin`): W 0.022 (floor 0.010), W2 0.014 (floor 0.010), no "at the
+   noise floor" claim. Mid-price only caveat.
+10. **No hard-coded recipe names.** The null fixture (below) caught "R17" hard-coded in the pools-chart labels and the
+   price chart; both now come from `final.guards.winner` and `dv3.x13.recipe`.
+
+### Symmetry check
+`node scripts/make-v2-mock.mjs null` + `?mock=v2`: null heading, the numbers lede, pools chart, diversity and
+interval paragraphs, tests and H5 note render in the same places and type; the DV3 block is absent because the mock
+winner has no DV3 record. `screenshots/iter11/FIXTURE-v2-null-1440-light.png` (synthetic values, banner on).
+
+### Checks
+Build passes check-dist. JS 86.6 KB gz in total; initial 54.2 KB; lazy v2 16.5, scanner 8.1. CSS 7.6 KB. Console: 0
+errors, 0 warnings in all 19 shots; no horizontal page overflow at 1440, 390 or 360. Heights: `#v2` 8,659 at 1440 and
+13,615 at 390 (longer than v2-2's 7,225 / 11,191: DV3, X13, the price-response figure and the closed-loop context are
+new; the result now comes first). Screenshots: `screenshots/iter11/`.
+
+### Open
+- The pre-specified secondary table (inside a closed `<details>`) is still 488 px wide on phones and scrolls sideways.
+- The scanner's 1440 master-detail layout and inner-scroll list (open since v2-1) are unchanged.
+- `budget` has no authorized cap; the page prints "647 model calls in all" without "of 700".

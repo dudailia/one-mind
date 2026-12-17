@@ -1899,6 +1899,7 @@ p .tag:first-child,
 }
 .v2-prereg {
   margin-top: 16px;
+  max-width: var(--measure);
 }
 .v2-sec {
   margin-top: clamp(52px, 6vw, 80px);
@@ -2471,12 +2472,14 @@ table.v2-table .ci-cell::after {
   }
 }
 /* The one-line outcome on the story page's part 2 entry: body type, not the bold status style. */
+/* Iteration 11 (critique v2-2, fix 5): the outcome comes first in the entry, at body size and in the body face. */
 .next-part .v2-status.v2-outcome,
 .v2-page .v2-status.v2-outcome {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0 0 1em;
 }
 /* The status line under the #v2 heading while the held-out test has not run (critique v2-1, fix 3). */
 .v2-status {
@@ -2489,4 +2492,53 @@ table.v2-table .ci-cell::after {
 }
 .next-part .v2-status {
   margin-top: 14px;
+}
+
+/* ---------- iteration 11 (critique v2-2) ---------- */
+/* The result follows the intro directly. */
+.v2-sec-first {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.v2-reading p,
+.v2-tests p {
+  max-width: var(--measure);
+}
+.v2-reading {
+  margin-top: 26px;
+}
+.v2-tests {
+  margin-top: 8px;
+}
+/* Closed-loop tables: pool letters as row heads; the W2 rows under an "Exploratory addition" row, in Slate ink at
+   regular weight, so they do not compete with the pre-registered rows. */
+table.v2-cl-table th[scope='row'] {
+  font-weight: 600;
+  min-width: 0;
+}
+table.v2-cl-table tr.cl-explo-head th {
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  padding-top: 12px;
+}
+table.v2-cl-table tr.cl-explo th[scope='row'],
+table.v2-cl-table tr.cl-explo td {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+@media (max-width: 420px) {
+  table.v2-cl-table {
+    font-size: 0.75rem;
+  }
+  table.v2-cl-table th,
+  table.v2-cl-table td {
+    padding-right: 5px;
+  }
+  table.v2-cl-table tr > :last-child {
+    padding-right: 0;
+  }
+  table.v2-cl-table thead th {
+    font-size: 0.75rem;
+    hyphens: auto;
+  }
 }
