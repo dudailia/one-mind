@@ -1,0 +1,251 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Inventory-skewed passive market maker that leans its quotes on top-of-book imbalance and recent signed trade flow, fades large deviations from a slow EMA, and crosses the spread with small market orders whenever it has been idle for two ste
+2. Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o
+3. Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c
+4. Slow anchor-reversion trader that tracks its own estimate of the exchange's ~300-step reference price, z-scores the mid's deviation from it against that deviation's long-run history, and works a contrarian position toward the anchor with in
+5. Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward 
+6. Book-event order-flow-imbalance trader that measures multi-level queue additions and cancellations (Cont-style OFI) each step, smooths them over a ~3-step horizon, strips out the part explained by the mid's recent 10-step move, and holds a 
+7. Block-absorption fader that watches unusually large individual prints, waits 3 steps, and only when the price fails to follow the block (absorbed by hidden liquidity) or the touch immediately refills, takes a fixed-lifetime contrarian bet a
+8. Trend-orthogonal liquidity-shape trader that measures the bid/ask cost-to-walk asymmetry of the 5-level book, regresses out the part explained by the mid's fast/slow EMA spread and 5-step return over a rolling ~200-step window, and trades o
+9. Trade-size-asymmetry trader that compares the buy/sell imbalance in trade COUNT against the imbalance in trade VOLUME over the last 50 prints (stealthy order-splitting versus large one-off prints), regresses out the part explained by the mi
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.
+
+A previous attempt produced the strategy below. It is valid code, but an automated check on a test market found a problem:
+
+- Its trades are highly similar (correlation 0.34) to a strategy already in this market, described as: "Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o". Make it react to different information or on a different timescale.
+
+Previous code:
+```python
+# Strategy: Volume-profile node trader that builds a slowly decaying volume-at-price histogram from newly printed trades, mean-reverts to the local volume-weighted node center when price sits inside a high-volume "accepted" zone, and switches to momentum when price is crossing a thin low-volume gap, working the resulting target with passive and market orders.
+import math
+import numpy as np
+
+
+class Strategy:
+    def __init__(self, params: dict):
+        self.tick = float(params.get("tick_size", 0.01))
+        self.max_pos = int(params.get("max_position", 100))
+        self.max_qty = int(params.get("max_order_qty", 10))
+        self.max_orders = int(params.get("max_orders_per_tick", 10))
+        self.bin_ticks = 2
+        self.bin_w = self.tick * self.bin_ticks
+        self.window = 25           # bins each side for local node analysis
+        self.tau = 1500.0          # decay time constant (steps) of the profile
+        self.profile = {}          # bin -> scaled volume
+        self.scale = 1.0           # global growth factor for lazy decay
+        self.prev_px = []
+        self.prev_vol = []
+        self.mids = []
+        self.last_pos = 0
+        self.idle = 0
+        self.smooth_target = 0.0
+
+    # ---------- trade bookkeeping ----------
+    def _new_trades(self, px, vol):
+        n = len(px)
+        if n == 0:
+            return []
+        P = self.prev_px
+        V = self.prev_vol
+        m = len(P)
+        if m == 0:
+            return list(zip(px, vol))
+        for shift in range(0, n + 1):
+            k = n - shift
+            if k == 0:
+                return list(zip(px, vol))
+            if k > m:
+                continue
+            if px[:k] == P[m - k:] and vol[:k] == V[m - k:]:
+                return list(zip(px[k:], vol[k:]))
+        return list(zip(px, vol))
+
+    def _add_trades(self, trades, step):
+        if not trades:
+            return
+        w = self.scale
+        for p, v in trades:
+            b = int(round(p / self.bin_w))
+            self.profile[b] = self.profile.get(b, 0.0) + abs(float(v)) * w + 1e-9
+
+    def _advance_decay(self):
+        self.scale *= math.exp(1.0 / self.tau)
+        if self.scale > 1e6:
+            inv = 1.0 / self.scale
+            dead = []
+            for k in self.profile:
+                self.profile[k] *= inv
+                if self.profile[k] < 1e-6:
+                    dead.append(k)
+            for k in dead:
+                del self.profile[k]
+            self.scale = 1.0
+
+    # ---------- signal ----------
+    def _signal(self, mid):
+        if not self.profile:
+            return 0.0
+        cb = int(round(mid / self.bin_w))
+        W = self.window
+        bins = np.arange(cb - W, cb + W + 1)
+        vols = np.array([self.profile.get(int(b), 0.0) for b in bins])
+        tot = vols.sum()
+        if tot <= 0:
+            return 0.0
+        prices = bins * self.bin_w
+        c = float((vols * prices).sum() / tot)
+        var = float((vols * (prices - c) ** 2).sum() / tot)
+        sd = max(math.sqrt(max(var, 0.0)), 3 * self.tick)
+        z = (mid - c) / sd
+
+        mean_dens = tot / len(vols)
+        local = vols[W - 1:W + 2].mean()
+        r = local / (mean_dens + 1e-12)
+
+        rev = -max(-2.0, min(2.0, z)) / 2.0
+
+        # direction of travel over last 5 steps
+        mom = 0.0
+        if len(self.mids) >= 6:
+            mv = self.mids[-1] - self.mids[-6]
+            mom = max(-1.0, min(1.0, mv / (2 * self.tick + 1e-12) / 3.0))
+
+        a = max(0.0, min(1.0, (0.8 - r) / 0.6))
+        sig = (1 - a) * 0.85 * rev + a * 0.7 * mom
+        return max(-1.0, min(1.0, sig))
+
+    # ---------- main ----------
+    def on_tick(self, obs: dict) -> list:
+        try:
+            return self._on_tick(obs)
+        except Exception:
+            return []
+
+    def _on_tick(self, obs):
+        step = int(obs.get("step", 0))
+        mid = float(obs.get("mid", 0.0))
+        bb = float(obs.get("best_bid", mid))
+        ba = float(obs.get("best_ask", mid))
+        pos = int(obs.get("position", 0))
+        px = [float(p) for p in obs.get("trade_prices", [])]
+        vol = [float(v) for v in obs.get("trade_volumes", [])]
+
+        if mid <= 0 or not math.isfinite(mid):
+            return []
+
+        self._advance_decay()
+        self._add_trades(self._new_trades(px, vol), step)
+        self.prev_px = px
+        self.prev_vol = vol
+        self.mids.append(mid)
+        if len(self.mids) > 50:
+            self.mids = self.mids[-50:]
+
+        if pos == self.last_pos:
+            self.idle += 1
+        else:
+            self.idle = 0
+        self.last_pos = pos
+
+        raw = self._signal(mid) * self.max_pos * 0.8
+        self.smooth_target = 0.6 * self.smooth_target + 0.4 * raw
+        target = int(round(self.smooth_target))
+        target = max(-self.max_pos, min(self.max_pos, target))
+        diff = target - pos
+
+        orders = []
+
+        def clipq(side, q):
+            q = int(min(q, self.max_qty))
+            if side == "buy":
+                q = min(q, self.max_pos - pos)
+            else:
+                q = min(q, self.max_pos + pos)
+            return max(q, 0)
+
+        if bb <= 0 or ba <= 0 or ba < bb:
+            bb = mid - self.tick
+            ba = mid + self.tick
+
+        if abs(diff) >= 6:
+            side = "buy" if diff > 0 else "sell"
+            q = clipq(side, abs(diff))
+            if q > 0:
+                orders.append({"side": side, "type": "market", "qty": q})
+        elif abs(diff) >= 1:
+            side = "buy" if diff > 0 else "sell"
+            if self.idle >= 2:
+                q = clipq(side, min(abs(diff), 3))
+                if q > 0:
+                    orders.append({"side": side, "type": "market", "qty": q})
+            else:
+                q = clipq(side, abs(diff))
+                price = bb if side == "buy" else ba
+                if q > 0:
+                    orders.append({"side": side, "type": "limit",
+                                   "price": round(price, 2), "qty": q})
+        else:
+            # at target: keep activity with a small nudge in the direction of the raw signal
+            if self.idle >= 2:
+                side = "buy" if (raw - pos) >= 0 else "sell"
+                q = clipq(side, 1)
+                if q > 0:
+                    orders.append({"side": side, "type": "market", "qty": q})
+
+        # small passive quotes one tick outside touch to collect fills in node direction
+        if len(orders) < self.max_orders:
+            qb = clipq("buy", 1 if diff <= 0 else 2)
+            qs = clipq("sell", 1 if diff >= 0 else 2)
+            if qb > 0:
+                orders.append({"side": "buy", "type": "limit",
+                               "price": round(bb - self.tick, 2), "qty": qb})
+            if qs > 0 and len(orders) < self.max_orders:
+                orders.append({"side": "sell", "type": "limit",
+                               "price": round(ba + self.tick, 2), "qty": qs})
+
+        return orders[: self.max_orders]
+
+```
+
+Revise the strategy to fix the problem while keeping it a coherent strategy. Reply with one Python code block that contains the complete revised code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

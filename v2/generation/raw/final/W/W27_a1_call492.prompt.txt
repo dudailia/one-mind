@@ -1,0 +1,69 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Inventory-skewed passive market maker that leans its quotes on top-of-book imbalance and recent signed trade flow, fades large deviations from a slow EMA, and crosses the spread with small market orders whenever it has been idle for two ste
+2. Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o
+3. Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c
+4. Slow anchor-reversion trader that tracks its own estimate of the exchange's ~300-step reference price, z-scores the mid's deviation from it against that deviation's long-run history, and works a contrarian position toward the anchor with in
+5. Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward 
+6. Book-event order-flow-imbalance trader that measures multi-level queue additions and cancellations (Cont-style OFI) each step, smooths them over a ~3-step horizon, strips out the part explained by the mid's recent 10-step move, and holds a 
+7. Block-absorption fader that watches unusually large individual prints, waits 3 steps, and only when the price fails to follow the block (absorbed by hidden liquidity) or the touch immediately refills, takes a fixed-lifetime contrarian bet a
+8. Trend-orthogonal liquidity-shape trader that measures the bid/ask cost-to-walk asymmetry of the 5-level book, regresses out the part explained by the mid's fast/slow EMA spread and 5-step return over a rolling ~200-step window, and trades o
+9. Trade-size-asymmetry trader that compares the buy/sell imbalance in trade COUNT against the imbalance in trade VOLUME over the last 50 prints (stealthy order-splitting versus large one-off prints), regresses out the part explained by the mi
+10. Volume-profile magnet trader that builds a slowly decaying volume-at-price histogram from newly printed trades, measures the asymmetry of traded volume just above versus just below the current price (price is drawn toward the denser nearby 
+11. Asymmetric-impact liquidity trader that fits separate exponentially weighted Kyle-lambda price-impact coefficients for buyer-initiated and seller-initiated volume, reads a lopsided impact (one side of the book giving way more easily) as lat
+12. Activity-conditioned move trader that infers how many new prints arrived each step (trade-arrival intensity and volume versus its own slow baseline) and rides the recent 4-step mid move when it happened on a surge of activity but fades it w
+13. Round-number level trader that infers a volatility-scaled psychological price grid, bets on rejection when the mid nears an untested grid line, and switches to riding confirmed breakouts (or fading failed ones) after a grid line is crossed.
+14. Trend-orthogonal realized-skew contrarian that measures the upside-vs-downside semivariance asymmetry of mid returns over a ~40-step window, regresses out the part explained by the window's net return, a fast/slow EMA spread and the 5-step 
+15. Trend-orthogonal quote-event trader that splits each step's best-bid/best-ask moves into inside-improvement and quote-withdrawal components, strips out (via rolling exponentially weighted regression) everything explained by the mid's own 1/
+16. Liquidity-conditioned jump trader that z-scores each step's mid move against robust bipower volatility, rides large moves that happen while the book was deep and tight beforehand (informed repricing), fades large moves that happen right aft
+17. Unabsorbed flow-surprise trader that reconstructs each step's new signed trade volume, fits a rolling AR(3) Yule-Walker model of that flow, builds a decaying score that rides unpredictable flow innovations and fades predictable flow, strips
+18. Trade-sign run-length hazard trader that learns, with decaying counts, how likely a run of same-signed prints of each length is to continue, rides runs whose current length historically tends to persist and fades runs whose length historica
+19. Trend-orthogonal Donchian-shape contrarian that measures where the mid sits inside its 80-step high/low channel, uses a rolling exponentially weighted regression to strip out everything explained by the fast/slow EMA spread, the 10-step ret
+20. Trade-through/price-improvement trader that reconstructs each step's new prints, scores where each print landed relative to the prevailing quotes (buyers walking through the ask or sellers getting filled inside the spread read as hidden bul
+21. Regime-conditional drift learner that classifies each step by market condition (spread tight/normal/wide, 5-level depth thin/thick, fast-vs-slow volatility calm/excited, and the sign of the slow 30-step trend), learns with decaying statisti
+22. Trend-orthogonal spectral cycle-phase trader that finds the dominant 12-80 step oscillation in mid returns with a rolling periodogram, projects the next quarter-cycle from a fitted sinusoid, then strips out (via rolling exponentially weight
+23. Own-fill toxicity learner that measures the 8-step markout of its own small passive fills to learn whether counterparties are informed or noise, turns recent fill flow into a toxicity-signed signal, strips out (via rolling exponentially wei
+24. Slow book-tilt drift learner that tracks the 30-step trend in bid-vs-ask 5-level depth, spread compression and slow tilt level, learns online via recursive least squares how these predict the next 15-step mid return, strips out everything e
+25. Symbolic mid-move pattern learner that encodes the last four mid-price moves as up/flat/down symbols, learns with decaying statistics the volatility-normalized 3-step forward return after each pattern (backing off to 2-move patterns when da
+26. Volume-clock trend trader that rebuilds the newly printed trades each step, samples price in volume time (VWAP bars that close after an adaptive amount of traded shares), measures the slow t-stat trend of the last dozen volume bars, strips 
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

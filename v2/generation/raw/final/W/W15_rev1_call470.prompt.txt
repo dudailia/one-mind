@@ -1,0 +1,224 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Inventory-skewed passive market maker that leans its quotes on top-of-book imbalance and recent signed trade flow, fades large deviations from a slow EMA, and crosses the spread with small market orders whenever it has been idle for two ste
+2. Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o
+3. Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c
+4. Slow anchor-reversion trader that tracks its own estimate of the exchange's ~300-step reference price, z-scores the mid's deviation from it against that deviation's long-run history, and works a contrarian position toward the anchor with in
+5. Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward 
+6. Book-event order-flow-imbalance trader that measures multi-level queue additions and cancellations (Cont-style OFI) each step, smooths them over a ~3-step horizon, strips out the part explained by the mid's recent 10-step move, and holds a 
+7. Block-absorption fader that watches unusually large individual prints, waits 3 steps, and only when the price fails to follow the block (absorbed by hidden liquidity) or the touch immediately refills, takes a fixed-lifetime contrarian bet a
+8. Trend-orthogonal liquidity-shape trader that measures the bid/ask cost-to-walk asymmetry of the 5-level book, regresses out the part explained by the mid's fast/slow EMA spread and 5-step return over a rolling ~200-step window, and trades o
+9. Trade-size-asymmetry trader that compares the buy/sell imbalance in trade COUNT against the imbalance in trade VOLUME over the last 50 prints (stealthy order-splitting versus large one-off prints), regresses out the part explained by the mi
+10. Volume-profile magnet trader that builds a slowly decaying volume-at-price histogram from newly printed trades, measures the asymmetry of traded volume just above versus just below the current price (price is drawn toward the denser nearby 
+11. Asymmetric-impact liquidity trader that fits separate exponentially weighted Kyle-lambda price-impact coefficients for buyer-initiated and seller-initiated volume, reads a lopsided impact (one side of the book giving way more easily) as lat
+12. Activity-conditioned move trader that infers how many new prints arrived each step (trade-arrival intensity and volume versus its own slow baseline) and rides the recent 4-step mid move when it happened on a surge of activity but fades it w
+13. Round-number level trader that infers a volatility-scaled psychological price grid, bets on rejection when the mid nears an untested grid line, and switches to riding confirmed breakouts (or fading failed ones) after a grid line is crossed.
+14. Trend-orthogonal realized-skew contrarian that measures the upside-vs-downside semivariance asymmetry of mid returns over a ~40-step window, regresses out the part explained by the window's net return, a fast/slow EMA spread and the 5-step 
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.
+
+A previous attempt produced the strategy below. It is valid code, but an automated check on a test market found a problem:
+
+- Its trades are highly similar (correlation 0.60) to a strategy already in this market, described as: "Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward ". Make it react to different information or on a different timescale.
+
+Previous code:
+```python
+# Strategy: Quote-event decomposition trader that splits each step's best-bid/best-ask moves into "aggressive inside improvements" versus "quote withdrawals", learns online (forgetting-factor RLS, controlling for the mid's own recent move) how each component predicts the next 6-step mid return, and steps toward a volatility-normalised target that rides quote aggression and fades liquidity withdrawal.
+import math
+import numpy as np
+
+
+class Strategy:
+    def __init__(self, params: dict):
+        self.tick = float(params.get("tick_size", 0.01))
+        self.max_pos = int(params.get("max_position", 100))
+        self.max_q = int(params.get("max_order_qty", 10))
+        self.max_orders = int(params.get("max_orders_per_tick", 10))
+
+        self.prev_bid = None
+        self.prev_ask = None
+        self.alpha = 2.0 / (8.0 + 1.0)
+        self.ema_aq = 0.0
+        self.ema_w = 0.0
+        self.ema_scale = 1.0
+        self.vol = 1.0  # EMA of |mid change| in ticks
+
+        self.H = 6
+        self.mids = []
+        self.feats = []
+
+        self.n = 4  # [aq, w, ret_control, bias]
+        self.P = np.eye(self.n) * 50.0
+        self.theta = np.zeros(self.n)
+        self.lam = 0.995
+        self.updates = 0
+        self.prior = np.array([0.4, -0.2])
+
+        self.pred_var = 1e-4
+        self.last_pos = 0
+        self.idle = 0
+
+    def _round(self, p):
+        return round(round(p / self.tick) * self.tick, 2)
+
+    def _rls(self, x, y):
+        Px = self.P.dot(x)
+        denom = self.lam + float(x.dot(Px))
+        if denom <= 1e-12:
+            return
+        k = Px / denom
+        err = y - float(x.dot(self.theta))
+        self.theta = self.theta + k * err
+        self.P = (self.P - np.outer(k, Px)) / self.lam
+        tr = float(np.trace(self.P))
+        if not np.isfinite(tr) or tr > 1e4:
+            self.P = np.eye(self.n) * 50.0
+        if not np.all(np.isfinite(self.theta)):
+            self.theta = np.zeros(self.n)
+        self.updates += 1
+
+    def on_tick(self, obs: dict) -> list:
+        try:
+            return self._on_tick(obs)
+        except Exception:
+            return []
+
+    def _on_tick(self, obs):
+        bids = obs.get("bids") or []
+        asks = obs.get("asks") or []
+        mid = obs.get("mid")
+        bb = obs.get("best_bid")
+        ba = obs.get("best_ask")
+        pos = int(obs.get("position", 0))
+
+        if pos != self.last_pos:
+            self.idle = 0
+        else:
+            self.idle += 1
+        self.last_pos = pos
+
+        if mid is None or bb is None or ba is None:
+            return []
+        mid = float(mid); bb = float(bb); ba = float(ba)
+        if not (math.isfinite(mid) and math.isfinite(bb) and math.isfinite(ba)) or ba <= bb:
+            return []
+
+        t = self.tick
+        if self.prev_bid is None:
+            self.prev_bid, self.prev_ask = bb, ba
+            self.mids.append(mid)
+            self.feats.append(np.array([0.0, 0.0, 0.0, 1.0]))
+            return []
+
+        db = max(-5.0, min(5.0, (bb - self.prev_bid) / t))
+        da = max(-5.0, min(5.0, (ba - self.prev_ask) / t))
+        self.prev_bid, self.prev_ask = bb, ba
+
+        # aggressive inside improvement: bid stepping up (bullish) minus ask stepping down (bearish)
+        aq = max(db, 0.0) - max(-da, 0.0)
+        # withdrawal: ask retreating (bullish-looking) minus bid retreating (bearish-looking)
+        w = max(da, 0.0) - max(-db, 0.0)
+
+        a = self.alpha
+        self.ema_aq = (1 - a) * self.ema_aq + a * aq
+        self.ema_w = (1 - a) * self.ema_w + a * w
+        self.ema_scale = 0.98 * self.ema_scale + 0.02 * (abs(aq) + abs(w) + 0.05)
+
+        if self.mids:
+            dm = abs(mid - self.mids[-1]) / t
+            self.vol = 0.97 * self.vol + 0.03 * (dm + 0.05)
+
+        sc = max(self.ema_scale, 1e-3)
+        f_aq = self.ema_aq / sc
+        f_w = self.ema_w / sc
+        if len(self.mids) >= self.H:
+            ret_c = (mid - self.mids[-self.H]) / t / max(self.vol * math.sqrt(self.H), 1e-3)
+        else:
+            ret_c = 0.0
+        ret_c = max(-4.0, min(4.0, ret_c))
+        x = np.array([f_aq, f_w, ret_c, 1.0])
+
+        self.mids.append(mid)
+        self.feats.append(x)
+
+        # learn: features from H steps ago -> realised forward return
+        if len(self.mids) > self.H + 1:
+            x_old = self.feats[-self.H - 1]
+            y = (self.mids[-1] - self.mids[-self.H - 1]) / t / max(self.vol * math.sqrt(self.H), 1e-3)
+            y = max(-5.0, min(5.0, y))
+            self._rls(x_old, y)
+
+        if len(self.mids) > 60:
+            self.mids = self.mids[-40:]
+            self.feats = self.feats[-40:]
+
+        # signal from quote-event components only (control and bias excluded)
+        b = min(1.0, self.updates / 150.0)
+        coef = b * self.theta[:2] + (1.0 - b) * self.prior
+        pred = coef[0] * f_aq + coef[1] * f_w
+        self.pred_var = 0.98 * self.pred_var + 0.02 * pred * pred
+        z = pred / math.sqrt(max(self.pred_var, 1e-8))
+        z = max(-4.0, min(4.0, z))
+        target = int(round(self.max_pos * math.tanh(0.7 * z)))
+        target = max(-self.max_pos, min(self.max_pos, target))
+
+        diff = target - pos
+        orders = []
+        if diff == 0:
+            return orders
+        qty = min(abs(diff), self.max_q)
+        side = "buy" if diff > 0 else "sell"
+        spread = ba - bb
+
+        if abs(diff) >= 4 or self.idle >= 2:
+            orders.append({"side": side, "type": "market", "qty": int(qty)})
+        else:
+            if side == "buy":
+                px = bb + t if spread > 1.5 * t else bb
+            else:
+                px = ba - t if spread > 1.5 * t else ba
+            orders.append({"side": side, "type": "limit", "price": self._round(px), "qty": int(qty)})
+        return orders[: self.max_orders]
+
+```
+
+Revise the strategy to fix the problem while keeping it a coherent strategy. Reply with one Python code block that contains the complete revised code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

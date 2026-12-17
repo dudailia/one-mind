@@ -1,0 +1,1909 @@
+{
+ "n_slots": 40,
+ "phase": "final",
+ "pool": "W",
+ "recipe": "R17_critic_tight",
+ "slots": {
+  "W01": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 444,
+     "code_file": "v2/generation/raw/final/W/W01_a1_call444.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W01.py",
+   "chosen_call": 444,
+   "critic": [
+    {
+     "activity": 0.8276666666666667,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.0,
+     "max_corr_with": null,
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "766753e2e01913bf472be27ebc73f62ae997a85cc945f26ba8413e8046f26492",
+   "slot": 0,
+   "summary": "Inventory-skewed passive market maker that leans its quotes on top-of-book imbalance and recent signed trade flow, fades large deviations from a slow EMA, and crosses the spread with small market orders whenever it has been idle for two ste",
+   "valid": true
+  },
+  "W02": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 445,
+     "code_file": "v2/generation/raw/final/W/W02_a1_call445.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 446,
+     "code_file": "v2/generation/raw/final/W/W02_rev1_call446.code.py",
+     "error": "Sandbox rule violated: line 22: attribute '.core' not allowed",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W02.py",
+   "chosen_call": 445,
+   "critic": [
+    {
+     "activity": 0.9516666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.41) to a strategy already in this market, described as: \"Inventory-skewed passive market maker that leans its quotes on top-of-book imbalance and recent signed trade flow, fades large deviations from a slow EMA, and crosses the spread with small market orders whenever it has been idle for two ste\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4076616515492918,
+     "max_corr_with": "W01",
+     "penalty": 0.207662,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "e61d2515104edaf6ddd978b6662c88514bb7038a4eabb3ed8c1089b9bfc01ef6",
+   "slot": 1,
+   "summary": "Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o",
+   "valid": true
+  },
+  "W03": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 447,
+     "code_file": "v2/generation/raw/final/W/W03_a1_call447.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 448,
+     "code_file": "v2/generation/raw/final/W/W03_rev1_call448.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W03.py",
+   "chosen_call": 447,
+   "critic": [
+    {
+     "activity": 0.9813333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.51) to a strategy already in this market, described as: \"Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5079482139140523,
+     "max_corr_with": "W02",
+     "penalty": 0.307948,
+     "reason": ""
+    },
+    {
+     "activity": 0.9185,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.52) to a strategy already in this market, described as: \"Inventory-skewed passive market maker that leans its quotes on top-of-book imbalance and recent signed trade flow, fades large deviations from a slow EMA, and crosses the spread with small market orders whenever it has been idle for two ste\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5174184118554066,
+     "max_corr_with": "W01",
+     "penalty": 0.317418,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "157572f89e3e20d233746f61d0f11e9ff56446c0653f3f44e7d0c601b1ca4010",
+   "slot": 2,
+   "summary": "Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c",
+   "valid": true
+  },
+  "W04": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 449,
+     "code_file": "v2/generation/raw/final/W/W04_a1_call449.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 450,
+     "code_file": "v2/generation/raw/final/W/W04_rev1_call450.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W04.py",
+   "chosen_call": 449,
+   "critic": [
+    {
+     "activity": 0.6231666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.75) to a strategy already in this market, described as: \"Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7493088871956047,
+     "max_corr_with": "W02",
+     "penalty": 0.549309,
+     "reason": ""
+    },
+    {
+     "activity": 0.8266666666666667,
+     "attempt": "revision",
+     "feedback": "- Its trading follows the step counter (it trades the same way at the same steps on different markets) rather than reacting to market data.",
+     "max_corr": 0.04093727121595497,
+     "max_corr_with": "W01",
+     "penalty": 1.0,
+     "reason": "clock"
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "643e2e032bcce089469f81be52552051015376627263039419843ddef9224ca6",
+   "slot": 3,
+   "summary": "Slow anchor-reversion trader that tracks its own estimate of the exchange's ~300-step reference price, z-scores the mid's deviation from it against that deviation's long-run history, and works a contrarian position toward the anchor with in",
+   "valid": true
+  },
+  "W05": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 451,
+     "code_file": "v2/generation/raw/final/W/W05_a1_call451.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 452,
+     "code_file": "v2/generation/raw/final/W/W05_rev1_call452.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W05.py",
+   "chosen_call": 452,
+   "critic": [
+    {
+     "activity": 0.9528333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.79) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.789583239430171,
+     "max_corr_with": "W03",
+     "penalty": 0.589583,
+     "reason": ""
+    },
+    {
+     "activity": 0.9348333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.72) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7152123028887938,
+     "max_corr_with": "W03",
+     "penalty": 0.515212,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "189d4f21c28946fe432c22f508ccb142398c0ac5e7c16ce426eb1acb51664e94",
+   "slot": 4,
+   "summary": "Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward ",
+   "valid": true
+  },
+  "W06": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 453,
+     "code_file": "v2/generation/raw/final/W/W06_a1_call453.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 454,
+     "code_file": "v2/generation/raw/final/W/W06_rev1_call454.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W06.py",
+   "chosen_call": 454,
+   "critic": [
+    {
+     "activity": 0.8845,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.71) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.709596951390349,
+     "max_corr_with": "W05",
+     "penalty": 0.509597,
+     "reason": ""
+    },
+    {
+     "activity": 0.9605,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.24) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.2357394733555713,
+     "max_corr_with": "W03",
+     "penalty": 0.035739,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "a87f294e838b0058747a3cb724d94fb95387cde1cb74a0797a06c86e33adcad3",
+   "slot": 5,
+   "summary": "Book-event order-flow-imbalance trader that measures multi-level queue additions and cancellations (Cont-style OFI) each step, smooths them over a ~3-step horizon, strips out the part explained by the mid's recent 10-step move, and holds a ",
+   "valid": true
+  },
+  "W07": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 455,
+     "code_file": "v2/generation/raw/final/W/W07_a1_call455.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 456,
+     "code_file": "v2/generation/raw/final/W/W07_rev1_call456.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W07.py",
+   "chosen_call": 456,
+   "critic": [
+    {
+     "activity": 0.9061666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.51) to a strategy already in this market, described as: \"Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5149672595636109,
+     "max_corr_with": "W02",
+     "penalty": 0.314967,
+     "reason": ""
+    },
+    {
+     "activity": 0.8986666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.38) to a strategy already in this market, described as: \"Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.37648802291709876,
+     "max_corr_with": "W02",
+     "penalty": 0.176488,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "af7f1f452e36798591c396564cd1d72bf6b4e3752936c028ddf54d4e6a8d1c77",
+   "slot": 6,
+   "summary": "Block-absorption fader that watches unusually large individual prints, waits 3 steps, and only when the price fails to follow the block (absorbed by hidden liquidity) or the touch immediately refills, takes a fixed-lifetime contrarian bet a",
+   "valid": true
+  },
+  "W08": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 457,
+     "code_file": "v2/generation/raw/final/W/W08_a1_call457.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 458,
+     "code_file": "v2/generation/raw/final/W/W08_rev1_call458.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W08.py",
+   "chosen_call": 458,
+   "critic": [
+    {
+     "activity": 0.8173333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.43) to a strategy already in this market, described as: \"Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.43177386641498366,
+     "max_corr_with": "W02",
+     "penalty": 0.231774,
+     "reason": ""
+    },
+    {
+     "activity": 0.8883333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.11004758815020155,
+     "max_corr_with": "W07",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "1e3b94f693cf60c19cb75847421cc31b9b6385a1fa51149c217b1eef39937cce",
+   "slot": 7,
+   "summary": "Trend-orthogonal liquidity-shape trader that measures the bid/ask cost-to-walk asymmetry of the 5-level book, regresses out the part explained by the mid's fast/slow EMA spread and 5-step return over a rolling ~200-step window, and trades o",
+   "valid": true
+  },
+  "W09": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 459,
+     "code_file": "v2/generation/raw/final/W/W09_a1_call459.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 460,
+     "code_file": "v2/generation/raw/final/W/W09_rev1_call460.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W09.py",
+   "chosen_call": 460,
+   "critic": [
+    {
+     "activity": 0.7048333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.50) to a strategy already in this market, described as: \"Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5000014790630054,
+     "max_corr_with": "W02",
+     "penalty": 0.300001,
+     "reason": ""
+    },
+    {
+     "activity": 0.9333333333333333,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.28) to a strategy already in this market, described as: \"Block-absorption fader that watches unusually large individual prints, waits 3 steps, and only when the price fails to follow the block (absorbed by hidden liquidity) or the touch immediately refills, takes a fixed-lifetime contrarian bet a\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.27670984891418754,
+     "max_corr_with": "W07",
+     "penalty": 0.07671,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "58012cd40af2f5651e6696c3c091999c2dd2bb9b37e74333285c5a578d68fa4b",
+   "slot": 8,
+   "summary": "Trade-size-asymmetry trader that compares the buy/sell imbalance in trade COUNT against the imbalance in trade VOLUME over the last 50 prints (stealthy order-splitting versus large one-off prints), regresses out the part explained by the mi",
+   "valid": true
+  },
+  "W10": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 461,
+     "code_file": "v2/generation/raw/final/W/W10_a1_call461.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 462,
+     "code_file": "v2/generation/raw/final/W/W10_rev1_call462.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W10.py",
+   "chosen_call": 462,
+   "critic": [
+    {
+     "activity": 0.5815,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.34) to a strategy already in this market, described as: \"Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3418090317293639,
+     "max_corr_with": "W02",
+     "penalty": 0.141809,
+     "reason": ""
+    },
+    {
+     "activity": 0.6921666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.22) to a strategy already in this market, described as: \"Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.2233177961292564,
+     "max_corr_with": "W02",
+     "penalty": 0.023318,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "8940d12eaf1a5f3238963ed3167d717cf5e9e3921184568a2960dbd04f0da13f",
+   "slot": 9,
+   "summary": "Volume-profile magnet trader that builds a slowly decaying volume-at-price histogram from newly printed trades, measures the asymmetry of traded volume just above versus just below the current price (price is drawn toward the denser nearby ",
+   "valid": true
+  },
+  "W11": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 463,
+     "code_file": "v2/generation/raw/final/W/W11_a1_call463.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 464,
+     "code_file": "v2/generation/raw/final/W/W11_rev1_call464.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W11.py",
+   "chosen_call": 464,
+   "critic": [
+    {
+     "activity": 0.9583333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.63) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6312599416974825,
+     "max_corr_with": "W05",
+     "penalty": 0.43126,
+     "reason": ""
+    },
+    {
+     "activity": 0.8573333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.17012902998398802,
+     "max_corr_with": "W07",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "529633104f85064369d3b33409545c9926090f849e19514413ad625ba4adc7fb",
+   "slot": 10,
+   "summary": "Asymmetric-impact liquidity trader that fits separate exponentially weighted Kyle-lambda price-impact coefficients for buyer-initiated and seller-initiated volume, reads a lopsided impact (one side of the book giving way more easily) as lat",
+   "valid": true
+  },
+  "W12": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 465,
+     "code_file": "v2/generation/raw/final/W/W12_a1_call465.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W12.py",
+   "chosen_call": 465,
+   "critic": [
+    {
+     "activity": 0.9513333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.18761108408709165,
+     "max_corr_with": "W03",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "58c1990330922aa927d2d31096075b35e602d97e77da934a9d12d40612dfa74f",
+   "slot": 11,
+   "summary": "Activity-conditioned move trader that infers how many new prints arrived each step (trade-arrival intensity and volume versus its own slow baseline) and rides the recent 4-step mid move when it happened on a surge of activity but fades it w",
+   "valid": true
+  },
+  "W13": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 466,
+     "code_file": "v2/generation/raw/final/W/W13_a1_call466.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W13.py",
+   "chosen_call": 466,
+   "critic": [
+    {
+     "activity": 0.6958333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1722652978873891,
+     "max_corr_with": "W03",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "25dec6eef158086146d61b15bc88661baa4f689037ebd897b8c156cfebf3af7a",
+   "slot": 12,
+   "summary": "Round-number level trader that infers a volatility-scaled psychological price grid, bets on rejection when the mid nears an untested grid line, and switches to riding confirmed breakouts (or fading failed ones) after a grid line is crossed.",
+   "valid": true
+  },
+  "W14": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 467,
+     "code_file": "v2/generation/raw/final/W/W14_a1_call467.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 468,
+     "code_file": "v2/generation/raw/final/W/W14_rev1_call468.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W14.py",
+   "chosen_call": 468,
+   "critic": [
+    {
+     "activity": 0.748,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.57) to a strategy already in this market, described as: \"Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5681514164340891,
+     "max_corr_with": "W02",
+     "penalty": 0.368151,
+     "reason": ""
+    },
+    {
+     "activity": 0.7806666666666666,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.1668663567184469,
+     "max_corr_with": "W06",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "3d22af3a1aad3917f5a22bcea0c78e19612c2e395640e43b53e721d8f109d486",
+   "slot": 13,
+   "summary": "Trend-orthogonal realized-skew contrarian that measures the upside-vs-downside semivariance asymmetry of mid returns over a ~40-step window, regresses out the part explained by the window's net return, a fast/slow EMA spread and the 5-step ",
+   "valid": true
+  },
+  "W15": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 469,
+     "code_file": "v2/generation/raw/final/W/W15_a1_call469.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 470,
+     "code_file": "v2/generation/raw/final/W/W15_rev1_call470.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W15.py",
+   "chosen_call": 470,
+   "critic": [
+    {
+     "activity": 0.9791666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.60) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5997081767878873,
+     "max_corr_with": "W05",
+     "penalty": 0.399708,
+     "reason": ""
+    },
+    {
+     "activity": 0.9746666666666667,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.08193550187149082,
+     "max_corr_with": "W13",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "21fafd4999638eb251a3e8f3c8269d30f2daf5631deaf764d15ff072b90da4fb",
+   "slot": 14,
+   "summary": "Trend-orthogonal quote-event trader that splits each step's best-bid/best-ask moves into inside-improvement and quote-withdrawal components, strips out (via rolling exponentially weighted regression) everything explained by the mid's own 1/",
+   "valid": true
+  },
+  "W16": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 471,
+     "code_file": "v2/generation/raw/final/W/W16_a1_call471.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W16.py",
+   "chosen_call": 471,
+   "critic": [
+    {
+     "activity": 0.6066666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.18296991371021262,
+     "max_corr_with": "W15",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "409218f2efa5b39f5cf5d2a249e58dc70cf90305581d37f28713d3fd563b12aa",
+   "slot": 15,
+   "summary": "Liquidity-conditioned jump trader that z-scores each step's mid move against robust bipower volatility, rides large moves that happen while the book was deep and tight beforehand (informed repricing), fades large moves that happen right aft",
+   "valid": true
+  },
+  "W17": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 472,
+     "code_file": "v2/generation/raw/final/W/W17_a1_call472.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 473,
+     "code_file": "v2/generation/raw/final/W/W17_rev1_call473.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W17.py",
+   "chosen_call": 473,
+   "critic": [
+    {
+     "activity": 0.9001666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.51) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5119292858269562,
+     "max_corr_with": "W05",
+     "penalty": 0.311929,
+     "reason": ""
+    },
+    {
+     "activity": 0.9181666666666666,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.19487405842248534,
+     "max_corr_with": "W06",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "ab715ed6bde0917e2f5a5e864bc686bf0eb1af0dcbbf626f56ac191b5c880b0c",
+   "slot": 16,
+   "summary": "Unabsorbed flow-surprise trader that reconstructs each step's new signed trade volume, fits a rolling AR(3) Yule-Walker model of that flow, builds a decaying score that rides unpredictable flow innovations and fades predictable flow, strips",
+   "valid": true
+  },
+  "W18": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 474,
+     "code_file": "v2/generation/raw/final/W/W18_a1_call474.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W18.py",
+   "chosen_call": 474,
+   "critic": [
+    {
+     "activity": 0.8381666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.10465010387968726,
+     "max_corr_with": "W08",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "345571119c09197961af8ff6216198decc2f9b5228b0766d29ec1c6d9aaf5ebf",
+   "slot": 17,
+   "summary": "Trade-sign run-length hazard trader that learns, with decaying counts, how likely a run of same-signed prints of each length is to continue, rides runs whose current length historically tends to persist and fades runs whose length historica",
+   "valid": true
+  },
+  "W19": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 475,
+     "code_file": "v2/generation/raw/final/W/W19_a1_call475.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 476,
+     "code_file": "v2/generation/raw/final/W/W19_rev1_call476.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W19.py",
+   "chosen_call": 476,
+   "critic": [
+    {
+     "activity": 0.7543333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.63) to a strategy already in this market, described as: \"Medium-horizon volatility-scaled trend follower that buys strength and sells weakness when a fast/slow EMA spread of the mid and a trade-price breakout signal agree, then steps its position toward a continuous target with liquidity-taking o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6345338368391346,
+     "max_corr_with": "W02",
+     "penalty": 0.434534,
+     "reason": ""
+    },
+    {
+     "activity": 0.5796666666666667,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.26) to a strategy already in this market, described as: \"Volume-profile magnet trader that builds a slowly decaying volume-at-price histogram from newly printed trades, measures the asymmetry of traded volume just above versus just below the current price (price is drawn toward the denser nearby \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.26029158846804645,
+     "max_corr_with": "W10",
+     "penalty": 0.060292,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "a5dd0028cb225ee617365ae349820c9a8e5225a7b65041e5a2d6e82f1c430ca0",
+   "slot": 18,
+   "summary": "Trend-orthogonal Donchian-shape contrarian that measures where the mid sits inside its 80-step high/low channel, uses a rolling exponentially weighted regression to strip out everything explained by the fast/slow EMA spread, the 10-step ret",
+   "valid": true
+  },
+  "W20": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 477,
+     "code_file": "v2/generation/raw/final/W/W20_a1_call477.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 478,
+     "code_file": "v2/generation/raw/final/W/W20_rev1_call478.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W20.py",
+   "chosen_call": 478,
+   "critic": [
+    {
+     "activity": 0.7306666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.45) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4472327719136882,
+     "max_corr_with": "W05",
+     "penalty": 0.247233,
+     "reason": ""
+    },
+    {
+     "activity": 0.937,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.28) to a strategy already in this market, described as: \"Trend-orthogonal liquidity-shape trader that measures the bid/ask cost-to-walk asymmetry of the 5-level book, regresses out the part explained by the mid's fast/slow EMA spread and 5-step return over a rolling ~200-step window, and trades o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.27582341733735866,
+     "max_corr_with": "W08",
+     "penalty": 0.075823,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "b55687d21b0aaab3abb8f8169aa094be3feef840ebdbd6e1b8ebcde9bf6ece81",
+   "slot": 19,
+   "summary": "Trade-through/price-improvement trader that reconstructs each step's new prints, scores where each print landed relative to the prevailing quotes (buyers walking through the ask or sellers getting filled inside the spread read as hidden bul",
+   "valid": true
+  },
+  "W21": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 479,
+     "code_file": "v2/generation/raw/final/W/W21_a1_call479.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 480,
+     "code_file": "v2/generation/raw/final/W/W21_rev1_call480.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W21.py",
+   "chosen_call": 480,
+   "critic": [
+    {
+     "activity": 0.9653333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.37) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.36585289779074215,
+     "max_corr_with": "W03",
+     "penalty": 0.165853,
+     "reason": ""
+    },
+    {
+     "activity": 0.9535,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.166819242040917,
+     "max_corr_with": "W03",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "d90077ffe126ac9a6c7002b1cc72ad9f8b0908ff6845bd87a75ae11e471c8bf8",
+   "slot": 20,
+   "summary": "Regime-conditional drift learner that classifies each step by market condition (spread tight/normal/wide, 5-level depth thin/thick, fast-vs-slow volatility calm/excited, and the sign of the slow 30-step trend), learns with decaying statisti",
+   "valid": true
+  },
+  "W22": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 481,
+     "code_file": "v2/generation/raw/final/W/W22_a1_call481.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 482,
+     "code_file": "v2/generation/raw/final/W/W22_rev1_call482.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W22.py",
+   "chosen_call": 482,
+   "critic": [
+    {
+     "activity": 0.8003333333333333,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.20) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.2046448305961622,
+     "max_corr_with": "W05",
+     "penalty": 0.004645,
+     "reason": ""
+    },
+    {
+     "activity": 0.8771666666666667,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.1486561767781542,
+     "max_corr_with": "W01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "6bc4e3d0f2c99754ccd66ea2da7c35da6144da292739f2a2bb44faea40c010a9",
+   "slot": 21,
+   "summary": "Trend-orthogonal spectral cycle-phase trader that finds the dominant 12-80 step oscillation in mid returns with a rolling periodogram, projects the next quarter-cycle from a fitted sinusoid, then strips out (via rolling exponentially weight",
+   "valid": true
+  },
+  "W23": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 483,
+     "code_file": "v2/generation/raw/final/W/W23_a1_call483.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 484,
+     "code_file": "v2/generation/raw/final/W/W23_rev1_call484.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W23.py",
+   "chosen_call": 484,
+   "critic": [
+    {
+     "activity": 0.5168333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.45) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4458586924345102,
+     "max_corr_with": "W03",
+     "penalty": 0.245859,
+     "reason": ""
+    },
+    {
+     "activity": 0.8373333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.23) to a strategy already in this market, described as: \"Trend-orthogonal liquidity-shape trader that measures the bid/ask cost-to-walk asymmetry of the 5-level book, regresses out the part explained by the mid's fast/slow EMA spread and 5-step return over a rolling ~200-step window, and trades o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.22923583426210561,
+     "max_corr_with": "W08",
+     "penalty": 0.029236,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "d24247e28e121df4a5eb17c8d4f7ce0effe7c9989f2d22a972d99f90f851b55f",
+   "slot": 22,
+   "summary": "Own-fill toxicity learner that measures the 8-step markout of its own small passive fills to learn whether counterparties are informed or noise, turns recent fill flow into a toxicity-signed signal, strips out (via rolling exponentially wei",
+   "valid": true
+  },
+  "W24": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 485,
+     "code_file": "v2/generation/raw/final/W/W24_a1_call485.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 486,
+     "code_file": "v2/generation/raw/final/W/W24_rev1_call486.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W24.py",
+   "chosen_call": 486,
+   "critic": [
+    {
+     "activity": 0.8745,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.56) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5552857020126266,
+     "max_corr_with": "W03",
+     "penalty": 0.355286,
+     "reason": ""
+    },
+    {
+     "activity": 0.5581666666666666,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.11663929339249994,
+     "max_corr_with": "W17",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "e74f9adad173bb20b34d269b7b2d3690ef68c22c10e4e8142376d32e5df7a768",
+   "slot": 23,
+   "summary": "Slow book-tilt drift learner that tracks the 30-step trend in bid-vs-ask 5-level depth, spread compression and slow tilt level, learns online via recursive least squares how these predict the next 15-step mid return, strips out everything e",
+   "valid": true
+  },
+  "W25": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 487,
+     "code_file": "v2/generation/raw/final/W/W25_a1_call487.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 488,
+     "code_file": "v2/generation/raw/final/W/W25_rev1_call488.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W25.py",
+   "chosen_call": 487,
+   "critic": [
+    {
+     "activity": 0.954,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.26) to a strategy already in this market, described as: \"Book-event order-flow-imbalance trader that measures multi-level queue additions and cancellations (Cont-style OFI) each step, smooths them over a ~3-step horizon, strips out the part explained by the mid's recent 10-step move, and holds a \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.26178248823247063,
+     "max_corr_with": "W06",
+     "penalty": 0.061782,
+     "reason": ""
+    },
+    {
+     "activity": 0.8171666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.36) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3557235316098971,
+     "max_corr_with": "W03",
+     "penalty": 0.155724,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "d638e9c1066eb902a92964dad03ad3dc67aa2b8126e504af553c77ebe6bd0d49",
+   "slot": 24,
+   "summary": "Symbolic mid-move pattern learner that encodes the last four mid-price moves as up/flat/down symbols, learns with decaying statistics the volatility-normalized 3-step forward return after each pattern (backing off to 2-move patterns when da",
+   "valid": true
+  },
+  "W26": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 489,
+     "code_file": "v2/generation/raw/final/W/W26_a1_call489.code.py",
+     "error": "Sandbox rule violated: line 135: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 490,
+     "code_file": "v2/generation/raw/final/W/W26_a2_call490.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 491,
+     "code_file": "v2/generation/raw/final/W/W26_rev1_call491.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W26.py",
+   "chosen_call": 491,
+   "critic": [
+    {
+     "activity": 0.8885,
+     "attempt": "retry",
+     "feedback": "- Its trades are highly similar (correlation 0.78) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7838593249849432,
+     "max_corr_with": "W03",
+     "penalty": 0.583859,
+     "reason": ""
+    },
+    {
+     "activity": 0.7533333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.33) to a strategy already in this market, described as: \"Block-absorption fader that watches unusually large individual prints, waits 3 steps, and only when the price fails to follow the block (absorbed by hidden liquidity) or the touch immediately refills, takes a fixed-lifetime contrarian bet a\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3309831186939085,
+     "max_corr_with": "W07",
+     "penalty": 0.130983,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "58799c8eef6e11c82b56a4524566014ffdb6c0f53eadc5dc6a11d97221d277eb",
+   "slot": 25,
+   "summary": "Volume-clock trend trader that rebuilds the newly printed trades each step, samples price in volume time (VWAP bars that close after an adaptive amount of traded shares), measures the slow t-stat trend of the last dozen volume bars, strips ",
+   "valid": true
+  },
+  "W27": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 492,
+     "code_file": "v2/generation/raw/final/W/W27_a1_call492.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 493,
+     "code_file": "v2/generation/raw/final/W/W27_rev1_call493.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W27.py",
+   "chosen_call": 493,
+   "critic": [
+    {
+     "activity": 0.675,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.38) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3785013458547651,
+     "max_corr_with": "W05",
+     "penalty": 0.178501,
+     "reason": ""
+    },
+    {
+     "activity": 0.66,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.19911884401139196,
+     "max_corr_with": "W07",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "1c506a3c84a7198db95db83652d0663a77ae95538479f2a229314fa49f99c9d0",
+   "slot": 26,
+   "summary": "Trend-orthogonal volatility-squeeze box trader that detects range compression (20-step mid range far below its long-run median), builds a raw signal that fades price toward the centre of the compressed box, rides the first decisive breakout",
+   "valid": true
+  },
+  "W28": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 494,
+     "code_file": "v2/generation/raw/final/W/W28_a1_call494.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 495,
+     "code_file": "v2/generation/raw/final/W/W28_rev1_call495.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W28.py",
+   "chosen_call": 495,
+   "critic": [
+    {
+     "activity": 0.952,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.61) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6118732193398106,
+     "max_corr_with": "W03",
+     "penalty": 0.411873,
+     "reason": ""
+    },
+    {
+     "activity": 0.8553333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.26) to a strategy already in this market, described as: \"Asymmetric-impact liquidity trader that fits separate exponentially weighted Kyle-lambda price-impact coefficients for buyer-initiated and seller-initiated volume, reads a lopsided impact (one side of the book giving way more easily) as lat\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.25628109290343404,
+     "max_corr_with": "W11",
+     "penalty": 0.056281,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "0346ddcdc1aa441ca040b000aa1d0e42a529f1e9e8c09dcaa0161e98c60201a9",
+   "slot": 27,
+   "summary": "Hidden-accumulation flow-divergence trader that reconstructs newly printed signed trade volume, measures 60-step cumulative order flow, strips out (via rolling exponentially weighted regression) everything explained by the 60-step mid retur",
+   "valid": true
+  },
+  "W29": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 496,
+     "code_file": "v2/generation/raw/final/W/W29_a1_call496.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 497,
+     "code_file": "v2/generation/raw/final/W/W29_rev1_call497.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W29.py",
+   "chosen_call": 497,
+   "critic": [
+    {
+     "activity": 0.9563333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.30) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.30332283641916713,
+     "max_corr_with": "W03",
+     "penalty": 0.103323,
+     "reason": ""
+    },
+    {
+     "activity": 0.866,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.28) to a strategy already in this market, described as: \"Trend-orthogonal liquidity-shape trader that measures the bid/ask cost-to-walk asymmetry of the 5-level book, regresses out the part explained by the mid's fast/slow EMA spread and 5-step return over a rolling ~200-step window, and trades o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.28219422840104136,
+     "max_corr_with": "W08",
+     "penalty": 0.082194,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "6364965730c0f70285744f52e95cfef9a9d6316ab8747a0f1afcf645c794572d",
+   "slot": 28,
+   "summary": "Trend-orthogonal book-gap-shape learner that reads price holes behind the touch and touch-queue thinness versus deeper levels, learns via forgetting-factor RLS how they predict the next 15-step mid return (with 1/3/10-step returns and VWAP ",
+   "valid": true
+  },
+  "W30": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 498,
+     "code_file": "v2/generation/raw/final/W/W30_a1_call498.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 499,
+     "code_file": "v2/generation/raw/final/W/W30_rev1_call499.code.py",
+     "error": "Sandbox rule violated: line 186: global/nonlocal not allowed",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W30.py",
+   "chosen_call": 498,
+   "critic": [
+    {
+     "activity": 0.9655,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.24) to a strategy already in this market, described as: \"Symbolic mid-move pattern learner that encodes the last four mid-price moves as up/flat/down symbols, learns with decaying statistics the volatility-normalized 3-step forward return after each pattern (backing off to 2-move patterns when da\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.23828693414405527,
+     "max_corr_with": "W25",
+     "penalty": 0.038287,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "4771810cff1e2f3397d13ddc576b0e765e4ad542e57fc3812f6228f39f0a6b2a",
+   "slot": 29,
+   "summary": "Nonlinear analog forecaster that finds past moments whose multi-scale (1/2/4/8-step) volatility-normalized return shape and vol-ratio most resemble the present (k-nearest-neighbour on a delay embedding), predicts the next 5-step move from w",
+   "valid": true
+  },
+  "W31": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 500,
+     "code_file": "v2/generation/raw/final/W/W31_a1_call500.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 501,
+     "code_file": "v2/generation/raw/final/W/W31_rev1_call501.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W31.py",
+   "chosen_call": 501,
+   "critic": [
+    {
+     "activity": 0.9658333333333333,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.53) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5334208323658676,
+     "max_corr_with": "W05",
+     "penalty": 0.333421,
+     "reason": ""
+    },
+    {
+     "activity": 0.9688333333333333,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.47) to a strategy already in this market, described as: \"Unabsorbed flow-surprise trader that reconstructs each step's new signed trade volume, fits a rolling AR(3) Yule-Walker model of that flow, builds a decaying score that rides unpredictable flow innovations and fades predictable flow, strips\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4727361749160268,
+     "max_corr_with": "W17",
+     "penalty": 0.272736,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "c8853e57ead0b25c9d6db89d47b6c0ff0f43399e4ac74726df8645e33d06e89e",
+   "slot": 30,
+   "summary": "Learns a Bouchaud-style impact kernel online by recursive least squares, mapping current and lagged per-step reconstructed signed trade flow onto each step's mid change, then sums the kernel-implied impact over the last 10 steps and compare",
+   "valid": true
+  },
+  "W32": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 502,
+     "code_file": "v2/generation/raw/final/W/W32_a1_call502.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 503,
+     "code_file": "v2/generation/raw/final/W/W32_rev1_call503.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W32.py",
+   "chosen_call": 503,
+   "critic": [
+    {
+     "activity": 0.761,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.42) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.42235256701842705,
+     "max_corr_with": "W03",
+     "penalty": 0.222353,
+     "reason": ""
+    },
+    {
+     "activity": 0.6981666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.23) to a strategy already in this market, described as: \"Slow book-tilt drift learner that tracks the 30-step trend in bid-vs-ask 5-level depth, spread compression and slow tilt level, learns online via recursive least squares how these predict the next 15-step mid return, strips out everything e\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.2271703913902789,
+     "max_corr_with": "W24",
+     "penalty": 0.02717,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "c449ddce62b718d1c73f900ce303e517103b6e7ac39ac615cf4cdd3dfaa81400",
+   "slot": 31,
+   "summary": "Slow parabolic-curvature trader that fits a rolling quadratic to the last 60 mid prices, z-scores the fitted acceleration, strips out everything explained by short-horizon reversal cues (3-step return, trade-VWAP stretch), the 10-step retur",
+   "valid": true
+  },
+  "W33": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 504,
+     "code_file": "v2/generation/raw/final/W/W33_a1_call504.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W33.py",
+   "chosen_call": 504,
+   "critic": [
+    {
+     "activity": 0.9221666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.13295940881318477,
+     "max_corr_with": "W23",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "14f13aacd7491f935ae5120646ec9cd5925bae9ebbbea97c0cd7da6060fa8f8f",
+   "slot": 32,
+   "summary": "Volatility-dynamics learner that uses recursive least squares to learn how the regime of realized volatility (fast/slow vol ratio, its recent change, and their interaction with recent moves) predicts the next 10-step volatility-normalized r",
+   "valid": true
+  },
+  "W34": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 505,
+     "code_file": "v2/generation/raw/final/W/W34_a1_call505.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 506,
+     "code_file": "v2/generation/raw/final/W/W34_rev1_call506.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W34.py",
+   "chosen_call": 505,
+   "critic": [
+    {
+     "activity": 0.849,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.30) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.29742641289398225,
+     "max_corr_with": "W05",
+     "penalty": 0.097426,
+     "reason": ""
+    },
+    {
+     "activity": 0.9366666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.32) to a strategy already in this market, described as: \"Unabsorbed flow-surprise trader that reconstructs each step's new signed trade volume, fits a rolling AR(3) Yule-Walker model of that flow, builds a decaying score that rides unpredictable flow innovations and fades predictable flow, strips\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.324815339903791,
+     "max_corr_with": "W17",
+     "penalty": 0.124815,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "bf2c7c6b5792ee42fab6d148cb9207fd5183697cb723827abfcdbc2d62458b59",
+   "slot": 33,
+   "summary": "Roll-autocovariance regime flow trader that measures the serial covariance of consecutive trade-price changes (bid-ask-bounce noise versus informed continuation) from reconstructed new prints, rides decayed signed print flow when price chan",
+   "valid": true
+  },
+  "W35": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 507,
+     "code_file": "v2/generation/raw/final/W/W35_a1_call507.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 508,
+     "code_file": "v2/generation/raw/final/W/W35_rev1_call508.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W35.py",
+   "chosen_call": 508,
+   "critic": [
+    {
+     "activity": 0.9383333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.31) to a strategy already in this market, described as: \"Short-horizon burst-reversal trader that fades 3-step mid-price moves (z-scored by realized volatility) and price stretches away from the recent trade VWAP, scales conviction by deep-book (levels 2-5) liquidity, decays holdings on a fixed c\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.31443065221735395,
+     "max_corr_with": "W03",
+     "penalty": 0.114431,
+     "reason": ""
+    },
+    {
+     "activity": 0.7451666666666666,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.15946546893174804,
+     "max_corr_with": "W07",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "71f0c74f320a4fd8b4fd494f54d0f81cefee1e3e5c2f74da6206092747975da4",
+   "slot": 34,
+   "summary": "Quiet-touch queue-race trader that rebuilds each step's new prints and touch cancellations, estimates how many steps the best bid and ask queues (and first two levels) would take to run out at their side-specific depletion rates, updates th",
+   "valid": true
+  },
+  "W36": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 509,
+     "code_file": "v2/generation/raw/final/W/W36_a1_call509.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W36.py",
+   "chosen_call": 509,
+   "critic": [
+    {
+     "activity": 0.7415,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1853803484391551,
+     "max_corr_with": "W05",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "e091e05c7c67630d03c50b06faba2407597fad623e73eb57f8518ef2097ee704",
+   "slot": 35,
+   "summary": "Clock-seasonality trader that learns, via forgetting-factor recursive least squares, whether the absolute session step number (sin/cos phases at several incommensurate periods) predicts the next 10-step volatility-normalized mid return afte",
+   "valid": true
+  },
+  "W37": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 510,
+     "code_file": "v2/generation/raw/final/W/W37_a1_call510.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W37.py",
+   "chosen_call": 510,
+   "critic": [
+    {
+     "activity": 0.7158333333333333,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.13381718236375983,
+     "max_corr_with": "W10",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "9709ab9e2ce1a9165613ee1b6cf21713ecfeb66bf8cbdb7576e14ed13133a096",
+   "slot": 36,
+   "summary": "Record-statistics trader that counts how often the mid sets fresh rolling highs versus fresh lows and how recently its 25/100-step extremes occurred, learns online via recursive least squares how these extreme-timing features predict the ne",
+   "valid": true
+  },
+  "W38": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 511,
+     "code_file": "v2/generation/raw/final/W/W38_a1_call511.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 512,
+     "code_file": "v2/generation/raw/final/W/W38_rev1_call512.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W38.py",
+   "chosen_call": 511,
+   "critic": [
+    {
+     "activity": 0.9578333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.62) to a strategy already in this market, described as: \"Unabsorbed flow-surprise trader that reconstructs each step's new signed trade volume, fits a rolling AR(3) Yule-Walker model of that flow, builds a decaying score that rides unpredictable flow innovations and fades predictable flow, strips\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6211507328470479,
+     "max_corr_with": "W17",
+     "penalty": 0.421151,
+     "reason": ""
+    },
+    {
+     "activity": 0.943,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.82) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.8166422127087279,
+     "max_corr_with": "W05",
+     "penalty": 0.616642,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "761b61244df684c61d4bf02482a818481e1d63b3bb86908f395aea21684005f9",
+   "slot": 37,
+   "summary": "Hawkes-style trade-arrival decomposition trader that fits online self- and cross-excitation of buy and sell print counts, rides the exogenous (unexplained-by-history) arrival imbalance, fades self-excited herding cascades in proportion to t",
+   "valid": true
+  },
+  "W39": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 513,
+     "code_file": "v2/generation/raw/final/W/W39_a1_call513.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W39.py",
+   "chosen_call": 513,
+   "critic": [
+    {
+     "activity": 0.8028333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.08375818797508974,
+     "max_corr_with": "W08",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "34bc1ec0cd19f8a4294e4e7e25c5257ff5b73b76beec638bfad20590f31ca490",
+   "slot": 38,
+   "summary": "Defended-level resilience trader that tracks how long each best-bid/best-ask price has survived and how much opposing print volume and queue refills it absorbed, leans toward the side with the stronger defended touch, rides the break once a",
+   "valid": true
+  },
+  "W40": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 514,
+     "code_file": "v2/generation/raw/final/W/W40_a1_call514.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 515,
+     "code_file": "v2/generation/raw/final/W/W40_rev1_call515.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W/W40.py",
+   "chosen_call": 515,
+   "critic": [
+    {
+     "activity": 0.9786666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.62) to a strategy already in this market, described as: \"Variance-ratio regime switcher that measures whether the mid's 10-step returns have recently trended or reverted (variance ratio over a ~200-step window), then rides or fades the latest 10-step move to match that regime, rebalancing toward \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6160303625276121,
+     "max_corr_with": "W05",
+     "penalty": 0.41603,
+     "reason": ""
+    },
+    {
+     "activity": 0.8943333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.18524895899357643,
+     "max_corr_with": "W01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "5913c147c138f4f4619e337350182b10160cb0e2d08f7508a66c2f27db26e7b2",
+   "slot": 39,
+   "summary": "Book-liquidity migration trader that tracks the 5-level size-weighted centroid of resting liquidity, goes long when that centroid shifts up faster than the mid over ~20 steps (and short when it shifts down faster), regresses out 1/3/10-step",
+   "valid": true
+  }
+ }
+}
