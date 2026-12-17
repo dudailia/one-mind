@@ -1,0 +1,402 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R18_seq_horizon_guarded",
+ "recipe": "R18_seq_horizon_guarded",
+ "slots": {
+  "R18_seq_horizon_guarded_s01": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 323,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s01_a1_call323.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s01.py",
+   "chosen_call": 323,
+   "final": true,
+   "prompt_sha256": "2394dc5971c1a12713d07a78f0043babda3dc0a7484cb0f0eb5b08796af3ad96",
+   "slot": 0,
+   "summary": "Short-horizon order-flow momentum that combines top-of-book depth imbalance, microprice skew and recent signed trade flow into a score, scales into positions when the score is strong, and exits on signal decay, reversal or after at most 10 ",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s02": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 328,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s02_a1_call328.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s02.py",
+   "chosen_call": 328,
+   "final": true,
+   "prompt_sha256": "9a7f6653f72d846e7c6a3151cd576b5d750ba4f88dae54170d3c9d8fab9108d1",
+   "slot": 1,
+   "summary": "Contrarian mean-reversion that fades the mid price's z-scored deviation from a slow (~40-step) EMA, scales its position toward a target proportional to the stretch, exits as the deviation reverts, and caps holds at about 50 steps.",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s03": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 333,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s03_a1_call333.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s03.py",
+   "chosen_call": 333,
+   "final": true,
+   "prompt_sha256": "3870b9ce09a9cc75823f0e476f6be5aacbdc32ad799adac9f03acc2f45db5d5d",
+   "slot": 2,
+   "summary": "Volatility-normalised trend follower that enters on breakouts of a 120-step price range confirmed by a fast/slow EMA spread, holds the trend for roughly 50-300 steps with a chandelier trailing stop, sizes the position by trend strength, and",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s04": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 342,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s04_a1_call342.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s04.py",
+   "chosen_call": 342,
+   "final": true,
+   "prompt_sha256": "a9fc1f10d02b90c6f5ef3291862c05a986fc2a1fa2359fc01295213c5ea2f81c",
+   "slot": 3,
+   "summary": "Slow \"flow-adjusted price residual\" strategy that estimates price impact per unit of signed trade flow online, accumulates the price drift that trade flow does not explain (latent passive demand or supply), combines it with a slowly smoothe",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s05": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 350,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s05_a1_call350.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s05.py",
+   "chosen_call": 350,
+   "final": true,
+   "prompt_sha256": "1968bfec8b5d63e81dfa4ba216a2a49648de951278b20ff552224e7eff712187",
+   "slot": 4,
+   "summary": "Short-horizon exhaustion fade that bets against sharp mid-price displacements from a fast trade-VWAP/EMA anchor, sized up when an aggressive-flow burst caused the move and a deep-book (levels 2-5) wall stands against it, then exits on rever",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s06": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 356,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s06_a1_call356.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s06.py",
+   "chosen_call": 356,
+   "final": true,
+   "prompt_sha256": "50f01384c04929001d3bbadc7687887004c64df2d349d43f6f5c0ea3fd8a7e13",
+   "slot": 5,
+   "summary": "Liquidity-resilience trader that measures how fast each side of the book refills after aggressive trades hit it (depth change plus absorbed volume), goes with the side whose hidden/replenishing liquidity is stronger, and holds 10-50 steps w",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s07": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 364,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s07_a1_call364.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s07.py",
+   "chosen_call": 364,
+   "final": true,
+   "prompt_sha256": "0bfa37f22a324208b639a12998f5dcc5b29c01d4bddc2b3d05a64102b6eb82e5",
+   "slot": 6,
+   "summary": "Size-segmented flow divergence: it builds a target position from the persistence of large-trade signed flow relative to small-trade flow (smart vs. retail accumulation), holds that direction for roughly 50-300 steps with hysteresis, a volat",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s08": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 371,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s08_a1_call371.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s08.py",
+   "chosen_call": 371,
+   "final": true,
+   "prompt_sha256": "8abe8671ea8ab34f10cfa5f3f88ddef2e321f056a6ae5e0c6a2fdf6e3577e4bf",
+   "slot": 7,
+   "summary": "Regime-switching long-horizon trader that measures the market's multi-scale variance ratio (trending vs mean-reverting autocorrelation structure) and, depending on the regime, either rides the ~600-step normalized drift or fades the deviati",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s09": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 378,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s09_a1_call378.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s09.py",
+   "chosen_call": 378,
+   "final": true,
+   "prompt_sha256": "89f5d0939b4c544a1756db7c09e36d2781ba0b42242352c556c1c450795b4d07",
+   "slot": 8,
+   "summary": "Inventory-skewed passive liquidity provider that quotes at or inside the touch, leans its quotes and sizes against its own inventory and against sudden mid-price shocks, and turns inventory over within about 1-10 steps using a volatility-sc",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s10": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 413,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s10_a1_call413.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s10.py",
+   "chosen_call": 413,
+   "final": true,
+   "prompt_sha256": "79d59808bb5700e21b04b830ca7586e18c153113bc536335f6b32bff76181ede",
+   "slot": 9,
+   "summary": "Liquidity-migration lead trader that goes with the direction in which resting depth across all five book levels is relocating faster than the mid price, gated by a volatility-squeeze filter, scaling its position with signal strength and hol",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s11": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 416,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s11_a1_call416.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s11.py",
+   "chosen_call": 416,
+   "final": true,
+   "prompt_sha256": "2f34e5e00bc2a620cedbf61e144d8c714696715aa1191e0bb5a57812765c954d",
+   "slot": 10,
+   "summary": "Holds 50-300 step positions that fade the drift-orthogonalised signed-jump asymmetry (upside vs downside realised semivariance not explained by net drift), sized by slow conviction and a fast confirming asymmetry, with hysteresis flips, a v",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s12": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 421,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s12_a1_call421.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s12.py",
+   "chosen_call": 421,
+   "final": true,
+   "prompt_sha256": "48950817549bd3ffb5f87bf747d65709a5d43ae42f9201bbd5934c5496a9664d",
+   "slot": 11,
+   "summary": "Volume-profile value-migration trader that builds a slowly decaying volume/time-at-price profile, rides the direction in which recently transacted value (fast VWAP) migrates away from the long-run point of control, fades thin low-volume exc",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s13": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 427,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s13_a1_call427.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s13.py",
+   "chosen_call": 427,
+   "final": true,
+   "prompt_sha256": "49284888db3a64b63815dd06eba13e25d2dc54539c2919820615b1da3918a5c8",
+   "slot": 12,
+   "summary": "Quote-revision pressure trader that follows passive limit-order \"stepping\" (best bid ratcheting up or best ask stepping down inside the spread without trades driving it), discounts trade-driven and retreating quote moves, and holds the resu",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s14": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 432,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s14_a1_call432.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s14.py",
+   "chosen_call": 432,
+   "final": true,
+   "prompt_sha256": "f093a5b70037b63e7591c94ae5501e4dc61e0a05225e9ad3042e0aabf7a45d10",
+   "slot": 13,
+   "summary": "Spread-adaptive Kalman local-linear-trend follower that estimates the mid price's latent velocity (trusting quotes less when the spread is wide or the touch is thin), enters when the velocity t-stat is strong, scales size with it, and exits",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s15": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 435,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s15_a1_call435.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s15.py",
+   "chosen_call": 435,
+   "final": true,
+   "prompt_sha256": "350754f248b8a014767cb2ccb49d202da625caa8ed99d3ccae926c62a9eda2fd",
+   "slot": 14,
+   "summary": "Wyckoff-style \"effort vs. result\" trader that compares unsigned traded volume (effort) with net mid-price displacement (result) over ~100 steps, fades the prior move when heavy volume is being absorbed without price progress (buying the ran",
+   "valid": true
+  },
+  "R18_seq_horizon_guarded_s16": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 440,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s16_a1_call440.code.py",
+     "error": "Sandbox rule violated: line 35: attribute '.core' not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 443,
+     "code_file": "v2/generation/raw/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s16_a2_call443.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R18_seq_horizon_guarded/R18_seq_horizon_guarded_s16.py",
+   "chosen_call": 443,
+   "final": true,
+   "prompt_sha256": "d59d50e6ebec430cc56633d2a0f1f1f5d4665d3c9fa2c13f413ea8d7a1115c8b",
+   "slot": 15,
+   "summary": "Meta-order detector that rides the direction of persistent, long-memory trade-sign imbalance (counted trades over a ~400-step half-life, gated by multi-lag sign autocorrelation and damped once price impact looks exhausted), holding 300-1500",
+   "valid": true
+  }
+ }
+}

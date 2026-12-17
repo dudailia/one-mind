@@ -258,6 +258,9 @@ def batch_paths(phase: str, pool: str) -> tuple[Path, Path]:
 class Batch:
     def __init__(self, recipe: Recipe, phase: str, pool: str, n_slots: int) -> None:
         self.recipe, self.phase, self.pool, self.n = recipe, phase, pool, n_slots
+        # recipe seed phase (PREREGISTRATION_v2.md): crc32(id:search), crc32(id:final) for W, crc32(id:final2) for the
+        # replication pool W2 (DV2: added after the lock; the pre-registration specifies it, the code lacked it)
+        self.seed_phase = "final2" if phase == "final" and pool == "W2" else phase
         self.raw, self.bots = batch_paths(phase, pool)
         self.raw.mkdir(parents=True, exist_ok=True)
         self.status_file = self.raw / "status.json"
@@ -316,7 +319,7 @@ class Batch:
         if self.done(k):
             return
         earlier = self.earlier(k) if "{earlier}" in self.recipe.template else None
-        prompt, assign = build_prompt(self.recipe, self.phase, k, earlier)
+        prompt, assign = build_prompt(self.recipe, self.seed_phase, k, earlier)
         base = {"phase": self.phase, "recipe": self.recipe.id, "pool": self.pool, "slot": sid}
         entry = {"slot": k, "assignment": assign, "attempts": [], "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()}
         prior = self.st["slots"].get(sid)  # resume a slot whose usage-limit attempts were discarded (repair-limits)

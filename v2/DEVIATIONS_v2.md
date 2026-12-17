@@ -1,6 +1,6 @@
 # ONE MIND v2: deviations from PREREGISTRATION_v2.md
 
-Every departure from the locked v2 pre-registration, with the reason and the results it affects. None yet.
+Every departure from the locked v2 pre-registration, with the reason and the results it affects.
 
 ## Added exploratory analysis (not a deviation from any locked rule): band-only engine variant (2026-12-16, Phase 15)
 The Phase 15 re-run of v1's E2 design on the locked v2 engine (run `e2-v1fixed`) removed the persona pool's crash
@@ -26,3 +26,11 @@ removes only attempts whose reply was a limit reply (kept in the slot's `discard
 reached (R09 s14 keeps its genuine first attempt, which failed a sandbox rule, and gets its real retry). The 47 calls stay
 in `calls.jsonl` and count toward both caps. No valid bot was affected, and no score had been used for any decision
 (round-1 scores of the affected recipes were discarded and recomputed after regeneration).
+
+## DV2. Replication pool W2 recipe seed implemented after the lock (`v2/gen.py`, 2026-12-17, before any final generation)
+The pre-registration fixes W2's recipe seed as crc32(recipe id + ":final2"), but the locked generator derived the seed
+from the phase name only, so a `--phase final --pool W2` batch would have reused W's seed (same per-slot assignments as
+W). Fix: `Batch.seed_phase` is "final2" for pool W2 in the final phase, "final" for W and "search" for search batches;
+nothing else changes. Made after the search finished and before any final-phase call; no search or W result is affected.
+Usage-limit replies in round 3 (23, calls 386–408) were handled by the DV1 detector (backoff, not counted as attempts)
+and count toward both caps, as designed.

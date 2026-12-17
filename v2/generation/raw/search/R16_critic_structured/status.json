@@ -1,0 +1,745 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R16_critic_structured",
+ "recipe": "R16_critic_structured",
+ "slots": {
+  "R16_critic_structured_s01": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 321,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s01_a1_call321.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s01.py",
+   "chosen_call": 321,
+   "critic": [
+    {
+     "activity": 0.8101666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.0,
+     "max_corr_with": null,
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "d94848bdc65783fb081f08a11a4ef70a49a28ec98531281a4e0d7c1a8bf78219",
+   "slot": 0,
+   "summary": "Follows the weighted bid-vs-ask resting depth imbalance across the top 5 order book levels, holding positions for roughly 3-10 steps and continuously resizing toward a target that leans in the direction of the heavier side of the book.",
+   "valid": true
+  },
+  "R16_critic_structured_s02": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 326,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s02_a1_call326.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 330,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s02_rev1_call330.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s02.py",
+   "chosen_call": 330,
+   "critic": [
+    {
+     "activity": 0.78,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.60) to a strategy already in this market, described as: \"Follows the weighted bid-vs-ask resting depth imbalance across the top 5 order book levels, holding positions for roughly 3-10 steps and continuously resizing toward a target that leans in the direction of the heavier side of the book.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5960365097969689,
+     "max_corr_with": "R16_critic_structured_s01",
+     "penalty": 0.296037,
+     "reason": ""
+    },
+    {
+     "activity": 0.3166666666666667,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.020520475802476658,
+     "max_corr_with": "R16_critic_structured_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "6cbbe06ffc4f20cce20c1031de8ce58a05a78942ceb70096d37cba3ef33dc21b",
+   "slot": 1,
+   "summary": "Follows the slow trend of the mid price (volatility-normalized 40-vs-160-step EMA crossover of the mid history, ignoring order book depth and tape flow), holding positions for roughly 60-150 steps and gradually scaling into the trend direct",
+   "valid": true
+  },
+  "R16_critic_structured_s03": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 337,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s03_a1_call337.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 340,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s03_rev1_call340.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s03.py",
+   "chosen_call": 340,
+   "critic": [
+    {
+     "activity": 0.7933333333333333,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.47) to a strategy already in this market, described as: \"Follows the weighted bid-vs-ask resting depth imbalance across the top 5 order book levels, holding positions for roughly 3-10 steps and continuously resizing toward a target that leans in the direction of the heavier side of the book.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.47041865858732956,
+     "max_corr_with": "R16_critic_structured_s01",
+     "penalty": 0.170419,
+     "reason": ""
+    },
+    {
+     "activity": 0.8075,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.44) to a strategy already in this market, described as: \"Follows the weighted bid-vs-ask resting depth imbalance across the top 5 order book levels, holding positions for roughly 3-10 steps and continuously resizing toward a target that leans in the direction of the heavier side of the book.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.44280197334818905,
+     "max_corr_with": "R16_critic_structured_s01",
+     "penalty": 0.142802,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "2dbfb43a495baf2f0347b96320dc8b8e00c357968b86e2fc56faba3e1f1683e6",
+   "slot": 2,
+   "summary": "Fades the gap between the mid price and the volume-weighted average of the last 50 tape trades, with the depth-imbalance component removed, holding contrarian positions for roughly 20-60 steps and resizing smoothly toward a target that lean",
+   "valid": true
+  },
+  "R16_critic_structured_s04": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 345,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s04_a1_call345.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 348,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s04_rev1_call348.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s04.py",
+   "chosen_call": 348,
+   "critic": [
+    {
+     "activity": 0.7838333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.48) to a strategy already in this market, described as: \"Fades the gap between the mid price and the volume-weighted average of the last 50 tape trades, with the depth-imbalance component removed, holding contrarian positions for roughly 20-60 steps and resizing smoothly toward a target that lean\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.48442942383449433,
+     "max_corr_with": "R16_critic_structured_s03",
+     "penalty": 0.184429,
+     "reason": ""
+    },
+    {
+     "activity": 0.8178333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.059773846364058185,
+     "max_corr_with": "R16_critic_structured_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "8d5dd05a58121ac32818929c3299292c1c3263e4f0eec6c120d5d194f671ccc2",
+   "slot": 3,
+   "summary": "Uses the variance ratio of mid-price changes (8-step vs 1-step variance over the last ~120 steps, measured against its own slow norm) to decide whether to follow or fade the last 8 steps of mid movement, so it chases moves when the market i",
+   "valid": true
+  },
+  "R16_critic_structured_s05": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 353,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s05_a1_call353.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s05.py",
+   "chosen_call": 353,
+   "critic": [
+    {
+     "activity": 0.8415,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.2732659408899907,
+     "max_corr_with": "R16_critic_structured_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "139ec60959ce6145f7f0191d27f006ab4f1b375b79955bbe69ace77b58d85446",
+   "slot": 4,
+   "summary": "Fades tape order flow that the price fails to follow (absorption), comparing ~12-step signed trade volume with the mid's response, and holds contrarian positions for roughly 10-30 steps.",
+   "valid": true
+  },
+  "R16_critic_structured_s06": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 358,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s06_a1_call358.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 361,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s06_rev1_call361.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s06.py",
+   "chosen_call": 361,
+   "critic": [
+    {
+     "activity": 0.9486666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.45) to a strategy already in this market, described as: \"Fades the gap between the mid price and the volume-weighted average of the last 50 tape trades, with the depth-imbalance component removed, holding contrarian positions for roughly 20-60 steps and resizing smoothly toward a target that lean\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4460832784303943,
+     "max_corr_with": "R16_critic_structured_s03",
+     "penalty": 0.146083,
+     "reason": ""
+    },
+    {
+     "activity": 0.9573333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.40) to a strategy already in this market, described as: \"Fades tape order flow that the price fails to follow (absorption), comparing ~12-step signed trade volume with the mid's response, and holds contrarian positions for roughly 10-30 steps.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.396050743017262,
+     "max_corr_with": "R16_critic_structured_s05",
+     "penalty": 0.096051,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "8bd4f1eba3b0e40fe8f20ed0c117c3a900c910c279849a7e157bd540ed619647",
+   "slot": 5,
+   "summary": "Follows the signed flow of unusually large tape prints (trade sizes well above their recent typical size, with only a small weight on ordinary prints) on a short timescale, holding positions for roughly 4-15 steps as the decaying block-flow",
+   "valid": true
+  },
+  "R16_critic_structured_s07": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 365,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s07_a1_call365.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 369,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s07_rev1_call369.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s07.py",
+   "chosen_call": 365,
+   "critic": [
+    {
+     "activity": 0.7588333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.33) to a strategy already in this market, described as: \"Follows the signed flow of unusually large tape prints (trade sizes well above their recent typical size, with only a small weight on ordinary prints) on a short timescale, holding positions for roughly 4-15 steps as the decaying block-flow\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.32928333303462715,
+     "max_corr_with": "R16_critic_structured_s06",
+     "penalty": 0.029283,
+     "reason": ""
+    },
+    {
+     "activity": 0.5756666666666667,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.71) to a strategy already in this market, described as: \"Follows the slow trend of the mid price (volatility-normalized 40-vs-160-step EMA crossover of the mid history, ignoring order book depth and tape flow), holding positions for roughly 60-150 steps and gradually scaling into the trend direct\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7065390680035195,
+     "max_corr_with": "R16_critic_structured_s02",
+     "penalty": 0.406539,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "38ce0ddad464d6d49100d10f6038c8bb8f7fbc6c887057e7b3de9906e6d1c0ca",
+   "slot": 6,
+   "summary": "Reads liquidity conditions (spread vs its own slow norm and total top-5 resting depth vs its slow norm) and fades sharp 3-step mid-price jumps that happen while the book is thin, treating them as temporary impact, but mildly follows jumps t",
+   "valid": true
+  },
+  "R16_critic_structured_s08": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 373,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s08_a1_call373.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 377,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s08_rev1_call377.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s08.py",
+   "chosen_call": 373,
+   "critic": [
+    {
+     "activity": 0.8836666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.57) to a strategy already in this market, described as: \"Follows the signed flow of unusually large tape prints (trade sizes well above their recent typical size, with only a small weight on ordinary prints) on a short timescale, holding positions for roughly 4-15 steps as the decaying block-flow\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.570137533485918,
+     "max_corr_with": "R16_critic_structured_s06",
+     "penalty": 0.270138,
+     "reason": ""
+    },
+    {
+     "activity": 0.8493333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.63) to a strategy already in this market, described as: \"Fades the gap between the mid price and the volume-weighted average of the last 50 tape trades, with the depth-imbalance component removed, holding contrarian positions for roughly 20-60 steps and resizing smoothly toward a target that lean\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6270633404812593,
+     "max_corr_with": "R16_critic_structured_s03",
+     "penalty": 0.327063,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "45ed3213d5f83a7884ef378dc30558ef28a4320aa8179673a714af660a45e069",
+   "slot": 7,
+   "summary": "Follows Cont-style top-of-book order flow imbalance (step-to-step changes in best bid/ask prices and queue sizes, not static depth levels or tape trades), smoothed over ~20 steps and normalized by its own running scale, holding positions fo",
+   "valid": true
+  },
+  "R16_critic_structured_s09": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 382,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s09_a1_call382.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s09.py",
+   "chosen_call": 382,
+   "critic": [
+    {
+     "activity": 0.8391666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.27925650025261856,
+     "max_corr_with": "R16_critic_structured_s08",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "0cf9d44042155c74c1f1e9324b7af0e04236f8f2030ab1309b15fe982b891bcc",
+   "slot": 8,
+   "summary": "Fades the skewness of recent mid-price changes (blend of ~120-step and ~40-step realized third moment, normalized by its own running scale), shorting when upside jumps dominate and buying when downside jumps dominate, holding positions for ",
+   "valid": true
+  },
+  "R16_critic_structured_s10": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 410,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s10_a1_call410.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 417,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s10_rev1_call417.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s10.py",
+   "chosen_call": 417,
+   "critic": [
+    {
+     "activity": 0.806,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.79) to a strategy already in this market, described as: \"Follows the slow trend of the mid price (volatility-normalized 40-vs-160-step EMA crossover of the mid history, ignoring order book depth and tape flow), holding positions for roughly 60-150 steps and gradually scaling into the trend direct\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7930454374138431,
+     "max_corr_with": "R16_critic_structured_s02",
+     "penalty": 0.493045,
+     "reason": ""
+    },
+    {
+     "activity": 0.721,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.48) to a strategy already in this market, described as: \"Follows the signed flow of unusually large tape prints (trade sizes well above their recent typical size, with only a small weight on ordinary prints) on a short timescale, holding positions for roughly 4-15 steps as the decaying block-flow\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4753286218926515,
+     "max_corr_with": "R16_critic_structured_s06",
+     "penalty": 0.175329,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "5326afa34594b6d17ca70f271c3573da692384deec74843d41c3ee3769d36684",
+   "slot": 9,
+   "summary": "Fades exhaustion in the tape's trade-sign sequence, counting how many consecutive same-direction prints have occurred (ignoring trade sizes, book depth and mid trends) relative to the typical run length, and takes short-lived contrarian pos",
+   "valid": true
+  },
+  "R16_critic_structured_s11": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 420,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s11_a1_call420.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 422,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s11_rev1_call422.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s11.py",
+   "chosen_call": 420,
+   "critic": [
+    {
+     "activity": 0.6825,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.37) to a strategy already in this market, described as: \"Follows the slow trend of the mid price (volatility-normalized 40-vs-160-step EMA crossover of the mid history, ignoring order book depth and tape flow), holding positions for roughly 60-150 steps and gradually scaling into the trend direct\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3740689251701566,
+     "max_corr_with": "R16_critic_structured_s02",
+     "penalty": 0.074069,
+     "reason": ""
+    },
+    {
+     "activity": 0.8883333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.65) to a strategy already in this market, described as: \"Follows the weighted bid-vs-ask resting depth imbalance across the top 5 order book levels, holding positions for roughly 3-10 steps and continuously resizing toward a target that leans in the direction of the heavier side of the book.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6466773859161604,
+     "max_corr_with": "R16_critic_structured_s01",
+     "penalty": 0.346677,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "60dfb1989b49c8f56df1ac6638aa535e166da782a3207cb73fcc3d3f604d0043",
+   "slot": 10,
+   "summary": "Reads the 40-step high-low channel of the mid price (where the mid sits inside the channel, and how wide the channel is versus its own slow norm), following channel breakouts when the range is compressed and fading channel extremes when the",
+   "valid": true
+  },
+  "R16_critic_structured_s12": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 424,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s12_a1_call424.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s12.py",
+   "chosen_call": 424,
+   "critic": [
+    {
+     "activity": 0.8045,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.19489756838125846,
+     "max_corr_with": "R16_critic_structured_s11",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "c6970a9b9fb39f54bdbd7b82392595916328c0a2967f6a7d4a5c7388122a47a9",
+   "slot": 11,
+   "summary": "Reads tape trading intensity (volume of newly arriving prints per step versus its own slow norm) to decide how to treat the ~20-step volatility-normalized mid move, following that move when the tape is busier than usual and fading it when t",
+   "valid": true
+  },
+  "R16_critic_structured_s13": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 426,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s13_a1_call426.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s13.py",
+   "chosen_call": 426,
+   "critic": [
+    {
+     "activity": 0.7808333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.2788282640195535,
+     "max_corr_with": "R16_critic_structured_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "94c7d0b902da740be4264022dbae9ef12aec2c8ecce005e8845c111b6752c12c",
+   "slot": 12,
+   "summary": "Follows slow shifts in the deep order book (resting depth at levels 2-5 only, as the change of its bid-vs-ask log imbalance against its own ~90-step baseline), holding positions for roughly 20-60 steps and continuously resizing toward the s",
+   "valid": true
+  },
+  "R16_critic_structured_s14": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 429,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s14_a1_call429.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 430,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s14_rev1_call430.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s14.py",
+   "chosen_call": 430,
+   "critic": [
+    {
+     "activity": 0.9453333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.73) to a strategy already in this market, described as: \"Fades the gap between the mid price and the volume-weighted average of the last 50 tape trades, with the depth-imbalance component removed, holding contrarian positions for roughly 20-60 steps and resizing smoothly toward a target that lean\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7331188862231116,
+     "max_corr_with": "R16_critic_structured_s03",
+     "penalty": 0.433119,
+     "reason": ""
+    },
+    {
+     "activity": 0.9725,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.31) to a strategy already in this market, described as: \"Follows the signed flow of unusually large tape prints (trade sizes well above their recent typical size, with only a small weight on ordinary prints) on a short timescale, holding positions for roughly 4-15 steps as the decaying block-flow\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.31202763366808123,
+     "max_corr_with": "R16_critic_structured_s06",
+     "penalty": 0.012028,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "8cdef4b586c0e56e49f06609d02d576326e7c8af09ea33d21333e6c5c2e129b4",
+   "slot": 13,
+   "summary": "Trades on the persistence of the tape's per-step trade-sign flow (count-based net direction of newly arriving prints, ignoring trade sizes, book depth and mid levels), measuring the recent lag-1 autocorrelation of that flow against its own ",
+   "valid": true
+  },
+  "R16_critic_structured_s15": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 434,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s15_a1_call434.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 437,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s15_rev1_call437.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s15.py",
+   "chosen_call": 434,
+   "critic": [
+    {
+     "activity": 0.7821666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.33) to a strategy already in this market, described as: \"Fades the gap between the mid price and the volume-weighted average of the last 50 tape trades, with the depth-imbalance component removed, holding contrarian positions for roughly 20-60 steps and resizing smoothly toward a target that lean\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.33249166552333376,
+     "max_corr_with": "R16_critic_structured_s03",
+     "penalty": 0.032492,
+     "reason": ""
+    },
+    {
+     "activity": 0.9085,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.58) to a strategy already in this market, described as: \"Fades the gap between the mid price and the volume-weighted average of the last 50 tape trades, with the depth-imbalance component removed, holding contrarian positions for roughly 20-60 steps and resizing smoothly toward a target that lean\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5771620885681102,
+     "max_corr_with": "R16_critic_structured_s03",
+     "penalty": 0.277162,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "9d18676775f9f19c6bcdccac02b40154e5c263c8b67b7f989acec73df95de857",
+   "slot": 14,
+   "summary": "Builds a decaying volume-at-price profile from tape prints (~200-step memory) and fades the mid back toward the profile's high-volume point of control while inside the value area, but follows breakouts once fresh volume is accepted beyond t",
+   "valid": true
+  },
+  "R16_critic_structured_s16": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 438,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s16_a1_call438.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 441,
+     "code_file": "v2/generation/raw/search/R16_critic_structured/R16_critic_structured_s16_rev1_call441.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R16_critic_structured/R16_critic_structured_s16.py",
+   "chosen_call": 441,
+   "critic": [
+    {
+     "activity": 0.794,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.63) to a strategy already in this market, described as: \"Fades the gap between the mid price and the volume-weighted average of the last 50 tape trades, with the depth-imbalance component removed, holding contrarian positions for roughly 20-60 steps and resizing smoothly toward a target that lean\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6275563851254247,
+     "max_corr_with": "R16_critic_structured_s03",
+     "penalty": 0.327556,
+     "reason": ""
+    },
+    {
+     "activity": 0.7993333333333333,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.22797154865832642,
+     "max_corr_with": "R16_critic_structured_s13",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "7ec84430818e3ad0d31fc976b015b74329557a0a198b6000fa83dd991f25ecce",
+   "slot": 15,
+   "summary": "Follows the price-spacing asymmetry of the top-5 order book (how far apart quoted price levels sit on the ask side versus the bid side), after regressing out resting-quantity imbalance, the mid-vs-tape-VWAP gap and the recent 5-step mid mov",
+   "valid": true
+  }
+ }
+}

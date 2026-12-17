@@ -1,0 +1,62 @@
+Write an intraday trading strategy for this interface. Its decisions must respond to the market data in the observation, not to random draws or to the step counter.
+
+Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from all of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs. The list may be long, so do not try to rule out its entries one by one: first see which kinds of information, holding periods and reactions are already common in the list and which are rare or missing, then build your strategy around a combination that is rare or missing.
+
+Strategies already in the market:
+1. Follows the smoothed five-level order-book depth imbalance (bid vs ask resting volume), holding positions for roughly 3-15 steps and scaling the position in the direction of the heavier side of the book, flattening as the imbalance fades.
+2. Fades the gap between the mid price and the volume-weighted average of recent trade prices (blended with a slow mid EWMA), scaled by realized volatility, holding mean-reversion positions for roughly 20-60 steps and adjusting size toward a c
+3. Follows long-horizon price breakouts using where the mid sits inside its own ~120-step high/low channel (Donchian position, not order-book depth or VWAP gaps), holding trend positions for roughly 50-200 steps and continuously resizing towar
+4. Fades short-lived surges in signed aggressor trade flow (the buyer- vs seller-initiated volume in trade_volumes, z-scored against its own history), taking contrarian liquidity-providing positions held for roughly 6-15 steps that decay back 
+5. Uses the realized-volatility regime of the mid price (short ~15-step vs long ~120-step volatility ratio) to decide whether to FOLLOW the recent ~20-step mid move when volatility is expanding or FADE it when volatility is contracting, holdin
+6. Reads the bid-ask spread regime (fast vs slow spread EWMA) to classify each mid move. It FOLLOWS moves made while the spread is tighter than normal (consolidated, informed liquidity) and FADES moves made while the spread is wider than norma
+7. Follows persistent signed aggressor trade flow (a slow ~40-step EWMA of net buyer- minus seller-initiated volume taken from trade_volumes, normalised by its absolute flow and amplified when unsigned trading activity is above its long-run no
+8. Fades the part of the recent ~12-step mid move that signed trade flow does not explain (the residual after a rolling price-impact regression of mid changes on per-step net aggressor volume), holding positions for roughly 8-30 steps and resi
+9. Follows Cont-style order-flow imbalance at the best quotes (queue changes in best-bid/best-ask size and price between consecutive steps, not static depth, trades or price levels), holding very short positions of roughly 1-4 steps and flippi
+10. Follows the direction of unusually large individual trade prints (block trades above the rolling 80th percentile of print size) and leans against the concurrent small-print flow, holding informed-flow positions for roughly 25-70 steps and r
+11. Remembers price levels where unusually large resting depth ("liquidity walls") persisted in the 5-level book, FOLLOWS the breakout when the mid trades through a remembered wall (impulse held ~20-60 steps while it decays), and mildly FADES m
+12. Reads the serial-correlation regime of mid-price returns (a rolling ~120-step variance ratio of 8-step vs 1-step mid changes) and FOLLOWS the recent ~30-step normalized mid move when returns are trending (ratio > 1) but FADES it when they a
+13. Reads 5-level book resilience after mid moves (does the depth on the side the move consumed refill toward its normal level or stay depleted), FOLLOWING moves whose consumed side stays thin and FADING moves whose consumed side rebuilds, hold
+14. Trades the divergence between deep-book (levels 3-5) and top-of-book (level 1) depth imbalance, siding with the patient deep liquidity against the touch when they disagree, holding positions for roughly 10-40 steps and resizing continuously
+15. Follows "sweep pressure" read from where each new trade printed relative to the previous step's quotes (signed distance beyond or inside the touch in half-spread units: walking the book is urgent, printing inside the spread is soft), holdin
+
+The one-sentence strategy comment on the first line of your code will be shown to the traders who write their strategies after you. Make it name the main part of the observation your decisions rely on, the typical holding period, and how the strategy reacts to what it sees, such as following it or fading it.
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

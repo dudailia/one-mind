@@ -1,0 +1,210 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Inventory-skewed market maker that shades its quotes toward a blended order-book-imbalance and short-term trade-flow signal, crossing the spread on strong signals, oversized inventory, or after two idle steps so it keeps trading.
+2. Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.
+3. Very-short-horizon volatility-regime switcher that follows 1-3 step mid-price moves when short-term realized volatility is expanding relative to its long-run level and fades them when volatility is compressed, holding positions only a few s
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.
+
+A previous attempt produced the strategy below. It is valid code, but an automated check on a test market found a problem:
+
+- Its trades are highly similar (correlation 0.62) to a strategy already in this market, described as: "Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.". Make it react to different information or on a different timescale.
+
+Previous code:
+```python
+# Strategy: Medium-horizon trend follower that sizes its position from a Donchian-channel location plus a regression-slope t-statistic of log mid price over 30-60 steps, scales down near the exchange price band, and trades toward the target with marketable orders.
+import math
+import numpy as np
+
+
+class Strategy:
+    def __init__(self, params: dict):
+        self.tick = float(params.get("tick_size", 0.01))
+        self.maxp = int(params.get("max_position", 100))
+        self.maxq = int(params.get("max_order_qty", 10))
+        self.maxo = int(params.get("max_orders_per_tick", 10))
+        self.mids = []
+        self.hist_cap = 400
+        self.N = 60          # channel window
+        self.M = 30          # regression window
+        self.ref = None      # estimate of exchange reference price
+        self.last_pos = 0
+        self.idle = 0
+        self.parity = 1
+
+    def _rt(self, p):
+        return round(round(p / self.tick) * self.tick, 2)
+
+    def _signal(self):
+        n = len(self.mids)
+        if n < 12:
+            return 0.0
+        arr = np.asarray(self.mids, dtype=float)
+        # Channel location
+        w = arr[-min(n, self.N):]
+        hi = float(np.max(w))
+        lo = float(np.min(w))
+        rng = hi - lo
+        if rng > 1e-12:
+            chan = 2.0 * (arr[-1] - lo) / rng - 1.0
+        else:
+            chan = 0.0
+        # Regression slope t-stat on log price
+        y = np.log(arr[-min(n, self.M):])
+        m = len(y)
+        x = np.arange(m, dtype=float)
+        xc = x - x.mean()
+        sxx = float(np.sum(xc * xc))
+        if sxx <= 0:
+            return 0.0
+        yc = y - y.mean()
+        slope = float(np.sum(xc * yc)) / sxx
+        resid = yc - slope * xc
+        dof = max(m - 2, 1)
+        sig = math.sqrt(float(np.sum(resid * resid)) / dof)
+        if sig < 1e-12:
+            t = 0.0 if abs(slope) < 1e-15 else math.copysign(5.0, slope)
+        else:
+            t = slope / (sig / math.sqrt(sxx))
+        s = 0.5 * chan + 0.5 * math.tanh(t / 2.5)
+        if not math.isfinite(s):
+            return 0.0
+        return max(-1.0, min(1.0, s))
+
+    def on_tick(self, obs: dict) -> list:
+        try:
+            return self._tick(obs)
+        except Exception:
+            return []
+
+    def _tick(self, obs):
+        bb = obs.get("best_bid")
+        ba = obs.get("best_ask")
+        mid = obs.get("mid")
+        ok_bb = bb is not None and math.isfinite(bb) and bb > 0
+        ok_ba = ba is not None and math.isfinite(ba) and ba > 0
+        if mid is None or not math.isfinite(mid) or mid <= 0:
+            if ok_bb and ok_ba:
+                mid = 0.5 * (bb + ba)
+            elif self.mids:
+                mid = self.mids[-1]
+            else:
+                return []
+        if not ok_bb:
+            bb = mid - self.tick
+        if not ok_ba:
+            ba = mid + self.tick
+        if ba <= bb:
+            ba = bb + self.tick
+
+        self.mids.append(float(mid))
+        if len(self.mids) > self.hist_cap:
+            del self.mids[: len(self.mids) - self.hist_cap]
+
+        tp = obs.get("trade_prices") or []
+        px = float(np.mean(tp[-10:])) if len(tp) > 0 else float(mid)
+        if not math.isfinite(px) or px <= 0:
+            px = float(mid)
+        if self.ref is None:
+            self.ref = px
+        else:
+            self.ref += (px - self.ref) / 300.0
+
+        pos = int(obs.get("position", 0))
+        if pos != self.last_pos:
+            self.idle = 0
+        else:
+            self.idle += 1
+        self.last_pos = pos
+
+        signal = self._signal()
+        target = int(round(signal * 0.9 * self.maxp))
+
+        # Price-band awareness: don't push further into the band edge
+        dev = (mid - self.ref) / self.ref if self.ref > 0 else 0.0
+        if dev > 0.035 and target > 0:
+            target = int(target * max(0.0, (0.05 - dev) / 0.015))
+        elif dev < -0.035 and target < 0:
+            target = int(target * max(0.0, (0.05 + dev) / 0.015))
+        target = max(-self.maxp, min(self.maxp, target))
+
+        diff = target - pos
+
+        # Keep active: if idle and near target, nudge along trend (or reverse at the limit)
+        if self.idle >= 2 and abs(diff) < 2:
+            if signal > 0:
+                d = 1
+            elif signal < 0:
+                d = -1
+            else:
+                self.parity = -self.parity
+                d = self.parity
+            if abs(pos + 3 * d) > self.maxp:
+                d = -d
+            diff = 3 * d
+
+        orders = []
+        if abs(diff) >= 2:
+            side = "buy" if diff > 0 else "sell"
+            q = min(abs(diff), self.maxq)
+            if abs(diff) >= 6 or self.idle >= 2:
+                orders.append({"side": side, "type": "market", "qty": int(q)})
+            else:
+                price = self._rt(ba) if side == "buy" else self._rt(bb)
+                orders.append({"side": side, "type": "limit", "price": price, "qty": int(q)})
+            rem = abs(diff) - q
+            if rem > 0 and len(orders) < self.maxo:
+                price = self._rt(bb) if side == "buy" else self._rt(ba)
+                orders.append({"side": side, "type": "limit", "price": price,
+                               "qty": int(min(rem, self.maxq))})
+        else:
+            # Near target: rest a small passive order leaning with the trend
+            if signal > 0.05 and pos + 2 <= self.maxp:
+                orders.append({"side": "buy", "type": "limit", "price": self._rt(bb), "qty": 2})
+            elif signal < -0.05 and pos - 2 >= -self.maxp:
+                orders.append({"side": "sell", "type": "limit", "price": self._rt(ba), "qty": 2})
+
+        return orders[: self.maxo]
+
+```
+
+Revise the strategy to fix the problem while keeping it a coherent strategy. Reply with one Python code block that contains the complete revised code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

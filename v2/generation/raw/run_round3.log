@@ -1,0 +1,130 @@
+[2026-12-17T00:32:36+00:00] search: 5 batches; calls used 319/700 (search 319/520)
+  [2026-12-17T00:32:57+00:00] R19_seq_structured/R19_seq_structured_s01 attempt 1: VALID
+  [2026-12-17T00:32:58+00:00] R16_critic_structured/R16_critic_structured_s01 attempt 1: VALID
+  [2026-12-17T00:33:00+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s01 attempt 1: VALID
+  [2026-12-17T00:33:06+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s01 attempt 1: VALID
+  [2026-12-17T00:33:18+00:00] R17_critic_tight/R17_critic_tight_s01 attempt 1: VALID
+  [2026-12-17T00:33:20+00:00] R16_critic_structured/R16_critic_structured_s02 attempt 1: VALID
+  [2026-12-17T00:33:22+00:00] R19_seq_structured/R19_seq_structured_s02 attempt 1: VALID
+  [2026-12-17T00:33:29+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s02 attempt 1: VALID
+  [2026-12-17T00:33:41+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s02 attempt 1: VALID
+  [2026-12-17T00:33:47+00:00] R17_critic_tight/R17_critic_tight_s02 attempt 1: VALID
+  [2026-12-17T00:33:54+00:00] R19_seq_structured/R19_seq_structured_s03 attempt 1: VALID
+  [2026-12-17T00:33:56+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s03 attempt 1: VALID
+  [2026-12-17T00:34:01+00:00] R16_critic_structured/R16_critic_structured_s02 revision: valid=True chosen=True
+  [2026-12-17T00:34:18+00:00] R19_seq_structured/R19_seq_structured_s04 attempt 1: VALID
+  [2026-12-17T00:34:27+00:00] R17_critic_tight/R17_critic_tight_s03 attempt 1: VALID
+  [2026-12-17T00:34:28+00:00] R16_critic_structured/R16_critic_structured_s03 attempt 1: VALID
+  [2026-12-17T00:34:32+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s04 attempt 1: VALID
+  [2026-12-17T00:34:42+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s03 attempt 1: VALID
+  [2026-12-17T00:34:47+00:00] R19_seq_structured/R19_seq_structured_s05 attempt 1: VALID
+  [2026-12-17T00:34:59+00:00] R17_critic_tight/R17_critic_tight_s03 revision: valid=True chosen=True
+  [2026-12-17T00:35:09+00:00] R16_critic_structured/R16_critic_structured_s03 revision: valid=True chosen=True
+  [2026-12-17T00:35:10+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s05 attempt 1: VALID
+  [2026-12-17T00:35:24+00:00] R19_seq_structured/R19_seq_structured_s06 attempt 1: VALID
+  [2026-12-17T00:35:34+00:00] R16_critic_structured/R16_critic_structured_s04 attempt 1: VALID
+  [2026-12-17T00:35:43+00:00] R17_critic_tight/R17_critic_tight_s04 attempt 1: VALID
+  [2026-12-17T00:35:50+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s04 attempt 1: VALID
+  [2026-12-17T00:35:57+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s06 attempt 1: VALID
+  [2026-12-17T00:36:05+00:00] R19_seq_structured/R19_seq_structured_s07 attempt 1: VALID
+  [2026-12-17T00:36:16+00:00] R16_critic_structured/R16_critic_structured_s04 revision: valid=True chosen=True
+  [2026-12-17T00:36:26+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s07 attempt 1: VALID
+  [2026-12-17T00:36:33+00:00] R17_critic_tight/R17_critic_tight_s04 revision: valid=True chosen=True
+  [2026-12-17T00:36:45+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s05 attempt 1: VALID
+  [2026-12-17T00:36:45+00:00] R19_seq_structured/R19_seq_structured_s08 attempt 1: VALID
+  [2026-12-17T00:36:49+00:00] R16_critic_structured/R16_critic_structured_s05 attempt 1: VALID
+  [2026-12-17T00:37:03+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s08 attempt 1: VALID
+  [2026-12-17T00:37:10+00:00] R17_critic_tight/R17_critic_tight_s05 attempt 1: VALID
+  [2026-12-17T00:37:15+00:00] R16_critic_structured/R16_critic_structured_s06 attempt 1: VALID
+  [2026-12-17T00:37:21+00:00] R19_seq_structured/R19_seq_structured_s09 attempt 1: VALID
+  [2026-12-17T00:37:37+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s09 attempt 1: VALID
+  [2026-12-17T00:37:41+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s06 attempt 1: VALID
+  [2026-12-17T00:37:57+00:00] R16_critic_structured/R16_critic_structured_s06 revision: valid=True chosen=True
+  [2026-12-17T00:38:06+00:00] R19_seq_structured/R19_seq_structured_s10 attempt 1: VALID
+  [2026-12-17T00:38:08+00:00] R17_critic_tight/R17_critic_tight_s05 revision: valid=True chosen=True
+  [2026-12-17T00:38:19+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s10 attempt 1: VALID
+  [2026-12-17T00:38:31+00:00] R16_critic_structured/R16_critic_structured_s07 attempt 1: VALID
+  [2026-12-17T00:38:46+00:00] R17_critic_tight/R17_critic_tight_s06 attempt 1: VALID
+  [2026-12-17T00:38:48+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s07 attempt 1: VALID
+  [2026-12-17T00:38:54+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s11 attempt 1: VALID
+  [2026-12-17T00:39:14+00:00] R16_critic_structured/R16_critic_structured_s07 revision: valid=True chosen=False
+  [2026-12-17T00:39:16+00:00] R19_seq_structured/R19_seq_structured_s11 attempt 1: VALID
+  [2026-12-17T00:39:29+00:00] R17_critic_tight/R17_critic_tight_s06 revision: valid=True chosen=True
+  [2026-12-17T00:39:42+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s12 attempt 1: VALID
+  [2026-12-17T00:39:44+00:00] R16_critic_structured/R16_critic_structured_s08 attempt 1: VALID
+  [2026-12-17T00:39:45+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s08 attempt 1: VALID
+  [2026-12-17T00:39:47+00:00] R19_seq_structured/R19_seq_structured_s12 attempt 1: VALID
+  [2026-12-17T00:40:05+00:00] R17_critic_tight/R17_critic_tight_s07 attempt 1: VALID
+  [2026-12-17T00:40:15+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s13 attempt 1: VALID
+  [2026-12-17T00:40:17+00:00] R16_critic_structured/R16_critic_structured_s08 revision: valid=True chosen=False
+  [2026-12-17T00:40:25+00:00] R19_seq_structured/R19_seq_structured_s13 attempt 1: VALID
+  [2026-12-17T00:40:39+00:00] R17_critic_tight/R17_critic_tight_s07 revision: valid=True chosen=True
+  [2026-12-17T00:40:50+00:00] R16_critic_structured/R16_critic_structured_s09 attempt 1: VALID
+  [2026-12-17T00:40:58+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s14 attempt 1: VALID
+  [2026-12-17T00:40:59+00:00] rate/usage limit or empty error on R20_seq_horizon_structured_s15_a1; backing off 60s
+  [2026-12-17T00:40:59+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s09 attempt 1: VALID
+  [2026-12-17T00:41:00+00:00] rate/usage limit or empty error on R18_seq_horizon_guarded_s10_a1; backing off 60s
+  [2026-12-17T00:41:00+00:00] R19_seq_structured/R19_seq_structured_s14 attempt 1: VALID
+  [2026-12-17T00:41:01+00:00] rate/usage limit or empty error on R19_seq_structured_s15_a1; backing off 60s
+  [2026-12-17T00:41:23+00:00] R16_critic_structured/R16_critic_structured_s10 attempt 1: VALID
+  [2026-12-17T00:41:24+00:00] R17_critic_tight/R17_critic_tight_s08 attempt 1: VALID
+  [2026-12-17T00:41:24+00:00] rate/usage limit or empty error on R16_critic_structured_s10_rev1; backing off 60s
+  [2026-12-17T00:41:26+00:00] rate/usage limit or empty error on R17_critic_tight_s08_rev1; backing off 60s
+  [2026-12-17T00:42:00+00:00] rate/usage limit or empty error on R20_seq_horizon_structured_s15_a1; backing off 300s
+  [2026-12-17T00:42:01+00:00] rate/usage limit or empty error on R18_seq_horizon_guarded_s10_a1; backing off 300s
+  [2026-12-17T00:42:02+00:00] rate/usage limit or empty error on R19_seq_structured_s15_a1; backing off 300s
+  [2026-12-17T00:42:25+00:00] rate/usage limit or empty error on R16_critic_structured_s10_rev1; backing off 300s
+  [2026-12-17T00:42:27+00:00] rate/usage limit or empty error on R17_critic_tight_s08_rev1; backing off 300s
+  [2026-12-17T00:47:02+00:00] rate/usage limit or empty error on R20_seq_horizon_structured_s15_a1; backing off 900s
+  [2026-12-17T00:47:02+00:00] rate/usage limit or empty error on R18_seq_horizon_guarded_s10_a1; backing off 900s
+  [2026-12-17T00:47:03+00:00] rate/usage limit or empty error on R19_seq_structured_s15_a1; backing off 900s
+  [2026-12-17T00:47:26+00:00] rate/usage limit or empty error on R16_critic_structured_s10_rev1; backing off 900s
+  [2026-12-17T00:47:28+00:00] rate/usage limit or empty error on R17_critic_tight_s08_rev1; backing off 900s
+  [2026-12-17T01:02:03+00:00] rate/usage limit or empty error on R18_seq_horizon_guarded_s10_a1; backing off 1800s
+  [2026-12-17T01:02:04+00:00] rate/usage limit or empty error on R20_seq_horizon_structured_s15_a1; backing off 1800s
+  [2026-12-17T01:02:04+00:00] rate/usage limit or empty error on R19_seq_structured_s15_a1; backing off 1800s
+  [2026-12-17T01:02:28+00:00] rate/usage limit or empty error on R16_critic_structured_s10_rev1; backing off 1800s
+  [2026-12-17T01:02:28+00:00] rate/usage limit or empty error on R17_critic_tight_s08_rev1; backing off 1800s
+[2026-12-17T01:32:05+00:00] STOP (usage limit): usage limit persists after backoff (R20_seq_horizon_structured_s15_a1). State saved; resume with the same command.
+[2026-12-17T01:32:05+00:00] STOP (usage limit): usage limit persists after backoff (R18_seq_horizon_guarded_s10_a1). State saved; resume with the same command.
+[2026-12-17T01:32:05+00:00] STOP (usage limit): usage limit persists after backoff (R19_seq_structured_s15_a1). State saved; resume with the same command.
+[2026-12-17T01:32:28+00:00] STOP (usage limit): stop flag set. State saved; resume with the same command.
+[2026-12-17T01:32:28+00:00] STOP (usage limit): stop flag set. State saved; resume with the same command.
+[2026-12-17T01:32:29+00:00] done; calls used 408/700 (search 408/520)
+[2026-12-17T04:51:16+00:00] search: 5 batches; calls used 408/700 (search 408/520)
+  [2026-12-17T04:51:51+00:00] R17_critic_tight/R17_critic_tight_s08 attempt 1: VALID
+  [2026-12-17T04:51:56+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s15 attempt 1: VALID
+  [2026-12-17T04:51:58+00:00] R16_critic_structured/R16_critic_structured_s10 attempt 1: VALID
+  [2026-12-17T04:52:00+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s10 attempt 1: VALID
+  [2026-12-17T04:52:10+00:00] R19_seq_structured/R19_seq_structured_s15 attempt 1: VALID
+  [2026-12-17T04:52:41+00:00] R17_critic_tight/R17_critic_tight_s08 revision: valid=True chosen=True
+  [2026-12-17T04:52:42+00:00] R16_critic_structured/R16_critic_structured_s10 revision: valid=True chosen=True
+  [2026-12-17T04:52:46+00:00] R19_seq_structured/R19_seq_structured_s16 attempt 1: VALID
+  [2026-12-17T04:53:08+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s11 attempt 1: VALID
+  [2026-12-17T04:53:14+00:00] R16_critic_structured/R16_critic_structured_s11 attempt 1: VALID
+  [2026-12-17T04:53:20+00:00] R20_seq_horizon_structured/R20_seq_horizon_structured_s16 attempt 1: VALID
+  [2026-12-17T04:53:25+00:00] R17_critic_tight/R17_critic_tight_s09 attempt 1: VALID
+  [2026-12-17T04:53:53+00:00] R16_critic_structured/R16_critic_structured_s11 revision: valid=True chosen=False
+  [2026-12-17T04:54:02+00:00] R17_critic_tight/R17_critic_tight_s09 revision: valid=True chosen=False
+  [2026-12-17T04:54:27+00:00] R16_critic_structured/R16_critic_structured_s12 attempt 1: VALID
+  [2026-12-17T04:54:40+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s12 attempt 1: VALID
+  [2026-12-17T04:54:46+00:00] R17_critic_tight/R17_critic_tight_s10 attempt 1: VALID
+  [2026-12-17T04:54:58+00:00] R16_critic_structured/R16_critic_structured_s13 attempt 1: VALID
+  [2026-12-17T04:55:29+00:00] R17_critic_tight/R17_critic_tight_s11 attempt 1: VALID
+  [2026-12-17T04:55:29+00:00] R16_critic_structured/R16_critic_structured_s14 attempt 1: VALID
+  [2026-12-17T04:55:38+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s13 attempt 1: VALID
+  [2026-12-17T04:56:08+00:00] R17_critic_tight/R17_critic_tight_s12 attempt 1: VALID
+  [2026-12-17T04:56:21+00:00] R16_critic_structured/R16_critic_structured_s14 revision: valid=True chosen=True
+  [2026-12-17T04:56:53+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s14 attempt 1: VALID
+  [2026-12-17T04:57:01+00:00] R17_critic_tight/R17_critic_tight_s13 attempt 1: VALID
+  [2026-12-17T04:57:11+00:00] R16_critic_structured/R16_critic_structured_s15 attempt 1: VALID
+  [2026-12-17T04:57:50+00:00] R16_critic_structured/R16_critic_structured_s15 revision: valid=True chosen=False
+  [2026-12-17T04:58:00+00:00] R17_critic_tight/R17_critic_tight_s14 attempt 1: VALID
+  [2026-12-17T04:58:10+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s15 attempt 1: VALID
+  [2026-12-17T04:58:27+00:00] R16_critic_structured/R16_critic_structured_s16 attempt 1: VALID
+  [2026-12-17T04:58:46+00:00] R17_critic_tight/R17_critic_tight_s15 attempt 1: VALID
+  [2026-12-17T04:59:19+00:00] R16_critic_structured/R16_critic_structured_s16 revision: valid=True chosen=True
+  [2026-12-17T04:59:31+00:00] R17_critic_tight/R17_critic_tight_s16 attempt 1: VALID
+  [2026-12-17T04:59:32+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s16 attempt 1: invalid: Sandbox rule violated: line 35: attribute '.core' not allowed
+  [2026-12-17T05:00:01+00:00] R18_seq_horizon_guarded/R18_seq_horizon_guarded_s16 attempt 2: VALID
+[2026-12-17T05:00:01+00:00] done; calls used 443/700 (search 443/520)

@@ -1,0 +1,193 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Inventory-skewed market maker that shades its quotes toward a blended order-book-imbalance and short-term trade-flow signal, crossing the spread on strong signals, oversized inventory, or after two idle steps so it keeps trading.
+2. Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.
+3. Very-short-horizon volatility-regime switcher that follows 1-3 step mid-price moves when short-term realized volatility is expanding relative to its long-run level and fades them when volatility is compressed, holding positions only a few s
+4. Order-flow divergence trader that targets a position from the medium-horizon signed-trade-volume imbalance not yet reflected in price, plus deep-book (levels 2-5) depth asymmetry, orthogonalized online against a mid-vs-EWMA mean-reversion p
+5. Medium-horizon Donchian channel breakout follower whose decaying breakout state is orthogonalized online against a mid-vs-long-EWMA z-score, so it carries only breakout information that a mean-reversion signal does not, plus a random target
+6. Volume-burst momentum follower that detects bursts of newly printed trade volume and takes a decaying position in the direction of the volatility-normalized price move during the burst, orthogonalized online against a mid-vs-long-EWMA z-sco
+7. Aggressive event-flow trader that targets a position from a short-horizon Cont order-flow-imbalance signal (quote price/size changes between steps), residualized online against top-of-book imbalance, recent trade flow and a long-EWMA mean-r
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.
+
+A previous attempt produced the strategy below. It is valid code, but an automated check on a test market found a problem:
+
+- Its trades are highly similar (correlation 0.35) to a strategy already in this market, described as: "Aggressive event-flow trader that targets a position from a short-horizon Cont order-flow-imbalance signal (quote price/size changes between steps), residualized online against top-of-book imbalance, recent trade flow and a long-EWMA mean-r". Make it react to different information or on a different timescale.
+
+Previous code:
+```python
+# Strategy: Adaptive serial-correlation trader that estimates, online, the sign and strength of the autocorrelation of medium-horizon (6-step) mid-price returns and goes with the latest 6-step move when returns have been trending or against it when they have been reverting, executing via passive inside-spread quotes with market orders for large gaps or after idle spells.
+import math
+import numpy as np
+
+
+class Strategy:
+    def __init__(self, params: dict):
+        self.tick = float(params.get("tick_size", 0.01))
+        self.max_pos = int(params.get("max_position", 100))
+        self.max_qty = int(params.get("max_order_qty", 10))
+        self.max_orders = int(params.get("max_orders_per_tick", 10))
+        self.h = 6
+        self.alpha = 0.03
+        self.mids = []
+        self.rets = []
+        self.cov = 0.0
+        self.var = 1e-8
+        self.n_upd = 0
+        self.last_pos = None
+        self.idle = 0
+        self.last_mid = None
+        self.noise = 0.0
+
+    def _clip_qty(self, q):
+        return int(max(0, min(self.max_qty, q)))
+
+    def on_tick(self, obs: dict) -> list:
+        try:
+            return self._on_tick(obs)
+        except Exception:
+            return []
+
+    def _on_tick(self, obs):
+        pos = int(obs.get("position", 0))
+        mid = obs.get("mid", None)
+        bb = obs.get("best_bid", None)
+        ba = obs.get("best_ask", None)
+        if mid is None or not np.isfinite(mid) or mid <= 0:
+            mid = self.last_mid
+        if mid is None:
+            return []
+        self.last_mid = mid
+
+        # idle tracking
+        if self.last_pos is not None and pos == self.last_pos:
+            self.idle += 1
+        else:
+            self.idle = 0
+        self.last_pos = pos
+
+        self.mids.append(mid)
+        if len(self.mids) > 200:
+            self.mids = self.mids[-200:]
+
+        h = self.h
+        z = 0.0
+        rho = 0.0
+        if len(self.mids) > h:
+            r = math.log(self.mids[-1] / self.mids[-1 - h])
+            self.rets.append(r)
+            if len(self.rets) > 200:
+                self.rets = self.rets[-200:]
+            self.var = (1 - self.alpha) * self.var + self.alpha * r * r
+            if len(self.rets) > h:
+                r_lag = self.rets[-1 - h]
+                self.cov = (1 - self.alpha) * self.cov + self.alpha * r * r_lag
+                self.n_upd += 1
+            sd = math.sqrt(max(self.var, 1e-12))
+            rho = max(-1.0, min(1.0, self.cov / max(self.var, 1e-12)))
+            z = max(-3.0, min(3.0, r / sd))
+
+        # small slowly-varying noise component keeps the book of positions moving
+        self.noise = 0.9 * self.noise + 0.1 * np.random.randn()
+
+        if self.n_upd < 15:
+            target = int(round(15 * self.noise))
+        else:
+            # shrink rho toward zero when weak, amplify when clear
+            sig = rho * z
+            target = int(round(self.max_pos * math.tanh(3.0 * sig) + 8 * self.noise))
+        target = max(-self.max_pos, min(self.max_pos, target))
+
+        diff = target - pos
+        orders = []
+
+        have_book = (bb is not None and ba is not None and bb > 0 and ba > 0 and ba > bb)
+        spread = (ba - bb) if have_book else 0.0
+
+        def mkt(side, q):
+            q = self._clip_qty(q)
+            if q > 0:
+                orders.append({"side": side, "type": "market", "qty": q})
+
+        def lim(side, price, q):
+            q = self._clip_qty(q)
+            if q > 0 and price > 0:
+                orders.append({"side": side, "type": "limit",
+                               "price": round(price / self.tick) * self.tick, "qty": q})
+
+        side = "buy" if diff > 0 else "sell"
+        ad = abs(diff)
+
+        if ad >= 25 or (self.idle >= 3 and ad >= 1):
+            mkt(side, min(ad, self.max_qty) if ad >= 25 else min(ad, 4))
+            rest = ad - min(ad, self.max_qty)
+            if rest > 0 and have_book:
+                px = bb + self.tick if side == "buy" else ba - self.tick
+                if spread < 2 * self.tick - 1e-9:
+                    px = bb if side == "buy" else ba
+                lim(side, px, rest)
+        elif ad >= 2:
+            if have_book:
+                if spread >= 2 * self.tick - 1e-9:
+                    px = bb + self.tick if side == "buy" else ba - self.tick
+                else:
+                    px = bb if side == "buy" else ba
+                lim(side, px, ad)
+            else:
+                mkt(side, min(ad, 3))
+        elif self.idle >= 3:
+            # nothing to do toward target: nudge with a tiny random trade within bounds
+            s = "buy" if (pos < 0 or (pos == 0 and np.random.rand() < 0.5)) else "sell"
+            mkt(s, 1)
+
+        # light passive quote on the opposite side to earn spread on small size when near target
+        if have_book and ad < 10 and len(orders) < self.max_orders:
+            opp = "sell" if side == "buy" else "buy"
+            if (opp == "buy" and pos < self.max_pos - 5) or (opp == "sell" and pos > -self.max_pos + 5):
+                px = bb if opp == "buy" else ba
+                lim(opp, px, 2)
+
+        return orders[: self.max_orders]
+
+```
+
+Revise the strategy to fix the problem while keeping it a coherent strategy. Reply with one Python code block that contains the complete revised code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

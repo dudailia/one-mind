@@ -1,0 +1,669 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R17_critic_tight",
+ "recipe": "R17_critic_tight",
+ "slots": {
+  "R17_critic_tight_s01": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 320,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s01_a1_call320.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s01.py",
+   "chosen_call": 320,
+   "critic": [
+    {
+     "activity": 0.7968333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.0,
+     "max_corr_with": null,
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "766753e2e01913bf472be27ebc73f62ae997a85cc945f26ba8413e8046f26492",
+   "slot": 0,
+   "summary": "Inventory-skewed market maker that shades its quotes toward a blended order-book-imbalance and short-term trade-flow signal, crossing the spread on strong signals, oversized inventory, or after two idle steps so it keeps trading.",
+   "valid": true
+  },
+  "R17_critic_tight_s02": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 329,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s02_a1_call329.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s02.py",
+   "chosen_call": 329,
+   "critic": [
+    {
+     "activity": 0.6885,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.0718683793658006,
+     "max_corr_with": "R17_critic_tight_s01",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "ae6031d9680866a521c014c3b520533c92e03a9faa8e8b8ee1c200baebea8b5d",
+   "slot": 1,
+   "summary": "Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.",
+   "valid": true
+  },
+  "R17_critic_tight_s03": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 334,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s03_a1_call334.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 339,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s03_rev1_call339.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s03.py",
+   "chosen_call": 339,
+   "critic": [
+    {
+     "activity": 0.8335,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.79) to a strategy already in this market, described as: \"Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7944601546512705,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.59446,
+     "reason": ""
+    },
+    {
+     "activity": 0.8318333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.04735477819711629,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "bb3b63f889f46a2f1a379a33978e1f67728448f01b57e8d6ff9bb406c1f96772",
+   "slot": 2,
+   "summary": "Very-short-horizon volatility-regime switcher that follows 1-3 step mid-price moves when short-term realized volatility is expanding relative to its long-run level and fades them when volatility is compressed, holding positions only a few s",
+   "valid": true
+  },
+  "R17_critic_tight_s04": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 344,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s04_a1_call344.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 349,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s04_rev1_call349.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s04.py",
+   "chosen_call": 349,
+   "critic": [
+    {
+     "activity": 0.8908333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.62) to a strategy already in this market, described as: \"Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6211219393895365,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.421122,
+     "reason": ""
+    },
+    {
+     "activity": 0.7886666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.20) to a strategy already in this market, described as: \"Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.20163391120691865,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.001634,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "137cedd9b8d3dceb88cb7e6e192e68590b145a23270cba978129db4f30898a83",
+   "slot": 3,
+   "summary": "Order-flow divergence trader that targets a position from the medium-horizon signed-trade-volume imbalance not yet reflected in price, plus deep-book (levels 2-5) depth asymmetry, orthogonalized online against a mid-vs-EWMA mean-reversion p",
+   "valid": true
+  },
+  "R17_critic_tight_s05": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 355,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s05_a1_call355.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 360,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s05_rev1_call360.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s05.py",
+   "chosen_call": 360,
+   "critic": [
+    {
+     "activity": 0.6665,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.41) to a strategy already in this market, described as: \"Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4078305735369933,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.207831,
+     "reason": ""
+    },
+    {
+     "activity": 0.7518333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.08664793371971652,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "4b72f8da52c1b730d1fb402bbfac263a337200c8285966eb306392cadf762db7",
+   "slot": 4,
+   "summary": "Medium-horizon Donchian channel breakout follower whose decaying breakout state is orthogonalized online against a mid-vs-long-EWMA z-score, so it carries only breakout information that a mean-reversion signal does not, plus a random target",
+   "valid": true
+  },
+  "R17_critic_tight_s06": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 367,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s06_a1_call367.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 370,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s06_rev1_call370.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s06.py",
+   "chosen_call": 370,
+   "critic": [
+    {
+     "activity": 0.8323333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.48) to a strategy already in this market, described as: \"Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4789258372299023,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.278926,
+     "reason": ""
+    },
+    {
+     "activity": 0.6248333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.20) to a strategy already in this market, described as: \"Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.20317231071363098,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.003172,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "2de258d8f9aa9396969344cd39eac4c62bf0ae015c68c26266c6a824130c1057",
+   "slot": 5,
+   "summary": "Volume-burst momentum follower that detects bursts of newly printed trade volume and takes a decaying position in the direction of the volatility-normalized price move during the burst, orthogonalized online against a mid-vs-long-EWMA z-sco",
+   "valid": true
+  },
+  "R17_critic_tight_s07": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 375,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s07_a1_call375.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 380,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s07_rev1_call380.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s07.py",
+   "chosen_call": 380,
+   "critic": [
+    {
+     "activity": 0.839,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.42) to a strategy already in this market, described as: \"Slow-horizon contrarian mean-reverter that sets its position against the z-scored deviation of mid price from a long EWMA anchor, using passive touch orders and stepping in with market orders when the gap is large or it has been idle.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4234136695054135,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.223414,
+     "reason": ""
+    },
+    {
+     "activity": 0.886,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.25) to a strategy already in this market, described as: \"Order-flow divergence trader that targets a position from the medium-horizon signed-trade-volume imbalance not yet reflected in price, plus deep-book (levels 2-5) depth asymmetry, orthogonalized online against a mid-vs-EWMA mean-reversion p\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.24636863096234807,
+     "max_corr_with": "R17_critic_tight_s04",
+     "penalty": 0.046369,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "5b61e589cb55ba70ccfac3fb990e6b21dac06954ab86cd3c6d04c10a9f187c8f",
+   "slot": 6,
+   "summary": "Aggressive event-flow trader that targets a position from a short-horizon Cont order-flow-imbalance signal (quote price/size changes between steps), residualized online against top-of-book imbalance, recent trade flow and a long-EWMA mean-r",
+   "valid": true
+  },
+  "R17_critic_tight_s08": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 409,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s08_a1_call409.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 414,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s08_rev1_call414.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s08.py",
+   "chosen_call": 414,
+   "critic": [
+    {
+     "activity": 0.8676666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.35) to a strategy already in this market, described as: \"Aggressive event-flow trader that targets a position from a short-horizon Cont order-flow-imbalance signal (quote price/size changes between steps), residualized online against top-of-book imbalance, recent trade flow and a long-EWMA mean-r\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.34804700264044,
+     "max_corr_with": "R17_critic_tight_s07",
+     "penalty": 0.148047,
+     "reason": ""
+    },
+    {
+     "activity": 0.6283333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.31) to a strategy already in this market, described as: \"Medium-horizon Donchian channel breakout follower whose decaying breakout state is orthogonalized online against a mid-vs-long-EWMA z-score, so it carries only breakout information that a mean-reversion signal does not, plus a random target\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3146727954964292,
+     "max_corr_with": "R17_critic_tight_s05",
+     "penalty": 0.114673,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "ef95c927fe8e16a8ba9762526f967c48bf005c3a167930fc543b841a1aaa892d",
+   "slot": 7,
+   "summary": "Variance-ratio regime trader that measures, online, whether 20-step mid returns are trending (variance ratio above 1) or reverting (below 1), takes a slowly smoothed position with or against the latest 20-step move accordingly, and strips o",
+   "valid": true
+  },
+  "R17_critic_tight_s09": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 419,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s09_a1_call419.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 423,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s09_rev1_call423.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s09.py",
+   "chosen_call": 419,
+   "critic": [
+    {
+     "activity": 0.9478333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.27) to a strategy already in this market, described as: \"Inventory-skewed market maker that shades its quotes toward a blended order-book-imbalance and short-term trade-flow signal, crossing the spread on strong signals, oversized inventory, or after two idle steps so it keeps trading.\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.2674485933257879,
+     "max_corr_with": "R17_critic_tight_s01",
+     "penalty": 0.067449,
+     "reason": ""
+    },
+    {
+     "activity": 0.6406666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.34) to a strategy already in this market, described as: \"Variance-ratio regime trader that measures, online, whether 20-step mid returns are trending (variance ratio above 1) or reverting (below 1), takes a slowly smoothed position with or against the latest 20-step move accordingly, and strips o\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3408000083798244,
+     "max_corr_with": "R17_critic_tight_s08",
+     "penalty": 0.1408,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "d2bd6a418a8739f49dcb6cf655bde02058602ec0a05b8c0cd4cfa6b790ab9ece",
+   "slot": 8,
+   "summary": "Price-impact residual fader that estimates online a Kyle-lambda (mid change per unit of new signed trade volume), isolates the part of each mid move NOT explained by trade flow (quote-driven repricing), and takes a smoothed contrarian posit",
+   "valid": true
+  },
+  "R17_critic_tight_s10": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 425,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s10_a1_call425.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s10.py",
+   "chosen_call": 425,
+   "critic": [
+    {
+     "activity": 0.9048333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.11898919559615997,
+     "max_corr_with": "R17_critic_tight_s08",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "85c3d3e693619ce11f39e955869a7f307734333e89709fc11a4c274120ecd162",
+   "slot": 9,
+   "summary": "Trade-size-composition trader that follows the decaying signed flow of unusually large \"block\" trades while fading small-lot flow, residualized online against total trade flow and short-term mid momentum, so its position reflects only who i",
+   "valid": true
+  },
+  "R17_critic_tight_s11": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 428,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s11_a1_call428.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s11.py",
+   "chosen_call": 428,
+   "critic": [
+    {
+     "activity": 0.8621666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.15041825597410635,
+     "max_corr_with": "R17_critic_tight_s07",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "24b41dabb1b2595dfbe89a57fc6694aa5b1d4a90d53235fbe0ae3ffa148dad99",
+   "slot": 10,
+   "summary": "Liquidity-shock resilience trader that fades the volatility-normalized mid moves made while the book is stressed (spread wider and top-5 depth thinner than their running norms), residualized online against short-term momentum and a long-EWM",
+   "valid": true
+  },
+  "R17_critic_tight_s12": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 431,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s12_a1_call431.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s12.py",
+   "chosen_call": 431,
+   "critic": [
+    {
+     "activity": 0.4638333333333333,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.18297254751389305,
+     "max_corr_with": "R17_critic_tight_s08",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "01bc8e374048ed6f321f662c10f0cd844babc6ff0d5df6659b3f10b50fd7dc26",
+   "slot": 11,
+   "summary": "Realized-semivariance asymmetry fader that measures, over a ~40-step window, whether large up-moves or large down-moves dominate realized variance (signed jump variation blended with realized skewness), strips out the part explained by 20-s",
+   "valid": true
+  },
+  "R17_critic_tight_s13": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 433,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s13_a1_call433.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s13.py",
+   "chosen_call": 433,
+   "critic": [
+    {
+     "activity": 0.8158333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.10386305104998762,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "7a8c539c0b713a41b2731eeb46f2725905061b2b0a7cdd1860cf9a1751acb59f",
+   "slot": 12,
+   "summary": "Volume-profile magnet trader that builds a decaying traded-volume-at-price histogram from newly printed trades and positions toward the local high-volume node's center of mass near the current mid, residualized online (RLS) against a long-E",
+   "valid": true
+  },
+  "R17_critic_tight_s14": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 436,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s14_a1_call436.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s14.py",
+   "chosen_call": 436,
+   "critic": [
+    {
+     "activity": 0.8418333333333333,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.12864807722821675,
+     "max_corr_with": "R17_critic_tight_s04",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "4acc06f9fd1aa9a31ee24fe6ddd9ba62a872dca5664d7efc3e8c51ad0d29ec21",
+   "slot": 13,
+   "summary": "Trade-sign persistence forecaster that fits an online autoregressive (RLS) model of the buy/sell sign sequence of individual printed trades, iterates it forward to forecast the next few trades' net direction, residualizes that forecast agai",
+   "valid": true
+  },
+  "R17_critic_tight_s15": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 439,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s15_a1_call439.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s15.py",
+   "chosen_call": 439,
+   "critic": [
+    {
+     "activity": 0.5135,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.17624407844940673,
+     "max_corr_with": "R17_critic_tight_s09",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "a7c89566d7c92f890f869eff12f6b67e4e701b11adfbf15269a1fcbf53e06108",
+   "slot": 14,
+   "summary": "Trade-urgency (sweep-depth) trader that measures how far beyond the touch each newly printed trade executed relative to the prior mid/half-spread, builds a decaying signed \"price-paid urgency\" signal, residualizes it online (RLS) against pl",
+   "valid": true
+  },
+  "R17_critic_tight_s16": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 442,
+     "code_file": "v2/generation/raw/search/R17_critic_tight/R17_critic_tight_s16_a1_call442.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R17_critic_tight/R17_critic_tight_s16.py",
+   "chosen_call": 442,
+   "critic": [
+    {
+     "activity": 0.867,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.10133240804543808,
+     "max_corr_with": "R17_critic_tight_s02",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "ae5cdc64cf88bc4cc744b96811ef396e3c7eff0d849171138556fff28e13b932",
+   "slot": 15,
+   "summary": "Round-number price-level barrier trader that treats multiples of volatility-scaled price grids as support/resistance (short just below a round level, long just above it), residualizes that level-proximity signal online (RLS) against short-t",
+   "valid": true
+  }
+ }
+}

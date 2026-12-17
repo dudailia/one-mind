@@ -1,0 +1,360 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R19_seq_structured",
+ "recipe": "R19_seq_structured",
+ "slots": {
+  "R19_seq_structured_s01": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 322,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s01_a1_call322.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s01.py",
+   "chosen_call": 322,
+   "final": true,
+   "prompt_sha256": "d94848bdc65783fb081f08a11a4ef70a49a28ec98531281a4e0d7c1a8bf78219",
+   "slot": 0,
+   "summary": "Follows the smoothed five-level order-book depth imbalance (bid vs ask resting volume), holding positions for roughly 3-15 steps and scaling the position in the direction of the heavier side of the book, flattening as the imbalance fades.",
+   "valid": true
+  },
+  "R19_seq_structured_s02": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 325,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s02_a1_call325.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s02.py",
+   "chosen_call": 325,
+   "final": true,
+   "prompt_sha256": "7b871d2a8bb616fecf876b246f4e6b21ae1031e0640bf99b95d1f217555f19ac",
+   "slot": 1,
+   "summary": "Fades the gap between the mid price and the volume-weighted average of recent trade prices (blended with a slow mid EWMA), scaled by realized volatility, holding mean-reversion positions for roughly 20-60 steps and adjusting size toward a c",
+   "valid": true
+  },
+  "R19_seq_structured_s03": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 331,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s03_a1_call331.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s03.py",
+   "chosen_call": 331,
+   "final": true,
+   "prompt_sha256": "93b69acfb4c2e732647afbbe5869ab9943198649e2ef501310d517f992048a7d",
+   "slot": 2,
+   "summary": "Follows long-horizon price breakouts using where the mid sits inside its own ~120-step high/low channel (Donchian position, not order-book depth or VWAP gaps), holding trend positions for roughly 50-200 steps and continuously resizing towar",
+   "valid": true
+  },
+  "R19_seq_structured_s04": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 335,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s04_a1_call335.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s04.py",
+   "chosen_call": 335,
+   "final": true,
+   "prompt_sha256": "78b0e8c3dfc7025a0622028a6b784ebac480696168ab319efef3234941a8719c",
+   "slot": 3,
+   "summary": "Fades short-lived surges in signed aggressor trade flow (the buyer- vs seller-initiated volume in trade_volumes, z-scored against its own history), taking contrarian liquidity-providing positions held for roughly 6-15 steps that decay back ",
+   "valid": true
+  },
+  "R19_seq_structured_s05": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 338,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s05_a1_call338.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s05.py",
+   "chosen_call": 338,
+   "final": true,
+   "prompt_sha256": "d0d5d16df29b2e422b4eea4a69ea7b2739e5b94300d2ea39e097fb8efd98688e",
+   "slot": 4,
+   "summary": "Uses the realized-volatility regime of the mid price (short ~15-step vs long ~120-step volatility ratio) to decide whether to FOLLOW the recent ~20-step mid move when volatility is expanding or FADE it when volatility is contracting, holdin",
+   "valid": true
+  },
+  "R19_seq_structured_s06": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 343,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s06_a1_call343.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s06.py",
+   "chosen_call": 343,
+   "final": true,
+   "prompt_sha256": "954bc216379536273aa812d2a80a74b098d150772d8b5ba8dc7dca31a98a3b98",
+   "slot": 5,
+   "summary": "Reads the bid-ask spread regime (fast vs slow spread EWMA) to classify each mid move. It FOLLOWS moves made while the spread is tighter than normal (consolidated, informed liquidity) and FADES moves made while the spread is wider than norma",
+   "valid": true
+  },
+  "R19_seq_structured_s07": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 347,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s07_a1_call347.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s07.py",
+   "chosen_call": 347,
+   "final": true,
+   "prompt_sha256": "b981887ac55900daec5f6f3b8fdc6adaa0155bb24c8640f86539aa8608ab2f65",
+   "slot": 6,
+   "summary": "Follows persistent signed aggressor trade flow (a slow ~40-step EWMA of net buyer- minus seller-initiated volume taken from trade_volumes, normalised by its absolute flow and amplified when unsigned trading activity is above its long-run no",
+   "valid": true
+  },
+  "R19_seq_structured_s08": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 352,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s08_a1_call352.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s08.py",
+   "chosen_call": 352,
+   "final": true,
+   "prompt_sha256": "68020b65d7b9c1f8428a35d38adb17087bce4624a1021e720f188ff1184a195a",
+   "slot": 7,
+   "summary": "Fades the part of the recent ~12-step mid move that signed trade flow does not explain (the residual after a rolling price-impact regression of mid changes on per-step net aggressor volume), holding positions for roughly 8-30 steps and resi",
+   "valid": true
+  },
+  "R19_seq_structured_s09": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 357,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s09_a1_call357.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s09.py",
+   "chosen_call": 357,
+   "final": true,
+   "prompt_sha256": "084d82b1f804c31477d5497f2a32fc36b6a1220d440e563d610fae0cc4ef7180",
+   "slot": 8,
+   "summary": "Follows Cont-style order-flow imbalance at the best quotes (queue changes in best-bid/best-ask size and price between consecutive steps, not static depth, trades or price levels), holding very short positions of roughly 1-4 steps and flippi",
+   "valid": true
+  },
+  "R19_seq_structured_s10": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 362,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s10_a1_call362.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s10.py",
+   "chosen_call": 362,
+   "final": true,
+   "prompt_sha256": "c1108313cf4d76782cbd9bf2f7d4ce87970402c37c870b5bb5a4ecd99fc96b95",
+   "slot": 9,
+   "summary": "Follows the direction of unusually large individual trade prints (block trades above the rolling 80th percentile of print size) and leans against the concurrent small-print flow, holding informed-flow positions for roughly 25-70 steps and r",
+   "valid": true
+  },
+  "R19_seq_structured_s11": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 366,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s11_a1_call366.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s11.py",
+   "chosen_call": 366,
+   "final": true,
+   "prompt_sha256": "1997c97d396a104166411ffcd6df8f1ffa1b2ff026d0063f0523907df50652a0",
+   "slot": 10,
+   "summary": "Remembers price levels where unusually large resting depth (\"liquidity walls\") persisted in the 5-level book, FOLLOWS the breakout when the mid trades through a remembered wall (impulse held ~20-60 steps while it decays), and mildly FADES m",
+   "valid": true
+  },
+  "R19_seq_structured_s12": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 374,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s12_a1_call374.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s12.py",
+   "chosen_call": 374,
+   "final": true,
+   "prompt_sha256": "86d8b049183bfc2597ab942232f02f4e31c1548beec9808fd28f211e67a7b980",
+   "slot": 11,
+   "summary": "Reads the serial-correlation regime of mid-price returns (a rolling ~120-step variance ratio of 8-step vs 1-step mid changes) and FOLLOWS the recent ~30-step normalized mid move when returns are trending (ratio > 1) but FADES it when they a",
+   "valid": true
+  },
+  "R19_seq_structured_s13": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 379,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s13_a1_call379.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s13.py",
+   "chosen_call": 379,
+   "final": true,
+   "prompt_sha256": "b113dd816416c3d48dcdd177c8e732227a879ef70c1fdea3b26506347b911112",
+   "slot": 12,
+   "summary": "Reads 5-level book resilience after mid moves (does the depth on the side the move consumed refill toward its normal level or stay depleted), FOLLOWING moves whose consumed side stays thin and FADING moves whose consumed side rebuilds, hold",
+   "valid": true
+  },
+  "R19_seq_structured_s14": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 383,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s14_a1_call383.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s14.py",
+   "chosen_call": 383,
+   "final": true,
+   "prompt_sha256": "2416a66664ed8b955e589c48b588c02bb0f603126ea47b442987023816be68c1",
+   "slot": 13,
+   "summary": "Trades the divergence between deep-book (levels 3-5) and top-of-book (level 1) depth imbalance, siding with the patient deep liquidity against the touch when they disagree, holding positions for roughly 10-40 steps and resizing continuously",
+   "valid": true
+  },
+  "R19_seq_structured_s15": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 412,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s15_a1_call412.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s15.py",
+   "chosen_call": 412,
+   "final": true,
+   "prompt_sha256": "5867820baddf72b9c4036c3522f95c610e8ccf936ae7b72e2d0ae7d741381d2a",
+   "slot": 14,
+   "summary": "Follows \"sweep pressure\" read from where each new trade printed relative to the previous step's quotes (signed distance beyond or inside the touch in half-spread units: walking the book is urgent, printing inside the spread is soft), holdin",
+   "valid": true
+  },
+  "R19_seq_structured_s16": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 418,
+     "code_file": "v2/generation/raw/search/R19_seq_structured/R19_seq_structured_s16_a1_call418.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R19_seq_structured/R19_seq_structured_s16.py",
+   "chosen_call": 418,
+   "final": true,
+   "prompt_sha256": "ca297d8436b4da927f960ab5b697132e5bb49f67774707de849f56954000d822",
+   "slot": 15,
+   "summary": "Follows the asymmetry in price-ladder spacing (average ticks between the visible 5 book levels on each side, ignoring resting volumes), going long when the ask ladder is sparser than the bid ladder (easier upward slippage) and short in the ",
+   "valid": true
+  }
+ }
+}

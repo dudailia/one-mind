@@ -1,0 +1,392 @@
+{
+ "n_slots": 16,
+ "phase": "search",
+ "pool": "R20_seq_horizon_structured",
+ "recipe": "R20_seq_horizon_structured",
+ "slots": {
+  "R20_seq_horizon_structured_s01": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 324,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s01_a1_call324.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s01.py",
+   "chosen_call": 324,
+   "final": true,
+   "prompt_sha256": "a66f488aada2930113546f6b5d805d7236ece6fa5fdc5eead68ba29ebafe9386",
+   "slot": 0,
+   "summary": "Follows signed trade-flow imbalance (buyer- vs seller-initiated volume in trade_volumes), smoothed over ~20 steps, and steers its position toward a flow-proportional target, typically holding each directional view for about 10-50 steps with",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s02": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 327,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s02_a1_call327.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s02.py",
+   "chosen_call": 327,
+   "final": true,
+   "prompt_sha256": "452798e77f3678e63abb869fca03785919b42b935ab900139dc8c9f2437760dd",
+   "slot": 1,
+   "summary": "Fades the deviation of the mid price from its own slow (~200-step) exponential mean, scaled by the deviation's volatility, holding contrarian positions for about 50-300 steps until price reverts, and ignores trade flow and book depth entire",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s03": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 332,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s03_a1_call332.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s03.py",
+   "chosen_call": 332,
+   "final": true,
+   "prompt_sha256": "6f123c44ac35979ba7c7917e33b5190a49632e1c6baa4ed175c9cbd68f45d6ca",
+   "slot": 2,
+   "summary": "Follows the resting order-book depth imbalance (bid vs ask quantity over the top 5 levels, weighted toward the touch), holding the side the book leans toward for about 1-10 steps and flattening as soon as the lean fades or flips.",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s04": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 336,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s04_a1_call336.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s04.py",
+   "chosen_call": 336,
+   "final": true,
+   "prompt_sha256": "c8607985a36b9a4bc232f0fb162360733d77aa1c6fcaf9040bd4921b51039227",
+   "slot": 3,
+   "summary": "Slow trend-follower on the mid-price path: it combines a ~800-step price-channel breakout state (turtle-style, exited on a ~300-step opposite-channel break) with a volatility-normalized 200/800-step EMA crossover, follows the trend directio",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s05": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 341,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s05_a1_call341.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s05.py",
+   "chosen_call": 341,
+   "final": true,
+   "prompt_sha256": "4ecf694b4c4f940c47eb094db77389b0cdea4a4d4311908ef301ecbef1e2ab86",
+   "slot": 4,
+   "summary": "Fades the part of the recent mid-price move that signed trade flow does not explain (move over the last-50-trade window minus an online-regressed flow-impact estimate), so it bets against flow-unsupported drifts and holds each contrarian vi",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s06": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 346,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s06_a1_call346.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s06.py",
+   "chosen_call": 346,
+   "final": true,
+   "prompt_sha256": "a774c0c233b167881fff0d4459058ba48a2f846f0c9eb9fa71b330f1dec67715",
+   "slot": 5,
+   "summary": "Follows the slow-smoothed (~100-step) imbalance of resting depth in the DEEP order book (levels 2-5, ignoring the touch) relative to its long-run norm, holding the side the deep book persistently leans toward for about 50-300 steps, sizing ",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s07": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 351,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s07_a1_call351.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s07.py",
+   "chosen_call": 351,
+   "final": true,
+   "prompt_sha256": "b1c9418df0f1ce5564930aab14f0f21eff3269ccd006e664f785884f9b11af50",
+   "slot": 6,
+   "summary": "Fades sharp 1-3 step mid-price jumps (mid minus a ~3-step EMA, volatility-normalized) and amplifies the bet when the bid-ask spread is wide relative to its norm (liquidity-shock overshoot), holding contrarian positions for about 1-10 steps ",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s08": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 354,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s08_a1_call354.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s08.py",
+   "chosen_call": 354,
+   "final": true,
+   "prompt_sha256": "2b1f64d858fff4e912398e6d924ebad17c9905c264d25d694db27bb10777fc76",
+   "slot": 7,
+   "summary": "Follows the slow (~500-step EMA) net signed flow of LARGE trades only (sizes above the rolling 75th percentile in trade_volumes), contrasted against small-trade flow, holding the side that size-filtered \"block\" flow accumulates toward for ~",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s09": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 359,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s09_a1_call359.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s09.py",
+   "chosen_call": 359,
+   "final": true,
+   "prompt_sha256": "a86f19d88f9850d0372585cb564b4400fea62ceef3afa3f83b76b29e19153581",
+   "slot": 8,
+   "summary": "Follows quote-event order-flow imbalance (Cont-style OFI from step-to-step changes in best bid/ask prices and queue sizes, not trades or static depth), smoothed over ~15 steps and volatility-normalized, steering toward a scaled directional ",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s10": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 363,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s10_a1_call363.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s10.py",
+   "chosen_call": 363,
+   "final": true,
+   "prompt_sha256": "11b9c350ef6756d8c4997a7447f551ad6bd386f00270fed72e566df3d9bd560c",
+   "slot": 9,
+   "summary": "Fades the realized return skewness of the mid price (drift-free third moment of 1-step mid returns over a ~150-step EMA, normalized by its own long-run scale): it shorts when upside jumps dominate the return distribution and buys when downs",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s11": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 368,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s11_a1_call368.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s11.py",
+   "chosen_call": 368,
+   "final": true,
+   "prompt_sha256": "53d8e5d6d0a883675b29c35e253e877dfb22729aad60a2358afec63ff13df812",
+   "slot": 10,
+   "summary": "Reads where recent trades PRINTED relative to the current mid (recency-weighted trade-price VWAP minus mid, spread/vol-normalized, boosted by new-trade arrival intensity) and FOLLOWS the trade prints, betting the quote mid snaps back toward",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s12": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 372,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s12_a1_call372.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s12.py",
+   "chosen_call": 372,
+   "final": true,
+   "prompt_sha256": "86e8eb456d033bbfe90e7c49c60d816de72283e6993a0dfd27ee295c68e2808d",
+   "slot": 11,
+   "summary": "Conditions the slow (~100/600-step EMA) mid-price trend on UNSIGNED trade-activity regime (new-trade volume intensity, ~150-step vs ~1000-step rate) \u2014 it FOLLOWS trends that unfold on expanding activity and FADES trends that unfold on contr",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s13": {
+   "assignment": {
+    "horizon": "h_short"
+   },
+   "attempts": [
+    {
+     "call": 376,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s13_a1_call376.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s13.py",
+   "chosen_call": 376,
+   "final": true,
+   "prompt_sha256": "4a8f135f2d823673baf8819fd975745e44af5a3a31fdb798c37c93126de0de7b",
+   "slot": 12,
+   "summary": "Switches between following and fading the recent ~20-step mid-price move based on the mid's serial-correlation regime (a variance ratio of 6-step vs 1-step mid returns, roughly 150-step EMA), following the move when returns trend (variance ",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s14": {
+   "assignment": {
+    "horizon": "h_mid"
+   },
+   "attempts": [
+    {
+     "call": 381,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s14_a1_call381.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s14.py",
+   "chosen_call": 381,
+   "final": true,
+   "prompt_sha256": "ac06e9e4ba3be5fb2f5a67feb7c75aeaec0ae9f0a8533fa97d0c64b1346e57cb",
+   "slot": 13,
+   "summary": "Follows the slow-smoothed (~120-step) asymmetry in order-book PRICE GAPS (how far in price one must sweep each side's resting levels to fill a fixed share quantity, i.e., liquidity-hole/impact-cost asymmetry rather than quantity imbalance),",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s15": {
+   "assignment": {
+    "horizon": "h_tiny"
+   },
+   "attempts": [
+    {
+     "call": 411,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s15_a1_call411.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s15.py",
+   "chosen_call": 411,
+   "final": true,
+   "prompt_sha256": "11e0f305d9a8fc75eef245ef52b2d20c35e6454da741ca4aad5b4e615bfeb02f",
+   "slot": 14,
+   "summary": "Fades short-horizon \"absorbed\" aggressive trade flow, i.e. bursts of new signed volume in trade_volumes that fail to move the mid in their direction (passive liquidity soaking up the aggressor), holding the contrarian position for about 1-1",
+   "valid": true
+  },
+  "R20_seq_horizon_structured_s16": {
+   "assignment": {
+    "horizon": "h_long"
+   },
+   "attempts": [
+    {
+     "call": 415,
+     "code_file": "v2/generation/raw/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s16_a1_call415.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/search/R20_seq_horizon_structured/R20_seq_horizon_structured_s16.py",
+   "chosen_call": 415,
+   "final": true,
+   "prompt_sha256": "d93310f7a98146c6d9bd3887cf2996332d757b52fe67b36ae186d90cc658e2e1",
+   "slot": 15,
+   "summary": "Builds an exponentially-decayed (~900-step) volume-at-price profile from new trade prints in trade_prices/trade_volumes, then FADES the mid's distance from the profile's point of control (highest-volume price), scaled by the value-area widt",
+   "valid": true
+  }
+ }
+}
