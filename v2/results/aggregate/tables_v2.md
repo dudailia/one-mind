@@ -114,6 +114,8 @@ Closed loop on held-out markets 9500–9549, locked v2 engine (run `final-cl`; s
 | none | 0.0154 | -0.0210 [-0.0248, -0.0172] | n/a |
 | W2 | 0.0194 | -0.0171 [-0.0219, -0.0120] | 30.58 |
 
+W2 in the closed loop is an exploratory addition (pre-registered closed-loop pools: W, C, P, N, none).
+
 Closed loop on held-out markets 9500–9549, band-only variant (exploratory) (run `final-cl-band`; secondary):
 
 | pool | mean max dev | vs C | closed-loop N_eff_w |
@@ -124,6 +126,8 @@ Closed loop on held-out markets 9500–9549, band-only variant (exploratory) (ru
 | N | 0.0305 | 0.0065 [0.0051, 0.0079] | 5.38 |
 | none | 0.0150 | -0.0090 [-0.0100, -0.0079] | n/a |
 | W2 | 0.0144 | -0.0096 [-0.0108, -0.0083] | 29.95 |
+
+W2 in the closed loop is an exploratory addition (pre-registered closed-loop pools: W, C, P, N, none).
 
 ## Phase 19 — crowding scanner (research prototype; run `scan-archive`; scan tapes 7000–7009)
 

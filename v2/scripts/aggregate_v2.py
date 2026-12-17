@@ -183,8 +183,11 @@ def final(L: list[str]) -> dict | None:
             ne = c["closed_loop_neff_w"].get(p)
             L.append(f"| {p} | {v['max_dev_mean']:.4f} | {f(d and d['point'], 4)} {ci(d['ci95'], 4) if d else ''} | "
                      f"{f(ne and ne['neff_w'], 2)} |")
+        if "W2" in c["aggregate"]:
+            L.append("")
+            L.append("W2 in the closed loop is an exploratory addition (pre-registered closed-loop pools: W, C, P, N, none).")
         L.append("")
-        out[run] = {"label": label, "aggregate": c["aggregate"], "vs_C": c["max_dev_vs_C"],
+        out[run] = {"run_id": run, "w2_exploratory": "W2" in c["aggregate"], "label": label, "aggregate": c["aggregate"], "vs_C": c["max_dev_vs_C"],
                     "neff_w": c["closed_loop_neff_w"]}
     return out
 

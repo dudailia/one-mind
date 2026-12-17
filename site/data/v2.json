@@ -2025,6 +2025,8 @@
    }
   },
   "final-cl": {
+   "run_id": "final-cl",
+   "w2_exploratory": true,
    "label": "locked v2 engine",
    "aggregate": {
     "W": {
@@ -2142,6 +2144,8 @@
    }
   },
   "final-cl-band": {
+   "run_id": "final-cl-band",
+   "w2_exploratory": true,
    "label": "band-only variant (exploratory)",
    "aggregate": {
     "W": {
