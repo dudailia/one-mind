@@ -233,3 +233,38 @@ Row labels and the quoted prompt sentence come from `pool_labels` (iteration 5b)
 
 ### meta.json `fix_comparison`
 Unchanged shape. A pool is printed as "unchanged" only when both minds per bot (2 dp) and minds (1 dp) print the same.
+
+## v2.json and scanner.json (iteration 8; written by v2/scripts/aggregate_v2.py)
+Read only on the `#v2` and `#scanner` routes (lazy). The site reads:
+- `phase15["e2-v1fixed" | "e2-v1band"]`: `label` (printed verbatim in the chart key), `aggregate.<pool>.max_dev_mean` for
+  P, `P-no<id>`, C, N, none (the dropped bot's id is parsed from the key; its badge comes from personas.json),
+  `aggregate.N["seeds_over_<thr>"]` (the threshold is parsed from the key), `aggregate.N.n_bots`,
+  `vs_C["P-C" | "N-C" | "P-no<id>-C"].max_dev.{point, ci95}`, `v1.<pool>.max_dev_mean`. The seed count is
+  `e2.json n_seeds` (Phase 15 re-runs part 1's sell-shock seeds).
+- `search`: `n_search_calls`, `n_usage_limit`, `reference.<C|P|N>.{neff_w_per_slot, median_activity, n_slots}` (reference
+  ticks = neff_w_per_slot × min(1, median_activity / C's)), `winner.{winner, score}` or null, and per recipe `recipe`,
+  `round`, `parents`, `description`, `score`, `score_jackknife_se`, `score_ci95_tapes`, `neff_w`, `kish`,
+  `median_activity`, `n_slots`. Any number of recipes and rounds.
+- `final` (null = "pending"): `run_id` (optional; falls back to the directory name "final"), `guards.winner`,
+  `pools.<W|W2|C|P|N>.{neff_w, neff_w_ci95, kish, ratio, median_activity, n_valid, n_slots, idle_by_reason}`,
+  `primary.{activity_floor.{W, C, met}, H4_W_vs_C, H5_W_vs_P, W_beats_both}` with each test `{point, ci95,
+  ci_bonferroni_<a>_<b>, label}` (the Bonferroni level is parsed from the key), `robustness.<H4_W_vs_C|H5_W_vs_P>.
+  {final_label, gross_change_weights, bins_<n>}`, `robustness.ratio_W_minus_C.{point, ci95, qualifier_required}`,
+  `secondary.*` as written by final_eval.py, and `final["final-cl" | "final-cl-band"].{label, aggregate, vs_C, neff_w}`.
+  Labels are printed word for word; the heading is chosen from the H4 label (supported / opposite / no difference
+  detected / not supported (activity floor failed)), with the M2 qualifier when `qualifier_required` and a fragility
+  clause when the H4 final label starts "supported but fragile".
+- `scanner.json`: `scan_tapes`, `median_crowding_by_pool`, and per bot `key`, `pool`, `label`, `summary`, `idle`,
+  `exposures`, `crowding`, `n_similar`, `neighbours[{key, corr}]`, `explanation` (verbatim), `trace`. The correlation
+  cut is parsed from the explanation text ("|correlation| > 0.5").
+
+Requests for the aggregate:
+1. v2.json is not strict JSON: `search.reference.P.bots.P10/P29.self_agreement` and `clock_agreement` are bare `NaN`.
+   The site's loader maps bare NaN/Infinity to null, but other consumers (jq, browsers' `response.json()`) fail. Write
+   `null` (e.g. `json.dumps(..., allow_nan=False)` after replacing non-finite values).
+2. Copy `run_id` (and `heldout_tapes`) into `final`, and add a run id for the search block; the site names the run
+   "final" and "v2/results/search" from the directory names.
+3. Add `model` and `generated_month` at the top of v2.json (the site uses meta.json's model, which the v2
+   pre-registration fixes to the same model).
+4. scanner.json explanations still use the old holding-time wording ("holding positions for about 1 steps"); v2/scan.py
+   now writes "keeping a nonzero position unchanged for N steps on average". Regenerate scans.json and the aggregate.

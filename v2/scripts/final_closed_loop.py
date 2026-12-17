@@ -2,6 +2,9 @@
 measures, not hypothesis tests. Written before the search finished. Reads v2/experiments/heldout.yaml.
 
   uv run python v2/scripts/final_closed_loop.py --run-id final-cl --open-loop-run final
+  uv run python v2/scripts/final_closed_loop.py --run-id final-cl-band --variant band_only   # exploratory addition:
+      same design with the market-maker anchor clamp off (band kept), because Phase 15 found the clamp destabilises
+      pool N's market (DEVIATIONS_v2.md)
 
 Pools W, C, P, N and a background-only market on the 50 held-out market seeds, v1's E2 design on the v2 engine: 3000
 steps, 2000 shares sold over 100 steps from step 1500, max |mid - F|/F over steps 1500-2499, equal total capacity
@@ -44,13 +47,15 @@ def pool_sources(p: str) -> list[tuple[str, str]]:
 
 
 def _work(args):
-    pool, seed = args
+    pool, seed, variant = args
     srcs = pool_sources(pool)
     n = len(srcs)
     base = dict(HELD.get("market") or {})
     if n:
         base["max_position"] = int(round(CL["total_position_capacity"] / n))
         base["max_order_qty"] = max(1, int(round(CL["total_order_capacity"] / n)))
+    if variant == "band_only":  # exploratory: band kept, market-maker anchor clamp switched off (see DEVIATIONS_v2)
+        base["mm_anchor_max_dev_ticks"] = 1e9
     cfg = V2MarketConfig(**base)
     sh = CL["shock"]
     out = {}
@@ -75,6 +80,7 @@ def main() -> None:
     ap.add_argument("--open-loop-run", default="final")
     ap.add_argument("--pools", nargs="*", default=CL["pools"])
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--variant", choices=["locked", "band_only"], default="locked")
     a = ap.parse_args()
     ol = json.loads((ROOT / "v2" / "results" / a.open_loop_run / "final_summary.json").read_text())
     out_dir = ROOT / "v2" / "results" / a.run_id
@@ -83,7 +89,7 @@ def main() -> None:
     seeds = [CL["seed0"] + i for i in range(CL["n_seeds"])]
     t0 = time.time()
     with get_context("spawn").Pool(a.workers) as pool:
-        res = pool.map(_work, [(p, s) for p in a.pools for s in seeds], chunksize=1)
+        res = pool.map(_work, [(p, s, a.variant) for p in a.pools for s in seeds], chunksize=1)
     out_dir.mkdir(parents=True)
     by = {p: sorted([(s, r) for q, s, r in res if q == p], key=lambda x: x[0]) for p in a.pools}
     agg, md, neff = {}, {}, {}
@@ -118,7 +124,8 @@ def main() -> None:
         bm = d[np.random.default_rng(CL["boot_seed"]).integers(0, len(d), (CL["n_boot"], len(d)))].mean(axis=1)
         return {"point": float(d.mean()), "ci95": ci(bm)}
 
-    summary = {"run_id": a.run_id, "secondary": True, "seeds": seeds, "aggregate": agg,
+    summary = {"run_id": a.run_id, "secondary": a.variant == "locked", "exploratory": a.variant != "locked",
+               "variant": a.variant, "seeds": seeds, "aggregate": agg,
                "max_dev_vs_C": {f"{p}-C": paired(p, "C") for p in a.pools if p != "C"},
                "closed_loop_neff_w": neff, "elapsed_s": round(time.time() - t0, 1)}
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=1))

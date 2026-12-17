@@ -28,6 +28,26 @@ def load(p: Path):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def clean(x):
+    """NaN / inf -> None recursively (strict JSON; browsers reject bare NaN)."""
+    if isinstance(x, dict):
+        return {k: clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [clean(v) for v in x]
+    if isinstance(x, (float, np.floating)):
+        return float(x) if np.isfinite(x) else None
+    if isinstance(x, np.integer):
+        return int(x)
+    if isinstance(x, np.ndarray):
+        return clean(x.tolist())
+    return x
+
+
+def models_reported(phase: str | None = None) -> list[str]:
+    calls = [json.loads(x) for x in (ROOT / "v2" / "generation" / "raw" / "calls.jsonl").read_text().splitlines()]
+    return sorted({m for c in calls if phase is None or c["phase"] == phase for m in c.get("models_reported") or []})
+
+
 def f(x, d=3):
     return "n/a" if x is None else f"{x:.{d}f}"
 
@@ -42,7 +62,7 @@ def phase15(L: list[str]) -> dict | None:
         s = load(R / run / "summary.json")
         if not s:
             continue
-        out[run] = {"label": label, "aggregate": s["aggregate"], "vs_C": s["comparisons_vs_C"],
+        out[run] = {"run_id": run, "label": label, "aggregate": s["aggregate"], "vs_C": s["comparisons_vs_C"],
                     "v1": s["v1_e2_fix_aggregate"]}
     if not out:
         return None
@@ -93,7 +113,8 @@ def search(L: list[str]) -> dict | None:
     L.append("")
     if win:
         L += [f"Winner (highest S among recipes eligible for 40 slots): **{win['winner']}**, S {win['score']:.3f}.", ""]
-    return {"n_search_calls": n_search, "n_usage_limit": len(lim), "reference": ref["pools"], "winner": win,
+    return {"run_id": "search", "tapes": "search tapes, seeds 7000-7019 (20 x 5000 steps)",
+            "models_reported": models_reported("search"), "n_search_calls": n_search, "n_usage_limit": len(lim), "reference": ref["pools"], "winner": win,
             "recipes": [{k: s[k] for k in ("recipe", "round", "parents", "description", "score", "score_jackknife_se",
                                            "score_ci95_tapes", "neff_w", "kish", "median_activity", "floor_met",
                                            "n_valid", "n_slots", "idle_by_reason", "neff_w_100step_bins",
@@ -143,7 +164,9 @@ def final(L: list[str]) -> dict | None:
         if sec.get(k):
             L.append(f"- replication {k}: {sec[k]['point']:+.2f} {ci(sec[k]['ci95'], 2)} ({sec[k]['label']})")
     L.append("")
-    out = {k: s[k] for k in ("guards", "pools", "primary", "robustness", "secondary")}
+    out = {"run_id": "final", "tapes": "held-out tapes, seeds 9000-9029 (30 x 5000 steps)",
+           "models_reported": models_reported("final"),
+           **{k: s[k] for k in ("guards", "pools", "primary", "robustness", "secondary")}}
     for p in out["pools"]:
         out["pools"][p] = {k: v for k, v in out["pools"][p].items() if k != "bots"}
     for run, label in (("final-cl", "locked v2 engine"), ("final-cl-band", "band-only variant (exploratory)")):
@@ -206,11 +229,12 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tables_v2.md").write_text("\n".join(L) + "\n")
     SITE.mkdir(parents=True, exist_ok=True)
-    (SITE / "v2.json").write_text(json.dumps({"phase15": p15, "search": se, "final": fi,
-                                              "scanner_summary": sc and {k: v for k, v in sc.items() if k != "bots"}},
-                                             indent=1, default=float))
+    doc = {"model": "claude-opus-5-5", "models_reported": models_reported(), "generated_month": "December 2026",
+           "phase15": p15, "search": se, "final": fi,
+           "scanner_summary": sc and {k: v for k, v in sc.items() if k != "bots"}}
+    (SITE / "v2.json").write_text(json.dumps(clean(doc), indent=1, allow_nan=False))
     if sc:
-        (SITE / "scanner.json").write_text(json.dumps(sc, separators=(",", ":"), default=float))
+        (SITE / "scanner.json").write_text(json.dumps(clean(sc), separators=(",", ":"), allow_nan=False))
     print("\n".join(L))
 
 

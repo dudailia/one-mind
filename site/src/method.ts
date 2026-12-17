@@ -77,7 +77,7 @@ export function initMethod(meta: Meta | null, nPersonas: number | null, e1: E1 |
 
   const foot = document.getElementById('foot')!;
   const when = dateOnly(meta?.generated_at);
-  foot.innerHTML = `<p>One Mind is a simulation study by Ilia Duda. Every number on this page is read at load time from the site's data files${when ? `, generated on ${esc(when)}` : ''}, from the runs named in each caption. Synthetic ticker FLSH. No real companies, people, money or exchange data. Also here: <a href="#bots">every bot’s page</a> and the exploratory <a href="#mixer">market mixer</a>.${hasRepo ? ` Source: ${L('', 'repository')}.` : ''}</p>`;
+  foot.innerHTML = `<p>One Mind is a simulation study by Ilia Duda. Every number on this page is read at load time from the site's data files${when ? `, generated on ${esc(when)}` : ''}, from the runs named in each caption. Synthetic ticker FLSH. No real companies, people, money or exchange data. Also here: <a href="#bots">every bot’s page</a>, the exploratory <a href="#mixer">market mixer</a>, <a href="#v2">part 2: can we fix it?</a> and the <a href="#scanner">crowding scanner</a>.${hasRepo ? ` Source: ${L('', 'repository')}.` : ''}</p>`;
 }
 
 /** The post-lock sandbox fix, from meta.json fix_comparison: one short sentence for the main column

@@ -1,6 +1,12 @@
 {
+ "model": "claude-opus-5-5",
+ "models_reported": [
+  "claude-opus-5-5"
+ ],
+ "generated_month": "December 2026",
  "phase15": {
   "e2-v1fixed": {
+   "run_id": "e2-v1fixed",
    "label": "locked v2 engine",
    "aggregate": {
     "P": {
@@ -130,6 +136,7 @@
    }
   },
   "e2-v1band": {
+   "run_id": "e2-v1band",
    "label": "band-only variant (exploratory)",
    "aggregate": {
     "P": {
@@ -260,7 +267,12 @@
   }
  },
  "search": {
-  "n_search_calls": 287,
+  "run_id": "search",
+  "tapes": "search tapes, seeds 7000-7019 (20 x 5000 steps)",
+  "models_reported": [
+   "claude-opus-5-5"
+  ],
+  "n_search_calls": 359,
   "n_usage_limit": 47,
   "reference": {
    "C": {
@@ -585,8 +597,8 @@
      "P10": {
       "activity": 0.0,
       "idle_reason": "zero_variance",
-      "self_agreement": NaN,
-      "clock_agreement": NaN
+      "self_agreement": null,
+      "clock_agreement": null
      },
      "P11": {
       "activity": 133.15,
@@ -699,8 +711,8 @@
      "P29": {
       "activity": 0.0,
       "idle_reason": "zero_variance",
-      "self_agreement": NaN,
-      "clock_agreement": NaN
+      "self_agreement": null,
+      "clock_agreement": null
      },
      "P30": {
       "activity": 1.95,
@@ -1027,6 +1039,81 @@
   "winner": null,
   "recipes": [
    {
+    "recipe": "R13_critic_strict",
+    "round": 2,
+    "parents": [
+     "R07_critic",
+     "R06_sequential"
+    ],
+    "description": "R07's critic loop with a stricter correlation threshold (|r| > 0.3 instead of 0.5) and R06's more specific 'different information, timescale or reaction' instruction in place of R07's 'make yours different'. One revision, activity threshold unchanged (25% of steps).",
+    "score": 0.8423243320242259,
+    "score_jackknife_se": 0.04379223468196318,
+    "score_ci95_tapes": [
+     0.8324929656759246,
+     0.8481776136287064
+    ],
+    "neff_w": 13.477189312387614,
+    "kish": 15.875024247012007,
+    "median_activity": 4166.3,
+    "floor_met": true,
+    "n_valid": 16,
+    "n_slots": 16,
+    "idle_by_reason": {},
+    "neff_w_100step_bins": 13.463492473765932,
+    "neff_w_gross_weights": 12.09922785178003
+   },
+   {
+    "recipe": "R11_critic_horizon",
+    "round": 2,
+    "parents": [
+     "R07_critic",
+     "R05_horizon"
+    ],
+    "description": "Critic loop on top of an assigned holding period: each bot gets a horizon bucket and the list of earlier bots, and is revised once on the critic tapes if it is too correlated with an earlier bot (|r| > 0.5), too inactive (< 25% of steps), noise- or clock-driven. Same template as R12_seq_horizon, so the pair isolates the critic.",
+    "score": 0.8385820794145932,
+    "score_jackknife_se": 0.04590611921889388,
+    "score_ci95_tapes": [
+     0.8285922859933239,
+     0.8452841145144677
+    ],
+    "neff_w": 13.41731327063349,
+    "kish": 15.06202464475625,
+    "median_activity": 3036.05,
+    "floor_met": true,
+    "n_valid": 16,
+    "n_slots": 16,
+    "idle_by_reason": {},
+    "neff_w_100step_bins": 11.653763865762581,
+    "neff_w_gross_weights": 7.288027494634926
+   },
+   {
+    "recipe": "R12_seq_horizon",
+    "round": 2,
+    "parents": [
+     "R06_sequential",
+     "R05_horizon"
+    ],
+    "description": "Sequential 'unlike these' list plus an assigned holding period, no critic (at most 2 calls per slot). Same template as R11_critic_horizon, so the pair isolates the critic's contribution.",
+    "score": 0.7163602952581338,
+    "score_jackknife_se": 0.08412888163740698,
+    "score_ci95_tapes": [
+     0.7072202640074677,
+     0.7203946663362261
+    ],
+    "neff_w": 11.461764724130141,
+    "kish": 12.400256922568781,
+    "median_activity": 2334.6000000000004,
+    "floor_met": true,
+    "n_valid": 16,
+    "n_slots": 16,
+    "idle_by_reason": {
+     "clock": 1,
+     "noise": 2
+    },
+    "neff_w_100step_bins": 8.097155940653906,
+    "neff_w_gross_weights": 9.0580545436354
+   },
+   {
     "recipe": "R07_critic",
     "round": 1,
     "parents": [],
@@ -1046,6 +1133,54 @@
     "idle_by_reason": {},
     "neff_w_100step_bins": 9.543142152168144,
     "neff_w_gross_weights": 9.072377748217603
+   },
+   {
+    "recipe": "R14_persona_seq_horizon",
+    "round": 2,
+    "parents": [
+     "R09_persona_constraints",
+     "R06_sequential"
+    ],
+    "description": "Persona card plus an assigned holding period plus R06's sequential 'unlike these' list; R09's channel constraint is dropped, and one sentence asks that decisions respond to market data rather than random draws or the step counter. No critic (at most 2 calls per slot).",
+    "score": 0.6424490124861763,
+    "score_jackknife_se": 0.0898323073444209,
+    "score_ci95_tapes": [
+     0.6351314801839143,
+     0.6476810241085386
+    ],
+    "neff_w": 10.27918419977882,
+    "kish": 13.735612291233037,
+    "median_activity": 3076.475,
+    "floor_met": true,
+    "n_valid": 16,
+    "n_slots": 16,
+    "idle_by_reason": {},
+    "neff_w_100step_bins": 8.619415342123052,
+    "neff_w_gross_weights": 6.300526953652858
+   },
+   {
+    "recipe": "R15_seq_channel_horizon",
+    "round": 2,
+    "parents": [
+     "R09_persona_constraints",
+     "R06_sequential"
+    ],
+    "description": "R09's channel and holding-period constraints without the persona card, plus R06's sequential 'unlike these' list, plus one sentence asking that decisions respond to market data rather than random draws or the step counter. No critic (at most 2 calls per slot). Paired with R14_persona_seq_horizon: same structure, channel instead of persona as the content source.",
+    "score": 0.6296647201228844,
+    "score_jackknife_se": 0.09876808170512014,
+    "score_ci95_tapes": [
+     0.6183101825743258,
+     0.6390499205227923
+    ],
+    "neff_w": 10.074635521966151,
+    "kish": 15.648441448652111,
+    "median_activity": 3852.8,
+    "floor_met": true,
+    "n_valid": 16,
+    "n_slots": 16,
+    "idle_by_reason": {},
+    "neff_w_100step_bins": 7.861898949075557,
+    "neff_w_gross_weights": 8.253218373239157
    },
    {
     "recipe": "R05_horizon",

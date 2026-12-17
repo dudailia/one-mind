@@ -407,7 +407,15 @@ export function load<T>(name: string): Promise<T | null> {
           const type = r.headers.get('content-type') ?? '';
           // A dev server answers unknown paths with index.html; treat that as missing.
           if (type.includes('text/html')) return null;
-          return r.json();
+          return r.text().then((t) => {
+            try {
+              return JSON.parse(t);
+            } catch {
+              // Python's json.dumps writes bare NaN / Infinity for undefined values (v2.json: self_agreement of bots
+              // that never traded). They are not JSON; read them as null (= missing) rather than losing the file.
+              return JSON.parse(t.replace(/:\s*-?(?:NaN|Infinity)\b/g, ': null'));
+            }
+          });
         })
         .catch(() => null),
     );

@@ -765,3 +765,105 @@ the round)); `screenshots/readme-hero.png` (1440 light hero, for the README).
   `#mixer` is 1,223 px at 1440 and 1,459 at 390; `#bot/P/P40` is 2,224 and 2,945. JS is 60.6 KB gzipped in total
   (initial about 52 KB); CSS is 5.9 KB. The console shows 0 errors and 0 warnings on the story page, `#mixer`,
   `#bot/P/P40` and `#compare`, in both modes. No horizontal overflow at 390. Screenshots are in `screenshots/iter7/`.
+
+## Iteration 8 (16 Dec 2026): v2 additions, plan written before code
+
+Two new hash routes in the same build, each a lazy chunk rendered into the explorer container like `#mixer`:
+`#v2` ("Part 2: can we fix it?", data `v2.json`) and `#scanner` / `#scanner/<pool>/<id>` ("Pick a bot, see its crowd",
+data `scanner.json`, about 650 KB, fetched only when the route opens). One short section between Results and Method links
+both; the footer links them too.
+
+### Tokens
+No new colours, faces or sizes. Fog/Night ground, navy ink, `--ink-2` secondary, `--rule` axes, Schibsted for UI and
+figures, Newsreader for prose. `--line-b` (cobalt, 6.0:1 on Fog, 6.3:1 on Night) is the one highlight colour on the
+scanner: the neighbour the reader is pointing at. Signal red is not used on either page: neither shows a crash or a clone.
+
+### Mark rule (unchanged, applied to v2)
+Filled ink dot = a pre-registered primary estimate; hollow = exploratory or not a test; tick = reference value.
+- Phase 15 is exploratory, so it has no filled dot: a part 1 tick, a hollow ink circle for the locked engine, a hollow
+  grey square for the band-only variant, joined part 1 → locked engine by a thin rule.
+- Search scores are a selection device, not tests, so they are hollow with a ±1 jackknife-SE bar. The reference pools are ticks.
+- Only the held-out test (H4, H5 and the pools' N_eff_w) gets filled dots. When it lands, the filled marks on the page
+  belong to it alone.
+
+### Layout
+```
+#v2   nav: Back to part 1 / Pick a bot, see its crowd
+      h1  Part 2: can we fix it?
+      two-sentence lede, then a definition list: H4, H5, activity floor (terms in sans, the rule in serif)
+      h2  First, fix the simulator   prose, then the three-mark chart, caption in the 300 px margin column
+      h2  The search                 prose, then the leaderboard (interval chart) with reference ticks, margin caption,
+                                     <details> listing what each recipe asked for
+      h2  The held-out test          pending: one heading-sized sentence plus what will appear, in the same type a result
+                                     gets. Final: heading from the H4 label (plus the M2 qualifier when required), two
+                                     verdict paragraphs with the labels verbatim, pools chart, differences chart,
+                                     closed-loop tables, secondary table behind <details>
+#scanner  nav
+      h1  Pick a bot, see its crowd   one line saying research prototype, this simulator only
+      [ picker 4fr: pool select, search box, sort, scrolling list ]  [ detail 8fr: who, explanation verbatim,
+        crowding strip (every active bot as a faint tick, this one as an ink tick), position trace overlaid on its five
+        nearest neighbours, neighbour list (links switch the bot), signal exposures ]
+      phones: picker above, list capped at about 280 px, detail below; picking scrolls the detail into view
+```
+
+### Checked against the DESIGN.md rules (first instinct, then the decision)
+| Rule | First instinct | Decision |
+|---|---|---|
+| no stat-card hero | Lead the part 2 page with three big numbers (best S, C, P) | No numbers in the h1 or the lede; the question, then the test |
+| no eyebrow labels | "PART 2" above the h1 | It goes in the h1 itself, sentence case ("Part 2: can we fix it?") |
+| numbered markers only for real sequences | Number the three sections 1/2/3 | The sections are a real order, but the headings say it in words ("First, fix the simulator") |
+| one orchestrated motion | Animate the leaderboard bars in, and slide the scanner detail | No motion on either page. The scanner's highlight changes only when the reader hovers or focuses a neighbour |
+| Signal only for crash and clones | Red for the volatile plain-prompt market in Phase 15, red for the crowding score | No red. The Phase 15 volatility is a number in a sentence; the crowding score is an ink tick among grey ticks |
+| no monospace labels | Bot keys like `R07_critic_s03` in monospace | Keys in Schibsted like every other identifier on the site |
+| SaaS cards | Scanner result as a card with a big "crowding 21/100" gauge | No gauge and no card: one sentence plus a strip of every active bot, so the score is read against the archive |
+| null result as loud as a win | A pending grey box | The pending state uses the verdict heading size; the final heading is chosen by the label, and every label is set in the same bold weight |
+| no typed numbers | Writing "40 fresh bots" or "seeds 9000–9029" in the copy | Counts come from v2.json (n_slots, scan_tapes) or from e1.json/e2.json; the copy avoids counts the data does not carry |
+
+### Built (iteration 8)
+- `src/v2.ts` (lazy chunk, 10 KB gz), route `#v2`. Sections in the requested order: (a) lede from e1.json (part 1's
+  plain-prompt minds) and a definition list H4 / H5 / activity floor; (b) "First, fix the simulator (exploratory)":
+  setup sentence, then the chart (part 1 tick → locked-engine hollow circle; band-only hollow grey square; values to
+  the right), then the results: locked engine P − C with CI against part 1, the plain-prompt market made volatile
+  (seeds over the threshold parsed from the field name), the anchor-clamp cause from DEVIATIONS_v2.md, why the primary
+  test is barely affected, and the band-only variant as an "Exploratory, post-hoc" run-in; (c) "The search": one
+  paragraph, the leaderboard (interval chart: hollow S ± 1 jackknife SE, reference pools as ticks scored with the same
+  formula, caption says the ticks are not like-for-like), then the noise sentence (recipes whose ±1 SE bar reaches the
+  leader's: six today), the crowd-aware sentence (printed as "came last" only if it is last), the winner or "no winner
+  yet", and a details list of what each recipe asked for; (d) "The held-out test": pending state today. The full
+  renderer for `final` is written and was checked against two dev-only mocks (`scripts/make-v2-mock.mjs null|win`,
+  loaded with `?mock=v2`, banner on; screenshots `FIXTURE-v2-final-*.png`).
+- `src/scanner.ts` (lazy chunk, 6 KB gz), routes `#scanner` and `#scanner/<pool>/<id>`. scanner.json loads only when
+  the route opens (checked: it is not fetched by the story page). Picker: pool select grouped as part 1 / part 1
+  replication / part 2 search batches (with each pool's median crowding), a search box, an order toggle and a
+  scrolling list. Detail: badge for persona-card pools, who wrote it (meta.json models_by_pool), description, the
+  explanation verbatim, the crowding strip (every active bot as a faint tick), one small-multiple panel per nearest
+  neighbour (this bot ink, neighbour cobalt, one shared scale) with a link that switches the bot, and the signal
+  exposures on one scale for the whole archive. Choosing a bot keeps filters and scroll; the router skips its
+  scroll-to-top for this case and focus moves to the bot's heading.
+- Story page: a short "Part 2: can we fix it?" section between Results and Method (heading one step smaller, one
+  paragraph, two links). Footer links both routes. `main.ts` routes, `data.ts` loader tolerates bare NaN.
+
+### Changes after screenshots (critique of my own drafts)
+1. Phase 15 and the search both had several paragraphs before their figure (`draft-v2-1440-light.png`). Each now has
+   one setup paragraph, then the figure, then the reading.
+2. "With the anchor switched off (band-only variant (exploratory))" doubled the parenthesis; the label is now used as a
+   noun ("In the band-only variant (exploratory), ...").
+3. The scanner's single overlay of five neighbours was spaghetti for active bots (`draft-scanner-1440-light.png`).
+   Replaced with one small multiple per neighbour, which also removed the hover-to-highlight machinery.
+4. "100% of the archive's 388 active bots score lower" counted the bot itself; now "386 of the other 387".
+5. List crowding numbers and the ordered-list markers used Schibsted tabular figures, which read as monospace. Plain
+   figures and an unmarked list now.
+6. Pool tags were repeated inside R-recipe keys ("R01_persona_active_s03 R01_persona_active"); dropped when the id
+   already starts with the pool.
+7. Phones: Phase 15 grid lines are drawn only inside each row's band; the leaderboard group header is shortened (it was
+   clipped at 390); the exposure zero line no longer runs through the signal labels.
+8. Closed-loop tables were centred serif (sens-table rules are row-scoped); new `table.v2-table` rules.
+
+### Checks
+Build passes check-dist: JS 76.6 KB gz in total (initial about 52.6 KB; lazy chunks v2 10.1, scanner 5.8, explorer
+7.4, mixer 3.5), CSS 7.1 KB. No horizontal overflow at 390 or 360 on `#v2`, `#scanner/...` and the story page. Text
+contrast scan on both routes in light and dark: 0 failures (one false positive: badge letters measured against the page
+instead of their plate). No motion added. Console: clean apart from 404s in a tab left open across a rebuild.
+Screenshots: `screenshots/iter8/` (`v2-1440-light`, `v2-1440-dark`, `v2-390-light`, `v2-390-dark`, `scanner-1440-light`,
+`scanner-1440-dark`, `scanner-390-light`, `scanner-390-dark`, `entry-1440-light`, `entry-1440-dark`, `entry-390-dark`,
+details `v2-390-light-p15`, `v2-390-light-board`, `v2-390-dark-sim`, drafts `draft-*`, and FIXTURE mocks).

@@ -16,6 +16,12 @@ async function main(): Promise<void> {
     b.textContent = 'FIXTURE DATA (dev only). Every value is synthetic layout filler, not a result.';
     document.body.appendChild(b);
   }
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('mock')) {
+    const b = document.createElement('div');
+    b.className = 'fixture-banner';
+    b.textContent = `FIXTURE MOCK (dev only): ${new URLSearchParams(window.location.search).get('mock')}. Those values are synthetic layout filler, not results.`;
+    document.body.appendChild(b);
+  }
 
   // Replays, bots.json, explorer.json and mixer.json load lazily (critique round 2, SHOULD-11).
   const [meta, personas, e1, e2, e3] = await Promise.all([
@@ -63,12 +69,16 @@ async function main(): Promise<void> {
 // #bots, #bot/P/P07, #compare/P/P25/P/P33, #mixer (the exploratory market mixer, its own page since
 // iteration 6). Anything else is the story page (and may be a section anchor).
 
-type AnyRoute = Route | { kind: 'mixer' };
+type AnyRoute = Route | { kind: 'mixer' } | { kind: 'v2' } | { kind: 'scanner'; key: string | null };
 
 function parse(hash: string): AnyRoute | null {
   const h = decodeURIComponent(hash.replace(/^#/, ''));
   if (h === 'bots') return { kind: 'bots' };
   if (h === 'mixer') return { kind: 'mixer' };
+  if (h === 'v2') return { kind: 'v2' };
+  if (h === 'scanner') return { kind: 'scanner', key: null };
+  const sc = /^scanner\/([A-Za-z0-9_-]+\/[A-Za-z0-9_-]+)$/.exec(h);
+  if (sc) return { kind: 'scanner', key: sc[1] };
   let m = /^bot\/([PNC])\/([A-Za-z0-9_-]+)$/.exec(h);
   if (m) return { kind: 'bot', key: `${m[1]}/${m[2]}` };
   m = /^compare\/([PNC])\/([A-Za-z0-9_-]+)\/([PNC])\/([A-Za-z0-9_-]+)$/.exec(h);
@@ -85,6 +95,8 @@ function initRouter(ctx: ExplorerContext): void {
   let storyScroll = 0;
   let explorerMod: Promise<typeof import('./explorer')> | null = null;
   let mixerMod: Promise<typeof import('./mixer')> | null = null;
+  let v2Mod: Promise<typeof import('./v2')> | null = null;
+  let scanMod: Promise<typeof import('./scanner')> | null = null;
 
   const go = async (): Promise<void> => {
     const r = parse(window.location.hash);
@@ -106,7 +118,17 @@ function initRouter(ctx: ExplorerContext): void {
     inExplorer = true;
     mainEl.hidden = true;
     ex.hidden = false;
-    if (r.kind === 'mixer') {
+    if (r.kind === 'scanner') {
+      if (!scanMod) scanMod = import('./scanner');
+      const sm = await scanMod;
+      // When only the chosen bot changed, keep the reader's scroll position and focus (the module moves focus).
+      if (await sm.renderScanner(ex, r.key, { personas: ctx.personas, meta: ctx.meta })) return;
+    } else if (r.kind === 'v2') {
+      if (!v2Mod) v2Mod = import('./v2');
+      const vm = await v2Mod;
+      ex.innerHTML = '';
+      await vm.renderV2Page(ex, { personas: ctx.personas, e1: ctx.e1, e2: ctx.e2, meta: ctx.meta });
+    } else if (r.kind === 'mixer') {
       if (!mixerMod) mixerMod = import('./mixer');
       const mm = await mixerMod;
       await mm.renderMixerPage(ex, { personas: ctx.personas, e2: ctx.e2 });
