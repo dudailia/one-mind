@@ -1,0 +1,1870 @@
+{
+ "n_slots": 40,
+ "phase": "final",
+ "pool": "X13",
+ "recipe": "R13_critic_strict",
+ "slots": {
+  "X1301": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 579,
+     "code_file": "v2/generation/raw/final/X13/X1301_a1_call579.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1301.py",
+   "chosen_call": 579,
+   "critic": [
+    {
+     "activity": 0.6163333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.0,
+     "max_corr_with": null,
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "766753e2e01913bf472be27ebc73f62ae997a85cc945f26ba8413e8046f26492",
+   "slot": 0,
+   "summary": "Combines top-of-book depth imbalance with recent signed trade flow into a short-horizon fair-value signal, steers inventory toward a signal-proportional target with small market orders, and quotes skewed passive limit orders around the fair",
+   "valid": true
+  },
+  "X1302": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 580,
+     "code_file": "v2/generation/raw/final/X13/X1302_a1_call580.code.py",
+     "error": "Sandbox rule violated: line 93: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 581,
+     "code_file": "v2/generation/raw/final/X13/X1302_a2_call581.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1302.py",
+   "chosen_call": 581,
+   "critic": [
+    {
+     "activity": 0.7783333333333333,
+     "attempt": "retry",
+     "feedback": "",
+     "max_corr": 0.2402499296003359,
+     "max_corr_with": "X1301",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "498f78ee7d3c6dea10e6fccc80cddf581490e014e86e9de6385ffcde11dcecea",
+   "slot": 1,
+   "summary": "Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or",
+   "valid": true
+  },
+  "X1303": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 582,
+     "code_file": "v2/generation/raw/final/X13/X1303_a1_call582.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 583,
+     "code_file": "v2/generation/raw/final/X13/X1303_rev1_call583.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1303.py",
+   "chosen_call": 583,
+   "critic": [
+    {
+     "activity": 0.8926666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.79) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7906749082385642,
+     "max_corr_with": "X1302",
+     "penalty": 0.490675,
+     "reason": ""
+    },
+    {
+     "activity": 0.7161666666666666,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.21434924928514248,
+     "max_corr_with": "X1302",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "51900eb7a2767ea3a7ba8092ec51f067d3e8d9baebc7eaf949ef57401589e33f",
+   "slot": 2,
+   "summary": "Inventory-neutral spread-capture market maker that quotes passive bids and asks at or inside the touch, skews quotes and sizes against its inventory, widens in volatile bursts, and flattens fill-driven inventory within ~10 steps using small",
+   "valid": true
+  },
+  "X1304": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 584,
+     "code_file": "v2/generation/raw/final/X13/X1304_a1_call584.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 585,
+     "code_file": "v2/generation/raw/final/X13/X1304_rev1_call585.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1304.py",
+   "chosen_call": 585,
+   "critic": [
+    {
+     "activity": 0.9026666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.66) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6606769647766841,
+     "max_corr_with": "X1302",
+     "penalty": 0.360677,
+     "reason": ""
+    },
+    {
+     "activity": 0.6993333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.62) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6209124545620444,
+     "max_corr_with": "X1302",
+     "penalty": 0.320912,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "f668a4a3e71d911e1522b466f3a9f513a7421e06e9967b4af82a6d40d874bdc9",
+   "slot": 3,
+   "summary": "Event-driven short-horizon breakout trader that enters only when the mid breaks out of its prior 20-step range during a short-term volatility expansion, holds a strength-sized position briefly, then unwinds on a fixed ~12-step clock regardl",
+   "valid": true
+  },
+  "X1305": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 586,
+     "code_file": "v2/generation/raw/final/X13/X1305_a1_call586.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 587,
+     "code_file": "v2/generation/raw/final/X13/X1305_rev1_call587.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1305.py",
+   "chosen_call": 587,
+   "critic": [
+    {
+     "activity": 0.5891666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.52) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5163006917976622,
+     "max_corr_with": "X1302",
+     "penalty": 0.216301,
+     "reason": ""
+    },
+    {
+     "activity": 0.8885,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.17659961678223168,
+     "max_corr_with": "X1301",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "61d0595e56e7de951b36bbb35e1efdffd545dbcc4bfdcc1b9d31c0e32dd646e7",
+   "slot": 4,
+   "summary": "Absorption fader that measures, over a ~25-step window, how much signed trade flow was NOT reflected in the mid's movement (flow residual after a rolling regression on price change) and leans against that unexplained flow, stepping inventor",
+   "valid": true
+  },
+  "X1306": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 588,
+     "code_file": "v2/generation/raw/final/X13/X1306_a1_call588.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 589,
+     "code_file": "v2/generation/raw/final/X13/X1306_rev1_call589.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1306.py",
+   "chosen_call": 589,
+   "critic": [
+    {
+     "activity": 0.7031666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.64) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6438607315790189,
+     "max_corr_with": "X1302",
+     "penalty": 0.343861,
+     "reason": ""
+    },
+    {
+     "activity": 0.9606666666666667,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.46) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4568771460257336,
+     "max_corr_with": "X1302",
+     "penalty": 0.156877,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "706bb986d1249493f873c3c2dfda5d3f68314b88132d4d79169b0d88dfe622d1",
+   "slot": 5,
+   "summary": "Deep-book liquidity-shift trader that tracks the distance-weighted bid/ask depth imbalance of book levels 2-5 only (ignoring the touch, trade prints and price levels), trades the short-term change of that imbalance against its own slow base",
+   "valid": true
+  },
+  "X1307": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 590,
+     "code_file": "v2/generation/raw/final/X13/X1307_a1_call590.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 591,
+     "code_file": "v2/generation/raw/final/X13/X1307_rev1_call591.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1307.py",
+   "chosen_call": 591,
+   "critic": [
+    {
+     "activity": 0.4605,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.33) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3289384359111007,
+     "max_corr_with": "X1302",
+     "penalty": 0.028938,
+     "reason": ""
+    },
+    {
+     "activity": 0.8048333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.27453647480269655,
+     "max_corr_with": "X1304",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "e2a4c49efab594a4b20186e8aa33c3c9ad6d0bcee3f79701e67c7df2bb117743",
+   "slot": 6,
+   "summary": "Adaptive short-horizon regime trader that measures the recent lag-1 autocorrelation of mid returns (as a t-statistic over ~40 steps) and follows the last ~4-step move when returns are trending or fades it when they are reverting, tracking a",
+   "valid": true
+  },
+  "X1308": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 592,
+     "code_file": "v2/generation/raw/final/X13/X1308_a1_call592.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1308.py",
+   "chosen_call": 592,
+   "critic": [
+    {
+     "activity": 0.7363333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.18706492290790103,
+     "max_corr_with": "X1302",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "500c6201a7f551178be8d42d8b89d4422de780bfcf9cc3f2cc1c9f6f9a573898",
+   "slot": 7,
+   "summary": "Medium-horizon trend follower that builds a volume-weighted trade-print price series, goes with the volatility-normalised crossover of its ~25-step and ~120-step EMAs, and steps inventory toward a smooth momentum target with small market or",
+   "valid": true
+  },
+  "X1309": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 593,
+     "code_file": "v2/generation/raw/final/X13/X1309_a1_call593.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 594,
+     "code_file": "v2/generation/raw/final/X13/X1309_rev1_call594.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1309.py",
+   "chosen_call": 594,
+   "critic": [
+    {
+     "activity": 0.8933333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.30) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.30179576123654017,
+     "max_corr_with": "X1302",
+     "penalty": 0.001796,
+     "reason": ""
+    },
+    {
+     "activity": 0.917,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.10141166184616023,
+     "max_corr_with": "X1304",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "f71434d085e58481dd48e82a603ee686f1d047b0fbe0fe5072a9e653f01268b1",
+   "slot": 8,
+   "summary": "Stress-regime timer that ignores price direction entirely and builds a market-stress score from the ratio of fast (~8-step) to slow (~80-step) realized volatility, spread widening versus its norm, and thinning of total five-level book depth",
+   "valid": true
+  },
+  "X1310": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 595,
+     "code_file": "v2/generation/raw/final/X13/X1310_a1_call595.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1310.py",
+   "chosen_call": 595,
+   "critic": [
+    {
+     "activity": 0.982,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.27682937065686014,
+     "max_corr_with": "X1302",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "6fa72c82e9fc2d7bb11ca7a15e3da194497aa82c5f7a0861dbd1e014bf192274",
+   "slot": 9,
+   "summary": "Block-print informed-flow follower that isolates only unusually large trades (above a rolling 85th-percentile size), accumulates their size-weighted direction in a ~10-step decaying memory normalised by its own variability, and steps invent",
+   "valid": true
+  },
+  "X1311": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 596,
+     "code_file": "v2/generation/raw/final/X13/X1311_a1_call596.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 597,
+     "code_file": "v2/generation/raw/final/X13/X1311_rev1_call597.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1311.py",
+   "chosen_call": 597,
+   "critic": [
+    {
+     "activity": 0.9816666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.52) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5215005729492952,
+     "max_corr_with": "X1302",
+     "penalty": 0.221501,
+     "reason": ""
+    },
+    {
+     "activity": 0.9726666666666667,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.38) to a strategy already in this market, described as: \"Event-driven short-horizon breakout trader that enters only when the mid breaks out of its prior 20-step range during a short-term volatility expansion, holds a strength-sized position briefly, then unwinds on a fixed ~12-step clock regardl\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.37641462166654466,
+     "max_corr_with": "X1304",
+     "penalty": 0.076415,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "7d74f34dfd6cf28b4ed679425c3c4e43181d3f14397b7ee9398a6cbe24d9bdd0",
+   "slot": 10,
+   "summary": "Quote-revision decomposition trader that splits each step's touch movement into liquidity-provision improvements (bid stepping up / ask stepping down) which it follows and liquidity-withdrawal retreats (bid pulling down / ask pulling up) wh",
+   "valid": true
+  },
+  "X1312": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 598,
+     "code_file": "v2/generation/raw/final/X13/X1312_a1_call598.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1312.py",
+   "chosen_call": 598,
+   "critic": [
+    {
+     "activity": 0.866,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.13008612213989074,
+     "max_corr_with": "X1308",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "e4eb1c490eea0dccda88d9dc89745d637fd36d6c719203bcbbe36eb287da16b6",
+   "slot": 11,
+   "summary": "Realized-skewness reversal trader that estimates the third moment of ~60-step mid log-returns, fades the lopsidedness of the return distribution (buys after crash-like negatively skewed tails, sells after spike-like positively skewed tails)",
+   "valid": true
+  },
+  "X1313": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 599,
+     "code_file": "v2/generation/raw/final/X13/X1313_a1_call599.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1313.py",
+   "chosen_call": 599,
+   "critic": [
+    {
+     "activity": 0.9831666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.23693464848754722,
+     "max_corr_with": "X1302",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "96668c880a58207ba9b0957b4e60213b34328a985f38790517aed77942cb9d2c",
+   "slot": 12,
+   "summary": "Round-number level trader that treats price-grid \"magnet\" levels as support/resistance, going long when the smoothed mid sits just above the nearest round level and short just below it, with conviction fading toward mid-cell, stepping inven",
+   "valid": true
+  },
+  "X1314": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 600,
+     "code_file": "v2/generation/raw/final/X13/X1314_a1_call600.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 601,
+     "code_file": "v2/generation/raw/final/X13/X1314_rev1_call601.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1314.py",
+   "chosen_call": 601,
+   "critic": [
+    {
+     "activity": 0.95,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.37) to a strategy already in this market, described as: \"Quote-revision decomposition trader that splits each step's touch movement into liquidity-provision improvements (bid stepping up / ask stepping down) which it follows and liquidity-withdrawal retreats (bid pulling down / ask pulling up) wh\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.36748938974819384,
+     "max_corr_with": "X1311",
+     "penalty": 0.067489,
+     "reason": ""
+    },
+    {
+     "activity": 0.9165,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.1485831624832053,
+     "max_corr_with": "X1302",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "298b27e35e11df26515a9b4ea881011edd3da2f600602f01df3bd1a07d5b8863",
+   "slot": 13,
+   "summary": "Volume-profile acceptance trader that builds a slowly decaying traded-volume-at-price histogram from newly printed trades (~250-step memory), finds its point of control and the profile density at the current price, mean-reverts toward the p",
+   "valid": true
+  },
+  "X1315": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 602,
+     "code_file": "v2/generation/raw/final/X13/X1315_a1_call602.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 603,
+     "code_file": "v2/generation/raw/final/X13/X1315_rev1_call603.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1315.py",
+   "chosen_call": 603,
+   "critic": [
+    {
+     "activity": 0.7878333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.60) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5997650662634235,
+     "max_corr_with": "X1302",
+     "penalty": 0.299765,
+     "reason": ""
+    },
+    {
+     "activity": 0.9643333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.59) to a strategy already in this market, described as: \"Inventory-neutral spread-capture market maker that quotes passive bids and asks at or inside the touch, skews quotes and sizes against its inventory, widens in volatile bursts, and flattens fill-driven inventory within ~10 steps using small\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5903519111560714,
+     "max_corr_with": "X1303",
+     "penalty": 0.290352,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "40211de3515753044bbd19236cf5ccb983307cdf38be73096d0acb0897387910",
+   "slot": 14,
+   "summary": "Short-horizon flow-burst fader that measures the acceleration of signed trade flow (a ~2-step flow EMA minus its ~40-step baseline, normalised by its own variability), leans against sudden flow bursts expecting transient impact to revert, r",
+   "valid": true
+  },
+  "X1316": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 604,
+     "code_file": "v2/generation/raw/final/X13/X1316_a1_call604.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 605,
+     "code_file": "v2/generation/raw/final/X13/X1316_rev1_call605.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1316.py",
+   "chosen_call": 605,
+   "critic": [
+    {
+     "activity": 0.8735,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.85) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.8523474252569767,
+     "max_corr_with": "X1302",
+     "penalty": 0.552347,
+     "reason": ""
+    },
+    {
+     "activity": 0.9478333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.1349233110627739,
+     "max_corr_with": "X1301",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "fbde707c7fd8cf71af8863b5b26a349bb4999136b44c608abc86beb974c92d77",
+   "slot": 15,
+   "summary": "Volume-conditioned return trader that weights each step's volatility-normalised mid return by how abnormal its unsigned traded volume was (versus a ~60-step baseline), follows moves that happened on heavy volume and fades moves made on thin",
+   "valid": true
+  },
+  "X1317": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 606,
+     "code_file": "v2/generation/raw/final/X13/X1317_a1_call606.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1317.py",
+   "chosen_call": 606,
+   "critic": [
+    {
+     "activity": 0.8471666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.22377261687510647,
+     "max_corr_with": "X1310",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "59cdf2c770481bebce5b9886c46537b3e72c08142c4b0e04e7284a36b0c5d93c",
+   "slot": 16,
+   "summary": "Touch-queue depletion trader that measures how bid and ask queue sizes change while the best prices stay fixed (queue building vs. eroding, ignoring price moves, trade prints and deeper levels), turns the net erosion pressure into a ~3-step",
+   "valid": true
+  },
+  "X1318": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 607,
+     "code_file": "v2/generation/raw/final/X13/X1318_a1_call607.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 608,
+     "code_file": "v2/generation/raw/final/X13/X1318_rev1_call608.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1318.py",
+   "chosen_call": 608,
+   "critic": [
+    {
+     "activity": 0.9746666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.42) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4176800778735649,
+     "max_corr_with": "X1302",
+     "penalty": 0.11768,
+     "reason": ""
+    },
+    {
+     "activity": 0.9603333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.39) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3866691446480133,
+     "max_corr_with": "X1302",
+     "penalty": 0.086669,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "acb4b186ea359ede4ced33d06d6e37d25353e2be27cab5dca803d532b3b44cdd",
+   "slot": 17,
+   "summary": "Sweep-cost asymmetry trader that prices out how far the mid would be pushed by marching a fixed 30-share order through each side of the five-level book (using level prices and gaps, not just depth counts), leans toward the side that is chea",
+   "valid": true
+  },
+  "X1319": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 609,
+     "code_file": "v2/generation/raw/final/X13/X1319_a1_call609.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 610,
+     "code_file": "v2/generation/raw/final/X13/X1319_rev1_call610.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1319.py",
+   "chosen_call": 610,
+   "critic": [
+    {
+     "activity": 0.9585,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.66) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6564324468415478,
+     "max_corr_with": "X1302",
+     "penalty": 0.356432,
+     "reason": ""
+    },
+    {
+     "activity": 0.9105,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.2525986303135365,
+     "max_corr_with": "X1302",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "b60d7144d729bace154ce51bba6aec7b961285a09cd9cdf1fd9e4669560dea49",
+   "slot": 18,
+   "summary": "Trade-size-asymmetry trader that compares the average print size of buyer- vs seller-initiated trades (following the side trading in bigger clips) while fading lopsided print counts (crowds of small orders), runs the combined signal through",
+   "valid": true
+  },
+  "X1320": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 611,
+     "code_file": "v2/generation/raw/final/X13/X1320_a1_call611.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 612,
+     "code_file": "v2/generation/raw/final/X13/X1320_rev1_call612.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1320.py",
+   "chosen_call": 612,
+   "critic": [
+    {
+     "activity": 0.8738333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.36) to a strategy already in this market, described as: \"Deep-book liquidity-shift trader that tracks the distance-weighted bid/ask depth imbalance of book levels 2-5 only (ignoring the touch, trade prints and price levels), trades the short-term change of that imbalance against its own slow base\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.36230436761608176,
+     "max_corr_with": "X1306",
+     "penalty": 0.062304,
+     "reason": ""
+    },
+    {
+     "activity": 0.7411666666666666,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.1865156595282967,
+     "max_corr_with": "X1319",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "bcea25ebda6448d572f1cf7086bae30817311aae3179c50410bef1b2ed96b75b",
+   "slot": 19,
+   "summary": "Slow spectral cycle-phase trader that detrends a 160-step log-mid window, uses an FFT to find the dominant 20-80 step oscillations, fits their amplitude and phase by least squares, extrapolates the cycle 10 steps ahead, and smoothly steers ",
+   "valid": true
+  },
+  "X1321": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 613,
+     "code_file": "v2/generation/raw/final/X13/X1321_a1_call613.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1321.py",
+   "chosen_call": 613,
+   "critic": [
+    {
+     "activity": 0.5698333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.2646508966077743,
+     "max_corr_with": "X1315",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "40481017f71a1a167ab18997ba89d0adaa2ca9d66da65a7c614f98622380b2cc",
+   "slot": 20,
+   "summary": "Trend-pullback trader that uses a ~60-step volatility-normalised drift score to define the prevailing direction, then sizes in only when a short ~5-step pullback moves against that drift (buy dips in uptrends, sell rallies in downtrends), c",
+   "valid": true
+  },
+  "X1322": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 614,
+     "code_file": "v2/generation/raw/final/X13/X1322_a1_call614.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 615,
+     "code_file": "v2/generation/raw/final/X13/X1322_rev1_call615.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1322.py",
+   "chosen_call": 614,
+   "critic": [
+    {
+     "activity": 0.5575,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.33) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.32732097921863484,
+     "max_corr_with": "X1302",
+     "penalty": 0.027321,
+     "reason": ""
+    },
+    {
+     "activity": 0.8546666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.34) to a strategy already in this market, described as: \"Quote-revision decomposition trader that splits each step's touch movement into liquidity-provision improvements (bid stepping up / ask stepping down) which it follows and liquidity-withdrawal retreats (bid pulling down / ask pulling up) wh\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.33654446878800803,
+     "max_corr_with": "X1311",
+     "penalty": 0.036544,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "fb06a0f70721d9acd120a171187b75901b5de2379743b65eadff5a671cf052e3",
+   "slot": 21,
+   "summary": "Price-gap reversal trader that detects abnormally large single-step mid jumps (graded by volatility-normalised size and amplified when they occur in a widened spread), accumulates them into a decaying \"unfilled gap\" memory with a ~17-step h",
+   "valid": true
+  },
+  "X1323": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 616,
+     "code_file": "v2/generation/raw/final/X13/X1323_a1_call616.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1323.py",
+   "chosen_call": 616,
+   "critic": [
+    {
+     "activity": 0.7116666666666667,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.2655949568998299,
+     "max_corr_with": "X1305",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "a0ff6192a9f09ea5e5bac55cf109563457496a93c2b6a400e2c4360079118c30",
+   "slot": 22,
+   "summary": "Impact-asymmetry trader that estimates separate Kyle-lambda price-impact coefficients for buyer- and seller-initiated volume via a decaying two-factor regression of mid returns on newly printed signed flow, and leans toward the side where t",
+   "valid": true
+  },
+  "X1324": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 617,
+     "code_file": "v2/generation/raw/final/X13/X1324_a1_call617.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 618,
+     "code_file": "v2/generation/raw/final/X13/X1324_rev1_call618.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1324.py",
+   "chosen_call": 618,
+   "critic": [
+    {
+     "activity": 0.9763333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.46) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4644001322762998,
+     "max_corr_with": "X1302",
+     "penalty": 0.1644,
+     "reason": ""
+    },
+    {
+     "activity": 0.959,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.29527178396703707,
+     "max_corr_with": "X1306",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "272a79bd36faf5efeb708a8d3d4125962a03055472a15c9311dc8012f76900e4",
+   "slot": 23,
+   "summary": "Online recursive-least-squares microstructure forecaster that learns how trade-print location inside the spread, book-sweeping prints, spread changes and the last 1-step return predict the next 3-step mid move, while neutralising any slow E",
+   "valid": true
+  },
+  "X1325": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 619,
+     "code_file": "v2/generation/raw/final/X13/X1325_a1_call619.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 620,
+     "code_file": "v2/generation/raw/final/X13/X1325_rev1_call620.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1325.py",
+   "chosen_call": 620,
+   "critic": [
+    {
+     "activity": 0.9446666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.51) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5076981367033176,
+     "max_corr_with": "X1302",
+     "penalty": 0.207698,
+     "reason": ""
+    },
+    {
+     "activity": 0.9766666666666667,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.36) to a strategy already in this market, described as: \"Short-horizon flow-burst fader that measures the acceleration of signed trade flow (a ~2-step flow EMA minus its ~40-step baseline, normalised by its own variability), leans against sudden flow bursts expecting transient impact to revert, r\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.35878401190227494,
+     "max_corr_with": "X1315",
+     "penalty": 0.058784,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "259e323b146a7767deb7ae72699ab587bb558a4b29141b29b0ce0fb27176a339",
+   "slot": 24,
+   "summary": "Execution-conditional iceberg tracker that measures, at each unchanged best bid/ask, how much of the touch queue was refilled beyond what trade prints consumed (hidden reloading liquidity vs. levels that fail under execution), accumulates t",
+   "valid": true
+  },
+  "X1326": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 621,
+     "code_file": "v2/generation/raw/final/X13/X1326_a1_call621.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 622,
+     "code_file": "v2/generation/raw/final/X13/X1326_rev1_call622.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1326.py",
+   "chosen_call": 622,
+   "critic": [
+    {
+     "activity": 0.8961666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.46) to a strategy already in this market, described as: \"Deep-book liquidity-shift trader that tracks the distance-weighted bid/ask depth imbalance of book levels 2-5 only (ignoring the touch, trade prints and price levels), trades the short-term change of that imbalance against its own slow base\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4644548044112483,
+     "max_corr_with": "X1306",
+     "penalty": 0.164455,
+     "reason": ""
+    },
+    {
+     "activity": 0.6146666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.31) to a strategy already in this market, described as: \"Medium-horizon trend follower that builds a volume-weighted trade-print price series, goes with the volatility-normalised crossover of its ~25-step and ~120-step EMAs, and steps inventory toward a smooth momentum target with small market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.30551051953643527,
+     "max_corr_with": "X1308",
+     "penalty": 0.005511,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "ebd01f3667a07b6505c5de887f608b3197f8fc41f933ba8870e5c766100c3ffa",
+   "slot": 25,
+   "summary": "Slow price-curvature trader that fits a rolling quadratic to the last 150 log-mid prices, turns the fitted curvature (long-horizon acceleration or deceleration of the price path) into a heavily smoothed t-statistic, and steers inventory tow",
+   "valid": true
+  },
+  "X1327": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 623,
+     "code_file": "v2/generation/raw/final/X13/X1327_a1_call623.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1327.py",
+   "chosen_call": 623,
+   "critic": [
+    {
+     "activity": 0.9388333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.2278668501377081,
+     "max_corr_with": "X1301",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "72108efe21b58f429e2400135d2d1c0565926dab0f02eaf215f00b0174a14efd",
+   "slot": 26,
+   "summary": "Tick-rule/aggressor divergence trader that isolates \"against-the-tick\" prints (buyer-initiated trades printing on downticks, seller-initiated trades printing on upticks, read as hidden accumulation/distribution), accumulates their size in a",
+   "valid": true
+  },
+  "X1328": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 624,
+     "code_file": "v2/generation/raw/final/X13/X1328_a1_call624.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 625,
+     "code_file": "v2/generation/raw/final/X13/X1328_rev1_call625.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1328.py",
+   "chosen_call": 625,
+   "critic": [
+    {
+     "activity": 0.9586666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.45) to a strategy already in this market, described as: \"Short-horizon flow-burst fader that measures the acceleration of signed trade flow (a ~2-step flow EMA minus its ~40-step baseline, normalised by its own variability), leans against sudden flow bursts expecting transient impact to revert, r\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.45335062110428376,
+     "max_corr_with": "X1315",
+     "penalty": 0.153351,
+     "reason": ""
+    },
+    {
+     "activity": 0.9211666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.37) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.36563803044234616,
+     "max_corr_with": "X1302",
+     "penalty": 0.065638,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "bbd0eea74464388bfe4c7a46a053cea3a3b81760623f5a674c6bb322245def17",
+   "slot": 27,
+   "summary": "Multi-scale context learner that classifies the market by the signs of its volatility-normalised 8-step and 32-step mid moves, learns online (decayed, drift-neutral) which of the 9 joint contexts precede positive or negative 8-step forward ",
+   "valid": true
+  },
+  "X1329": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 626,
+     "code_file": "v2/generation/raw/final/X13/X1329_a1_call626.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 627,
+     "code_file": "v2/generation/raw/final/X13/X1329_rev1_call627.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1329.py",
+   "chosen_call": 627,
+   "critic": [
+    {
+     "activity": 0.928,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.31) to a strategy already in this market, described as: \"Short-horizon flow-burst fader that measures the acceleration of signed trade flow (a ~2-step flow EMA minus its ~40-step baseline, normalised by its own variability), leans against sudden flow bursts expecting transient impact to revert, r\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3076192054073003,
+     "max_corr_with": "X1315",
+     "penalty": 0.007619,
+     "reason": ""
+    },
+    {
+     "activity": 0.4533333333333333,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.17649395091743741,
+     "max_corr_with": "X1328",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "1e5e2133567fbae5e255f8316c9b807847adf5e4d491f69f6d671af992382d30",
+   "slot": 28,
+   "summary": "Renko-brick run learner that converts the mid into volatility-scaled price bricks (event time, ~10-20 steps per brick), learns online (decayed, drift-neutral, shrunk to a pooled estimate) whether brick runs of a given length and formation s",
+   "valid": true
+  },
+  "X1330": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 628,
+     "code_file": "v2/generation/raw/final/X13/X1330_a1_call628.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 629,
+     "code_file": "v2/generation/raw/final/X13/X1330_rev1_call629.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1330.py",
+   "chosen_call": 629,
+   "critic": [
+    {
+     "activity": 0.7246666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.34) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3436236570200192,
+     "max_corr_with": "X1302",
+     "penalty": 0.043624,
+     "reason": ""
+    },
+    {
+     "activity": 0.962,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.2965090136470004,
+     "max_corr_with": "X1304",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "231f9eb42f8726a97ba751c2671e94d4f87c716df0d67df5eb10ded8b535e237",
+   "slot": 29,
+   "summary": "Fast extreme-recency (Aroon-style) timing trader that measures steps since the latest 12- and 24-step mid highs versus lows, projects out any component explained by the slow EMA-deviation of price, learns online (decayed, drift-neutral, shr",
+   "valid": true
+  },
+  "X1331": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 630,
+     "code_file": "v2/generation/raw/final/X13/X1331_a1_call630.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 631,
+     "code_file": "v2/generation/raw/final/X13/X1331_rev1_call631.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1331.py",
+   "chosen_call": 631,
+   "critic": [
+    {
+     "activity": 0.8606666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.41) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.41266100050597504,
+     "max_corr_with": "X1302",
+     "penalty": 0.112661,
+     "reason": ""
+    },
+    {
+     "activity": 0.8518333333333333,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.08663346759046657,
+     "max_corr_with": "X1301",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "25dddc5e78930ffad0ac345efcef3a7b3df3a465105d1c683bfd32ec137efe38",
+   "slot": 30,
+   "summary": "Volatility-feedback learner that uses decayed recursive least squares to learn how the 10-step change in log realized volatility, alone and interacted with the sign of the move it accompanied, predicts the next 10-step mid return, while con",
+   "valid": true
+  },
+  "X1332": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 632,
+     "code_file": "v2/generation/raw/final/X13/X1332_a1_call632.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1332.py",
+   "chosen_call": 632,
+   "critic": [
+    {
+     "activity": 0.9828333333333333,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.10154117212692684,
+     "max_corr_with": "X1304",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "7db2d0d622b95f8a0d2b3b29e747321b4bec1e2fc62c87802d906ddf1884617d",
+   "slot": 31,
+   "summary": "Trade-sign run learner that tracks the length and clip-size of the current run of same-aggressor trade prints (in trade/event time), learns online with decay and drift-neutral, mirrored and shrunk statistics whether runs of each length/size",
+   "valid": true
+  },
+  "X1333": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 633,
+     "code_file": "v2/generation/raw/final/X13/X1333_a1_call633.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 634,
+     "code_file": "v2/generation/raw/final/X13/X1333_rev1_call634.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1333.py",
+   "chosen_call": 633,
+   "critic": [
+    {
+     "activity": 0.9705,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.51) to a strategy already in this market, described as: \"Quote-revision decomposition trader that splits each step's touch movement into liquidity-provision improvements (bid stepping up / ask stepping down) which it follows and liquidity-withdrawal retreats (bid pulling down / ask pulling up) wh\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5125626674687159,
+     "max_corr_with": "X1311",
+     "penalty": 0.212563,
+     "reason": ""
+    },
+    {
+     "activity": 0.827,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.73) to a strategy already in this market, described as: \"Event-driven short-horizon breakout trader that enters only when the mid breaks out of its prior 20-step range during a short-term volatility expansion, holds a strength-sized position briefly, then unwinds on a fixed ~12-step clock regardl\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7332869730408137,
+     "max_corr_with": "X1304",
+     "penalty": 0.433287,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "3508015e9e7641768ffcc57c3d2f980bb1b50e8602e94d9dd7da460e29adeaf9",
+   "slot": 32,
+   "summary": "Online ternary state-transition learner that classifies each step by the joint pattern of the last two tick-signs of the mid and the direction of the latest spread change, learns with decayed, mirrored, drift-neutral statistics which of the",
+   "valid": true
+  },
+  "X1334": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 635,
+     "code_file": "v2/generation/raw/final/X13/X1334_a1_call635.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1334.py",
+   "chosen_call": 635,
+   "critic": [
+    {
+     "activity": 0.9743333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.2492332876614961,
+     "max_corr_with": "X1316",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "e98021a8a9844b0bd08f96192d66a9be050be279737bc7340ba3d54497e541ec",
+   "slot": 33,
+   "summary": "Print-range accumulation/distribution divergence trader that locates each step's mid within the high-low range of newly printed trades (a Chaikin-style close-location value, ignoring trade signs), builds a volume-weighted A/D line, strips o",
+   "valid": true
+  },
+  "X1335": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 636,
+     "code_file": "v2/generation/raw/final/X13/X1335_a1_call636.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 637,
+     "code_file": "v2/generation/raw/final/X13/X1335_rev1_call637.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1335.py",
+   "chosen_call": 636,
+   "critic": [
+    {
+     "activity": 0.7873333333333333,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.32) to a strategy already in this market, described as: \"Inventory-neutral spread-capture market maker that quotes passive bids and asks at or inside the touch, skews quotes and sizes against its inventory, widens in volatile bursts, and flattens fill-driven inventory within ~10 steps using small\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3208772610478773,
+     "max_corr_with": "X1303",
+     "penalty": 0.020877,
+     "reason": ""
+    },
+    {
+     "activity": 0.941,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.46) to a strategy already in this market, described as: \"Short-horizon flow-burst fader that measures the acceleration of signed trade flow (a ~2-step flow EMA minus its ~40-step baseline, normalised by its own variability), leans against sudden flow bursts expecting transient impact to revert, r\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.458114299759783,
+     "max_corr_with": "X1315",
+     "penalty": 0.158114,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "dd75758445e3cd29450ea1a123b57a67bf38039693922556afa74580fd0f3505",
+   "slot": 34,
+   "summary": "Own-fill adverse-selection learner that quotes passively at or inside the touch, infers its own passive fills from position changes, scores each side's fills by drift-neutral 6-step markouts, and then holds or adds to fills on the side whos",
+   "valid": true
+  },
+  "X1336": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 638,
+     "code_file": "v2/generation/raw/final/X13/X1336_a1_call638.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 639,
+     "code_file": "v2/generation/raw/final/X13/X1336_rev1_call639.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1336.py",
+   "chosen_call": 639,
+   "critic": [
+    {
+     "activity": 0.908,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.34) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.33902266065204045,
+     "max_corr_with": "X1302",
+     "penalty": 0.039023,
+     "reason": ""
+    },
+    {
+     "activity": 0.9545,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.31) to a strategy already in this market, described as: \"Online ternary state-transition learner that classifies each step by the joint pattern of the last two tick-signs of the mid and the direction of the latest spread change, learns with decayed, mirrored, drift-neutral statistics which of the\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3101904801399606,
+     "max_corr_with": "X1333",
+     "penalty": 0.01019,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "4b867ab530725f932983090483e34de1e031494fb391407cc5f6887c00764ae5",
+   "slot": 35,
+   "summary": "Short-horizon analog-forecasting (k-nearest-neighbour) trader that matches the last ~8 steps of volatility-normalised mid-return shape against a decayed, mirror-augmented library, learns 3-step-ahead outcomes after stripping out anything ex",
+   "valid": true
+  },
+  "X1337": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 640,
+     "code_file": "v2/generation/raw/final/X13/X1337_a1_call640.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 641,
+     "code_file": "v2/generation/raw/final/X13/X1337_rev1_call641.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1337.py",
+   "chosen_call": 641,
+   "critic": [
+    {
+     "activity": 0.8948333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.65) to a strategy already in this market, described as: \"Event-driven short-horizon breakout trader that enters only when the mid breaks out of its prior 20-step range during a short-term volatility expansion, holds a strength-sized position briefly, then unwinds on a fixed ~12-step clock regardl\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6469962260126806,
+     "max_corr_with": "X1304",
+     "penalty": 0.346996,
+     "reason": ""
+    },
+    {
+     "activity": 0.8361666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.57) to a strategy already in this market, described as: \"Slow price-curvature trader that fits a rolling quadratic to the last 150 log-mid prices, turns the fitted curvature (long-horizon acceleration or deceleration of the price path) into a heavily smoothed t-statistic, and steers inventory tow\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5739592310857622,
+     "max_corr_with": "X1326",
+     "penalty": 0.273959,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "3dd4610d890eaa0877e56e630d5b0dff8e7bc95cf1838d016297100c10caa38f",
+   "slot": 36,
+   "summary": "Slow diffusion-regime trader that estimates over ~256 steps whether 8/16/32-step mid returns scale super- or sub-diffusively (Lo-MacKinlay variance-ratio z-scores) and uses that regime to either follow or fade the volatility-normalised 80-s",
+   "valid": true
+  },
+  "X1338": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 642,
+     "code_file": "v2/generation/raw/final/X13/X1338_a1_call642.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 643,
+     "code_file": "v2/generation/raw/final/X13/X1338_rev1_call643.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1338.py",
+   "chosen_call": 643,
+   "critic": [
+    {
+     "activity": 0.9696666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.56) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5611083186236913,
+     "max_corr_with": "X1302",
+     "penalty": 0.261108,
+     "reason": ""
+    },
+    {
+     "activity": 0.9756666666666667,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.2233740147591403,
+     "max_corr_with": "X1303",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "1f6a94bd02b24fd7e1629868a7538b44464d8fee4974253e671463aabd66ba24",
+   "slot": 37,
+   "summary": "Spread-conditioned return learner that splits each step's volatility-normalised mid move by whether it happened in a tight or wide spread versus the spread's norm, learns online (decayed, drift-neutral ridge with a slow-EMA-deviation contro",
+   "valid": true
+  },
+  "X1339": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 644,
+     "code_file": "v2/generation/raw/final/X13/X1339_a1_call644.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 645,
+     "code_file": "v2/generation/raw/final/X13/X1339_rev1_call645.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1339.py",
+   "chosen_call": 645,
+   "critic": [
+    {
+     "activity": 0.9773333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.53) to a strategy already in this market, described as: \"Event-driven short-horizon breakout trader that enters only when the mid breaks out of its prior 20-step range during a short-term volatility expansion, holds a strength-sized position briefly, then unwinds on a fixed ~12-step clock regardl\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5293030154371454,
+     "max_corr_with": "X1304",
+     "penalty": 0.229303,
+     "reason": ""
+    },
+    {
+     "activity": 0.9408333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.45) to a strategy already in this market, described as: \"Online ternary state-transition learner that classifies each step by the joint pattern of the last two tick-signs of the mid and the direction of the latest spread change, learns with decayed, mirrored, drift-neutral statistics which of the\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4481164252595249,
+     "max_corr_with": "X1333",
+     "penalty": 0.148116,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "395014b7583864e210ae944b81511008e1430edc1f6403868420e3cc9496cad4",
+   "slot": 38,
+   "summary": "Trade-VWAP anchoring trader that measures how far the mid has drifted from the volume-weighted price of the last 50 prints, strips out the part explained by the recent 12-step move via a decayed online regression (so it is orthogonal to bre",
+   "valid": true
+  },
+  "X1340": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 646,
+     "code_file": "v2/generation/raw/final/X13/X1340_a1_call646.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 647,
+     "code_file": "v2/generation/raw/final/X13/X1340_rev1_call647.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/X13/X1340.py",
+   "chosen_call": 647,
+   "critic": [
+    {
+     "activity": 0.9411666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.43) to a strategy already in this market, described as: \"Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.43071376567751946,
+     "max_corr_with": "X1302",
+     "penalty": 0.130714,
+     "reason": ""
+    },
+    {
+     "activity": 0.9433333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.2445435162711817,
+     "max_corr_with": "X1339",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "6feeb888e506602ced9f10a430df7f5adc5b3303beaff5ddb6ac44719fa9a705",
+   "slot": 39,
+   "summary": "Fast strided ordinal-pattern learner that ranks the mid at 2-step intervals over the last 6 steps, learns online (decayed, mirror-augmented, drift-neutral, residualised against slow 200-step and medium EMA deviations and short momentum) whi",
+   "valid": true
+  }
+ }
+}

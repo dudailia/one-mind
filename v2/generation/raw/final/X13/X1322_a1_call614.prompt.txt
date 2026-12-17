@@ -1,0 +1,64 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Combines top-of-book depth imbalance with recent signed trade flow into a short-horizon fair-value signal, steers inventory toward a signal-proportional target with small market orders, and quotes skewed passive limit orders around the fair
+2. Slow-horizon contrarian mean reversion that fades the mid price's deviation from a ~200-step EMA (volatility-normalised z-score), ignoring book depth and trade-flow signs, and steps inventory toward a smooth contrarian target with market or
+3. Inventory-neutral spread-capture market maker that quotes passive bids and asks at or inside the touch, skews quotes and sizes against its inventory, widens in volatile bursts, and flattens fill-driven inventory within ~10 steps using small
+4. Event-driven short-horizon breakout trader that enters only when the mid breaks out of its prior 20-step range during a short-term volatility expansion, holds a strength-sized position briefly, then unwinds on a fixed ~12-step clock regardl
+5. Absorption fader that measures, over a ~25-step window, how much signed trade flow was NOT reflected in the mid's movement (flow residual after a rolling regression on price change) and leans against that unexplained flow, stepping inventor
+6. Deep-book liquidity-shift trader that tracks the distance-weighted bid/ask depth imbalance of book levels 2-5 only (ignoring the touch, trade prints and price levels), trades the short-term change of that imbalance against its own slow base
+7. Adaptive short-horizon regime trader that measures the recent lag-1 autocorrelation of mid returns (as a t-statistic over ~40 steps) and follows the last ~4-step move when returns are trending or fades it when they are reverting, tracking a
+8. Medium-horizon trend follower that builds a volume-weighted trade-print price series, goes with the volatility-normalised crossover of its ~25-step and ~120-step EMAs, and steps inventory toward a smooth momentum target with small market or
+9. Stress-regime timer that ignores price direction entirely and builds a market-stress score from the ratio of fast (~8-step) to slow (~80-step) realized volatility, spread widening versus its norm, and thinning of total five-level book depth
+10. Block-print informed-flow follower that isolates only unusually large trades (above a rolling 85th-percentile size), accumulates their size-weighted direction in a ~10-step decaying memory normalised by its own variability, and steps invent
+11. Quote-revision decomposition trader that splits each step's touch movement into liquidity-provision improvements (bid stepping up / ask stepping down) which it follows and liquidity-withdrawal retreats (bid pulling down / ask pulling up) wh
+12. Realized-skewness reversal trader that estimates the third moment of ~60-step mid log-returns, fades the lopsidedness of the return distribution (buys after crash-like negatively skewed tails, sells after spike-like positively skewed tails)
+13. Round-number level trader that treats price-grid "magnet" levels as support/resistance, going long when the smoothed mid sits just above the nearest round level and short just below it, with conviction fading toward mid-cell, stepping inven
+14. Volume-profile acceptance trader that builds a slowly decaying traded-volume-at-price histogram from newly printed trades (~250-step memory), finds its point of control and the profile density at the current price, mean-reverts toward the p
+15. Short-horizon flow-burst fader that measures the acceleration of signed trade flow (a ~2-step flow EMA minus its ~40-step baseline, normalised by its own variability), leans against sudden flow bursts expecting transient impact to revert, r
+16. Volume-conditioned return trader that weights each step's volatility-normalised mid return by how abnormal its unsigned traded volume was (versus a ~60-step baseline), follows moves that happened on heavy volume and fades moves made on thin
+17. Touch-queue depletion trader that measures how bid and ask queue sizes change while the best prices stay fixed (queue building vs. eroding, ignoring price moves, trade prints and deeper levels), turns the net erosion pressure into a ~3-step
+18. Sweep-cost asymmetry trader that prices out how far the mid would be pushed by marching a fixed 30-share order through each side of the five-level book (using level prices and gaps, not just depth counts), leans toward the side that is chea
+19. Trade-size-asymmetry trader that compares the average print size of buyer- vs seller-initiated trades (following the side trading in bigger clips) while fading lopsided print counts (crowds of small orders), runs the combined signal through
+20. Slow spectral cycle-phase trader that detrends a 160-step log-mid window, uses an FFT to find the dominant 20-80 step oscillations, fits their amplitude and phase by least squares, extrapolates the cycle 10 steps ahead, and smoothly steers 
+21. Trend-pullback trader that uses a ~60-step volatility-normalised drift score to define the prevailing direction, then sizes in only when a short ~5-step pullback moves against that drift (buy dips in uptrends, sell rallies in downtrends), c
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.
