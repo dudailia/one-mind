@@ -42,3 +42,38 @@ W2 was generated after W and before any held-out evaluation; its slots are named
 The pre-registered closed-loop pools are W, C, P, N and background-only. W2 (the replication pool) was added to both
 closed-loop runs (`final-cl`, `final-cl-band`) as an exploratory comparison; it is reported with that label and is not
 part of any pre-registered secondary measure.
+
+## DV3. Resume bug redrew two search slots; the winner cannot be shown to be the locked rule's winner (found by the Phase 21 skeptic review, 2026-12-17, after the final results)
+**What happened.**
+- During round 3 a usage-limit stop hit two critic slots after their first attempt had returned valid code but before
+  the slot was saved:
+  - call 384, R17_critic_tight_s08: the critic found correlation 0.60 with an earlier bot;
+  - call 385, R16_critic_structured_s10.
+- The generator saved a slot's state only when the slot finished. Both first attempts were therefore never recorded, and
+  the run printed "State saved".
+- On resume both slots were drawn again from scratch: calls 409 and 414 for R17 s08. Under the intended procedure each
+  slot would have kept its first attempt and received one critic revision.
+- No other slot lost a call: calls 384 and 385 are the only genuine calls no slot references. W and W2 lost none.
+
+**Effect.** The intended outcome cannot be reconstructed, because the revisions never ran. The one computable bound is
+each recipe's search score with the lost first attempt, unrevised, in place of the redrawn slot (run `dv3-sensitivity`,
+`v2/scripts/dv3_sensitivity.py`):
+- R17 0.8443 → 0.7904;
+- R16 0.6842 → 0.6708.
+
+On that bound R13_critic_strict (0.842) would have been the winner. A revision is chosen only when it lowers the
+critic's penalty, so the bug-free R17 score lies somewhere around or above that bound; whether it would still have
+been above R13's 0.842 is unknown.
+
+The pre-registered test therefore remains a valid test of R17's fresh pool on held-out tapes, but **R17 cannot be shown
+to be the winner the locked rule would have picked.** The three critic recipes were statistically tied at the top in
+any case, and their search bots score the same on held-out tapes (run `final-explore-search`).
+
+**Fix.** `v2/gen.py` now checkpoints a slot after every attempt and resumes from the recorded attempts, reusing a
+recorded revision instead of drawing again (test: `test_stop_during_revision_keeps_the_first_attempt`, which fails on
+the old code).
+
+**Added sensitivity analysis, declared here before any of its bots exist.** A fresh 40-slot pool from R13_critic_strict
+(the winner on the computable bound), pool `X13`. It is generated with the fixed generator from the remaining budget
+(worst case 120 of the 122 calls left; the cap stops it at 700 if usage-limit replies consume calls). It is evaluated on
+the held-out tapes the same way as W, against the saved C and P runs (run `final-x13`), and reported as exploratory.

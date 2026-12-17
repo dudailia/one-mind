@@ -314,6 +314,14 @@ class Batch:
         return {"call": rec["call"], "kind": meta["kind"], "code_file": rel(cf) if cf else None,
                 "valid": ok, "error": err, "models_reported": rec["models_reported"], "_code": code}
 
+    def checkpoint(self, sid: str, entry: dict) -> None:
+        """Save a slot's attempts so far (not final), so a stop never loses a genuine attempt (DV3)."""
+        snap = {**entry, "attempts": [{x: v for x, v in a.items() if x != "_code"} for a in entry["attempts"]],
+                "final": False}
+        with self.lock:
+            self.st["slots"][sid] = snap
+        self.save()
+
     def run_slot(self, k: int) -> None:
         sid = self.slot_id(k)
         if self.done(k):
@@ -324,7 +332,7 @@ class Batch:
         entry = {"slot": k, "assignment": assign, "attempts": [], "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()}
         prior = self.st["slots"].get(sid)  # resume a slot whose usage-limit attempts were discarded (repair-limits)
         if prior and not prior.get("final"):
-            entry["attempts"] = [a for a in prior["attempts"] if a["kind"] in ("first", "retry")]
+            entry["attempts"] = [a for a in prior["attempts"] if a["kind"] in ("first", "retry", "revision")]
             # A genuine attempt must be continued with the same prompt. If only limit replies were discarded, the slot
             # starts fresh with the current prompt (a sequential recipe's list of earlier bots may have grown since).
             assert not entry["attempts"] or prior["prompt_sha256"] == entry["prompt_sha256"], f"{sid}: prompt changed"
@@ -332,18 +340,26 @@ class Batch:
             for a in entry["attempts"]:
                 a["_code"] = (ROOT / a["code_file"]).read_text() if a.get("code_file") else None
         chosen = None
+        gen_att = [a for a in entry["attempts"] if a["kind"] in ("first", "retry")]
+        prior_rev = next((a for a in entry["attempts"] if a["kind"] == "revision"), None)
+        for a in gen_att:  # resumed: an earlier valid first/retry attempt is the chosen one
+            if a["valid"]:
+                chosen = a
+                break
         for att in (1, 2):
-            if att <= len(entry["attempts"]):
+            if chosen is not None or att <= len(gen_att):
                 continue
             if att == 1:
                 p, kind = prompt, "first"
             else:
-                prev = entry["attempts"][-1]
+                prev = gen_att[-1]
                 p = (SHARED / "retry.txt").read_text().format(original_prompt=prompt.strip(), error=prev["error"],
                                                                code=prev.get("_code") or "(no code block found)").strip() + "\n"
                 kind = "retry"
             a = self.attempt(p, f"{sid}_a{att}", {**base, "attempt": att, "kind": kind})
             entry["attempts"].append(a)
+            gen_att.append(a)
+            self.checkpoint(sid, entry)
             print(f"  [{now()}] {self.pool}/{sid} attempt {att}: {'VALID' if a['valid'] else 'invalid: ' + a['error'][:100]}",
                   flush=True)
             if a["valid"]:
@@ -359,8 +375,13 @@ class Batch:
             if chk["feedback"] and int(crit.get("revisions", 0)) >= 1:
                 p = (SHARED / "revision.txt").read_text().format(original_prompt=prompt.strip(), feedback=chk["feedback"],
                                                                   code=chosen["_code"]).strip() + "\n"
-                r = self.attempt(p, f"{sid}_rev1", {**base, "attempt": len(entry["attempts"]) + 1, "kind": "revision"})
-                entry["attempts"].append(r)
+                if prior_rev is not None:  # resumed after the revision call returned: reuse it, never redraw
+                    r = prior_rev
+                else:
+                    r = self.attempt(p, f"{sid}_rev1", {**base, "attempt": len(entry["attempts"]) + 1,
+                                                         "kind": "revision"})
+                    entry["attempts"].append(r)
+                    self.checkpoint(sid, entry)
                 if r["valid"]:
                     prof2 = in_proc(critic_profile, f"{self.pool}/{sid}", r["_code"])
                     chk2 = critic_check(prof2, accepted, crit)

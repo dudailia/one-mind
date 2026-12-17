@@ -173,3 +173,37 @@ def test_limit_replies_back_off_and_repair_resumes(tmp_path, monkeypatch):
     e3 = json.loads((tmp_path / "raw" / "search" / "R02_plain_active" / "status.json").read_text())["slots"][
         "R02_plain_active_s01"]
     assert e3["valid"] and e3["discarded_usage_limit_attempts"]
+
+
+def test_stop_during_revision_keeps_the_first_attempt(tmp_path, monkeypatch):
+    """DV3: a usage-limit stop during a slot's revision must not lose its valid first attempt; the resume reuses it and
+    makes only the revision call (the bug redrew the slot from scratch)."""
+    monkeypatch.setattr(G, "RAW", tmp_path / "raw")
+    monkeypatch.setattr(G, "BOTS", tmp_path / "bots")
+    monkeypatch.setattr(G, "CALLS", tmp_path / "raw" / "calls.jsonl")
+    monkeypatch.setenv("ONE_MIND_MAX_CALLS", "40")
+    mode = {"limit_after": 2, "n": 0}
+
+    def fake_run(cmd, input, capture_output, text, cwd, env, timeout):  # noqa: A002
+        mode["n"] += 1
+        lim = mode["limit_after"] is not None and mode["n"] > mode["limit_after"]
+        out = LIMIT_REPLY if lim else {"result": f"```python\n{MARKET_ONLY}```", "is_error": False,
+                                       "modelUsage": {"claude-opus-5-5": {}}}
+
+        class P:
+            returncode, stdout, stderr = (1 if lim else 0), json.dumps(out), ""
+        return P()
+
+    monkeypatch.setattr(G.subprocess, "run", fake_run)
+    monkeypatch.setattr(G.time, "sleep", lambda s: None)
+    G.run("search", ["R07_critic"], None, 2, 1)  # slot 2's first attempt is valid but too similar; its revision hits the limit
+    sf = tmp_path / "raw" / "search" / "R07_critic" / "status.json"
+    e = json.loads(sf.read_text())["slots"]["R07_critic_s02"]
+    assert not e["final"] and [(a["kind"], a["call"], a["valid"]) for a in e["attempts"]] == [("first", 2, True)]
+    mode["limit_after"] = None
+    assert G.run("search", ["R07_critic"], None, 2, 1) == 0
+    e = json.loads(sf.read_text())["slots"]["R07_critic_s02"]
+    assert e["final"] and [a["kind"] for a in e["attempts"]] == ["first", "revision"]
+    assert e["attempts"][0]["call"] == 2  # the original first attempt, not a redraw
+    calls = [json.loads(x) for x in (tmp_path / "raw" / "calls.jsonl").read_text().splitlines()]
+    assert [c["kind"] for c in calls if c["slot"] == "R07_critic_s02" and not c["rate_limited"]] == ["first", "revision"]
