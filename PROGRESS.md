@@ -3,7 +3,7 @@
 ## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
 **v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
 (no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
-for v2 (D12). Current v2 phase: 21 (skeptic fixes). Skeptic review `reviews/phase-21.md` verdict BLOCK on B1 = DV3 (resume bug redrew R17 s08; R17 0.844 → 0.790 with the lost attempt, so the winner is not established). Fixed in gen.py (+test), DV3 logged, docs revised. Sensitivity pool X13 (fresh R13, declared in DV3) generating: resume with `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase final --recipes R13_critic_strict --pool X13 --slots 40`; then `v2/scripts/final_x13.py`, aggregate, fill addendum §6 and budget, rewrite posts/README Part 2, designer iteration 11 (critique v2-2 fix list), rebuild scan archive with X13, re-run skeptic on the fixes. Details in the "v2" section below.
+for v2 (D12). Current v2 phase: 21 (closing). Skeptic re-review: PASS WITH NOTES (`reviews/phase-21.md`); notes R1–R7 applied. DV3 (resume bug; winner not established) resolved by the declared X13 sensitivity pool: fresh R13 pool 23.61 vs C 6.82 (run final-x13). Calls 647/700. Remaining: designer iteration 11 (running; critique v2-2 fixes + DV3/X13/closed-loop/price-response content), then final site check, PLAN ticks. Blocked for the owner: push and deploy (not allowed in this session). Details in the "v2" section below.
 
 **Latest (pre-posting robustness check, owner request; exploratory, run `e1-activity`, commit ff2fe77):** does the
 persona-vs-plain gap survive removing or down-weighting rarely trading bots? **Per bot, yes; weighted by trading, it

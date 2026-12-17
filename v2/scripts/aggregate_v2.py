@@ -289,6 +289,10 @@ def x13(L: list[str]) -> dict | None:
           "| pool | N_eff_w | 95% CI | ceiling | median activity |", "|---|---|---|---|---|"]
     for p, v in e["pools"].items():
         L.append(f"| {p} | {v['neff_w']:.2f} | {ci(v['neff_w_ci95'], 2)} | {v['kish']:.2f} | {v['median_activity']:.0f} |")
+    fs = load(R / "final" / "final_summary.json")
+    if fs and "W2" in fs["pools"]:
+        L += ["", f"For scale: W2 − W, two fresh draws of the same recipe (point difference, run `final`): "
+              f"{fs['pools']['W2']['neff_w'] - fs['pools']['W']['neff_w']:+.2f}."]
     L += ["", f"Activity floor (X13 vs C): {'met' if e['activity_floor_met'] else 'NOT met'}.", "",
           "| comparison | difference | 95% CI | label | gross weights | 100-step bins |", "|---|---|---|---|---|---|"]
     for k, t in e["tests"].items():
@@ -307,10 +311,11 @@ def price_response(L: list[str]) -> dict | None:
     L += ["## Exploratory — do the bots' trades respond to prices? (run `price-response`; scan tapes 7000–7009)", "",
           "Per active bot: largest abs correlation of its 10-step position change with the mid return of the previous, same "
           "or next bin; median over the pool's active bots. Noise floor: same statistic with randomized signs.", "",
-          "| pool | active bots | median max abs price corr | median abs next-bin corr | noise floor |", "|---|---|---|---|---|"]
+          "| pool | active bots | median max abs price corr | noise floor | median abs next-bin corr | noise floor (next bin) |",
+          "|---|---|---|---|---|---|"]
     for p, v in e["pools"].items():
-        L.append(f"| {p} | {v['n_active']} | {v['median_max_abs_price_corr']:.3f} | {v['median_abs_next_bin_corr']:.3f} | "
-                 f"{v['noise_floor_median']:.3f} |")
+        L.append(f"| {p} | {v['n_active']} | {v['median_max_abs_price_corr']:.3f} | {v['noise_floor_median']:.3f} | "
+                 f"{v['median_abs_next_bin_corr']:.3f} | {v.get('noise_floor_next_bin', float('nan')):.4f} |")
     L.append("")
     return e
 

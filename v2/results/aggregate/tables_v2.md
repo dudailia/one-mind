@@ -183,6 +183,8 @@ Search score with the lost first attempt (unrevised) in place of the redrawn slo
 | P | 5.29 | [5.19, 5.39] | 8.75 | 65 |
 | W | 25.47 | [25.18, 25.63] | 39.11 | 4388 |
 
+For scale: W2 − W, two fresh draws of the same recipe (point difference, run `final`): +7.06.
+
 Activity floor (X13 vs C): met.
 
 | comparison | difference | 95% CI | label | gross weights | 100-step bins |
@@ -195,40 +197,40 @@ Activity floor (X13 vs C): met.
 
 Per active bot: largest abs correlation of its 10-step position change with the mid return of the previous, same or next bin; median over the pool's active bots. Noise floor: same statistic with randomized signs.
 
-| pool | active bots | median max abs price corr | median abs next-bin corr | noise floor |
-|---|---|---|---|---|
-| A1 | 18 | 0.122 | 0.024 | 0.023 |
-| A2 | 19 | 0.088 | 0.023 | 0.026 |
-| A3 | 20 | 0.266 | 0.023 | 0.019 |
-| C | 40 | 0.249 | 0.047 | 0.023 |
-| N | 40 | 0.189 | 0.021 | 0.020 |
-| P | 33 | 0.116 | 0.023 | 0.026 |
-| P2 | 33 | 0.115 | 0.030 | 0.018 |
-| PH | 13 | 0.118 | 0.012 | 0.016 |
-| PS | 20 | 0.193 | 0.029 | 0.019 |
-| R01_persona_active | 15 | 0.369 | 0.030 | 0.019 |
-| R02_plain_active | 16 | 0.154 | 0.024 | 0.021 |
-| R03_taxonomy | 15 | 0.343 | 0.039 | 0.019 |
-| R04_channel | 15 | 0.320 | 0.043 | 0.015 |
-| R05_horizon | 16 | 0.204 | 0.046 | 0.019 |
-| R06_sequential | 16 | 0.243 | 0.023 | 0.018 |
-| R07_critic | 16 | 0.174 | 0.027 | 0.016 |
-| R08_factorial | 14 | 0.270 | 0.045 | 0.025 |
-| R09_persona_constraints | 13 | 0.304 | 0.021 | 0.015 |
-| R10_crowd_aware | 16 | 0.271 | 0.010 | 0.016 |
-| R11_critic_horizon | 16 | 0.157 | 0.030 | 0.013 |
-| R12_seq_horizon | 13 | 0.193 | 0.033 | 0.013 |
-| R13_critic_strict | 16 | 0.126 | 0.022 | 0.023 |
-| R14_persona_seq_horizon | 16 | 0.273 | 0.024 | 0.022 |
-| R15_seq_channel_horizon | 16 | 0.264 | 0.029 | 0.017 |
-| R16_critic_structured | 16 | 0.225 | 0.034 | 0.020 |
-| R17_critic_tight | 16 | 0.130 | 0.018 | 0.013 |
-| R18_seq_horizon_guarded | 16 | 0.300 | 0.049 | 0.016 |
-| R19_seq_structured | 16 | 0.309 | 0.029 | 0.022 |
-| R20_seq_horizon_structured | 16 | 0.245 | 0.042 | 0.019 |
-| W | 40 | 0.114 | 0.022 | 0.018 |
-| W2 | 40 | 0.073 | 0.014 | 0.020 |
-| X13 | 40 | 0.195 | 0.030 | 0.017 |
+| pool | active bots | median max abs price corr | noise floor | median abs next-bin corr | noise floor (next bin) |
+|---|---|---|---|---|---|
+| A1 | 18 | 0.122 | 0.023 | 0.024 | 0.0110 |
+| A2 | 19 | 0.088 | 0.026 | 0.023 | 0.0131 |
+| A3 | 20 | 0.266 | 0.019 | 0.023 | 0.0087 |
+| C | 40 | 0.249 | 0.023 | 0.047 | 0.0154 |
+| N | 40 | 0.189 | 0.020 | 0.021 | 0.0117 |
+| P | 33 | 0.116 | 0.026 | 0.023 | 0.0142 |
+| P2 | 33 | 0.115 | 0.018 | 0.030 | 0.0112 |
+| PH | 13 | 0.118 | 0.016 | 0.012 | 0.0125 |
+| PS | 20 | 0.193 | 0.019 | 0.029 | 0.0123 |
+| R01_persona_active | 15 | 0.369 | 0.019 | 0.030 | 0.0055 |
+| R02_plain_active | 16 | 0.154 | 0.021 | 0.024 | 0.0113 |
+| R03_taxonomy | 15 | 0.343 | 0.019 | 0.039 | 0.0114 |
+| R04_channel | 15 | 0.320 | 0.015 | 0.043 | 0.0090 |
+| R05_horizon | 16 | 0.204 | 0.019 | 0.046 | 0.0112 |
+| R06_sequential | 16 | 0.243 | 0.018 | 0.023 | 0.0082 |
+| R07_critic | 16 | 0.174 | 0.016 | 0.027 | 0.0104 |
+| R08_factorial | 14 | 0.270 | 0.025 | 0.045 | 0.0114 |
+| R09_persona_constraints | 13 | 0.304 | 0.015 | 0.021 | 0.0077 |
+| R10_crowd_aware | 16 | 0.271 | 0.016 | 0.010 | 0.0123 |
+| R11_critic_horizon | 16 | 0.157 | 0.013 | 0.030 | 0.0076 |
+| R12_seq_horizon | 13 | 0.193 | 0.013 | 0.033 | 0.0089 |
+| R13_critic_strict | 16 | 0.126 | 0.023 | 0.022 | 0.0089 |
+| R14_persona_seq_horizon | 16 | 0.273 | 0.022 | 0.024 | 0.0091 |
+| R15_seq_channel_horizon | 16 | 0.264 | 0.017 | 0.029 | 0.0092 |
+| R16_critic_structured | 16 | 0.225 | 0.020 | 0.034 | 0.0092 |
+| R17_critic_tight | 16 | 0.130 | 0.013 | 0.018 | 0.0089 |
+| R18_seq_horizon_guarded | 16 | 0.300 | 0.016 | 0.049 | 0.0070 |
+| R19_seq_structured | 16 | 0.309 | 0.022 | 0.029 | 0.0094 |
+| R20_seq_horizon_structured | 16 | 0.245 | 0.019 | 0.042 | 0.0127 |
+| W | 40 | 0.114 | 0.018 | 0.022 | 0.0103 |
+| W2 | 40 | 0.073 | 0.020 | 0.014 | 0.0098 |
+| X13 | 40 | 0.195 | 0.017 | 0.030 | 0.0091 |
 
 ## Phase 19 — crowding scanner (research prototype; run `scan-archive`; scan tapes 7000–7009)
 

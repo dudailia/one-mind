@@ -276,3 +276,100 @@ fixed in the copy before anything is posted. M4 and the minor items can follow.
 | 20 | Part 2 site page, two design rounds | not verifiable (site/src out of scope) |
 | 20 | Paper addendum, three posts ≤ 1,300 chars, pitch with hypotheses labelled | met in form; content fixes needed (M1, M2, M3, m4) |
 | 21 | Skeptic review; fix; update "Read this first" | this review; fixes pending |
+
+---
+
+## Re-review (2026-12-17, HEAD `dec95f8`)
+
+Re-checked against commits `73063a5`…`dec95f8`. I ran:
+- `uv run pytest tests/v2 -q`: 35 passed.
+- `check_v2_copy.py`: posts are 1136, 1179 and 1156 characters; 0 numbers missing.
+- The byte-identity check, now over 440 valid slots (W, W2, X13 and search): 440/440 identical to raw output.
+  Calls 384 and 385 are still the only non-limit calls that no slot references, as expected, since they are not
+  regenerated.
+- `shasum -c` on the manifests of `final`, `search`, `final-cl`, `final-cl-band` and `final-x13`: all OK.
+- `aggregate_v2.py` run into the scratchpad: `tables_v2.md` and `scanner.json` are byte-identical to the committed
+  files; `v2.json` differs only in the new `generated_at` timestamp.
+
+### Status of each finding
+- **B1: resolved.** DV3 (`v2/DEVIATIONS_v2.md`) describes the bug, both slots, and the 0.8443 → 0.7904 and
+  0.6842 → 0.6708 bounds. `run dv3-sensitivity` reproduces my numbers exactly. DV3 also states that R17 cannot be shown
+  to be the locked rule's winner.
+  - `gen.py` now checkpoints after every attempt and reuses a recorded revision on resume. The new test fails on the
+    old code by construction: the old generator never wrote a non-final slot entry, so the first assertion cannot hold.
+  - X13 order of events is correct:
+    - DV3 committed 10:56:54 UTC, declaring X13;
+    - first X13 call 10:57:04 UTC;
+    - `final_x13.py` committed 10:58:36, before X13's evaluation;
+    - X13 generation committed 11:48:59;
+    - `final-x13` outputs written 11:50.
+  - X13 calls: 69, none rate-limited, all report `claude-opus-5-5`. Total 647/700.
+  - `final_x13.py` uses the locked bootstrap (seed 2027, 10,000), the saved C, P and W positions (seed lists asserted)
+    and the same robustness checks.
+  - The untracked copies in `v2/results/dv3-sensitivity/R1*/` are byte-identical to the call-384/385 raw code. Commit
+    them or gitignore them.
+- **M1: resolved.** The closed-loop tables now carry excess over the no-shock twin, shock shares filled and recovery
+  steps, and §5 says plainly that W did not absorb the shock better. Two residual inaccuracies are listed under R4.
+- **M2: resolved.** "Instructions alone did not" and "measurement was the difference" are gone. R10 vs R02 is described
+  as within noise. §3 credits the recipes without a critic. The pitch's "showing it what already exists helps most"
+  matches the search table.
+- **M3: mostly resolved.** §7 says "behaviorally uncorrelated, not genuinely different strategies". The summary bullet
+  calls it "diversity by construction". The price-response diagnostic is generated and in the tables. Residuals are
+  listed under R1–R3.
+  - Correction to my own M3 table: my next-bin column used the mid snapshot at step 9 of each bin, which is one step
+    out of alignment. The lead's `price_response.py` uses the snapshots at bin edges, which is correct. The plain
+    pool's next-bin correlation is 0.021, not 0.066. The conclusion about W and W2 (weak price response: W 0.114,
+    W2 0.073 against C 0.249 and N 0.189) stands on the corrected numbers.
+- **M4: resolved.** The regex now uses `(?!\d|\.\d)` (catches "9000."). Only `tables_v2.md` is exempted, not the
+  folder. §1 states the failing window. Adding `final_x13.py` to ALLOWED is appropriate, since it was declared in DV3
+  and run after the primary results. `aggregate_v2.py` is still exempt as a whole file. That is acceptable for now
+  because it was re-read and reads only result files, but keep it in mind if the file grows.
+- **m1: acceptable as is.** The final results are hashed (manifests verify), and the substring guard now matters only
+  for reproductions. Pinning blob hashes would still be the better guard.
+- **m2: resolved** (§1 discloses the 9000–9009 overlap).
+- **m3: acceptable.** §3 now says the scope was instructed, not enforced or logged, and that the recipes are consistent
+  with it. Save designer transcripts in any future search.
+- **m4: resolved.** The overfitting check is named and marked not like-for-like. The activity floor is described as met
+  largely by instruction. The unsupported "lowered" crowding claim is removed.
+- **m5: resolved** (manifests for `final-cl`, `final-cl-band` and `final-x13`).
+
+### Remaining notes (copy only; none affects a pre-registered number)
+- **R1 (minor). `docs/paper_addendum_v2.md:1`: the title still asks about "genuinely different bots".** §7 now answers
+  "behaviorally uncorrelated, not genuinely different". Make the title match ("…behaviorally different bots?"). Post A
+  opens with the same phrase as a question; that is acceptable because its caveats answer it.
+- **R2 (minor, must fix before posting). `docs/paper_addendum_v2.md:36` and `:244`: "the weakest of any active pool" /
+  "less than any other active pool's" is false for W.** In `price-response`:
+  - A2 responds less than W (0.088 vs 0.114);
+  - P (0.116), P2 (0.115), PH (0.118) and A1 (0.122) are essentially equal to W;
+  - only W2 (0.073) is the lowest.
+
+  Lines 244-246 ("not a property of critic recipes as such", resting on X13's 0.195) also overreach. R13's own search
+  batch responds as weakly as R17's (0.126 vs 0.130), so the evidence on R13 is one strong draw and one weak one. The
+  commit message of `dec95f8` ("weak response is R17-specific") overstates it the same way. Suggested fix: "W's trades
+  respond to prices about as weakly as the persona pools'; W2's least of all. One fresh R13 pool (X13) responds like
+  the plain-prompt bots, but R13's search batch does not, so whether weak response comes with critic recipes is open."
+- **R3 (minor). `docs/paper_addendum_v2.md:37` and `:246`, "Neither predicts the next move beyond the noise floor".**
+  The noise floor in the table (about 0.02) is computed for the *largest of three* lag correlations. The next-bin column
+  is a single correlation, and its own floor is lower: the analytic median of the absolute value under the null is
+  about 0.0095 for 5000 independent bins. Measured against that, W's 0.022 and X13's 0.030 may sit above it. Either add
+  a sign-randomized floor for the next-bin statistic alone, or drop the "at the noise floor" claim. Also note that most
+  pools, P and N included, are at the same level, so this does not set W apart.
+- **R4 (minor). `docs/paper_addendum_v2.md:190-192` and `:199`.**
+  - The mechanism "because more of the seller's orders reached the band without a counterparty" is not shown by any
+    saved result. Mark it as a likely explanation, or add band-hit counts to the closed-loop run.
+  - "W2 … shows the same pattern" is wrong for the shock-attributable deviation. W2's excess is 0.0082 against C's
+    0.0199, close to the background-only market's 0.0086. W2 shares only the lower fills (1272) and slower recovery
+    (292). Say that.
+- **R5 (minor). §3 line 128: "R13 would have been picked" has no qualifier.** Lines 30-31 and §6 correctly say this
+  holds only on the computable bound, since the revision never ran. Add "on that bound" here as well.
+- **R6 (note). §6, X13 − W −1.86 [−2.04, −1.66].** The tables label it "opposite". The copy wisely does not, and §6
+  notes that the intervals are over tapes. W2 and W from the same recipe differ by 7.05, so this gap tells nothing
+  about R17 vs R13. One clause saying so would prevent misreading.
+- **R7 (minor). `PROGRESS.md` "Read this first" is stale.** It still says X13 is "generating" and lists next steps that
+  are done. PLAN Phase 21 requires updating it.
+
+### Re-review verdict: **pass with notes**
+B1 and M1–M4 are resolved, and the disclosure of DV3 and of the X13 sensitivity check is adequate and timely. m1 and
+m3 are acceptable as left. Before anything is posted, fix R2: it is a factual error in the addendum summary, and the
+posts' "respond weakly to prices" should be read against it. R1 and R3–R7 are wording or housekeeping items. No
+pre-registered number, bot, or result file needs to change.

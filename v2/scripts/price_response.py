@@ -7,8 +7,8 @@ little relation to prices at all (deterministic but arbitrary). On the scanner's
 archive in v2/results/scan_archive, 10-step bins), for every active archived bot: the correlation of its binned
 position change with the mid return of the previous bin (reaction), the same bin (reaction within the bin) and the
 next bin (prediction of the background market; bots cannot move these open-loop tapes). Reported per pool as the median
-over bots of the largest absolute value of the three, with a noise floor from the same statistic on
-sign-randomized position changes (seed 41).
+over bots of the largest absolute value of the three, and of the next-bin value alone, each with its own noise floor
+from the same statistic on sign-randomized position changes (seed 41).
 """
 
 from __future__ import annotations
@@ -64,12 +64,15 @@ def main() -> None:
             return prev, same, nxt
 
         p, s_, n = stat(x)
-        by.setdefault(b["pool"], []).append((max(abs(p), abs(s_), abs(n)), abs(n), max(abs(v) for v in stat(sx))))
+        sp, ss, sn = stat(sx)
+        by.setdefault(b["pool"], []).append((max(abs(p), abs(s_), abs(n)), abs(n), max(abs(sp), abs(ss), abs(sn)),
+                                             abs(sn)))
     for pool, v in sorted(by.items()):
         a = np.array(v)
         out["pools"][pool] = {"n_active": len(v), "median_max_abs_price_corr": float(np.median(a[:, 0])),
                               "median_abs_next_bin_corr": float(np.median(a[:, 1])),
-                              "noise_floor_median": float(np.median(a[:, 2]))}
+                              "noise_floor_median": float(np.median(a[:, 2])),
+                              "noise_floor_next_bin": float(np.median(a[:, 3]))}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(out, indent=1))
     for pool, v in out["pools"].items():
