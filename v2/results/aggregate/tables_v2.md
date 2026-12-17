@@ -145,27 +145,39 @@ Same 16 search bots replayed on the held-out tapes, scored with the search formu
 
 ## Phase 19 — crowding scanner (research prototype; run `scan-archive`; scan tapes 7000–7009)
 
-Archive: 420 bots (388 active), built n/a at commit n/a. Crowding score = share of the archive's activity-weighted trading done by active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading against it) are reported separately as the mirror score.
+Archive: 660 bots (625 active), built 2026-12-17T10:37:45+00:00 at commit 72c4ef2. Crowding score = share of the archive's activity-weighted trading done by active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading against it) are reported separately as the mirror score.
 
 | pool | active bots | median crowding score |
 |---|---|---|
 | A1 | 18 | 0.0 |
 | A2 | 19 | 0.0 |
-| A3 | 20 | 6.3 |
-| C | 40 | 0.4 |
-| N | 40 | 12.7 |
+| A3 | 20 | 3.4 |
+| C | 40 | 0.3 |
+| N | 40 | 6.6 |
 | P | 33 | 0.0 |
 | P2 | 33 | 0.0 |
 | PH | 13 | 0.0 |
 | PS | 20 | 0.0 |
-| R01_persona_active | 15 | 1.3 |
-| R02_plain_active | 16 | 10.8 |
-| R03_taxonomy | 15 | 1.9 |
-| R04_channel | 15 | 0.5 |
-| R05_horizon | 16 | 0.1 |
-| R06_sequential | 16 | 0.5 |
-| R07_critic | 16 | 0.4 |
-| R08_factorial | 14 | 0.2 |
-| R09_persona_constraints | 13 | 0.0 |
-| R10_crowd_aware | 16 | 5.4 |
+| R01_persona_active | 15 | 0.7 |
+| R02_plain_active | 16 | 5.6 |
+| R03_taxonomy | 15 | 2.0 |
+| R04_channel | 15 | 1.0 |
+| R05_horizon | 16 | 0.3 |
+| R06_sequential | 16 | 0.6 |
+| R07_critic | 16 | 0.3 |
+| R08_factorial | 14 | 0.1 |
+| R09_persona_constraints | 13 | 0.1 |
+| R10_crowd_aware | 16 | 3.8 |
+| R11_critic_horizon | 16 | 0.0 |
+| R12_seq_horizon | 13 | 0.0 |
+| R13_critic_strict | 16 | 0.5 |
+| R14_persona_seq_horizon | 16 | 0.0 |
+| R15_seq_channel_horizon | 16 | 0.0 |
+| R16_critic_structured | 16 | 0.5 |
+| R17_critic_tight | 16 | 0.3 |
+| R18_seq_horizon_guarded | 16 | 1.0 |
+| R19_seq_structured | 16 | 2.3 |
+| R20_seq_horizon_structured | 16 | 0.3 |
+| W | 40 | 0.0 |
+| W2 | 40 | 0.0 |
 
