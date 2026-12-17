@@ -13,7 +13,9 @@ ALLOWED = {"v2/scripts/final_eval.py", "v2/scripts/final_closed_loop.py",
            # reporter: reads only v2/results/final*/ outputs after they exist (never heldout.yaml or tapes)
            "v2/scripts/aggregate_v2.py",
            # exploratory, written and run after the primary results were committed
-           "v2/scripts/final_explore_search.py"}
+           "v2/scripts/final_explore_search.py",
+           # DV3 sensitivity pool X13, declared in DEVIATIONS_v2.md before generation
+           "v2/scripts/final_x13.py"}
 
 
 def _seeds(start: int, n: int) -> set[int]:

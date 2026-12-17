@@ -269,6 +269,33 @@ def explore_search(L: list[str]) -> dict | None:
     return e
 
 
+def x13(L: list[str]) -> dict | None:
+    e = load(R / "final-x13" / "summary.json")
+    d3 = load(R / "dv3-sensitivity" / "summary.json")
+    if d3:
+        L += ["## DV3 — resume bug in the search (run `dv3-sensitivity`)", "",
+              "Search score with the lost first attempt (unrevised) in place of the redrawn slot:", ""]
+        for rid, v in d3["recipes"].items():
+            L.append(f"- {rid} ({v['slot']}, lost call {v['lost_call']}): {v['recorded_score']:.4f} -> "
+                     f"{v['score_with_lost_first_attempt']:.4f}")
+        L.append("")
+    if not e:
+        return {"dv3": d3, "x13": None} if d3 else None
+    L += ["## Exploratory — X13: fresh 40-bot pool from R13_critic_strict on held-out tapes (run `final-x13`; DV3)", "",
+          "| pool | N_eff_w | 95% CI | ceiling | median activity |", "|---|---|---|---|---|"]
+    for p, v in e["pools"].items():
+        L.append(f"| {p} | {v['neff_w']:.2f} | {ci(v['neff_w_ci95'], 2)} | {v['kish']:.2f} | {v['median_activity']:.0f} |")
+    L += ["", f"Activity floor (X13 vs C): {'met' if e['activity_floor_met'] else 'NOT met'}.", "",
+          "| comparison | difference | 95% CI | label | gross weights | 100-step bins |", "|---|---|---|---|---|---|"]
+    for k, t in e["tests"].items():
+        g, b = t.get("gross_change_weights"), t.get("bins_100")
+        L.append(f"| {k.replace('_vs_', ' − ')} | {t['point']:+.2f} | {ci(t['ci95'], 2)} | {t['label']} | "
+                 f"{(g['label'] + ' ' + format(g['point'], '+.2f')) if g else '–'} | "
+                 f"{(b['label'] + ' ' + format(b['point'], '+.2f')) if b else '–'} |")
+    L.append("")
+    return {"dv3": d3, "x13": e}
+
+
 def scanner(L: list[str]) -> dict | None:
     a = load(R / "scan_archive" / "archive.json")
     s = load(R / "scan_archive" / "scans.json")
@@ -317,12 +344,13 @@ def main() -> None:
     bu = budget(L)
     dg = diagnostics(L)
     ex = explore_search(L)
+    xs = x13(L)
     sc = scanner(L)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tables_v2.md").write_text("\n".join(L) + "\n")
     SITE.mkdir(parents=True, exist_ok=True)
     doc = {"model": "claude-opus-5-5", "models_reported": models_reported(), "generated_month": "December 2026",
-           "phase15": p15, "search": se, "final": fi, "final_diagnostics": dg, "budget": bu, "explore_search": ex,
+           "phase15": p15, "search": se, "final": fi, "final_diagnostics": dg, "budget": bu, "explore_search": ex, "dv3": xs,
            "scanner_summary": sc and {k: v for k, v in sc.items() if k != "bots"}}
     (SITE / "v2.json").write_text(json.dumps(clean(doc), indent=1, allow_nan=False))
     if sc:

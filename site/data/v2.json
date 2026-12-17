@@ -2316,7 +2316,7 @@
   }
  },
  "budget": {
-  "total": 578,
+  "total": 581,
   "by_phase": {
    "search": {
     "calls": 443,
@@ -2329,6 +2329,10 @@
    "final W2": {
     "calls": 63,
     "usage_limit_replies": 5
+   },
+   "final X13": {
+    "calls": 3,
+    "usage_limit_replies": 0
    }
   }
  },
@@ -2444,6 +2448,31 @@
     0.44741973091580195
    ]
   }
+ },
+ "dv3": {
+  "dv3": {
+   "run_id": "dv3-sensitivity",
+   "exploratory": true,
+   "recipes": {
+    "R17_critic_tight": {
+     "slot": "R17_critic_tight_s08",
+     "lost_call": 384,
+     "recorded_score": 0.8442550350191307,
+     "score_with_lost_first_attempt": 0.790402791398933,
+     "neff_w_with_lost_first_attempt": 12.646444662382928,
+     "jackknife_se": 0.08983387607593177
+    },
+    "R16_critic_structured": {
+     "slot": "R16_critic_structured_s10",
+     "lost_call": 385,
+     "recorded_score": 0.6842300685354366,
+     "score_with_lost_first_attempt": 0.6708033097887909,
+     "neff_w_with_lost_first_attempt": 10.732852956620654,
+     "jackknife_se": 0.09090113259579964
+    }
+   }
+  },
+  "x13": null
  },
  "scanner_summary": {
   "run_id": "scan-archive",

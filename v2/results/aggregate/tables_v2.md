@@ -131,13 +131,14 @@ W2 in the closed loop is an exploratory addition (pre-registered closed-loop poo
 
 ## Call budget (v2/generation/raw/calls.jsonl)
 
-Total v2 calls: 578 of 700 authorized.
+Total v2 calls: 581 of 700 authorized.
 
 | phase | calls | of which usage-limit replies |
 |---|---|---|
 | search | 443 | 70 |
 | final W | 72 | 0 |
 | final W2 | 63 | 5 |
+| final X13 | 3 | 0 |
 
 ## Exploratory diagnostics of run `final` (from its saved stats and positions)
 
@@ -162,6 +163,13 @@ Same 16 search bots replayed on the held-out tapes, scored with the search formu
 | W, first 16 slots (fresh bots) | – | 0.637 | 10.19 |
 | W2, first 16 slots (fresh bots) | – | 0.693 | 11.08 |
 | C, mean of 200 random 16-bot subsets | – | 0.262 (range 0.070–0.447) | 5.19 |
+
+## DV3 — resume bug in the search (run `dv3-sensitivity`)
+
+Search score with the lost first attempt (unrevised) in place of the redrawn slot:
+
+- R17_critic_tight (R17_critic_tight_s08, lost call 384): 0.8443 -> 0.7904
+- R16_critic_structured (R16_critic_structured_s10, lost call 385): 0.6842 -> 0.6708
 
 ## Phase 19 — crowding scanner (research prototype; run `scan-archive`; scan tapes 7000–7009)
 
