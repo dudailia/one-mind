@@ -33,10 +33,15 @@ measurement on synthetic data.
 4. **Exchanges and market-quality teams** — liquidity withdrawal by correlated bots during stress.
 5. **Risk and compliance teams at funds using AI coding tools internally** — model-risk review of AI-written strategies.
 
-## Wedge (hypothesis)
-Start with platforms that already store user strategy code or fills (bot marketplaces, copy-trading apps): an offline
-report on their existing strategies, no integration into order flow. The first deliverable is a number and a cluster map,
-which is cheap to produce and easy to judge.
+## Wedge (hypothesis): the crowding scanner
+Start with one strategy, not a whole platform. A developer or a platform's review queue submits a strategy file, and gets
+back its behavior fingerprint, its nearest neighbours among known strategies, and a crowding score: how much of the known
+trading moves on the same side as it. The ONE MIND prototype does exactly this in its simulator (`onemind scan`,
+research prototype; see "Part 2" below). It needs no access to order flow and no integration. It gives a per-strategy
+answer someone can act on: revise the strategy, or accept the crowding knowingly.
+
+The platform-wide "monoculture meter" is the second product, sold to the same buyers once the per-strategy check is in
+use. Both are hypotheses until interviews say otherwise.
 
 ## Why now (hypothesis)
 Code-writing models became good enough in 2025–2026 that non-programmers can ship working bots; regulators and
@@ -49,5 +54,22 @@ international bodies (FSB 2024, Bank of England 2025, IMF 2024) have publicly na
 - The buyer exists but only as a one-off research report, not a recurring purchase.
 - Regulation or exchanges provide this measurement for free.
 
+## Part 2: what the diversity search adds (in this simulator; bots written by claude-opus-5-5 in December 2026)
+- Measurement plus feedback produced diversity; instructions alone did not. An automated search over 20 prompting
+  recipes found that the best one gives the model a short description of the bots already in the market. A critic then
+  replays each new bot and asks for one revision if it is too similar to an earlier one. On held-out tapes, 40 fresh
+  bots from it behaved like 25.5 activity-weighted independent traders. 40 classic designs reached 6.8, and the persona
+  pool 5.3 (pre-registered, run final; replication draw 32.5). A recipe that only warned the model about typical AI
+  strategies was the least diverse of all.
+- This is the scanner's core loop working inside generation. The commercial hypothesis is that the same check is useful
+  outside it: at review time on a platform, or inside a coding assistant before a strategy ships.
+- Limits that matter for a buyer:
+  - "different" here means uncorrelated trades, not profitable or sensible ones;
+  - crowding scores are relative to the archive they are computed against, so a real product needs a real, growing
+    archive of strategies or fills;
+  - the pre-registered crash test showed no difference between the diverse pool's markets and the classic designs'.
+- Details: `docs/paper_addendum_v2.md`.
+
 ## Next step
-Ten interviews across the five groups above (`docs/customer_discovery.md`), before building anything else.
+Ten interviews across the five groups above (`docs/customer_discovery.md`), before building anything else. Add one
+question for each: would a per-strategy crowding check at review time change a decision you make today?

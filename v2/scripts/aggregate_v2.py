@@ -192,6 +192,24 @@ def final(L: list[str]) -> dict | None:
     return out
 
 
+def budget(L: list[str]) -> dict:
+    calls = [json.loads(x) for x in (ROOT / "v2" / "generation" / "raw" / "calls.jsonl").read_text().splitlines()]
+    lim0 = set(load(ROOT / "v2" / "generation" / "raw" / "usage_limit_calls.json") or [])
+    by: dict[str, dict] = {}
+    for c in calls:
+        k = "search" if c["phase"] == "search" else f"final {c['pool']}"
+        d = by.setdefault(k, {"calls": 0, "usage_limit_replies": 0})
+        d["calls"] += 1
+        d["usage_limit_replies"] += bool(c.get("rate_limited") or c["call"] in lim0)
+    L += ["## Call budget (v2/generation/raw/calls.jsonl)", "",
+          f"Total v2 calls: {len(calls)} of 700 authorized.", "", "| phase | calls | of which usage-limit replies |",
+          "|---|---|---|"]
+    for k, d in by.items():
+        L.append(f"| {k} | {d['calls']} | {d['usage_limit_replies']} |")
+    L.append("")
+    return {"total": len(calls), "by_phase": by}
+
+
 def diagnostics(L: list[str]) -> dict | None:
     """Exploratory diagnostics of run `final` (computed from its saved stats and positions; not pre-registered)."""
     from v2 import metrics as M
@@ -275,7 +293,8 @@ def scanner(L: list[str]) -> dict | None:
     L += [f"## Phase 19 — crowding scanner (research prototype; run `{a.get('run_id', 'scan-archive')}`; scan tapes 7000–7009)",
           "",
           f"Archive: {len(bots)} bots ({sum(not b['idle'] for b in bots)} active), built {a.get('built_at', 'n/a')} at "
-          f"commit {a.get('git_head', 'n/a')}. Crowding score = share of the archive's activity-weighted trading done by "
+          f"commit {a.get('git_head', 'n/a')}; {sum(b['label'].startswith('v2') for b in a['bots'])} of them from part 2. "
+          "Crowding score = share of the archive's activity-weighted trading done by "
           "active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading "
           "against it) are reported separately as the mirror score.", "",
           "| pool | active bots | median crowding score |", "|---|---|---|"]
@@ -293,6 +312,7 @@ def main() -> None:
     p15 = phase15(L)
     se = search(L)
     fi = final(L)
+    bu = budget(L)
     dg = diagnostics(L)
     ex = explore_search(L)
     sc = scanner(L)
@@ -300,7 +320,7 @@ def main() -> None:
     (OUT / "tables_v2.md").write_text("\n".join(L) + "\n")
     SITE.mkdir(parents=True, exist_ok=True)
     doc = {"model": "claude-opus-5-5", "models_reported": models_reported(), "generated_month": "December 2026",
-           "phase15": p15, "search": se, "final": fi, "final_diagnostics": dg, "explore_search": ex,
+           "phase15": p15, "search": se, "final": fi, "final_diagnostics": dg, "budget": bu, "explore_search": ex,
            "scanner_summary": sc and {k: v for k, v in sc.items() if k != "bots"}}
     (SITE / "v2.json").write_text(json.dumps(clean(doc), indent=1, allow_nan=False))
     if sc:

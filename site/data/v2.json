@@ -2315,6 +2315,23 @@
    "share_abs_r_gt_0_5": 0.002564102564102564
   }
  },
+ "budget": {
+  "total": 578,
+  "by_phase": {
+   "search": {
+    "calls": 443,
+    "usage_limit_replies": 70
+   },
+   "final W": {
+    "calls": 72,
+    "usage_limit_replies": 0
+   },
+   "final W2": {
+    "calls": 63,
+    "usage_limit_replies": 5
+   }
+  }
+ },
  "explore_search": {
   "run_id": "final-explore-search",
   "exploratory": true,
