@@ -1,0 +1,218 @@
+"""v2 aggregate: every v2 number used on the site, README, paper addendum and posts comes from this file's outputs.
+
+  uv run python v2/scripts/aggregate_v2.py
+
+Inputs (whatever exists): v2/results/e2-v1fixed, e2-v1band (Phase 15, exploratory); v2/results/search (scores, reference,
+winner); v2/results/final, final-cl, final-cl-band (Phase 18); v2/results/scan_archive (Phase 19).
+Outputs: v2/results/aggregate/tables_v2.md, site/data/v2.json, site/data/scanner.json.
+Sections whose inputs do not exist yet are written as "pending" (null in JSON), never with placeholder numbers.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+R = ROOT / "v2" / "results"
+OUT = R / "aggregate"
+SITE = ROOT / "site" / "data"
+
+
+def load(p: Path):
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def f(x, d=3):
+    return "n/a" if x is None else f"{x:.{d}f}"
+
+
+def ci(c, d=3):
+    return f"[{c[0]:.{d}f}, {c[1]:.{d}f}]"
+
+
+def phase15(L: list[str]) -> dict | None:
+    out = {}
+    for run, label in (("e2-v1fixed", "locked v2 engine"), ("e2-v1band", "band-only variant (exploratory)")):
+        s = load(R / run / "summary.json")
+        if not s:
+            continue
+        out[run] = {"label": label, "aggregate": s["aggregate"], "vs_C": s["comparisons_vs_C"],
+                    "v1": s["v1_e2_fix_aggregate"]}
+    if not out:
+        return None
+    L += ["## Phase 15 — v1's E2 design on the fixed engine (exploratory; seeds 5000–5049; runs `e2-v1fixed`, `e2-v1band`)",
+          "", "Mean over 50 seeds of max |mid − F|/F after the shock (v1 run `e2-fix` for comparison).", "",
+          "| pool | v1 (e2-fix) | locked v2 engine | band only |", "|---|---|---|---|"]
+    a = out.get("e2-v1fixed", {}).get("aggregate", {})
+    b = out.get("e2-v1band", {}).get("aggregate", {})
+    v1 = next(iter(out.values()))["v1"]
+    for p in ("P", "P-noP40", "C", "N", "none"):
+        L.append(f"| {p} | {f(v1.get(p, {}).get('max_dev_mean'), 4)} | {f(a.get(p, {}).get('max_dev_mean'), 4)} | "
+                 f"{f(b.get(p, {}).get('max_dev_mean'), 4)} |")
+    L += ["", "Paired differences vs C (10,000 bootstrap resamples over seeds, seed 13):", "",
+          "| comparison | locked v2 engine | band only |", "|---|---|---|"]
+    for k in ("P-C", "P-noP40-C", "N-C", "none-C"):
+        x = out.get("e2-v1fixed", {}).get("vs_C", {}).get(k)
+        y = out.get("e2-v1band", {}).get("vs_C", {}).get(k)
+        L.append(f"| {k} | {f(x and x['max_dev']['point'], 4)} {ci(x['max_dev']['ci95'], 4) if x else ''} | "
+                 f"{f(y and y['max_dev']['point'], 4)} {ci(y['max_dev']['ci95'], 4) if y else ''} |")
+    n_over = a.get("N", {}).get("seeds_over_0.05")
+    L += ["", f"Locked engine, pool N: {n_over} of 50 seeds with max deviation above 0.05.", ""]
+    return out
+
+
+def search(L: list[str]) -> dict | None:
+    ref = load(R / "search" / "reference.json")
+    scores = sorted((json.loads(p.read_text()) for p in (R / "search").glob("*/score.json")), key=lambda s: -s["score"])
+    if not scores or not ref:
+        return None
+    win = load(R / "search" / "winner.json")
+    calls = [json.loads(x) for x in (ROOT / "v2" / "generation" / "raw" / "calls.jsonl").read_text().splitlines()]
+    lim = load(ROOT / "v2" / "generation" / "raw" / "usage_limit_calls.json") or []
+    n_search = sum(c["phase"] == "search" for c in calls)
+    L += ["## Phase 17 — search (search tapes 7000–7019 only)", "",
+          f"Search calls: {n_search} of 520 (including {len(lim)} usage-limit replies, DV1). "
+          f"Recipes scored: {len(scores)}.", "",
+          "S = activity-weighted N_eff / 16 × min(1, median activity / C's median activity). SE = leave-one-bot-out jackknife.", "",
+          "| rank | recipe | round | S | SE | N_eff_w | ceiling | median activity | N_eff_w (100-step bins) | valid |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for i, s in enumerate(scores):
+        L.append(f"| {i + 1} | {s['recipe']} | {s['round']} | {s['score']:.3f} | {s['score_jackknife_se']:.3f} | "
+                 f"{s['neff_w']:.2f} | {s['kish']:.2f} | {s['median_activity']:.0f} | {s['neff_w_100step_bins']:.2f} | "
+                 f"{s['n_valid']}/{s['n_slots']} |")
+    L += ["", "Reference pools on the search tapes (40 bots each):", "", "| pool | N_eff_w | ceiling | median activity |",
+          "|---|---|---|---|"]
+    for p, r in ref["pools"].items():
+        L.append(f"| {p} | {r['neff_w']:.2f} | {r['kish']:.2f} | {r['median_activity']:.0f} |")
+    L.append("")
+    if win:
+        L += [f"Winner (highest S among recipes eligible for 40 slots): **{win['winner']}**, S {win['score']:.3f}.", ""]
+    return {"n_search_calls": n_search, "n_usage_limit": len(lim), "reference": ref["pools"], "winner": win,
+            "recipes": [{k: s[k] for k in ("recipe", "round", "parents", "description", "score", "score_jackknife_se",
+                                           "score_ci95_tapes", "neff_w", "kish", "median_activity", "floor_met",
+                                           "n_valid", "n_slots", "idle_by_reason", "neff_w_100step_bins",
+                                           "neff_w_gross_weights")} for s in scores]}
+
+
+def final(L: list[str]) -> dict | None:
+    s = load(R / "final" / "final_summary.json")
+    if not s:
+        L += ["## Phase 18 — final evaluation on held-out tapes", "", "Pending.", ""]
+        return None
+    pr, rb, sec = s["primary"], s["robustness"], s["secondary"]
+    L += ["## Phase 18 — final evaluation on held-out tapes (run `final`; tapes 9000–9029; pre-registered)", "",
+          f"Winning recipe: **{s['guards']['winner']}**; pool W = 40 fresh bots.", "",
+          "| pool | N_eff_w | 95% CI | ceiling | N_eff_w / ceiling | median activity | valid | idle |",
+          "|---|---|---|---|---|---|---|---|"]
+    for p, r in s["pools"].items():
+        L.append(f"| {p} | {r['neff_w']:.2f} | {ci(r['neff_w_ci95'], 2)} | {r['kish']:.2f} | {r['ratio']:.3f} | "
+                 f"{r['median_activity']:.0f} | {r['n_valid']}/{r['n_slots']} | {r['idle_by_reason']} |")
+    fl = pr["activity_floor"]
+    L += ["", f"Activity floor: W median {fl['W']:.0f} vs C median {fl['C']:.0f}: {'met' if fl['met'] else 'NOT met'}.", "",
+          "| test | difference | 95% CI | 97.5% CI | label | after robustness checks |", "|---|---|---|---|---|---|"]
+    for k, name in (("H4_W_vs_C", "H4: W − C"), ("H5_W_vs_P", "H5: W − P")):
+        t = pr[k]
+        L.append(f"| {name} | {t['point']:+.2f} | {ci(t['ci95'], 2)} | {ci(t['ci_bonferroni_97_5'], 2)} | {t['label']} | "
+                 f"{rb[k]['final_label']} |")
+    L += ["", f"W beats both C and P: {'yes' if pr['W_beats_both'] else 'no'}.", "",
+          "Robustness (same bootstrap): gross-change weights / 100-step bins:", ""]
+    for k in ("H4_W_vs_C", "H5_W_vs_P"):
+        g, b = rb[k]["gross_change_weights"], rb[k]["bins_100"]
+        L.append(f"- {k}: gross weights {g['point']:+.2f} {ci(g['ci95'], 2)} ({g['label']}); 100-step bins "
+                 f"{b['point']:+.2f} {ci(b['ci95'], 2)} ({b['label']})")
+    r2 = rb["ratio_W_minus_C"]
+    L += [f"- N_eff_w / ceiling, W − C: {r2['point']:+.3f} {ci(r2['ci95'])}; qualifier required: "
+          f"{'yes' if r2['qualifier_required'] else 'no'}", "", "Secondary:", ""]
+    if sec.get("W_vs_N"):
+        L.append(f"- W − N: {sec['W_vs_N']['point']:+.2f} {ci(sec['W_vs_N']['ci95'], 2)} ({sec['W_vs_N']['label']})")
+    L.append("- unweighted N_eff/n (v1 metric): " + ", ".join(
+        f"{p} {v['neff']:.2f} of {v['n_included']} ({v['neff_norm']:.3f})" for p, v in sec["unweighted_neff_norm_v1_metric"].items()))
+    L.append("- volume-weighted N_eff: " + ", ".join(f"{p} {v:.2f}" for p, v in sec["volume_weighted_neff"].items()))
+    L.append("- guards off: " + ", ".join(f"{p} {v['neff_w']:.2f}" for p, v in sec["guards_off"].items()))
+    L.append("- strict guards (noise 0.8, clock 0.2): " + ", ".join(f"{p} {v['neff_w']:.2f}" for p, v in sec["strict_guards"].items()))
+    L.append("- reliability-corrected: " + ", ".join(f"{p} {v:.2f}" for p, v in sec["disattenuated"].items()))
+    o = sec["overfitting_check"]
+    L.append(f"- overfitting check: winner's search score {o['winner_search_score']:.3f}; W's held-out score {o['W_heldout_score']:.3f}")
+    for k in ("W2_vs_C", "W2_vs_P"):
+        if sec.get(k):
+            L.append(f"- replication {k}: {sec[k]['point']:+.2f} {ci(sec[k]['ci95'], 2)} ({sec[k]['label']})")
+    L.append("")
+    out = {k: s[k] for k in ("guards", "pools", "primary", "robustness", "secondary")}
+    for p in out["pools"]:
+        out["pools"][p] = {k: v for k, v in out["pools"][p].items() if k != "bots"}
+    for run, label in (("final-cl", "locked v2 engine"), ("final-cl-band", "band-only variant (exploratory)")):
+        c = load(R / run / "summary.json")
+        if not c:
+            continue
+        L += [f"Closed loop on held-out markets 9500–9549, {label} (run `{run}`; secondary):", "",
+              "| pool | mean max dev | vs C | closed-loop N_eff_w |", "|---|---|---|---|"]
+        for p, v in c["aggregate"].items():
+            d = c["max_dev_vs_C"].get(f"{p}-C")
+            ne = c["closed_loop_neff_w"].get(p)
+            L.append(f"| {p} | {v['max_dev_mean']:.4f} | {f(d and d['point'], 4)} {ci(d['ci95'], 4) if d else ''} | "
+                     f"{f(ne and ne['neff_w'], 2)} |")
+        L.append("")
+        out[run] = {"label": label, "aggregate": c["aggregate"], "vs_C": c["max_dev_vs_C"],
+                    "neff_w": c["closed_loop_neff_w"]}
+    return out
+
+
+def scanner(L: list[str]) -> dict | None:
+    a = load(R / "scan_archive" / "archive.json")
+    s = load(R / "scan_archive" / "scans.json")
+    if not a or not s:
+        return None
+    X = np.load(R / "scan_archive" / "archive.npz")["X"]
+    bots = []
+    by: dict[str, list[float]] = {}
+    for j, b in enumerate(a["bots"]):
+        sc = s[b["key"]]
+        x = X[:500, j].astype(float)  # first scan tape (500 bins): cumulative position change, every 5th bin
+        trace = np.round(np.cumsum(x)[::5], 1).tolist()
+        fp = b["fingerprint"]
+        bots.append({"key": b["key"], "pool": b["pool"], "label": b["label"], "summary": b["summary"],
+                     "idle": fp["idle_reason"], "activity_frac": round(fp["activity_frac"], 3),
+                     "passive_share": round(fp["passive_share"], 3), "holding_steps": round(fp["holding_steps"], 1),
+                     "exposures": {k: round(v, 3) for k, v in fp["exposures"].items()},
+                     "crowding": round(sc["crowding_score"], 1), "n_similar": sc["n_similar"],
+                     "neighbours": [{"key": n["key"], "corr": round(n["corr"], 3)} for n in sc["neighbours"]],
+                     "explanation": sc["explanation"], "trace": trace})
+        if not fp["idle_reason"]:
+            by.setdefault(b["pool"], []).append(sc["crowding_score"])
+    L += ["## Phase 19 — crowding scanner (research prototype; scan tapes 7000–7009)", "",
+          f"Archive: {len(bots)} bots ({sum(not b['idle'] for b in bots)} active). Crowding score = share of the archive's "
+          "activity-weighted trading done by active bots with |correlation| > 0.5 with the scanned bot (0–100).", "",
+          "| pool | active bots | median crowding score |", "|---|---|---|"]
+    for p in sorted(by):
+        L.append(f"| {p} | {len(by[p])} | {np.median(by[p]):.1f} |")
+    L.append("")
+    return {"scan_tapes": a["scan_tapes"], "n_bots": len(bots), "bots": bots,
+            "median_crowding_by_pool": {p: float(np.median(v)) for p, v in by.items()}}
+
+
+def main() -> None:
+    L = ["# ONE MIND v2 — tables (generated by v2/scripts/aggregate_v2.py; do not edit)", "",
+         "In this simulator; bots written by claude-opus-5-5 in December 2026. Pre-registration: v2/PREREGISTRATION_v2.md.", ""]
+    p15 = phase15(L)
+    se = search(L)
+    fi = final(L)
+    sc = scanner(L)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "tables_v2.md").write_text("\n".join(L) + "\n")
+    SITE.mkdir(parents=True, exist_ok=True)
+    (SITE / "v2.json").write_text(json.dumps({"phase15": p15, "search": se, "final": fi,
+                                              "scanner_summary": sc and {k: v for k, v in sc.items() if k != "bots"}},
+                                             indent=1, default=float))
+    if sc:
+        (SITE / "scanner.json").write_text(json.dumps(sc, separators=(",", ":"), default=float))
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()
