@@ -154,7 +154,7 @@ def explain(fp: Fingerprint, nc: dict) -> str:
     style = ("trades with" if top[1] > 0 else "trades against") + f" {SIGNALS[top[0]]}"
     n = nc["neighbours"][0] if nc["neighbours"] else None
     s = (f"Trades in {100 * fp.activity_frac:.0f}% of steps, {100 * fp.passive_share:.0f}% of its volume passive, "
-         f"holding positions for about {fp.holding_steps:.0f} steps. Its strongest link to a simple signal: it {style} "
+         f"keeping a nonzero position unchanged for {fp.holding_steps:.0f} step{'s' if round(fp.holding_steps) != 1 else ''} on average. Its strongest link to a simple signal: it {style} "
          f"(correlation {top[1]:+.2f}). ")
     if n:
         s += f"Closest archived bot: {n['key']} (correlation {n['corr']:+.2f}). "
