@@ -116,8 +116,8 @@ different, beating the classic pool C on activity-weighted N_eff on held-out dat
 - [x] Site page: interactive demo over precomputed scans of archived bots ("pick a bot, see its crowd"), labelled as a research prototype.
 
 ## Phase 20 — Site and launch
-- [ ] "Part 2: can we fix it?" page in the existing design system; two designer → design-critic rounds.
+- [x] "Part 2: can we fix it?" page in the existing design system; two designer → design-critic rounds.
 - [x] Paper addendum, three part-2 LinkedIn variants (≤ 1,300 characters, honest), updated pitch with the scanner as the wedge (claims labelled as hypotheses).
 
 ## Phase 21 — Skeptic review of v2
-- [ ] Overfitting to search tapes, any held-out leak into the search, the recipe-designer seeing what it shouldn't, cherry-picked recipes, numbers not traceable to tables. Fix, then update "Read this first".
+- [x] Overfitting to search tapes, any held-out leak into the search, the recipe-designer seeing what it shouldn't, cherry-picked recipes, numbers not traceable to tables. Fix, then update "Read this first".

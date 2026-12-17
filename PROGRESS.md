@@ -3,7 +3,7 @@
 ## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
 **v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
 (no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
-for v2 (D12). Current v2 phase: 21 (closing). Skeptic re-review: PASS WITH NOTES (`reviews/phase-21.md`); notes R1–R7 applied. DV3 (resume bug; winner not established) resolved by the declared X13 sensitivity pool: fresh R13 pool 23.61 vs C 6.82 (run final-x13). Calls 647/700. Remaining: designer iteration 11 (running; critique v2-2 fixes + DV3/X13/closed-loop/price-response content), then final site check, PLAN ticks. Blocked for the owner: push and deploy (not allowed in this session). Details in the "v2" section below.
+for v2 (D12). v2 COMPLETE (Phases 14–21). Result (pre-registered, run `final`): R17's fresh 40-bot pool W N_eff_w 25.47 vs C 6.82, P 5.29; H4, H5 supported and robust; W2 32.52. DV3 (resume bug, found by the skeptic): the search's choice of R17 is not established; declared sensitivity pool X13 (fresh R13) 23.61 vs C, so the conclusion holds. Caveats in every write-up: diversity by construction (critic optimizes correlation), weak price response (W2 weakest), closed loop no better than C, CIs over tapes. Skeptic re-review: pass with notes, all applied. Calls 647/700. Docs: `docs/paper_addendum_v2.md`, `docs/linkedin_part2.md`, `docs/pitch.md` (Part 2), README Part 2; site pages #v2 and #scanner (iteration 11b; two design-critic rounds v2-1, v2-2). Owner actions left: push the repo and deploy the site (not allowed in this session), then post. Details in the "v2" section below.
 
 **Latest (pre-posting robustness check, owner request; exploratory, run `e1-activity`, commit ff2fe77):** does the
 persona-vs-plain gap survive removing or down-weighting rarely trading bots? **Per bot, yes; weighted by trading, it
@@ -258,6 +258,7 @@ uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
   tight 0.844 (SE 0.051), R16 0.684, R18 0.544, R20 0.538, R19 0.420. Winner by the locked rule (highest S; all 20
   eligible, 257 calls left): **R17_critic_tight**, S 0.844 — R13 0.842 and R11 0.839 are within noise of it.
   winner.json committed at b927b94 before any held-out data. DV2 (W2 seed :final2 in gen.py) logged.
+- **Phases 19–21 DONE:** scanner (`onemind scan`, archive 700 bots), site pages, addendum/posts/pitch, skeptic review + re-review (reviews/phase-21.md); DV3 + X13 (run final-x13), price-response diagnostic.
 - **Phase 18 DONE** (W 40/40, W2 40/40; runs final, final-cl, final-cl-band, final-explore-search; see v2/results/aggregate/tables_v2.md). Original plan:
   `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase final --recipes <winner> --pool W --slots 40`, then W2 if
   its worst case fits (gen.py needs the ":final2" recipe seed for pool W2: log as DV2), `final_eval.py --run-id final`,
