@@ -3,7 +3,7 @@
 ## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
 **v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
 (no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
-for v2 (D12). Current v2 phase: 17 (search, round 1 generating); Phases 14–16 done. Details in the "v2" section below.
+for v2 (D12). Current v2 phase: 17 (search; round 1 done, round 2 being designed); Phases 14–16 done. Details in the "v2" section below.
 
 **Latest (pre-posting robustness check, owner request; exploratory, run `e1-activity`, commit ff2fe77):** does the
 persona-vs-plain gap survive removing or down-weighting rarely trading bots? **Per bot, yes; weighted by trading, it
@@ -245,7 +245,12 @@ uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
   The locked engine is kept for every pre-registered v2 analysis (open-loop primary essentially unaffected: background
   tapes identical to v1 to 4 decimals); the closed-loop secondary will also be shown under the band-only variant,
   labelled exploratory (v2/DEVIATIONS_v2.md).
-- Phase 16 DONE (recipes R01–R10 in the lock). Phase 17 round 1 generation running (`v2/generation/raw/run_round1.log`;
-  resume with `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase search --workers 4 --recipes R01_persona_active
-  R02_plain_active R03_taxonomy R04_channel R05_horizon R06_sequential R07_critic R08_factorial R09_persona_constraints
-  R10_crowd_aware` — completed slots are skipped). Scoring: `v2/scripts/score_search.py reference|score|leaderboard|select`.
+- Phase 16 DONE (recipes R01–R10 in the lock).
+- **Phase 17 round 1 DONE** (227 search calls incl. 47 usage-limit replies, DV1 in v2/DEVIATIONS_v2.md: a generator
+  bug counted limit replies as failed attempts; fixed, 23 slots regenerated). Search-tape scores
+  (`v2/results/search/leaderboard.md`): R07 critic 0.669 (SE 0.095), R05 horizon 0.627, R06 sequential 0.607, R09
+  persona+constraints 0.545, … R02 plain+activity 0.211, R10 crowd-aware 0.183 (telling the model to avoid the crowd's
+  designs gave the least diverse pool). Reference on search tapes: C N_eff_w 7.34 (floor: median activity 1475), P 5.29,
+  N 3.49. Every recipe met the activity floor. Round 2: recipe-designer writing R11–R15.
+  Resume generation: `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase search --workers 4 --recipes <ids>`
+  (completed slots skipped). Scoring: `v2/scripts/score_search.py score <ids>`, `leaderboard --round N`, `select`.
