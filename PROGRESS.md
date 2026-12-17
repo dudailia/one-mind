@@ -3,7 +3,7 @@
 ## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
 **v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
 (no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
-for v2 (D12). Current v2 phase: 17 round 3 (R16–R20 generating; then score, `leaderboard --round 3`, `select`, commit winner.json BEFORE pool W). Phases 14–16 done; Part 2 + scanner site pages built (designer iter 8), design-critic round v2-1 running. Details in the "v2" section below.
+for v2 (D12). Current v2 phase: 18 (final). Search done; winner R17_critic_tight committed (b927b94). Pool W generating (`v2/generation/raw/run_final_W.log`; resume with `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase final --recipes R17_critic_tight --pool W --slots 40`). Then W2 if its worst case (120) fits, `final_eval.py`, closed loops, scan-archive rebuild, aggregate. Site iteration 9 (designer) in progress. Details in the "v2" section below.
 
 **Latest (pre-posting robustness check, owner request; exploratory, run `e1-activity`, commit ff2fe77):** does the
 persona-vs-plain gap survive removing or down-weighting rarely trading bots? **Per bot, yes; weighted by trading, it
@@ -254,8 +254,11 @@ uv run python scripts/aggregate.py --e1-run e1-main --e2-run e2-main
   N 3.49. Every recipe met the activity floor.
 - **Phase 17 round 2 DONE** (R11–R15 by recipe-designer; search 319/520): R13 critic strict 0.842 (SE 0.044), R11 critic
   + horizon 0.839, R12 seq + horizon 0.716, R07 0.669, R14 0.642, R15 0.630.
-- **Phase 17 round 3 IN PROGRESS:** R16–R20 committed (3e598bb) before generation; log `v2/generation/raw/run_round3.log`.
-  Next: score R16–R20, `leaderboard --round 3`, `select` → commit `v2/results/search/winner.json` (+ MANIFEST) → Phase 18:
+- **Phase 17 DONE.** Round 3 (R16–R20, 80/80 valid; search 443/520 incl. 70 usage-limit replies in total): R17 critic
+  tight 0.844 (SE 0.051), R16 0.684, R18 0.544, R20 0.538, R19 0.420. Winner by the locked rule (highest S; all 20
+  eligible, 257 calls left): **R17_critic_tight**, S 0.844 — R13 0.842 and R11 0.839 are within noise of it.
+  winner.json committed at b927b94 before any held-out data. DV2 (W2 seed :final2 in gen.py) logged.
+- **Phase 18 IN PROGRESS:
   `ONE_MIND_MAX_CALLS=700 uv run python -m v2.gen run --phase final --recipes <winner> --pool W --slots 40`, then W2 if
   its worst case fits (gen.py needs the ":final2" recipe seed for pool W2: log as DV2), `final_eval.py --run-id final`,
   `final_closed_loop.py --run-id final-cl` and `--run-id final-cl-band --variant band_only`, `aggregate_v2.py`.
