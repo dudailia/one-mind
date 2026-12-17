@@ -23,7 +23,10 @@ Paired differences vs C (10,000 bootstrap resamples over seeds, seed 13):
 | N-C | 0.0311 [0.0256, 0.0360] | 0.0063 [0.0047, 0.0079] |
 | none-C | -0.0201 [-0.0239, -0.0166] | -0.0082 [-0.0094, -0.0070] |
 
-Locked engine, pool N: 49 of 50 seeds with max deviation above 0.05.
+- pool N: 49 of 50 seeds with max deviation above 0.05 on the locked engine, 0 band only
+- pool C: 9 of 50 seeds with max deviation above 0.05 on the locked engine, 0 band only
+- pool P: 2 of 50 seeds with max deviation above 0.05 on the locked engine, 0 band only
+- pool none: 0 of 50 seeds with max deviation above 0.05 on the locked engine, 0 band only
 
 ## Phase 17 — search (search tapes 7000–7019 only)
 
@@ -99,7 +102,7 @@ Secondary:
 - guards off: W 25.47, C 6.82, P 5.32, N 3.49, W2 32.52
 - strict guards (noise 0.8, clock 0.2): W 25.47, C 6.82, P 5.18, N 3.49, W2 32.52
 - reliability-corrected: W 25.47, C 6.82, P 5.29, N 3.49, W2 32.45
-- overfitting check: winner's search score 0.844; W's held-out score 0.637
+- overfitting check (pre-registered): winner's search score 0.8443 (16 bots); W's held-out score 0.6367 (40 bots: not like-for-like, N_eff_w / n falls as a pool grows)
 - replication W2_vs_C: +25.70 [25.31, 25.87] (supported)
 - replication W2_vs_P: +27.23 [27.00, 27.26] (supported)
 
@@ -131,14 +134,14 @@ W2 in the closed loop is an exploratory addition (pre-registered closed-loop poo
 
 ## Call budget (v2/generation/raw/calls.jsonl)
 
-Total v2 calls: 582 of 700 authorized.
+Total v2 calls: 584 of 700 authorized.
 
 | phase | calls | of which usage-limit replies |
 |---|---|---|
 | search | 443 | 70 |
 | final W | 72 | 0 |
 | final W2 | 63 | 5 |
-| final X13 | 4 | 0 |
+| final X13 | 6 | 0 |
 
 ## Exploratory diagnostics of run `final` (from its saved stats and positions)
 
@@ -160,8 +163,8 @@ Same 16 search bots replayed on the held-out tapes, scored with the search formu
 | R13_critic_strict (search bots) | 0.842 | 0.846 | 13.54 |
 | R11_critic_horizon (search bots) | 0.839 | 0.835 | 13.36 |
 | R12_seq_horizon (search bots) | 0.716 | 0.719 | 11.50 |
-| W, first 16 slots (fresh bots) | – | 0.637 | 10.19 |
-| W2, first 16 slots (fresh bots) | – | 0.693 | 11.08 |
+| W, first 16 slots (fresh bots) | – | 0.6371 | 10.19 |
+| W2, first 16 slots (fresh bots) | – | 0.6925 | 11.08 |
 | C, mean of 200 random 16-bot subsets | – | 0.262 (range 0.070–0.447) | 5.19 |
 
 ## DV3 — resume bug in the search (run `dv3-sensitivity`)
@@ -213,37 +216,39 @@ Per active bot: largest abs correlation of its 10-step position change with the 
 
 Archive: 660 bots (625 active), built 2026-12-17T10:37:45+00:00 at commit 72c4ef2; 400 of them from part 2. Crowding score = share of the archive's activity-weighted trading done by active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading against it) are reported separately as the mirror score.
 
-| pool | active bots | median crowding score |
-|---|---|---|
-| A1 | 18 | 0.0 |
-| A2 | 19 | 0.0 |
-| A3 | 20 | 3.4 |
-| C | 40 | 0.3 |
-| N | 40 | 6.6 |
-| P | 33 | 0.0 |
-| P2 | 33 | 0.0 |
-| PH | 13 | 0.0 |
-| PS | 20 | 0.0 |
-| R01_persona_active | 15 | 0.7 |
-| R02_plain_active | 16 | 5.6 |
-| R03_taxonomy | 15 | 2.0 |
-| R04_channel | 15 | 1.0 |
-| R05_horizon | 16 | 0.3 |
-| R06_sequential | 16 | 0.6 |
-| R07_critic | 16 | 0.3 |
-| R08_factorial | 14 | 0.1 |
-| R09_persona_constraints | 13 | 0.1 |
-| R10_crowd_aware | 16 | 3.8 |
-| R11_critic_horizon | 16 | 0.0 |
-| R12_seq_horizon | 13 | 0.0 |
-| R13_critic_strict | 16 | 0.5 |
-| R14_persona_seq_horizon | 16 | 0.0 |
-| R15_seq_channel_horizon | 16 | 0.0 |
-| R16_critic_structured | 16 | 0.5 |
-| R17_critic_tight | 16 | 0.3 |
-| R18_seq_horizon_guarded | 16 | 1.0 |
-| R19_seq_structured | 16 | 2.3 |
-| R20_seq_horizon_structured | 16 | 0.3 |
-| W | 40 | 0.0 |
-| W2 | 40 | 0.0 |
+| pool | active bots | median crowding score | max crowding score |
+|---|---|---|---|
+| A1 | 18 | 0.0 | 6.7 |
+| A2 | 19 | 0.0 | 2.6 |
+| A3 | 20 | 3.4 | 8.3 |
+| C | 40 | 0.3 | 7.3 |
+| N | 40 | 6.6 | 10.5 |
+| P | 33 | 0.0 | 10.3 |
+| P2 | 33 | 0.0 | 10.6 |
+| PH | 13 | 0.0 | 0.2 |
+| PS | 20 | 0.0 | 10.8 |
+| R01_persona_active | 15 | 0.7 | 11.3 |
+| R02_plain_active | 16 | 5.6 | 9.9 |
+| R03_taxonomy | 15 | 2.0 | 9.3 |
+| R04_channel | 15 | 1.0 | 6.2 |
+| R05_horizon | 16 | 0.3 | 6.2 |
+| R06_sequential | 16 | 0.6 | 8.5 |
+| R07_critic | 16 | 0.3 | 6.8 |
+| R08_factorial | 14 | 0.1 | 2.5 |
+| R09_persona_constraints | 13 | 0.1 | 8.3 |
+| R10_crowd_aware | 16 | 3.8 | 9.3 |
+| R11_critic_horizon | 16 | 0.0 | 1.8 |
+| R12_seq_horizon | 13 | 0.0 | 2.0 |
+| R13_critic_strict | 16 | 0.5 | 7.4 |
+| R14_persona_seq_horizon | 16 | 0.0 | 8.6 |
+| R15_seq_channel_horizon | 16 | 0.0 | 4.6 |
+| R16_critic_structured | 16 | 0.5 | 8.9 |
+| R17_critic_tight | 16 | 0.3 | 8.7 |
+| R18_seq_horizon_guarded | 16 | 1.0 | 10.6 |
+| R19_seq_structured | 16 | 2.3 | 11.3 |
+| R20_seq_horizon_structured | 16 | 0.3 | 10.3 |
+| W | 40 | 0.0 | 10.6 |
+| W2 | 40 | 0.0 | 9.5 |
+
+Highest crowding score in the archive: 11.3; 10th highest: 10.3.
 

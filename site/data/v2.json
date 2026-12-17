@@ -1,4 +1,5 @@
 {
+ "generated_at": "2026-12-17T11:01:06+00:00",
  "model": "claude-opus-5-5",
  "models_reported": [
   "claude-opus-5-5"
@@ -2316,7 +2317,7 @@
   }
  },
  "budget": {
-  "total": 582,
+  "total": 584,
   "by_phase": {
    "search": {
     "calls": 443,
@@ -2331,7 +2332,7 @@
     "usage_limit_replies": 5
    },
    "final X13": {
-    "calls": 4,
+    "calls": 6,
     "usage_limit_replies": 0
    }
   }

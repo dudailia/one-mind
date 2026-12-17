@@ -82,8 +82,11 @@ def phase15(L: list[str]) -> dict | None:
         y = out.get("e2-v1band", {}).get("vs_C", {}).get(k)
         L.append(f"| {k} | {f(x and x['max_dev']['point'], 4)} {ci(x['max_dev']['ci95'], 4) if x else ''} | "
                  f"{f(y and y['max_dev']['point'], 4)} {ci(y['max_dev']['ci95'], 4) if y else ''} |")
-    n_over = a.get("N", {}).get("seeds_over_0.05")
-    L += ["", f"Locked engine, pool N: {n_over} of 50 seeds with max deviation above 0.05.", ""]
+    L.append("")
+    for p in ("N", "C", "P", "none"):
+        n_over, n_b = a.get(p, {}).get("seeds_over_0.05"), b.get(p, {}).get("seeds_over_0.05")
+        L.append(f"- pool {p}: {n_over} of 50 seeds with max deviation above 0.05 on the locked engine, {n_b} band only")
+    L.append("")
     return out
 
 
@@ -162,7 +165,8 @@ def final(L: list[str]) -> dict | None:
     L.append("- strict guards (noise 0.8, clock 0.2): " + ", ".join(f"{p} {v['neff_w']:.2f}" for p, v in sec["strict_guards"].items()))
     L.append("- reliability-corrected: " + ", ".join(f"{p} {v:.2f}" for p, v in sec["disattenuated"].items()))
     o = sec["overfitting_check"]
-    L.append(f"- overfitting check: winner's search score {o['winner_search_score']:.3f}; W's held-out score {o['W_heldout_score']:.3f}")
+    L.append(f"- overfitting check (pre-registered): winner's search score {o['winner_search_score']:.4f} (16 bots); W's "
+             f"held-out score {o['W_heldout_score']:.4f} (40 bots: not like-for-like, N_eff_w / n falls as a pool grows)")
     for k in ("W2_vs_C", "W2_vs_P"):
         if sec.get(k):
             L.append(f"- replication {k}: {sec[k]['point']:+.2f} {ci(sec[k]['ci95'], 2)} ({sec[k]['label']})")
@@ -262,7 +266,7 @@ def explore_search(L: list[str]) -> dict | None:
         L.append(f"| {rid} (search bots) | {v['search_score']:.3f} | {v['heldout']['score']:.3f} | {v['heldout']['neff_w']:.2f} |")
     rf = e["references"]
     for k, name in (("W_first16", "W, first 16 slots (fresh bots)"), ("W2_first16", "W2, first 16 slots (fresh bots)")):
-        L.append(f"| {name} | – | {rf[k]['score']:.3f} | {rf[k]['neff_w']:.2f} |")
+        L.append(f"| {name} | – | {rf[k]['score']:.4f} | {rf[k]['neff_w']:.2f} |")
     L.append(f"| C, mean of 200 random 16-bot subsets | – | {rf['C_random16_mean']['score']:.3f} "
              f"(range {rf['C_random16_range'][0]:.3f}–{rf['C_random16_range'][1]:.3f}) | {rf['C_random16_mean']['neff_w']:.2f} |")
     L.append("")
@@ -341,9 +345,11 @@ def scanner(L: list[str]) -> dict | None:
           "Crowding score = share of the archive's activity-weighted trading done by "
           "active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading "
           "against it) are reported separately as the mirror score.", "",
-          "| pool | active bots | median crowding score |", "|---|---|---|"]
+          "| pool | active bots | median crowding score | max crowding score |", "|---|---|---|---|"]
     for p in sorted(by):
-        L.append(f"| {p} | {len(by[p])} | {np.median(by[p]):.1f} |")
+        L.append(f"| {p} | {len(by[p])} | {np.median(by[p]):.1f} | {max(by[p]):.1f} |")
+    allc = sorted((c for v in by.values() for c in v), reverse=True)
+    L += ["", f"Highest crowding score in the archive: {allc[0]:.1f}; 10th highest: {allc[9]:.1f}."]
     L.append("")
     return {"run_id": a.get("run_id", "scan-archive"), "built_at": a.get("built_at"), "git_head": a.get("git_head"),
             "pools": a.get("pools"), "scan_tapes": a["scan_tapes"], "n_bots": len(bots), "bots": bots,
@@ -365,7 +371,9 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tables_v2.md").write_text("\n".join(L) + "\n")
     SITE.mkdir(parents=True, exist_ok=True)
-    doc = {"model": "claude-opus-5-5", "models_reported": models_reported(), "generated_month": "December 2026",
+    import datetime
+
+    doc = {"generated_at": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"), "model": "claude-opus-5-5", "models_reported": models_reported(), "generated_month": "December 2026",
            "phase15": p15, "search": se, "final": fi, "final_diagnostics": dg, "budget": bu, "explore_search": ex, "dv3": xs, "price_response": prr,
            "scanner_summary": sc and {k: v for k, v in sc.items() if k != "bots"}}
     (SITE / "v2.json").write_text(json.dumps(clean(doc), indent=1, allow_nan=False))

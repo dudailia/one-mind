@@ -4,6 +4,202 @@ Newest round on top. Standard: `/DESIGN.md`. Honesty standard: `/CLAUDE.md` and 
 
 ---
 
+## Round v2-2 (final data), 17 December 2026: commit 581ba66 (designer iteration 10)
+
+Scope: `#v2`, `#scanner` (default bot and `#scanner/W/W03`), and the story page's "Part 2: can we fix it?" entry. These now render the real held-out results (runs `final`, `final-cl`, `final-cl-band`, `final-explore-search`, `scan-archive`). Honesty reference: `v2/results/aggregate/tables_v2.md`.
+
+Build: `npm run build` passes check-dist. JS is 83.0 KB gz in total: initial 54.0 KB, `v2` 13.1, `scanner` 8.0. The Playwright MCP failed to connect, so I used `site/scripts/shoot.mjs` with the npx Playwright 1.66 install (`~/.npm/_npx/9833c18b2d85bc59/node_modules/playwright`) and `CHROME_PATH` pointing at the cached `chromium-1243` "Google Chrome for Testing" binary. The bundled headless shell (1259) is not installed. I served `dist/` with `vite preview` on port 4391 and have stopped it. Console: 0 errors and 0 warnings on every route, width and mode.
+
+Heights:
+
+| Page | 1440 | 390 | Round v2-1 (1440 / 390) |
+|---|---|---|---|
+| `#v2` | 7,225 | 11,191 | 3,831 / 5,682 |
+| Scanner | 2,310 | 4,101 | |
+
+On `#v2` the verdict heading starts at y = 3,497 at 1440 and y = 5,406 at 390, about six phone screens down.
+
+Screenshots are in `site/screenshots/critique-v2-2/`:
+- `#v2`: `v2-{1440,390}-{light,dark}-full.png`, `v2-360-360-light-full.png`, `v2-fold-{1440,390}-light-fold.png`, `v2-final-{1440,390}-{light,dark}.png` (verdict block to the end), `v2-1440-light-focus-svg-badge.png`
+- Scanner: `scanner-{1440,390}-{light,dark}-full.png`, `scanner-360-360-light-full.png`, `scanner-fold-{1440,390}-light-fold.png`, `scanner-W03-{1440,390}-light-full.png`, `scanner-1440-light-focus.png`
+- Entry: `entry-{1440,390}-{light,dark}.png`, `entry-360-light.png`, `story-360-360-light-fold.png`
+
+### Did round v2-1's fixes land?
+All ten landed, most of them well:
+1. **Leaderboard.** The 40-bot reference ticks are gone. The lead's follow-up landed too: the classic designs' random 16-bot subsets appear in the new re-check figure.
+2. **Scanner crowding.** It is now same-side only, and counterparties get their own mirror score.
+3. **Status at the top.** The pending line is gone and the result line replaces it.
+4. **Phase 15.** The clause saying the classic pool got worse is in, and "+9.0 points (95% CI 5.5 to 12.8)" now matches the story page.
+5. **Archive provenance.** It shows run `scan-archive`, 2026-12-17 and commit 72c4ef2.
+6. **Phone scanner.** The detail comes first and there is no inner scroll. The "−0.8" label keeps its minus sign.
+7. **Keyboard and contrast.** The list uses a roving tabindex (one tab stop) and the selected row passes AA.
+8. **Badges.** They now appear in the list and the neighbour rows, and the default view opens on a persona-card bot.
+9. **Template.** The H4×H5 heading table works, and the closed-loop interval wraps onto its own line.
+10. **Names.** One naming scheme, plus the "298 at 0" pile on the rug.
+
+Still open from v2-1:
+- At 1440 the scanner keeps its master-detail admin layout, and the inner-scroll list clips its last row ("N16", `scanner-1440-light-full.png`).
+
+### Numbers against `tables_v2.md`
+Every value below matches the table at the precision printed:
+- **Phase 15:** all five rows, P−C +0.2 (−0.3 to 0.6), N−C +3.1 (2.6 to 3.6), band-only +1.2 (0.9 to 1.4) and +0.8 (0.6 to 1.1), and 49 of 50 seeds.
+- **Search:** all 20 S ± SE, 443 calls, 70 usage-limit replies, winner R17 at 0.844.
+- **Pools:** W 25.5 of 39.1, W2 32.5 of 39.2, C 6.8 of 24.4, P 5.3 of 8.8, N 3.5 of 39.5. Activity 4388 against 1471.
+- **H4 and H5:** each with its CIs, Bonferroni CIs, both robustness checks, and the ratio check +0.371 (0.357 to 0.381).
+- **Secondary:** W−N, both W2 replications, and the whole secondary-measures table.
+- **Re-check figure:** 0.844→0.844, 0.842→0.846, 0.839→0.835, 0.716→0.719, 0.637, 0.693, and 0.262 (0.070 to 0.447).
+- **Closed loop:** both tables, every row, including −0.54 (−1.10 to 0.01).
+
+One number is not in the tables: "more than 5% off value in 9 of 50 seeds" for C in Phase 15. It is read from `v2.json`, but it is not in `tables_v2.md`, so a reader cannot check it there (lead: add it to the Phase 15 table).
+
+### The one memorable thing
+- **`#v2`: still there isn't one.** The page now has a finding worth a picture, and the best picture already exists: the pools chart. W's dot sits at 25.5 under its ceiling tick at 39.1, against C at 6.8 and P at 5.3 (`v2-final-1440-light.png`). But it sits at y ≈ 4,330 at 1440 and about 7,000 at 390, below:
+  - two process sections;
+  - a four-item definition list;
+  - five paragraphs of test labels.
+  The fold is two paragraphs of prose under a question (`v2-fold-1440-light-fold.png`). The only badge on the page is SPQ's, in the Phase 15 chart.
+- **Scanner: the W03 page, which nobody will find.** `#scanner/W/W03` (`scanner-W03-1440-light-full.png`) shows a bot from the *winning* pool tied 5th to 7th most crowded of 625 active bots (score 10.6). Its five nearest bots all trade with it, and all come from other pools: R03 +0.86, R07 +0.85, R14 +0.80, R20 +0.80 and W2's W205 +0.79. In `scanner.json`, W04 trades like classic design C26 (+0.89). The critic only decorrelated each bot from earlier bots *in its own pool*. That is the most interesting thing on the scanner, and nothing points to it.
+- **Entry:** no device, and it does not need one. Its one job is to carry the result, and it puts the result second, in smaller type (see "What misleads", item 5).
+
+### What misleads
+1. **Trap (a): the two 0.637s are conflated. This fails.**
+   - The re-check figure plots "W, first 16 slots 0.637", which is the exploratory W first-16 cut (`explore_search.references.W_first16.score` = 0.63707).
+   - The caption beside it then says: "The pre-registered overfitting check makes the same comparison: the winner's search score 0.844, W's held-out score 0.637."
+   - That is a different quantity. It is the full 40-bot pool's score, 25.47/40 = 0.63674 (`final.secondary.overfitting_check.W_heldout_score`).
+   - It is not the same comparison. By the page's own search caption, "this score falls as a pool grows". So the pre-registered check compares a 16-bot score with a 40-bot score, and part of its 0.844→0.637 drop is pool size, not overfitting.
+   - The two numbers coincide at three decimals. Printing them identically, side by side, with "same comparison" between them, will mislead any reader who checks.
+   - "How lucky the search was" also quotes 0.637 (W's first 16), with no word that the pre-registered 0.637 is something else.
+2. **The page never says that the critic screens for the measured quantity.**
+   - "How the diversity was made" explains the loop: revise if the correlation with an earlier bot is above 0.2.
+   - It does not draw the consequence: the recipe was selected and built to minimise the pairwise correlation that N_eff_w aggregates, measured on other tapes.
+   - So the held-out test shows that the screen carries over to new market paths. It does not show that the model "thinks" more independently.
+   - This is the first question in a technical interview, and the scanner shows why it matters: W bots crowd with bots outside their pool (see "The one memorable thing", scanner).
+3. **H5 depends on the measure, and only the collapsed table says so.**
+   - On part 1's unweighted measure, the persona bots score *higher* per bot than W: 0.754 (of 38) against 0.661 (of 40), in "Show the pre-specified secondary measures".
+   - H5 is pre-registered on the activity-weighted measure, for a stated reason, so this is not a contradiction.
+   - But "W also beats the persona bots" without that sentence nearby is the part a skeptic will find first.
+4. **The closed loop: trap (b) passes, but the page leaves out context it already has.**
+   - "−0.54 points (95% CI −1.10 to 0.01). The interval includes zero: no difference detected." is correct, and "So this is not evidence that diverse bots prevent crashes" is the right sentence.
+   - Three problems remain:
+     - **The band-only "stayed closer to value" sits in the same paragraph as the pre-registered null.** It reads as the second half of one finding.
+     - **`v2.json final-cl*.aggregate` already carries `excess_max_dev_mean`, `shock_filled_mean` and `recovery_mean`.** The lead's uncommitted `tables_v2.md` now prints them. They change the reading:
+
+       | Engine | Measure | W | C |
+       |---|---|---|---|
+       | Locked | Excess over the no-shock twin | 0.0200 | 0.0199 |
+       | Band-only | Excess over the no-shock twin | 0.0056 | 0.0070 |
+       | Band-only | Shock shares filled | 1150 | 1568 |
+       | Band-only | Recovery, steps | 365 | 200 |
+
+       On the locked engine the excess is the same, so W's lower raw gap comes from its baseline, not from its response to the shock. In the band-only variant, less of the shock order was filled and recovery took longer. "Stayed closer to value" without these numbers overstates the exploratory result.
+     - **The W2 rows** (−1.71, −1.20 at most) are the largest significant-looking effect in the locked table, and they are set in the same bold label type as the pre-registered rows. "(exploratory)" is there, but visually they compete.
+5. **Trap (c), qualifiers near the headline: passes at the verdict, partly at the top.**
+   - **At the verdict block:** "In this simulator, with bots written by claude-opus-5-5 in December 2026" is the first line under the h3. The definition list right below gives the critic, intervals over tapes not bots, and profit not measured. Good, and the finding is not buried under them.
+   - **The top-of-page result line and the story-page entry** carry "in this simulator", the critic and the model. They leave out "intervals over tapes" and "profitability not measured", and "December 2026" appears only in the next paragraph.
+   - **"(H4 supported, H5 supported; run final)"** appears before H4 and H5 are defined.
+   - **On the story page,** the entry's "Forty plain-prompt bots … still behave like 3.5" follows 3,000 px that say "3.6 of 40" for the same bots. The 3.5 is activity-weighted on held-out tapes; the 3.6 is unweighted on part 1's tapes. `#v2` labels the measure; the entry does not, so it reads as a typo.
+   - **The entry's result paragraph is set at 17 px, after an 18 px process paragraph** (`entry-1440-light.png`). The result reads as a footnote.
+6. **Trap (d), exploratory labelling: passes, with one ordering problem.**
+   - The re-check heading says "(exploratory, post-hoc)". The W2 closed-loop rows say "(exploratory)" with a sentence explaining why. The band-only table is labelled.
+   - **But "How lucky the search was"** sits inside the verdict block's definition list, among pre-registered context. It states its verdicts first ("did not overfit", "a lucky draw of bots") and its status last ("Exploratory, run after the primary results").
+7. **Truncated quotes shown as verbatim.**
+   - 345 of the 660 scanner summaries are exactly 240 characters, cut by the aggregate.
+   - The scanner prints them as "Its own one-line description: '…decays holdings on a fixed c'" (`scanner-W03-1440-light-full.png`), with a closing quote and no ellipsis.
+8. **A stale date in the footer.**
+   - Every route, `#v2` and the scanner included, says the data files were "generated on 16 December 2026". That comes from `meta.json`.
+   - The v2 data and the scanner archive were built on 17 December, and `v2.json` has no generation timestamp of its own.
+
+### What looks generic
+1. **`#v2` is a 7,225 px memo** (`v2-1440-light-full.png`).
+   - It uses the same "bold label | paragraph" definition list twice: H4/H5/floor at the top, and the four verdict-context items. That is a docs-site pattern.
+   - The H4 and H5 paragraphs then restate every number the interval chart below already prints.
+2. **The fold of `#v2`** (`v2-fold-1440-light-fold.png`, `v2-fold-390-light-fold.png`): an h1 question and two serif paragraphs. The right 55% of the screen is empty at 1440.
+3. **Tables with a clipped last column on phones** (`v2-390-light-full.png`, bottom, and `v2-final-390-light.png`). The column heads read "Closec loop minds" and "Close loop mind". The tables are 367 and 375 px wide inside 350 px boxes at 390, and 320 px boxes at 360. They scroll sideways with no cue.
+4. **The scanner at 1440, unchanged** (`scanner-fold-1440-light-fold.png`):
+   - a select, a search box, a segmented toggle, then an inner-scrolling list with right-aligned scores;
+   - "What it trades on" still floats its values about 230 px from the bars.
+
+There are no eyebrows, gradients, cards, shadows, "→" on buttons, monospace labels, scroll reveals or Signal red. The only "→" is data notation ("0.844 → 0.844"). Uppercase appears only on badges.
+
+### What to remove
+1. **The top "Result, …" paragraph on `#v2`, once the verdict block moves up (fix 2).** It duplicates the verdict lede word for word in places.
+2. **"That test is pre-registered, and its result is shown in the same place whether it is a win or not."** in the entry. It was written for the pending state and now reads as a disclaimer in front of a win.
+3. **"W beats both C and P: yes (this needs H4 and H5 both supported)."** The two labels directly above already say it.
+4. **The "fresh bots scored lower" point, which is made three times:**
+   - in the search section ("The held-out test below bears this out…");
+   - in "How lucky the search was";
+   - in the re-check figure.
+   Keep the figure and one sentence.
+5. **The robustness-check numbers in the H4 and H5 paragraphs.** The interval chart directly below prints every one of them. Keep the label, the main CI and the Bonferroni CI in prose.
+
+### Mobile (390 and 360)
+- **Overflow:** none at 360 on `#v2`, the scanner, `#scanner/W/W03` or the story page.
+- **Order:** the verdict is six screens down at 390 (y = 5,406), and the pools chart about eight (fix 2).
+- **Tables:** the closed-loop tables clip "Closed-loop minds" at 390 and 360 (generic 3).
+- **Interval chart:** the H4 chart's dashed zero line breaks into fragments between the stacked label rows. That is acceptable, but it looks unfinished next to the solid gridlines.
+- **Scanner:** fine on phones. The detail comes first, the list shows 8 rows behind a "Show all 660 bots" button, and the exposure labels have their minus signs.
+- **Collision at 1440, not a mobile issue:** in the re-check figure, the value label "0.262 (0.070 to 0.447)" ends at x ≈ 972. The margin caption starts at x = 976 (`v2-final-1440-light.png`).
+
+---
+
+### Fixes, ranked by impact (each under 30 minutes)
+
+1. **Separate the two 0.637s.** *Designer, plus lead.*
+   - In `v2.ts` (around line 869), replace "The pre-registered overfitting check makes the same comparison: …" with: "The pre-registered overfitting check is a different comparison: the winner's search score, 0.844, against the full 40-bot pool's held-out score, 0.637 (final.secondary, run final). It is not the first-16 cut drawn above, and because this score falls as a pool grows, part of that drop is pool size."
+   - In "How lucky the search was", write "W's first 16 slots" every time 0.637 appears. Never write a bare "W's held-out score".
+   - *Lead:* add to `tables_v2.md`'s "overfitting check" line that W's score is N_eff_w/40 on 40 bots, and print both values to 4 decimals (0.6367 and 0.6371), so a reader can check the difference. The page may then print 4 decimals for those two values only.
+2. **Put the result first on `#v2`.** *Designer.*
+   - Move `finalSection`, from the verdict h3 to the closed loop, directly after the intro. Then come "First, change the simulator" and "The search".
+   - Within the verdict block, place the pools chart directly under the lede, before the definition list and the H4/H5 paragraphs.
+   - Delete the top "Result, …" paragraph (remove 1).
+   - The pools chart becomes the page's picture, and the verdict moves from about 3,500 to about 900 px at 1440.
+3. **Say that the critic targets the metric.** *Designer, copy; lead to approve the wording.*
+   - Append to "How the diversity was made": "The critic screens for exactly what this measure counts, the correlation between bots, on separate test markets. So the held-out test shows that the screen carries over to new market paths; it does not show that the model writes from more independent ideas, and it only checked each bot against bots in its own pool."
+   - Optional *lead* line, if the lead verifies it from `scanner.json`: on the scanner, give W bots a generated sentence when a top neighbour is from outside W. Example: "W03 is among the ten most crowded of 625 active bots; its nearest bots come from other pools." Or link W03 from `#v2` as "one of the winning pool's bots, in the archive".
+4. **Closed loop: separate the null and print the context the data already has.** *Designer; the fields are in `v2.json`.*
+   - End the locked-engine paragraph at "…no difference detected." Then add: "The shock's excess over the same market without it was the same for both (2.00% against 1.99%)."
+   - Give the band-only result its own paragraph starting "Exploratory:". Add: "fewer of the shock's 2000 shares were filled (1150 against 1568), and recovery took longer (365 against 200 steps)."
+   - Set the W2 rows' labels in `--slate`, not bold.
+   - *Lead:* commit the `aggregate_v2.py` and `tables_v2.md` change that prints these columns, so the page's new numbers have a table to check against.
+5. **Fix the entry and the top line: order, size and the two missing qualifiers.** *Designer.*
+   - On the story page, put the result paragraph first, at body size and in the same face as the paragraph it now follows.
+   - Write "3.5 on part 2's activity-weighted measure" (the part 1 page says 3.6, unweighted).
+   - Append: "Intervals cover market paths, not which bots were drawn; profit was not measured."
+   - Delete remove 2.
+   - Drop "(H4 supported, H5 supported; run final)" from the line; keep the run ID as "(run final)".
+6. **Put H5's measure dependence next to H5.** *Designer, generated from `final.secondary`.*
+   - After the H5 paragraph: "On part 1's unweighted measure the persona bots score higher per bot (0.754 of 38 active, against W's 0.661 of 40); H5 is pre-registered on the activity-weighted measure because most persona bots barely trade."
+7. **Phone tables and the 1440 collision.** *Designer, in `styles.css` and `v2.ts`.*
+   - Rename the columns "Largest gap", "Minus classic, points (95% CI)" and "Minds", so both closed-loop tables fit in 320 px. If they still do not fit, drop the "Minds" column below 420 px and keep it in the caption.
+   - Move the C subset's range "(0.070 to 0.447)" onto a second line, or into the caption, so the value column stays clear of the margin caption.
+8. **Truncated quotes, the stale date, and the exploratory item's order.**
+   - *Lead:* store full summaries in `scanner.json`, or a `summary_truncated` flag. *Designer, in the meantime:* append "…" inside the quote when a summary is 240 characters long.
+   - *Lead:* add `generated_at` to `v2.json`. *Designer:* print it in the footer on `#v2` and the scanner, in place of `meta.json`'s 16 December.
+   - *Designer:* start "How lucky the search was" with "Exploratory, after the primary results:" and drop the trailing sentence.
+
+### Quality-floor checklist
+
+| Item | Result |
+|---|---|
+| Responsive to 360 px, no horizontal overflow | **Pass at page level** (`scrollWidth` equals the viewport on every route). Closed-loop tables clip inside their scroll boxes (fix 7) |
+| Visible keyboard focus | **Pass.** A 2 px outline on every HTML stop. SVG badge links draw a visible ring (`v2-1440-light-focus-svg-badge.png`). The scanner list is one tab stop |
+| `prefers-reduced-motion` | **Pass / not applicable.** `getAnimations()` is 0 on `#v2`, `#scanner` and `/`, with and without `reduce` |
+| Contrast AA | **Pass.** 0 failures among 239 text nodes on `#v2` and 2,026 on the scanner, light and dark. The 1.02:1 hits on badge letters in dark mode are the known artefact (letters measured against the page instead of the jacket) |
+| Light and dark | **Pass** (`v2-1440-dark-full.png`, `scanner-1440-dark-full.png`, `entry-390-dark.png`) |
+| Console errors | **Pass.** 0 errors, 0 warnings |
+| JS budget | **Pass.** Initial 54.0 KB gz |
+| Every number matches `tables_v2.md` at printed precision | **Pass on values; fail on context** (misleads 1: two different 0.637s presented as one comparison). "9 of 50 seeds" is not in the tables |
+| Locked closed loop reads "no difference detected" | **Pass.** Context missing (misleads 4) |
+| Qualifiers near the headline | **Pass at the verdict; partial at the top line and the entry** (misleads 5) |
+| Exploratory items labelled (W2 closed loop, re-check, band-only) | **Pass.** Ordering nit in "How lucky the search was" |
+| No real-market or real-money claims | **Pass.** "In this simulator" on both pages; the scanner says "it says nothing about real markets" |
+| No tells | **Pass.** The memo length and the 1440 scanner layout are the generic patterns |
+| Signal red only for the crash and clones | **Pass.** None on these surfaces |
+| Uppercase only on badges | **Pass** |
+| The one memorable device used | **Weak.** `#v2`: one badge (SPQ), and the result's figure is buried. Scanner: badges in the list and neighbour rows, but the W03 story is invisible |
+
+---
+
 ## Round v2-1 (Part 2 + scanner), 16 December 2026: commit 4f9ea9c (designer iteration 8)
 
 Scope: the `#v2` page (`src/v2.ts`), the crowding scanner (`#scanner`, `#scanner/<pool>/<id>`, `src/scanner.ts`) and the "Part 2: can we fix it?" entry section on the story page (`index.html`, between Results and Method). Everything else on the site was out of scope this round.

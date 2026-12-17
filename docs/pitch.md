@@ -36,7 +36,7 @@ measurement on synthetic data.
 ## Wedge (hypothesis): the crowding scanner
 Start with one strategy, not a whole platform. A developer or a platform's review queue submits a strategy file, and gets
 back its behavior fingerprint, its nearest neighbours among known strategies, and a crowding score: how much of the known
-trading moves on the same side as it. The ONE MIND prototype does exactly this in its simulator (`onemind scan`,
+trading moves on the same side as it. The ONE MIND prototype does this in its simulator (`onemind scan`,
 research prototype; see "Part 2" below). It needs no access to order flow and no integration. It gives a per-strategy
 answer someone can act on: revise the strategy, or accept the crowding knowingly.
 
@@ -55,19 +55,24 @@ international bodies (FSB 2024, Bank of England 2025, IMF 2024) have publicly na
 - Regulation or exchanges provide this measurement for free.
 
 ## Part 2: what the diversity search adds (in this simulator; bots written by claude-opus-5-5 in December 2026)
-- Measurement plus feedback produced diversity; instructions alone did not. An automated search over 20 prompting
-  recipes found that the best one gives the model a short description of the bots already in the market. A critic then
-  replays each new bot and asks for one revision if it is too similar to an earlier one. On held-out tapes, 40 fresh
-  bots from it behaved like 25.5 activity-weighted independent traders. 40 classic designs reached 6.8, and the persona
-  pool 5.3 (pre-registered, run final; replication draw 32.5). A recipe that only warned the model about typical AI
-  strategies was the least diverse of all.
+- How the model is asked changes how alike its bots are, and showing it what already exists helps most:
+  - recipes that list the earlier bots' strategies did well;
+  - recipes that add an automated correlation check with one revision scored highest in the search, though within
+    noise of each other.
+  - On held-out tapes, 40 fresh bots from the selected critic recipe behaved like 25.5 activity-weighted independent
+    traders, against 6.8 for 40 classic designs and 5.3 for the persona pool (pre-registered, run final; replication
+    draw 32.5).
+  - A bug in the generator means the search's choice among the top critic recipes is not established
+    (`v2/DEVIATIONS_v2.md`, DV3).
 - This is the scanner's core loop working inside generation. The commercial hypothesis is that the same check is useful
   outside it: at review time on a platform, or inside a coding assistant before a strategy ships.
 - Limits that matter for a buyer:
-  - "different" here means uncorrelated trades, not profitable or sensible ones;
+  - the critic optimizes exactly the correlation the test measures, so "different" means behaviorally uncorrelated, not
+    better;
+  - these bots' trades respond weakly to prices, and their profitability was not measured;
+  - in the crash test their markets absorbed a forced sale no better than the classic designs' did;
   - crowding scores are relative to the archive they are computed against, so a real product needs a real, growing
-    archive of strategies or fills;
-  - the pre-registered crash test showed no difference between the diverse pool's markets and the classic designs'.
+    archive of strategies or fills.
 - Details: `docs/paper_addendum_v2.md`.
 
 ## Next step
