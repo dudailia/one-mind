@@ -34,3 +34,6 @@ W). Fix: `Batch.seed_phase` is "final2" for pool W2 in the final phase, "final" 
 nothing else changes. Made after the search finished and before any final-phase call; no search or W result is affected.
 Usage-limit replies in round 3 (23, calls 386–408) were handled by the DV1 detector (backoff, not counted as attempts)
 and count toward both caps, as designed.
+Note on the winner: R17_critic_tight is sequential with a critic and makes no per-slot assignment, so its recipe seed
+does not change any prompt; W2 differs from W only through fresh model sampling and its own sequence of earlier bots.
+W2 was generated after W and before any held-out evaluation; its slots are named W201–W240.

@@ -1,0 +1,82 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Blends order-book depth imbalance, recent signed trade flow and short-horizon mean reversion into a target inventory, quotes passively around a skewed fair value, and crosses the spread with small market orders when the signal is strong or 
+2. Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market
+3. Volatility-scaled liquidity provider that ignores trends, order-book depth and trade flow, quoting two-sided around the mid with widths set by spread and realised tick volatility, skewing quotes by inventory, unwinding positions on a short 
+4. Fast block-print follower that detects newly printed trades each step, keeps only unusually large prints (above the rolling 70th percentile of trade size), accumulates their signed relative size into a short-lived (~5-step half-life) impuls
+5. Fast quote-driven-move fader that measures the mid's volatility-normalised 8-step return, discounts the part explained by same-direction signed trade flow, and holds a short-lived contrarian inventory against unexplained price moves, rebala
+6. Fast order-flow-imbalance (OFI) momentum trader that measures quote-driven supply/demand pressure from step-to-step changes in prices and sizes at the top three book levels (not depth levels, trade prints or price trends), normalises it by 
+7. Trade-impact-asymmetry trader that measures, over a ~60-trade window, whether buyer-initiated prints move the price more than seller-initiated prints (a sign of informed buying or selling), removes the part explained by drift and by a slow 
+8. Jump-shape asymmetry trader that fades the gap between size-weighted and count-weighted up/down mid-move asymmetry over a 30-step window, orthogonalised online against EMA-crossover trend, 8-step and 30-step returns so it carries no linear 
+9. Online-learned microstructure predictor that regresses 10-step-ahead normalised mid returns on tape-to-quote dislocation, print-intensity and spread-shock features with trend controls, then trades only the trend-orthogonal part of the forec
+10. Builds a slowly decaying volume-at-price profile from newly printed trades, measures the mid's dislocation from the profile's volume-weighted median in value-area units, uses online recursive least squares to remove the part explained by EM
+11. Autocorrelation-regime switcher that estimates the fast EWMA serial correlation of mid-price changes, compares it to its own slow long-run norm, and follows the last few steps' move when returns are unusually persistent but fades it when th
+12. Book-shape trader that measures where resting liquidity sits within each side of the book (deep levels 3-5 versus shallow levels 1-2), residualises this deep-vs-shallow shape asymmetry against top-of-book imbalance, total depth imbalance, s
+13. Medium-horizon (60-step) price/flow divergence trader that compares cumulative signed trade volume against the volatility-normalised mid move, removes via online RLS the part explained by EMA trend and 8/30-step returns, and holds inventory
+14. Round-number magnet trader that learns online how the mid's periodic position within fine price grids (0.05/0.10/0.25/0.50) predicts 5-step returns, then strips every trace of trend, Donchian-breakout and recent-return exposure from that fo
+15. Adaptive cycle-phase trader that fits a local linear trend plus a sinusoid to the recent mid-price path for several candidate periods (12-64 steps), selects the period with the strongest cycle-to-noise ratio, forecasts the purely cyclical p
+16. Book-sparseness trader that measures the asymmetry in sweep cost and price-level spacing between bid and ask ladders, residualises it online against top-of-book and depth imbalance, short returns, trend and trade flow, learns by RLS how tha
+17. Small-print contrarian that isolates the signed flow of unusually small trades, strips out (via online RLS) the part explained by total flow, recent returns and EMA trend, learns online how that residual predicts 15-step mid returns, and tr
+18. Metaorder-run trader that reads the sign sequence of newly printed trades (same-sign run length, sign-persistence regime, count-vs-volume disagreement), learns online by RLS how these predict 20-step mid returns, then strips via a second on
+19. Reference-anchor band trader that tracks the exchange's ~300-step average-trade-price reference, measures the mid's volatility-scaled dislocation from it plus a nonlinear band-edge proximity term, strips trend/return exposure by online RLS,
+20. Volatility-compression/stall regime trader that learns online (RLS) how the short-vs-long realised-volatility squeeze, quote-stall duration, regime-conditioned direction of the last mid change, and spread shocks predict 20-step volatility-n
+21. Liquidity-resilience asymmetry trader that measures how fast resting depth near the touch refills on each side after trades consume it, residualises that refill asymmetry against top-of-book imbalance, trade flow, short returns and EMA tren
+22. Quote-penetration trader that detects newly printed trades executing through or inside the prior step's quotes (sweeps, inside-spread prints, touch-depletion), residualises these urgency signals online against trend, returns, total flow and
+23. Quote-tenure asymmetry trader that tracks how long the best bid and best ask have each held their price and which side moves its quote on its own, strips trend, return and top-of-book-imbalance exposure from these features with online RLS, 
+24. Swing-structure trader that builds volatility-scaled zigzag pivots from the mid path, scores proximity to repeatedly-tested support/resistance clusters, confirmed breaks of multiply-tested levels, leg retracement and leg-exhaustion, strips 
+25. Volume-clock momentum trader that samples the mid in adaptive volume bars (trade-activity time instead of clock time), builds volume-time momentum, volume-time variance-ratio regime and intrabar-drift features, strips their clock-time trend
+26. Coarse-grained return-pattern Markov forecaster: it classifies the last three 4-step mid moves (up/flat/down, volatility-thresholded) together with the spread regime into one of 54 discrete states, learns online with decay and shrinkage the
+27. Aggressor-urgency-premium trader that measures how far buyer-initiated versus seller-initiated prints execute beyond the prevailing mid (in half-spread units), residualises that urgency asymmetry online against trend, returns and signed flo
+28. Slow volume-climax exhaustion trader that scores 30-step vol-normalised mid moves by how abnormal their unsigned print volume was (fade heavy-volume moves, follow light-volume moves), strips all linear 8/30-step return and EMA-trend exposur
+29. Hidden-liquidity absorption trader that detects iceberg-style absorption (new prints at the prior touch that exceed the displayed size while that quote still holds), builds a decaying bid-vs-ask absorption imbalance, strips trend/return/flo
+30. Higher-moment shape trader that measures the realised skewness, tail asymmetry (largest up-move vs largest down-move), up/down semivariance ratio and kurtosis-scaled skew of 1-step mid changes over a long 120-step window, strips trend/retur
+31. Tick-rule/aggressor disagreement trader that splits newly printed trades into contra-tick (aggressor sign opposes the price tick), with-tick and zero-tick flow, residualises the contra-tick and zero-tick flow online against total signed flo
+32. Probe-markout toxicity trader that rests tiny 1-share probe quotes at the touch only to sample counterparties, measures each probe fill's drift-adjusted 10-step markout per side, forms a buy-side vs sell-side adverse-selection asymmetry, st
+33. Lagged-return echo trader that learns online (RLS) how delayed mid-price moves from 30-120 steps ago predict the next 10-step volatility-normalised return, controlling for recent 8/30-step returns and EMA trend so only the delayed-echo comp
+34. Algorithmic-clip fingerprint trader that detects metaorder child orders from the exact-size signature of new trade prints (spikes in the trade-size histogram and same-size same-sign echoes), residualises that clip flow online against total 
+35. Trade-arrival excitation trader that tracks buy and sell print arrivals with Hawkes-style decaying kernels at three timescales, learns online which side's activity tends to bring more buying or selling over the next few steps, measures buy-
+36. Nonparametric analog forecaster that matches the current standardized market state against its own history of past states with a k-nearest-neighbour kernel, predicts the 10-step volatility-normalised return, strips out via online RLS the pa
+37. Liquidity-withdrawal conditioned move trader that follows 15-step volatility-normalised mid moves made while total resting book depth was draining (and fades those made while depth was building), uses spread widening during the move as a se
+38. Aggressor price-location trader that measures whether buyer-initiated volume prints near the low or the high of the recent trade-price range (dip-accumulation versus chasing), residualises that location score online against trend, returns a
+39. Queue-depletion race trader that estimates, from each side's recent aggressor arrival rate and the resting queue at the touch, which best quote is expected to be exhausted first and how soon, strips the linear top-of-book-imbalance/flow/ret
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

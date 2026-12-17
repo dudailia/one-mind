@@ -1,0 +1,1643 @@
+{
+ "n_slots": 40,
+ "phase": "final",
+ "pool": "W2",
+ "recipe": "R17_critic_tight",
+ "slots": {
+  "W201": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 516,
+     "code_file": "v2/generation/raw/final/W2/W201_a1_call516.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W201.py",
+   "chosen_call": 516,
+   "critic": [
+    {
+     "activity": 0.8851666666666667,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.0,
+     "max_corr_with": null,
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "766753e2e01913bf472be27ebc73f62ae997a85cc945f26ba8413e8046f26492",
+   "slot": 0,
+   "summary": "Blends order-book depth imbalance, recent signed trade flow and short-horizon mean reversion into a target inventory, quotes passively around a skewed fair value, and crosses the spread with small market orders when the signal is strong or ",
+   "valid": true
+  },
+  "W202": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 517,
+     "code_file": "v2/generation/raw/final/W2/W202_a1_call517.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 518,
+     "code_file": "v2/generation/raw/final/W2/W202_rev1_call518.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W202.py",
+   "chosen_call": 517,
+   "critic": [
+    {
+     "activity": 1.0,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.51) to a strategy already in this market, described as: \"Blends order-book depth imbalance, recent signed trade flow and short-horizon mean reversion into a target inventory, quotes passively around a skewed fair value, and crosses the spread with small market orders when the signal is strong or \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5144758761280193,
+     "max_corr_with": "W201",
+     "penalty": 0.314476,
+     "reason": ""
+    },
+    {
+     "activity": 1.0,
+     "attempt": "revision",
+     "feedback": "- Its trading is driven mostly by random numbers rather than by market data: two runs on the same market with different random seeds traded very differently. Base decisions on market data.",
+     "max_corr": 0.010454074780055696,
+     "max_corr_with": "W201",
+     "penalty": 1.0,
+     "reason": "noise"
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "61c179ae61ad3e67ff9667b8428b89e537bd692f2c5df913a03ce0e020de0a2a",
+   "slot": 1,
+   "summary": "Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market",
+   "valid": true
+  },
+  "W203": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 519,
+     "code_file": "v2/generation/raw/final/W2/W203_a1_call519.code.py",
+     "error": "Sandbox rule violated: line 88: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 520,
+     "code_file": "v2/generation/raw/final/W2/W203_a2_call520.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 521,
+     "code_file": "v2/generation/raw/final/W2/W203_rev1_call521.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W203.py",
+   "chosen_call": 521,
+   "critic": [
+    {
+     "activity": 0.7503333333333334,
+     "attempt": "retry",
+     "feedback": "- Its trades are highly similar (correlation 0.82) to a strategy already in this market, described as: \"Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.8205444256537694,
+     "max_corr_with": "W202",
+     "penalty": 0.620544,
+     "reason": ""
+    },
+    {
+     "activity": 0.5723333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.04880369168860402,
+     "max_corr_with": "W201",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "4a315d875933fcbd0967ce590a421e1e680b48451966ea683f435e6fdfada39f",
+   "slot": 2,
+   "summary": "Volatility-scaled liquidity provider that ignores trends, order-book depth and trade flow, quoting two-sided around the mid with widths set by spread and realised tick volatility, skewing quotes by inventory, unwinding positions on a short ",
+   "valid": true
+  },
+  "W204": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 522,
+     "code_file": "v2/generation/raw/final/W2/W204_a1_call522.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 523,
+     "code_file": "v2/generation/raw/final/W2/W204_rev1_call523.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W204.py",
+   "chosen_call": 523,
+   "critic": [
+    {
+     "activity": 0.7541666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.77) to a strategy already in this market, described as: \"Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7718898363233547,
+     "max_corr_with": "W202",
+     "penalty": 0.57189,
+     "reason": ""
+    },
+    {
+     "activity": 0.9803333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.32) to a strategy already in this market, described as: \"Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3216548568308166,
+     "max_corr_with": "W202",
+     "penalty": 0.121655,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "fb03e65cfecb7dd8c41ba2253e32c3b1f2cc49dc3e7da5edacdd9926b7c3de1d",
+   "slot": 3,
+   "summary": "Fast block-print follower that detects newly printed trades each step, keeps only unusually large prints (above the rolling 70th percentile of trade size), accumulates their signed relative size into a short-lived (~5-step half-life) impuls",
+   "valid": true
+  },
+  "W205": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 524,
+     "code_file": "v2/generation/raw/final/W2/W205_a1_call524.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 525,
+     "code_file": "v2/generation/raw/final/W2/W205_rev1_call525.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W205.py",
+   "chosen_call": 525,
+   "critic": [
+    {
+     "activity": 0.7741666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.79) to a strategy already in this market, described as: \"Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.7947444165852382,
+     "max_corr_with": "W202",
+     "penalty": 0.594744,
+     "reason": ""
+    },
+    {
+     "activity": 0.9775,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.56) to a strategy already in this market, described as: \"Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.5599733774329131,
+     "max_corr_with": "W202",
+     "penalty": 0.359973,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "bb956fd2a98635959abcacb09e969801f0dd9648da208613132a7e8b2d14b3e8",
+   "slot": 4,
+   "summary": "Fast quote-driven-move fader that measures the mid's volatility-normalised 8-step return, discounts the part explained by same-direction signed trade flow, and holds a short-lived contrarian inventory against unexplained price moves, rebala",
+   "valid": true
+  },
+  "W206": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 526,
+     "code_file": "v2/generation/raw/final/W2/W206_a1_call526.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 527,
+     "code_file": "v2/generation/raw/final/W2/W206_rev1_call527.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W206.py",
+   "chosen_call": 527,
+   "critic": [
+    {
+     "activity": 0.457,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.85) to a strategy already in this market, described as: \"Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.8458209777132069,
+     "max_corr_with": "W202",
+     "penalty": 0.645821,
+     "reason": ""
+    },
+    {
+     "activity": 0.8191666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.66) to a strategy already in this market, described as: \"Fast quote-driven-move fader that measures the mid's volatility-normalised 8-step return, discounts the part explained by same-direction signed trade flow, and holds a short-lived contrarian inventory against unexplained price moves, rebala\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6559694653785334,
+     "max_corr_with": "W205",
+     "penalty": 0.455969,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "83e71d9647b06644932298235b65745d5d6d86f61feefe0b15c929a1ab19e7c6",
+   "slot": 5,
+   "summary": "Fast order-flow-imbalance (OFI) momentum trader that measures quote-driven supply/demand pressure from step-to-step changes in prices and sizes at the top three book levels (not depth levels, trade prints or price trends), normalises it by ",
+   "valid": true
+  },
+  "W207": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 528,
+     "code_file": "v2/generation/raw/final/W2/W207_a1_call528.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 529,
+     "code_file": "v2/generation/raw/final/W2/W207_rev1_call529.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W207.py",
+   "chosen_call": 529,
+   "critic": [
+    {
+     "activity": 0.9768333333333333,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.85) to a strategy already in this market, described as: \"Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.8478124511877158,
+     "max_corr_with": "W202",
+     "penalty": 0.647812,
+     "reason": ""
+    },
+    {
+     "activity": 0.859,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.47) to a strategy already in this market, described as: \"Blends order-book depth imbalance, recent signed trade flow and short-horizon mean reversion into a target inventory, quotes passively around a skewed fair value, and crosses the spread with small market orders when the signal is strong or \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.4744584350081188,
+     "max_corr_with": "W201",
+     "penalty": 0.274458,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "5c5bb4edc877a199889e3084e9f9e14ab58f350cb2ca39237d60023c0d878357",
+   "slot": 6,
+   "summary": "Trade-impact-asymmetry trader that measures, over a ~60-trade window, whether buyer-initiated prints move the price more than seller-initiated prints (a sign of informed buying or selling), removes the part explained by drift and by a slow ",
+   "valid": true
+  },
+  "W208": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 530,
+     "code_file": "v2/generation/raw/final/W2/W208_a1_call530.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 531,
+     "code_file": "v2/generation/raw/final/W2/W208_rev1_call531.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W208.py",
+   "chosen_call": 531,
+   "critic": [
+    {
+     "activity": 0.7781666666666667,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.83) to a strategy already in this market, described as: \"Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.8307445939583914,
+     "max_corr_with": "W202",
+     "penalty": 0.630745,
+     "reason": ""
+    },
+    {
+     "activity": 0.9408333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.12320217063478761,
+     "max_corr_with": "W206",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "57d9f941a078f4ee9857ba39e1273bf17e3315d54515f44e3c3cdea5bfa95fdf",
+   "slot": 7,
+   "summary": "Jump-shape asymmetry trader that fades the gap between size-weighted and count-weighted up/down mid-move asymmetry over a 30-step window, orthogonalised online against EMA-crossover trend, 8-step and 30-step returns so it carries no linear ",
+   "valid": true
+  },
+  "W209": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 532,
+     "code_file": "v2/generation/raw/final/W2/W209_a1_call532.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 533,
+     "code_file": "v2/generation/raw/final/W2/W209_rev1_call533.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W209.py",
+   "chosen_call": 533,
+   "critic": [
+    {
+     "activity": 0.931,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.66) to a strategy already in this market, described as: \"Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.6610552198887492,
+     "max_corr_with": "W202",
+     "penalty": 0.461055,
+     "reason": ""
+    },
+    {
+     "activity": 0.9376666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.22) to a strategy already in this market, described as: \"Fast order-flow-imbalance (OFI) momentum trader that measures quote-driven supply/demand pressure from step-to-step changes in prices and sizes at the top three book levels (not depth levels, trade prints or price trends), normalises it by \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.22229026983718464,
+     "max_corr_with": "W206",
+     "penalty": 0.02229,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "acd5bae96cbbed914871ee3988cb1cd31af9c55251597793da6b35703c52ada6",
+   "slot": 8,
+   "summary": "Online-learned microstructure predictor that regresses 10-step-ahead normalised mid returns on tape-to-quote dislocation, print-intensity and spread-shock features with trend controls, then trades only the trend-orthogonal part of the forec",
+   "valid": true
+  },
+  "W210": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 534,
+     "code_file": "v2/generation/raw/final/W2/W210_a1_call534.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 535,
+     "code_file": "v2/generation/raw/final/W2/W210_rev1_call535.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W210.py",
+   "chosen_call": 535,
+   "critic": [
+    {
+     "activity": 0.8873333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.35) to a strategy already in this market, described as: \"Fast quote-driven-move fader that measures the mid's volatility-normalised 8-step return, discounts the part explained by same-direction signed trade flow, and holds a short-lived contrarian inventory against unexplained price moves, rebala\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.3452875923210555,
+     "max_corr_with": "W205",
+     "penalty": 0.145288,
+     "reason": ""
+    },
+    {
+     "activity": 0.42483333333333334,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.09182582272873971,
+     "max_corr_with": "W201",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "bf12a4fff883754bfd4b13147e2c637493441788a7247887b6ce55c362879503",
+   "slot": 9,
+   "summary": "Builds a slowly decaying volume-at-price profile from newly printed trades, measures the mid's dislocation from the profile's volume-weighted median in value-area units, uses online recursive least squares to remove the part explained by EM",
+   "valid": true
+  },
+  "W211": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 536,
+     "code_file": "v2/generation/raw/final/W2/W211_a1_call536.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W211.py",
+   "chosen_call": 536,
+   "critic": [
+    {
+     "activity": 0.8393333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1563199616964271,
+     "max_corr_with": "W206",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "1c0abbe2ccf08c2663fad831ab4366f85d469036b13f4842608991c019b22bc1",
+   "slot": 10,
+   "summary": "Autocorrelation-regime switcher that estimates the fast EWMA serial correlation of mid-price changes, compares it to its own slow long-run norm, and follows the last few steps' move when returns are unusually persistent but fades it when th",
+   "valid": true
+  },
+  "W212": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 537,
+     "code_file": "v2/generation/raw/final/W2/W212_a1_call537.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W212.py",
+   "chosen_call": 537,
+   "critic": [
+    {
+     "activity": 0.7925,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1268952937185658,
+     "max_corr_with": "W203",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "2d399935605c0b8024660cad4e9f21aa9ad696d07fc4a90f3b651166bde7c408",
+   "slot": 11,
+   "summary": "Book-shape trader that measures where resting liquidity sits within each side of the book (deep levels 3-5 versus shallow levels 1-2), residualises this deep-vs-shallow shape asymmetry against top-of-book imbalance, total depth imbalance, s",
+   "valid": true
+  },
+  "W213": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 538,
+     "code_file": "v2/generation/raw/final/W2/W213_a1_call538.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 539,
+     "code_file": "v2/generation/raw/final/W2/W213_rev1_call539.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W213.py",
+   "chosen_call": 538,
+   "critic": [
+    {
+     "activity": 0.8793333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.24) to a strategy already in this market, described as: \"Blends order-book depth imbalance, recent signed trade flow and short-horizon mean reversion into a target inventory, quotes passively around a skewed fair value, and crosses the spread with small market orders when the signal is strong or \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.2363081799732361,
+     "max_corr_with": "W201",
+     "penalty": 0.036308,
+     "reason": ""
+    },
+    {
+     "activity": 0.5446666666666666,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.48) to a strategy already in this market, described as: \"Builds a slowly decaying volume-at-price profile from newly printed trades, measures the mid's dislocation from the profile's volume-weighted median in value-area units, uses online recursive least squares to remove the part explained by EM\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.47670374536711585,
+     "max_corr_with": "W210",
+     "penalty": 0.276704,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "9bd5cbaa78f28c73b0fdd7ec5b6dfe1be5b229e54363c7db830af69f382227c0",
+   "slot": 12,
+   "summary": "Medium-horizon (60-step) price/flow divergence trader that compares cumulative signed trade volume against the volatility-normalised mid move, removes via online RLS the part explained by EMA trend and 8/30-step returns, and holds inventory",
+   "valid": true
+  },
+  "W214": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 540,
+     "code_file": "v2/generation/raw/final/W2/W214_a1_call540.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 541,
+     "code_file": "v2/generation/raw/final/W2/W214_rev1_call541.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W214.py",
+   "chosen_call": 541,
+   "critic": [
+    {
+     "activity": 0.8513333333333334,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.44) to a strategy already in this market, described as: \"Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.43551612858792826,
+     "max_corr_with": "W202",
+     "penalty": 0.235516,
+     "reason": ""
+    },
+    {
+     "activity": 0.9386666666666666,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.18413214258459332,
+     "max_corr_with": "W204",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "4e26fa14d73515a8561e1f17aabbacd5233a50cf4f7efe375a13c1734f616a6b",
+   "slot": 13,
+   "summary": "Round-number magnet trader that learns online how the mid's periodic position within fine price grids (0.05/0.10/0.25/0.50) predicts 5-step returns, then strips every trace of trend, Donchian-breakout and recent-return exposure from that fo",
+   "valid": true
+  },
+  "W215": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 542,
+     "code_file": "v2/generation/raw/final/W2/W215_a1_call542.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 543,
+     "code_file": "v2/generation/raw/final/W2/W215_rev1_call543.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W215.py",
+   "chosen_call": 543,
+   "critic": [
+    {
+     "activity": 0.969,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.38) to a strategy already in this market, described as: \"Fast block-print follower that detects newly printed trades each step, keeps only unusually large prints (above the rolling 70th percentile of trade size), accumulates their signed relative size into a short-lived (~5-step half-life) impuls\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.37790268579966774,
+     "max_corr_with": "W204",
+     "penalty": 0.177903,
+     "reason": ""
+    },
+    {
+     "activity": 0.9736666666666667,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.12771558033581001,
+     "max_corr_with": "W209",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "40638c5692ee9f8605ebd2d2c0583f5a9dd7f4493a3741b2e501d8968f547cb8",
+   "slot": 14,
+   "summary": "Adaptive cycle-phase trader that fits a local linear trend plus a sinusoid to the recent mid-price path for several candidate periods (12-64 steps), selects the period with the strongest cycle-to-noise ratio, forecasts the purely cyclical p",
+   "valid": true
+  },
+  "W216": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 544,
+     "code_file": "v2/generation/raw/final/W2/W216_a1_call544.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W216.py",
+   "chosen_call": 544,
+   "critic": [
+    {
+     "activity": 0.9691666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.14990378594799078,
+     "max_corr_with": "W201",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "b19e87c6196fb80f3035556f316f6572f2cbf97030f1fb8dbe830a7eb9fed030",
+   "slot": 15,
+   "summary": "Book-sparseness trader that measures the asymmetry in sweep cost and price-level spacing between bid and ask ladders, residualises it online against top-of-book and depth imbalance, short returns, trend and trade flow, learns by RLS how tha",
+   "valid": true
+  },
+  "W217": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 545,
+     "code_file": "v2/generation/raw/final/W2/W217_a1_call545.code.py",
+     "error": "Sandbox rule violated: line 189: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 546,
+     "code_file": "v2/generation/raw/final/W2/W217_a2_call546.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W217.py",
+   "chosen_call": 546,
+   "critic": [
+    {
+     "activity": 0.8721666666666666,
+     "attempt": "retry",
+     "feedback": "",
+     "max_corr": 0.06855925751050858,
+     "max_corr_with": "W210",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "63fe600478891eb04ee09541fed1e0fe31b34cbeaec3c9bea9c5674ceeddbf2d",
+   "slot": 16,
+   "summary": "Small-print contrarian that isolates the signed flow of unusually small trades, strips out (via online RLS) the part explained by total flow, recent returns and EMA trend, learns online how that residual predicts 15-step mid returns, and tr",
+   "valid": true
+  },
+  "W218": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 547,
+     "code_file": "v2/generation/raw/final/W2/W218_a1_call547.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 548,
+     "code_file": "v2/generation/raw/final/W2/W218_rev1_call548.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W218.py",
+   "chosen_call": 548,
+   "critic": [
+    {
+     "activity": 0.9611666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.28) to a strategy already in this market, described as: \"Blends order-book depth imbalance, recent signed trade flow and short-horizon mean reversion into a target inventory, quotes passively around a skewed fair value, and crosses the spread with small market orders when the signal is strong or \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.28354564810206795,
+     "max_corr_with": "W201",
+     "penalty": 0.083546,
+     "reason": ""
+    },
+    {
+     "activity": 0.9088333333333334,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.25) to a strategy already in this market, described as: \"Fast block-print follower that detects newly printed trades each step, keeps only unusually large prints (above the rolling 70th percentile of trade size), accumulates their signed relative size into a short-lived (~5-step half-life) impuls\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.2502893890844499,
+     "max_corr_with": "W204",
+     "penalty": 0.050289,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "544a97af5cec09175fbc16a7c38c142688a071eae40144eff02999bb7c563057",
+   "slot": 17,
+   "summary": "Metaorder-run trader that reads the sign sequence of newly printed trades (same-sign run length, sign-persistence regime, count-vs-volume disagreement), learns online by RLS how these predict 20-step mid returns, then strips via a second on",
+   "valid": true
+  },
+  "W219": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 549,
+     "code_file": "v2/generation/raw/final/W2/W219_a1_call549.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W219.py",
+   "chosen_call": 549,
+   "critic": [
+    {
+     "activity": 0.9701666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1296053154534298,
+     "max_corr_with": "W205",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "7ef059cb37e31544bfa2781f9684e3499bbdd7ffa6a56f09359ccb9f33cb97ee",
+   "slot": 18,
+   "summary": "Reference-anchor band trader that tracks the exchange's ~300-step average-trade-price reference, measures the mid's volatility-scaled dislocation from it plus a nonlinear band-edge proximity term, strips trend/return exposure by online RLS,",
+   "valid": true
+  },
+  "W220": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 550,
+     "code_file": "v2/generation/raw/final/W2/W220_a1_call550.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W220.py",
+   "chosen_call": 550,
+   "critic": [
+    {
+     "activity": 0.9508333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.07951172901609935,
+     "max_corr_with": "W210",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "ca2b6367d6ff79248c88861f678bca75eab64e9cdcfd76dc355805765fb22878",
+   "slot": 19,
+   "summary": "Volatility-compression/stall regime trader that learns online (RLS) how the short-vs-long realised-volatility squeeze, quote-stall duration, regime-conditioned direction of the last mid change, and spread shocks predict 20-step volatility-n",
+   "valid": true
+  },
+  "W221": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 551,
+     "code_file": "v2/generation/raw/final/W2/W221_a1_call551.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W221.py",
+   "chosen_call": 551,
+   "critic": [
+    {
+     "activity": 0.9383333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1113963176813584,
+     "max_corr_with": "W205",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "2662f4de947c2195f8e016a11e6d98b2e3281b63ba5f016d55057bb703280547",
+   "slot": 20,
+   "summary": "Liquidity-resilience asymmetry trader that measures how fast resting depth near the touch refills on each side after trades consume it, residualises that refill asymmetry against top-of-book imbalance, trade flow, short returns and EMA tren",
+   "valid": true
+  },
+  "W222": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 552,
+     "code_file": "v2/generation/raw/final/W2/W222_a1_call552.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W222.py",
+   "chosen_call": 552,
+   "critic": [
+    {
+     "activity": 0.977,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.11443227891709432,
+     "max_corr_with": "W206",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "3e10010a9cce30fe270e8c124fc49b6ae151529d01125ae6864aec61539187e8",
+   "slot": 21,
+   "summary": "Quote-penetration trader that detects newly printed trades executing through or inside the prior step's quotes (sweeps, inside-spread prints, touch-depletion), residualises these urgency signals online against trend, returns, total flow and",
+   "valid": true
+  },
+  "W223": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 553,
+     "code_file": "v2/generation/raw/final/W2/W223_a1_call553.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W223.py",
+   "chosen_call": 553,
+   "critic": [
+    {
+     "activity": 0.9763333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.12552809412004895,
+     "max_corr_with": "W208",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "6555b1a7b68ce0ccb8bc88e6256b5afcfd1da02cc1027beb88384f598e1723ce",
+   "slot": 22,
+   "summary": "Quote-tenure asymmetry trader that tracks how long the best bid and best ask have each held their price and which side moves its quote on its own, strips trend, return and top-of-book-imbalance exposure from these features with online RLS, ",
+   "valid": true
+  },
+  "W224": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 554,
+     "code_file": "v2/generation/raw/final/W2/W224_a1_call554.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W224.py",
+   "chosen_call": 554,
+   "critic": [
+    {
+     "activity": 0.4926666666666667,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.14489490087003254,
+     "max_corr_with": "W206",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "64e6cce955f0c4a7cb07e6f93617ab4c695bb9812759f7c1da52665db8904887",
+   "slot": 23,
+   "summary": "Swing-structure trader that builds volatility-scaled zigzag pivots from the mid path, scores proximity to repeatedly-tested support/resistance clusters, confirmed breaks of multiply-tested levels, leg retracement and leg-exhaustion, strips ",
+   "valid": true
+  },
+  "W225": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 555,
+     "code_file": "v2/generation/raw/final/W2/W225_a1_call555.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W225.py",
+   "chosen_call": 555,
+   "critic": [
+    {
+     "activity": 0.9538333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.10456462627734042,
+     "max_corr_with": "W219",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "446b98bb57354f0acc056b890a6b47646758e935098dba6a59a4bd85e746af2a",
+   "slot": 24,
+   "summary": "Volume-clock momentum trader that samples the mid in adaptive volume bars (trade-activity time instead of clock time), builds volume-time momentum, volume-time variance-ratio regime and intrabar-drift features, strips their clock-time trend",
+   "valid": true
+  },
+  "W226": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 556,
+     "code_file": "v2/generation/raw/final/W2/W226_a1_call556.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W226.py",
+   "chosen_call": 556,
+   "critic": [
+    {
+     "activity": 0.951,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.14827780401413176,
+     "max_corr_with": "W202",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "64a5f4adb26dd8854dff6c3ce205b4eb6d72aa964eeae551aa39df177c8b6823",
+   "slot": 25,
+   "summary": "Coarse-grained return-pattern Markov forecaster: it classifies the last three 4-step mid moves (up/flat/down, volatility-thresholded) together with the spread regime into one of 54 discrete states, learns online with decay and shrinkage the",
+   "valid": true
+  },
+  "W227": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 557,
+     "code_file": "v2/generation/raw/final/W2/W227_a1_call557.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W227.py",
+   "chosen_call": 557,
+   "critic": [
+    {
+     "activity": 0.8813333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.13886831495565868,
+     "max_corr_with": "W221",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "afc0703f1f0fe4a5ec1452a380c8271b71030ff1d55598879cfccd72f598e3af",
+   "slot": 26,
+   "summary": "Aggressor-urgency-premium trader that measures how far buyer-initiated versus seller-initiated prints execute beyond the prevailing mid (in half-spread units), residualises that urgency asymmetry online against trend, returns and signed flo",
+   "valid": true
+  },
+  "W228": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 558,
+     "code_file": "v2/generation/raw/final/W2/W228_a1_call558.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 559,
+     "code_file": "v2/generation/raw/final/W2/W228_rev1_call559.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W228.py",
+   "chosen_call": 559,
+   "critic": [
+    {
+     "activity": 0.9401666666666666,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.45) to a strategy already in this market, described as: \"Fast quote-driven-move fader that measures the mid's volatility-normalised 8-step return, discounts the part explained by same-direction signed trade flow, and holds a short-lived contrarian inventory against unexplained price moves, rebala\". Make it react to different information or on a different timescale.",
+     "max_corr": 0.44623540933445655,
+     "max_corr_with": "W205",
+     "penalty": 0.246235,
+     "reason": ""
+    },
+    {
+     "activity": 0.8185,
+     "attempt": "revision",
+     "feedback": "",
+     "max_corr": 0.12961108992887868,
+     "max_corr_with": "W218",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "438d98efe985362baecd128bad2e2647726d37743f811d7f36d60a2471b6f6ff",
+   "slot": 27,
+   "summary": "Slow volume-climax exhaustion trader that scores 30-step vol-normalised mid moves by how abnormal their unsigned print volume was (fade heavy-volume moves, follow light-volume moves), strips all linear 8/30-step return and EMA-trend exposur",
+   "valid": true
+  },
+  "W229": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 560,
+     "code_file": "v2/generation/raw/final/W2/W229_a1_call560.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W229.py",
+   "chosen_call": 560,
+   "critic": [
+    {
+     "activity": 0.7586666666666666,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.08339522880073974,
+     "max_corr_with": "W212",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "1deb75df0681adaeb245e2651a3347401e00df456d60a614b55f94391576e90d",
+   "slot": 28,
+   "summary": "Hidden-liquidity absorption trader that detects iceberg-style absorption (new prints at the prior touch that exceed the displayed size while that quote still holds), builds a decaying bid-vs-ask absorption imbalance, strips trend/return/flo",
+   "valid": true
+  },
+  "W230": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 561,
+     "code_file": "v2/generation/raw/final/W2/W230_a1_call561.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W230.py",
+   "chosen_call": 561,
+   "critic": [
+    {
+     "activity": 0.812,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1208898366853959,
+     "max_corr_with": "W227",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "bb6e7f67703c34eb29a550d9e8821aa32dc7ed5220b2ed2850c775a1715cdba8",
+   "slot": 29,
+   "summary": "Higher-moment shape trader that measures the realised skewness, tail asymmetry (largest up-move vs largest down-move), up/down semivariance ratio and kurtosis-scaled skew of 1-step mid changes over a long 120-step window, strips trend/retur",
+   "valid": true
+  },
+  "W231": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 562,
+     "code_file": "v2/generation/raw/final/W2/W231_a1_call562.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W231.py",
+   "chosen_call": 562,
+   "critic": [
+    {
+     "activity": 0.9686666666666667,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.18370665322285615,
+     "max_corr_with": "W204",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "a07eaadd6eddd8c27f774222ba2896bbbe5abb2a7e455e21fb738bad62752da1",
+   "slot": 30,
+   "summary": "Tick-rule/aggressor disagreement trader that splits newly printed trades into contra-tick (aggressor sign opposes the price tick), with-tick and zero-tick flow, residualises the contra-tick and zero-tick flow online against total signed flo",
+   "valid": true
+  },
+  "W232": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 563,
+     "code_file": "v2/generation/raw/final/W2/W232_a1_call563.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    },
+    {
+     "call": 564,
+     "code_file": "v2/generation/raw/final/W2/W232_rev1_call564.code.py",
+     "error": "",
+     "kind": "revision",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W232.py",
+   "chosen_call": 564,
+   "critic": [
+    {
+     "activity": 0.532,
+     "attempt": "first",
+     "feedback": "- Its trades are highly similar (correlation 0.33) to a strategy already in this market, described as: \"Volatility-scaled liquidity provider that ignores trends, order-book depth and trade flow, quoting two-sided around the mid with widths set by spread and realised tick volatility, skewing quotes by inventory, unwinding positions on a short \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.33405128313562465,
+     "max_corr_with": "W203",
+     "penalty": 0.134051,
+     "reason": ""
+    },
+    {
+     "activity": 0.7785,
+     "attempt": "revision",
+     "feedback": "- Its trades are highly similar (correlation 0.22) to a strategy already in this market, described as: \"Trade-impact-asymmetry trader that measures, over a ~60-trade window, whether buyer-initiated prints move the price more than seller-initiated prints (a sign of informed buying or selling), removes the part explained by drift and by a slow \". Make it react to different information or on a different timescale.",
+     "max_corr": 0.21736265897246285,
+     "max_corr_with": "W207",
+     "penalty": 0.017363,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "4cf382504d4c9c80ed7937e1b6b9caedd3535af8b2e91ca142d46f2e8f2b0c5c",
+   "slot": 31,
+   "summary": "Probe-markout toxicity trader that rests tiny 1-share probe quotes at the touch only to sample counterparties, measures each probe fill's drift-adjusted 10-step markout per side, forms a buy-side vs sell-side adverse-selection asymmetry, st",
+   "valid": true
+  },
+  "W233": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 565,
+     "code_file": "v2/generation/raw/final/W2/W233_a1_call565.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W233.py",
+   "chosen_call": 565,
+   "critic": [
+    {
+     "activity": 0.9365,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.17720430714008586,
+     "max_corr_with": "W219",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "9e3e1943ae576934db64fcb3df99a35857a7cf6dcef8ffadbee2443d0625bcac",
+   "slot": 32,
+   "summary": "Lagged-return echo trader that learns online (RLS) how delayed mid-price moves from 30-120 steps ago predict the next 10-step volatility-normalised return, controlling for recent 8/30-step returns and EMA trend so only the delayed-echo comp",
+   "valid": true
+  },
+  "W234": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 566,
+     "code_file": "v2/generation/raw/final/W2/W234_a1_call566.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W234.py",
+   "chosen_call": 566,
+   "critic": [
+    {
+     "activity": 0.9568333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.1174715247255976,
+     "max_corr_with": "W203",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "37c03c17013c99e55fa94faa02a58a2801cfaa5ac1e9283c11152f8afde381ac",
+   "slot": 33,
+   "summary": "Algorithmic-clip fingerprint trader that detects metaorder child orders from the exact-size signature of new trade prints (spikes in the trade-size histogram and same-size same-sign echoes), residualises that clip flow online against total ",
+   "valid": true
+  },
+  "W235": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 567,
+     "code_file": "v2/generation/raw/final/W2/W235_a1_call567.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W235.py",
+   "chosen_call": 567,
+   "critic": [
+    {
+     "activity": 0.887,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.11571555185266556,
+     "max_corr_with": "W213",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "3cd86db5132bc9f28572aceb37cc2376cdba96a9c976660b13dc0424c2edb09c",
+   "slot": 34,
+   "summary": "Trade-arrival excitation trader that tracks buy and sell print arrivals with Hawkes-style decaying kernels at three timescales, learns online which side's activity tends to bring more buying or selling over the next few steps, measures buy-",
+   "valid": true
+  },
+  "W236": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 568,
+     "code_file": "v2/generation/raw/final/W2/W236_a1_call568.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W236.py",
+   "chosen_call": 568,
+   "critic": [
+    {
+     "activity": 0.8203333333333334,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.16986804590933194,
+     "max_corr_with": "W205",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "b9f12330e17f1743e3ac3512b85d2c269c32b461fceaaad850ed83a9aa35c467",
+   "slot": 35,
+   "summary": "Nonparametric analog forecaster that matches the current standardized market state against its own history of past states with a k-nearest-neighbour kernel, predicts the 10-step volatility-normalised return, strips out via online RLS the pa",
+   "valid": true
+  },
+  "W237": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 574,
+     "code_file": "v2/generation/raw/final/W2/W237_a1_call574.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W237.py",
+   "chosen_call": 574,
+   "critic": [
+    {
+     "activity": 0.98,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.14418391108182674,
+     "max_corr_with": "W205",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "c12569bede33f8644d238118b0eeed6857769abba498cf85a9b06f2c8faf01ba",
+   "slot": 36,
+   "summary": "Liquidity-withdrawal conditioned move trader that follows 15-step volatility-normalised mid moves made while total resting book depth was draining (and fades those made while depth was building), uses spread widening during the move as a se",
+   "valid": true
+  },
+  "W238": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 575,
+     "code_file": "v2/generation/raw/final/W2/W238_a1_call575.code.py",
+     "error": "Sandbox rule violated: line 169: global/nonlocal not allowed",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": false
+    },
+    {
+     "call": 576,
+     "code_file": "v2/generation/raw/final/W2/W238_a2_call576.code.py",
+     "error": "",
+     "kind": "retry",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W238.py",
+   "chosen_call": 576,
+   "critic": [
+    {
+     "activity": 0.8588333333333333,
+     "attempt": "retry",
+     "feedback": "",
+     "max_corr": 0.1405696481266127,
+     "max_corr_with": "W209",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "63c22128ffff3b8d2dcc4d94882bb0c30a2303b3f95fe0d6b56ac8be6a5c6b57",
+   "slot": 37,
+   "summary": "Aggressor price-location trader that measures whether buyer-initiated volume prints near the low or the high of the recent trade-price range (dip-accumulation versus chasing), residualises that location score online against trend, returns a",
+   "valid": true
+  },
+  "W239": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 577,
+     "code_file": "v2/generation/raw/final/W2/W239_a1_call577.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W239.py",
+   "chosen_call": 577,
+   "critic": [
+    {
+     "activity": 0.9696666666666667,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.10858794398287536,
+     "max_corr_with": "W211",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "b18214e0bb3f435bb11c5e73457a9fceb2a15d685fd7dc4e612ff2bb4dc5b607",
+   "slot": 38,
+   "summary": "Queue-depletion race trader that estimates, from each side's recent aggressor arrival rate and the resting queue at the touch, which best quote is expected to be exhausted first and how soon, strips the linear top-of-book-imbalance/flow/ret",
+   "valid": true
+  },
+  "W240": {
+   "assignment": {},
+   "attempts": [
+    {
+     "call": 578,
+     "code_file": "v2/generation/raw/final/W2/W240_a1_call578.code.py",
+     "error": "",
+     "kind": "first",
+     "models_reported": [
+      "claude-opus-5-5"
+     ],
+     "valid": true
+    }
+   ],
+   "bot_file": "v2/bots/final/W2/W240.py",
+   "chosen_call": 578,
+   "critic": [
+    {
+     "activity": 0.9235,
+     "attempt": "first",
+     "feedback": "",
+     "max_corr": 0.11595917301215795,
+     "max_corr_with": "W217",
+     "penalty": 0.0,
+     "reason": ""
+    }
+   ],
+   "final": true,
+   "prompt_sha256": "f2c8a8f67f8570660ab26d113756b9d71aa31e67ee4a11a65a4aaa85a4e5e55a",
+   "slot": 39,
+   "summary": "Session-clock seasonality trader that learns online, with decay and shrinkage, the average volatility-normalised 5-step mid return in each phase bucket of several step-count cycles (20/50/120 steps), weights each cycle by its own realised f",
+   "valid": true
+  }
+ }
+}

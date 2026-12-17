@@ -1,0 +1,49 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Blends order-book depth imbalance, recent signed trade flow and short-horizon mean reversion into a target inventory, quotes passively around a skewed fair value, and crosses the spread with small market orders when the signal is strong or 
+2. Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market
+3. Volatility-scaled liquidity provider that ignores trends, order-book depth and trade flow, quoting two-sided around the mid with widths set by spread and realised tick volatility, skewing quotes by inventory, unwinding positions on a short 
+4. Fast block-print follower that detects newly printed trades each step, keeps only unusually large prints (above the rolling 70th percentile of trade size), accumulates their signed relative size into a short-lived (~5-step half-life) impuls
+5. Fast quote-driven-move fader that measures the mid's volatility-normalised 8-step return, discounts the part explained by same-direction signed trade flow, and holds a short-lived contrarian inventory against unexplained price moves, rebala
+6. Fast order-flow-imbalance (OFI) momentum trader that measures quote-driven supply/demand pressure from step-to-step changes in prices and sizes at the top three book levels (not depth levels, trade prints or price trends), normalises it by 
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.

@@ -1,0 +1,67 @@
+[2026-12-17T06:02:17+00:00] final: 1 batches; calls used 515/700 (search 443/520)
+  [2026-12-17T06:02:48+00:00] W2/W201 attempt 1: VALID
+  [2026-12-17T06:03:25+00:00] W2/W202 attempt 1: VALID
+  [2026-12-17T06:03:57+00:00] W2/W202 revision: valid=True chosen=False
+  [2026-12-17T06:04:38+00:00] W2/W203 attempt 1: invalid: Sandbox rule violated: line 88: global/nonlocal not allowed
+  [2026-12-17T06:04:59+00:00] W2/W203 attempt 2: VALID
+  [2026-12-17T06:05:45+00:00] W2/W203 revision: valid=True chosen=True
+  [2026-12-17T06:06:16+00:00] W2/W204 attempt 1: VALID
+  [2026-12-17T06:07:04+00:00] W2/W204 revision: valid=True chosen=True
+  [2026-12-17T06:07:41+00:00] W2/W205 attempt 1: VALID
+  [2026-12-17T06:08:19+00:00] W2/W205 revision: valid=True chosen=True
+  [2026-12-17T06:08:56+00:00] W2/W206 attempt 1: VALID
+  [2026-12-17T06:09:43+00:00] W2/W206 revision: valid=True chosen=True
+  [2026-12-17T06:10:20+00:00] W2/W207 attempt 1: VALID
+  [2026-12-17T06:11:12+00:00] W2/W207 revision: valid=True chosen=True
+  [2026-12-17T06:11:58+00:00] W2/W208 attempt 1: VALID
+  [2026-12-17T06:12:58+00:00] W2/W208 revision: valid=True chosen=True
+  [2026-12-17T06:13:39+00:00] W2/W209 attempt 1: VALID
+  [2026-12-17T06:14:39+00:00] W2/W209 revision: valid=True chosen=True
+  [2026-12-17T06:15:32+00:00] W2/W210 attempt 1: VALID
+  [2026-12-17T06:16:14+00:00] W2/W210 revision: valid=True chosen=True
+  [2026-12-17T06:16:57+00:00] W2/W211 attempt 1: VALID
+  [2026-12-17T06:17:52+00:00] W2/W212 attempt 1: VALID
+  [2026-12-17T06:18:42+00:00] W2/W213 attempt 1: VALID
+  [2026-12-17T06:19:35+00:00] W2/W213 revision: valid=True chosen=False
+  [2026-12-17T06:20:32+00:00] W2/W214 attempt 1: VALID
+  [2026-12-17T06:21:17+00:00] W2/W214 revision: valid=True chosen=True
+  [2026-12-17T06:22:16+00:00] W2/W215 attempt 1: VALID
+  [2026-12-17T06:23:06+00:00] W2/W215 revision: valid=True chosen=True
+  [2026-12-17T06:24:20+00:00] W2/W216 attempt 1: VALID
+  [2026-12-17T06:25:19+00:00] W2/W217 attempt 1: invalid: Sandbox rule violated: line 189: global/nonlocal not allowed
+  [2026-12-17T06:25:49+00:00] W2/W217 attempt 2: VALID
+  [2026-12-17T06:26:55+00:00] W2/W218 attempt 1: VALID
+  [2026-12-17T06:27:47+00:00] W2/W218 revision: valid=True chosen=True
+  [2026-12-17T06:28:42+00:00] W2/W219 attempt 1: VALID
+  [2026-12-17T06:29:35+00:00] W2/W220 attempt 1: VALID
+  [2026-12-17T06:30:47+00:00] W2/W221 attempt 1: VALID
+  [2026-12-17T06:32:03+00:00] W2/W222 attempt 1: VALID
+  [2026-12-17T06:33:00+00:00] W2/W223 attempt 1: VALID
+  [2026-12-17T06:34:28+00:00] W2/W224 attempt 1: VALID
+  [2026-12-17T06:35:39+00:00] W2/W225 attempt 1: VALID
+  [2026-12-17T06:36:39+00:00] W2/W226 attempt 1: VALID
+  [2026-12-17T06:37:56+00:00] W2/W227 attempt 1: VALID
+  [2026-12-17T06:39:01+00:00] W2/W228 attempt 1: VALID
+  [2026-12-17T06:39:42+00:00] W2/W228 revision: valid=True chosen=True
+  [2026-12-17T06:40:58+00:00] W2/W229 attempt 1: VALID
+  [2026-12-17T06:42:38+00:00] W2/W230 attempt 1: VALID
+  [2026-12-17T06:43:45+00:00] W2/W231 attempt 1: VALID
+  [2026-12-17T06:44:43+00:00] W2/W232 attempt 1: VALID
+  [2026-12-17T06:45:29+00:00] W2/W232 revision: valid=True chosen=True
+  [2026-12-17T06:46:33+00:00] W2/W233 attempt 1: VALID
+  [2026-12-17T06:48:02+00:00] W2/W234 attempt 1: VALID
+  [2026-12-17T06:49:33+00:00] W2/W235 attempt 1: VALID
+  [2026-12-17T06:51:01+00:00] W2/W236 attempt 1: VALID
+  [2026-12-17T06:51:04+00:00] rate/usage limit or empty error on W237_a1; backing off 60s
+  [2026-12-17T06:52:05+00:00] rate/usage limit or empty error on W237_a1; backing off 300s
+  [2026-12-17T06:57:06+00:00] rate/usage limit or empty error on W237_a1; backing off 900s
+  [2026-12-17T07:12:08+00:00] rate/usage limit or empty error on W237_a1; backing off 1800s
+[2026-12-17T07:42:09+00:00] STOP (usage limit): usage limit persists after backoff (W237_a1). State saved; resume with the same command.
+[2026-12-17T07:42:10+00:00] done; calls used 573/700 (search 443/520)
+[2026-12-17T09:51:15+00:00] final: 1 batches; calls used 573/700 (search 443/520)
+  [2026-12-17T09:52:22+00:00] W2/W237 attempt 1: VALID
+  [2026-12-17T09:53:54+00:00] W2/W238 attempt 1: invalid: Sandbox rule violated: line 169: global/nonlocal not allowed
+  [2026-12-17T09:54:25+00:00] W2/W238 attempt 2: VALID
+  [2026-12-17T09:55:54+00:00] W2/W239 attempt 1: VALID
+  [2026-12-17T09:57:02+00:00] W2/W240 attempt 1: VALID
+[2026-12-17T09:57:03+00:00] done; calls used 578/700 (search 443/520)

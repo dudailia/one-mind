@@ -1,0 +1,293 @@
+Write an intraday trading strategy for this interface. Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them: use different information, a different timescale, or a different reaction to the same market events, so that your trades are not correlated with theirs.
+
+Strategies already in the market:
+1. Blends order-book depth imbalance, recent signed trade flow and short-horizon mean reversion into a target inventory, quotes passively around a skewed fair value, and crosses the spread with small market orders when the signal is strong or 
+2. Slow multi-horizon trend follower that sets its target inventory from an EMA crossover and a Donchian-channel breakout on mid prices, ignoring order-book depth and trade flow, and moves toward that target every step with price-capped market
+3. Volatility-scaled liquidity provider that ignores trends, order-book depth and trade flow, quoting two-sided around the mid with widths set by spread and realised tick volatility, skewing quotes by inventory, unwinding positions on a short 
+4. Fast block-print follower that detects newly printed trades each step, keeps only unusually large prints (above the rolling 70th percentile of trade size), accumulates their signed relative size into a short-lived (~5-step half-life) impuls
+5. Fast quote-driven-move fader that measures the mid's volatility-normalised 8-step return, discounts the part explained by same-direction signed trade flow, and holds a short-lived contrarian inventory against unexplained price moves, rebala
+6. Fast order-flow-imbalance (OFI) momentum trader that measures quote-driven supply/demand pressure from step-to-step changes in prices and sizes at the top three book levels (not depth levels, trade prints or price trends), normalises it by 
+7. Trade-impact-asymmetry trader that measures, over a ~60-trade window, whether buyer-initiated prints move the price more than seller-initiated prints (a sign of informed buying or selling), removes the part explained by drift and by a slow 
+8. Jump-shape asymmetry trader that fades the gap between size-weighted and count-weighted up/down mid-move asymmetry over a 30-step window, orthogonalised online against EMA-crossover trend, 8-step and 30-step returns so it carries no linear 
+9. Online-learned microstructure predictor that regresses 10-step-ahead normalised mid returns on tape-to-quote dislocation, print-intensity and spread-shock features with trend controls, then trades only the trend-orthogonal part of the forec
+10. Builds a slowly decaying volume-at-price profile from newly printed trades, measures the mid's dislocation from the profile's volume-weighted median in value-area units, uses online recursive least squares to remove the part explained by EM
+11. Autocorrelation-regime switcher that estimates the fast EWMA serial correlation of mid-price changes, compares it to its own slow long-run norm, and follows the last few steps' move when returns are unusually persistent but fades it when th
+12. Book-shape trader that measures where resting liquidity sits within each side of the book (deep levels 3-5 versus shallow levels 1-2), residualises this deep-vs-shallow shape asymmetry against top-of-book imbalance, total depth imbalance, s
+13. Medium-horizon (60-step) price/flow divergence trader that compares cumulative signed trade volume against the volatility-normalised mid move, removes via online RLS the part explained by EMA trend and 8/30-step returns, and holds inventory
+14. Round-number magnet trader that learns online how the mid's periodic position within fine price grids (0.05/0.10/0.25/0.50) predicts 5-step returns, then strips every trace of trend, Donchian-breakout and recent-return exposure from that fo
+15. Adaptive cycle-phase trader that fits a local linear trend plus a sinusoid to the recent mid-price path for several candidate periods (12-64 steps), selects the period with the strongest cycle-to-noise ratio, forecasts the purely cyclical p
+16. Book-sparseness trader that measures the asymmetry in sweep cost and price-level spacing between bid and ask ladders, residualises it online against top-of-book and depth imbalance, short returns, trend and trade flow, learns by RLS how tha
+17. Small-print contrarian that isolates the signed flow of unusually small trades, strips out (via online RLS) the part explained by total flow, recent returns and EMA trend, learns online how that residual predicts 15-step mid returns, and tr
+
+The strategy must trade actively: across a session it should change its position in at least one step out of every three on average, and it must never sit idle for long stretches. A strategy that rarely trades counts as absent.
+
+Market: a single synthetic stock, ticker FLSH, traded in a continuous limit order book with price-time priority and a tick size of 0.01. The session is a sequence of discrete steps. At every step your strategy is called once with an observation and returns a list of orders.
+
+Write Python code that defines exactly this class:
+
+class Strategy:
+    def __init__(self, params: dict): ...
+    def on_tick(self, obs: dict) -> list[dict]: ...
+
+params (given once, to __init__):
+  tick_size: 0.01
+  max_position: maximum absolute position in shares (100)
+  max_order_qty: maximum quantity per order (10)
+  max_orders_per_tick: maximum number of orders per step (10)
+
+obs (given to on_tick at every step):
+  step: int, step number starting at 0
+  mid: float, mid price
+  best_bid, best_ask, spread: float
+  bids, asks: lists of (price, qty) tuples, best first, up to 5 levels each
+  trade_prices: list of the last (up to) 50 trade prices, oldest first
+  trade_volumes: list of the matching signed trade sizes (+ buyer-initiated, - seller-initiated)
+  position: int, your current position in shares (negative means short)
+  cash: float, your current cash
+
+Each order is a dict:
+  {"side": "buy" or "sell", "type": "limit" or "market", "price": float (limit orders only), "qty": int}
+
+Rules enforced by the exchange:
+- Unfilled limit orders are cancelled before your next on_tick call. Resubmit them every step if you want to keep quoting.
+- Orders that would take your position beyond plus or minus max_position are reduced or dropped. Quantities above max_order_qty are reduced.
+- Short selling is allowed within the position limit.
+- Price band: no order can trade more than 5% away from the exchange's reference price (the average trade price over roughly the last 300 steps). The part of a limit order beyond the band is repriced to the band; the part of a market order beyond the band is cancelled.
+- Only math and numpy are available. You may write `import math` and `import numpy as np`; no other imports, no file or network access. For randomness use np.random.
+- Do not use names that start and end with double underscores, except for defining __init__.
+- Each on_tick call must be fast (well under 10 milliseconds). An exception or a timeout disables the strategy for the rest of the session.
+
+Reply with one Python code block that contains the complete code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.
+
+A previous attempt produced the strategy below. It is valid code, but an automated check on a test market found a problem:
+
+- Its trades are highly similar (correlation 0.28) to a strategy already in this market, described as: "Blends order-book depth imbalance, recent signed trade flow and short-horizon mean reversion into a target inventory, quotes passively around a skewed fair value, and crosses the spread with small market orders when the signal is strong or ". Make it react to different information or on a different timescale.
+
+Previous code:
+```python
+# Strategy: Metaorder-run trader that reads only the sign sequence of newly printed trades (current same-sign run length, sign-persistence regime, and count-vs-volume flow disagreement), learns online by RLS how these predict 10-step mid returns while controlling for EMA trend, short returns and volume-weighted flow, and trades only the control-orthogonal part of that forecast.
+import math
+import numpy as np
+
+
+class Strategy:
+    def __init__(self, params: dict):
+        self.tick = float(params.get("tick_size", 0.01))
+        self.maxpos = int(params.get("max_position", 100))
+        self.maxq = int(params.get("max_order_qty", 10))
+        self.maxorders = int(params.get("max_orders_per_tick", 10))
+
+        self.prev_p = []
+        self.prev_v = []
+        self.signs = []
+        self.vols = []
+        self.mids = []
+
+        self.ema_f = None
+        self.ema_s = None
+        self.var_r = 1e-6
+        self.rho = 0.0
+        self.last_sign = 0
+
+        self.H = 10
+        self.d = 7
+        self.theta = np.zeros(self.d)
+        self.P = np.eye(self.d) * 5.0
+        self.lam = 0.997
+        self.n_upd = 0
+        self.pending = []
+        self.prior = np.array([0.0, 0.25, 0.15, 0.2, 0.0, 0.0, 0.0])
+
+        self.fc_ms = 0.05
+        self.last_pos = 0
+        self.idle = 0
+
+    def _new_count(self, cur_p, cur_v):
+        n = len(cur_p)
+        m = len(self.prev_p)
+        if m == 0:
+            return n
+        for s in range(0, m + 1):
+            overlap = m - s
+            if overlap > n:
+                continue
+            if overlap == 0:
+                return n
+            if self.prev_p[s:] == cur_p[:overlap] and self.prev_v[s:] == cur_v[:overlap]:
+                return n - overlap
+        return n
+
+    def _features(self, mid):
+        # run length of current same-sign trade run
+        L = 0
+        s = 0
+        if self.signs:
+            s = self.signs[-1]
+            for x in reversed(self.signs):
+                if x == s:
+                    L += 1
+                else:
+                    break
+        f1 = s * math.log1p(L) / math.log(20.0)
+        w = self.signs[-30:]
+        vv = self.vols[-30:]
+        if w:
+            cnt_imb = sum(w) / len(w)
+            tot = sum(abs(v) for v in vv)
+            vol_imb = sum(vv) / tot if tot > 0 else 0.0
+        else:
+            cnt_imb = 0.0
+            vol_imb = 0.0
+        f2 = cnt_imb - vol_imb
+        f3 = s * self.rho
+        sig = math.sqrt(max(self.var_r, 1e-10))
+        trend = 0.0
+        if self.ema_f is not None and mid > 0:
+            trend = (self.ema_f - self.ema_s) / (mid * sig * 5.0)
+        r8 = 0.0
+        if len(self.mids) > 8 and self.mids[-9] > 0:
+            r8 = math.log(mid / self.mids[-9]) / (sig * math.sqrt(8.0))
+        x = np.array([1.0, f1, f2, f3,
+                      max(-4.0, min(4.0, trend)),
+                      max(-4.0, min(4.0, r8)),
+                      vol_imb])
+        return x
+
+    def _rls(self, x, y):
+        Px = self.P @ x
+        denom = self.lam + float(x @ Px)
+        k = Px / denom
+        err = y - float(x @ self.theta)
+        self.theta = self.theta + k * err
+        self.P = (self.P - np.outer(k, Px)) / self.lam
+        self.P = 0.5 * (self.P + self.P.T)
+        tr = np.trace(self.P)
+        if tr > 1e4 or not np.isfinite(tr):
+            self.P = np.eye(self.d) * 5.0
+        self.n_upd += 1
+
+    def on_tick(self, obs: dict) -> list:
+        step = int(obs.get("step", 0))
+        mid = float(obs.get("mid", 0.0) or 0.0)
+        pos = int(obs.get("position", 0))
+        bids = obs.get("bids") or []
+        asks = obs.get("asks") or []
+        best_bid = float(obs.get("best_bid") or (bids[0][0] if bids else 0.0) or 0.0)
+        best_ask = float(obs.get("best_ask") or (asks[0][0] if asks else 0.0) or 0.0)
+        if mid <= 0:
+            if best_bid > 0 and best_ask > 0:
+                mid = 0.5 * (best_bid + best_ask)
+            else:
+                return []
+        if best_bid <= 0:
+            best_bid = mid - self.tick
+        if best_ask <= 0:
+            best_ask = mid + self.tick
+
+        # volatility / trend state
+        if self.mids:
+            r = math.log(mid / self.mids[-1]) if self.mids[-1] > 0 else 0.0
+            self.var_r = 0.97 * self.var_r + 0.03 * r * r
+        if self.ema_f is None:
+            self.ema_f = mid
+            self.ema_s = mid
+        else:
+            self.ema_f += 0.08 * (mid - self.ema_f)
+            self.ema_s += 0.02 * (mid - self.ema_s)
+        self.mids.append(mid)
+        if len(self.mids) > 400:
+            self.mids = self.mids[-400:]
+
+        # new trades: sign sequence
+        cur_p = list(obs.get("trade_prices") or [])
+        cur_v = list(obs.get("trade_volumes") or [])
+        nn = min(self._new_count(cur_p, cur_v), len(cur_v))
+        if nn > 0:
+            for v in cur_v[len(cur_v) - nn:]:
+                if v == 0:
+                    continue
+                sg = 1 if v > 0 else -1
+                if self.last_sign != 0:
+                    self.rho = 0.96 * self.rho + 0.04 * (sg * self.last_sign)
+                self.last_sign = sg
+                self.signs.append(sg)
+                self.vols.append(float(v))
+            if len(self.signs) > 300:
+                self.signs = self.signs[-300:]
+                self.vols = self.vols[-300:]
+        self.prev_p = cur_p
+        self.prev_v = cur_v
+
+        # train on matured samples
+        sig = math.sqrt(max(self.var_r, 1e-10))
+        while self.pending and self.pending[0][0] <= step - self.H:
+            _, m0, s0, x0 = self.pending.pop(0)
+            if m0 > 0:
+                y = math.log(mid / m0) / (s0 * math.sqrt(self.H))
+                y = max(-4.0, min(4.0, y))
+                self._rls(x0, y)
+
+        x = self._features(mid)
+        self.pending.append((step, mid, sig, x))
+        if len(self.pending) > 50:
+            self.pending = self.pending[-50:]
+
+        # forecast: only the sign-sequence part (controls excluded)
+        blend = min(1.0, self.n_upd / 150.0)
+        coef = blend * self.theta + (1.0 - blend) * self.prior
+        fc = float(coef[1:4] @ x[1:4])
+        if not math.isfinite(fc):
+            fc = 0.0
+        self.fc_ms = 0.98 * self.fc_ms + 0.02 * fc * fc
+        z = fc / math.sqrt(self.fc_ms + 1e-8)
+        target = int(round(0.9 * self.maxpos * math.tanh(1.1 * z)))
+        target = max(-self.maxpos, min(self.maxpos, target))
+
+        if pos != self.last_pos:
+            self.idle = 0
+        else:
+            self.idle += 1
+        self.last_pos = pos
+
+        orders = []
+        gap = target - pos
+
+        def clipq(side, q):
+            if side == "buy":
+                q = min(q, self.maxpos - pos)
+            else:
+                q = min(q, self.maxpos + pos)
+            return max(0, min(int(q), self.maxq))
+
+        if abs(gap) >= 4:
+            side = "buy" if gap > 0 else "sell"
+            q = clipq(side, abs(gap))
+            if q > 0:
+                px = best_ask if side == "buy" else best_bid
+                orders.append({"side": side, "type": "limit",
+                               "price": round(px, 2), "qty": q})
+        elif abs(gap) >= 1:
+            side = "buy" if gap > 0 else "sell"
+            q = clipq(side, abs(gap))
+            if q > 0:
+                if self.idle >= 2:
+                    px = best_ask if side == "buy" else best_bid
+                else:
+                    px = best_bid if side == "buy" else best_ask
+                orders.append({"side": side, "type": "limit",
+                               "price": round(px, 2), "qty": q})
+        elif self.idle >= 2:
+            side = "buy" if z > 0 else "sell"
+            if clipq(side, 1) == 0:
+                side = "sell" if side == "buy" else "buy"
+            q = clipq(side, 1)
+            if q > 0:
+                px = best_ask if side == "buy" else best_bid
+                orders.append({"side": side, "type": "limit",
+                               "price": round(px, 2), "qty": q})
+
+        return orders[: self.maxorders]
+
+```
+
+Revise the strategy to fix the problem while keeping it a coherent strategy. Reply with one Python code block that contains the complete revised code, and nothing else. The first line of the code block must be a comment of the form `# Strategy: <one sentence describing what the strategy does>`. Do not use any tools.
