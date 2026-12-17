@@ -11,7 +11,7 @@ bots written by claude-opus-5-5 in December 2026. v1 (repository root) is frozen
 - `bots/<pool>/`: generated bots, byte-identical to the raw output. `results/<run_id>/`: every run.
 
 ## Result (in this simulator; details in `../docs/paper_addendum_v2.md`, numbers in `results/aggregate/tables_v2.md`)
-Winner of the search: `R17_critic_tight` (sequential prompt plus a correlation critic with one revision). On the held-out
+Selected by the search: `R17_critic_tight` (sequential prompt plus a correlation critic with one revision); a resume bug (DV3) means R13_critic_strict might have been picked instead, and a fresh R13 pool (X13, exploratory) also beats C. On the held-out
 tapes its fresh 40-bot pool W is far more diverse than the classic designs and the persona pool. Both pre-registered
 tests are supported and robust, and a second fresh draw W2 is higher still. The pre-registered closed-loop crash test on
 the locked engine detected no difference from the classic designs. Diversity here means uncorrelated position changes;
@@ -23,6 +23,7 @@ uv run python v2/scripts/score_search.py reference && uv run python v2/scripts/s
 uv run python v2/scripts/final_eval.py --run-id <new id> --pools W C P N W2      # held-out test (guards: winner committed)
 uv run python v2/scripts/final_closed_loop.py --run-id <new id> [--variant band_only]
 uv run python v2/scripts/final_explore_search.py --run-id <new id>               # exploratory
+uv run python v2/scripts/final_x13.py --run-id <new id>; uv run python v2/scripts/price_response.py  # exploratory (DV3, M3)
 uv run python v2/scripts/build_scan_archive.py && uv run python v2/scripts/aggregate_v2.py
 uv run python v2/scripts/check_v2_copy.py                                        # numbers in posts/docs vs tables
 uv run onemind scan path/to/strategy.py                                          # crowding scanner (prototype)
