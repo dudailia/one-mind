@@ -131,14 +131,14 @@ W2 in the closed loop is an exploratory addition (pre-registered closed-loop poo
 
 ## Call budget (v2/generation/raw/calls.jsonl)
 
-Total v2 calls: 581 of 700 authorized.
+Total v2 calls: 582 of 700 authorized.
 
 | phase | calls | of which usage-limit replies |
 |---|---|---|
 | search | 443 | 70 |
 | final W | 72 | 0 |
 | final W2 | 63 | 5 |
-| final X13 | 3 | 0 |
+| final X13 | 4 | 0 |
 
 ## Exploratory diagnostics of run `final` (from its saved stats and positions)
 
@@ -170,6 +170,44 @@ Search score with the lost first attempt (unrevised) in place of the redrawn slo
 
 - R17_critic_tight (R17_critic_tight_s08, lost call 384): 0.8443 -> 0.7904
 - R16_critic_structured (R16_critic_structured_s10, lost call 385): 0.6842 -> 0.6708
+
+## Exploratory — do the bots' trades respond to prices? (run `price-response`; scan tapes 7000–7009)
+
+Per active bot: largest abs correlation of its 10-step position change with the mid return of the previous, same or next bin; median over the pool's active bots. Noise floor: same statistic with randomized signs.
+
+| pool | active bots | median max abs price corr | median abs next-bin corr | noise floor |
+|---|---|---|---|---|
+| A1 | 18 | 0.122 | 0.024 | 0.023 |
+| A2 | 19 | 0.088 | 0.023 | 0.026 |
+| A3 | 20 | 0.266 | 0.023 | 0.019 |
+| C | 40 | 0.249 | 0.047 | 0.023 |
+| N | 40 | 0.189 | 0.021 | 0.020 |
+| P | 33 | 0.116 | 0.023 | 0.026 |
+| P2 | 33 | 0.115 | 0.030 | 0.018 |
+| PH | 13 | 0.118 | 0.012 | 0.016 |
+| PS | 20 | 0.193 | 0.029 | 0.019 |
+| R01_persona_active | 15 | 0.369 | 0.030 | 0.019 |
+| R02_plain_active | 16 | 0.154 | 0.024 | 0.021 |
+| R03_taxonomy | 15 | 0.343 | 0.039 | 0.019 |
+| R04_channel | 15 | 0.320 | 0.043 | 0.015 |
+| R05_horizon | 16 | 0.204 | 0.046 | 0.019 |
+| R06_sequential | 16 | 0.243 | 0.023 | 0.018 |
+| R07_critic | 16 | 0.174 | 0.027 | 0.016 |
+| R08_factorial | 14 | 0.270 | 0.045 | 0.025 |
+| R09_persona_constraints | 13 | 0.304 | 0.021 | 0.015 |
+| R10_crowd_aware | 16 | 0.271 | 0.010 | 0.016 |
+| R11_critic_horizon | 16 | 0.157 | 0.030 | 0.013 |
+| R12_seq_horizon | 13 | 0.193 | 0.033 | 0.013 |
+| R13_critic_strict | 16 | 0.126 | 0.022 | 0.023 |
+| R14_persona_seq_horizon | 16 | 0.273 | 0.024 | 0.022 |
+| R15_seq_channel_horizon | 16 | 0.264 | 0.029 | 0.017 |
+| R16_critic_structured | 16 | 0.225 | 0.034 | 0.020 |
+| R17_critic_tight | 16 | 0.130 | 0.018 | 0.013 |
+| R18_seq_horizon_guarded | 16 | 0.300 | 0.049 | 0.016 |
+| R19_seq_structured | 16 | 0.309 | 0.029 | 0.022 |
+| R20_seq_horizon_structured | 16 | 0.245 | 0.042 | 0.019 |
+| W | 40 | 0.114 | 0.022 | 0.018 |
+| W2 | 40 | 0.073 | 0.014 | 0.020 |
 
 ## Phase 19 — crowding scanner (research prototype; run `scan-archive`; scan tapes 7000–7009)
 

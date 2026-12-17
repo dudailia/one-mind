@@ -296,6 +296,21 @@ def x13(L: list[str]) -> dict | None:
     return {"dv3": d3, "x13": e}
 
 
+def price_response(L: list[str]) -> dict | None:
+    e = load(R / "price-response" / "summary.json")
+    if not e:
+        return None
+    L += ["## Exploratory — do the bots' trades respond to prices? (run `price-response`; scan tapes 7000–7009)", "",
+          "Per active bot: largest abs correlation of its 10-step position change with the mid return of the previous, same "
+          "or next bin; median over the pool's active bots. Noise floor: same statistic with randomized signs.", "",
+          "| pool | active bots | median max abs price corr | median abs next-bin corr | noise floor |", "|---|---|---|---|---|"]
+    for p, v in e["pools"].items():
+        L.append(f"| {p} | {v['n_active']} | {v['median_max_abs_price_corr']:.3f} | {v['median_abs_next_bin_corr']:.3f} | "
+                 f"{v['noise_floor_median']:.3f} |")
+    L.append("")
+    return e
+
+
 def scanner(L: list[str]) -> dict | None:
     a = load(R / "scan_archive" / "archive.json")
     s = load(R / "scan_archive" / "scans.json")
@@ -345,12 +360,13 @@ def main() -> None:
     dg = diagnostics(L)
     ex = explore_search(L)
     xs = x13(L)
+    prr = price_response(L)
     sc = scanner(L)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tables_v2.md").write_text("\n".join(L) + "\n")
     SITE.mkdir(parents=True, exist_ok=True)
     doc = {"model": "claude-opus-5-5", "models_reported": models_reported(), "generated_month": "December 2026",
-           "phase15": p15, "search": se, "final": fi, "final_diagnostics": dg, "budget": bu, "explore_search": ex, "dv3": xs,
+           "phase15": p15, "search": se, "final": fi, "final_diagnostics": dg, "budget": bu, "explore_search": ex, "dv3": xs, "price_response": prr,
            "scanner_summary": sc and {k: v for k, v in sc.items() if k != "bots"}}
     (SITE / "v2.json").write_text(json.dumps(clean(doc), indent=1, allow_nan=False))
     if sc:
