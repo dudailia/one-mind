@@ -131,7 +131,8 @@ export function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void 
   });
   const ay = H - 20;
   s += `<line class="axis" x1="${x.range()[0]}" x2="${x.range()[1]}" y1="${ay}" y2="${ay}"/>`;
-  for (const t of ticks) s += `<text x="${x(t)}" y="${ay + 16}" text-anchor="middle">${esc(o.tick(t))}</text>`;
+  // Edge labels anchored inward so none is clipped at the drawing's edge (critique v2-1, fix 6: "0.0" on phones).
+  for (const t of ticks) s += `<text x="${x(t)}" y="${ay + 16}" text-anchor="${x(t) < 18 ? 'start' : x(t) > W - 18 ? 'end' : 'middle'}">${esc(o.tick(t))}</text>`;
   // One caption, at the text column (critique round 2, SHOULD-6): the axis note leads the source caption.
   s += `</svg>`;
   el.innerHTML = s;

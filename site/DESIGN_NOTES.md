@@ -867,3 +867,75 @@ instead of their plate). No motion added. Console: clean apart from 404s in a ta
 Screenshots: `screenshots/iter8/` (`v2-1440-light`, `v2-1440-dark`, `v2-390-light`, `v2-390-dark`, `scanner-1440-light`,
 `scanner-1440-dark`, `scanner-390-light`, `scanner-390-dark`, `entry-1440-light`, `entry-1440-dark`, `entry-390-dark`,
 details `v2-390-light-p15`, `v2-390-light-board`, `v2-390-dark-sim`, drafts `draft-*`, and FIXTURE mocks).
+
+## Iteration 9 (17 Dec 2026): critique round v2-1 (Part 2 page and scanner)
+
+Inputs: `CRITIQUE.md` "Round v2-1" and the lead's decisions on it; the lead also changed crowding in v2/scan.py
+(same-side bots only; counterparties become a separate mirror score) and added run ids and model fields to v2.json.
+No new tokens, no new motion. The one device (the pit badge) now appears where it is earned on both pages.
+
+### What changed, by critique item
+1. **Leaderboard (honesty 1, lead decision).** Part 1's 40-bot reference ticks are gone from the 16-bot axis, and so
+   are the fifteen "round N" tags (only "winner" will tag a row). The caption says how many recipes met the activity
+   floor (from `floor_met`) and that part 1's pools are not drawn because this score falls as a pool grows, so the only
+   like-for-like comparison with the classic designs is the held-out test. Heading: "The search (not a test)". Source
+   line prints `search.run_id` and `search.tapes` in place of a folder path.
+2. **Scanner crowding (honesty 2, lead's new definition).** Lede: the crowd is the bots whose trading moves *with* the
+   chosen bot (correlation above +0.5, cut parsed from the data); bots below −0.5 are counterparties, counted separately
+   as the mirror score. The rug caption is built from `crowding`, `n_similar`, `mirror`, `n_mirror`; the explanation's
+   own crowding sentences are no longer printed, so each count appears once (remove 3). The neighbour list is titled
+   "The five bots most tied to it, with it or against it", and each row says "trades with it" or, in italics, "trades
+   against it". With the sign named, the paired traces now read: the against-panels are visibly mirrored.
+3. **Status at the top (honesty 3).** `#v2` prints "The held-out test has not run yet. Below: the simulator check, and the
+   search so far (fifteen recipes, not a test)." under the h1, generated from `final === null` and the recipe count. The
+   story-page entry gets "The held-out test has not run yet." from a lazy v2.json read (`main.ts`, near the section only,
+   7.8 KB gz, cached for `#v2`). Both disappear once `final` exists. Plain bold sans, no callout box.
+4. **Phase 15 (honesty 4).** Title "First, change the simulator (exploratory)". New clause from the same fields: "Part of
+   that gap closed from below: classic markets were also further from value than in part 1 (2.3% to 3.5%; more than 5%
+   off value in 9 of 50 seeds)." Part 1 is printed from `e2.json comparisons.P-C.max_dev` as "+9.0 points (95% CI 5.5 to
+   12.8)", the story page's precision; every Phase 15 difference is now one decimal. The "Persona bots without SPQ" row
+   carries SPQ's badge, linked to its page (as the H3 chart does). Phones: label on one line, values on the next (the
+   one-line form ran off the edge at 360).
+5. **Scanner archive (honesty 5 and 6).** A line under the lede, generated: archive run id; "a provisional archive with no
+   build date or commit recorded" while `built_at` is null (date and commit once present); which pools it holds (from
+   `pools`, falling back to the bots); and which scored search recipes it has not scanned, read from v2.json ("Not
+   scanned yet: search recipes R11 to R15, including the search's current top scorer (R13 critic strict)."). The source
+   caption prints the run id, not a folder.
+6. **Phone scanner.** The detail now comes first in the DOM and on screen; on wide screens CSS places the picker in the
+   left column. Below 900 px there is no inner scroll box: the list shows 8 rows and a "Show all 420 bots" button. The
+   models line moved to the foot with the source caption, so the detail starts about 400 px higher at 390.
+   Clipped edge labels: exposure axis ends anchored inward (the "−0.8" keeps its minus), same for the Phase 15 axis and
+   `intervalChart` (shared; it only changes labels that would have been clipped).
+7. **Keyboard and contrast.** The bot list is one tab stop (roving tabindex): Up/Down move, Home/End jump (and expand
+   the phone list), Enter opens the bot and focus goes to its heading. A visually hidden hint describes this. Checked by
+   script: one `tabindex=0` link of 420 at 1440 and 390. The chosen row's summary and score are `--ink` (about 10:1 on
+   the `--diff` tint in both modes). Fixing this exposed a bug: the visually hidden badge letters inside list links
+   escaped the scroll box and made the page 24,000 px tall; the links are now positioned.
+8. **Badges where earned.** 36 px badges beside card-pool bots in the list and in neighbour rows; default bot is the most
+   crowded bot written for a persona card (say so in a caption above the heading). A generated sentence when a neighbour
+   is the same persona card written in another session, e.g. on SPQ P40: "Its own persona card, written again in another
+   session, is neighbour 3 (persona replication pool, correlation +0.69)." The neighbour row adds "its own persona card".
+9. **Final-state template.** Heading built from an H4 x H5 table (`finalHeading`), so a null H4 heading carries H5 the same
+   way a win does (the iteration 8 regex only matched the win sentence). Qualifiers on a supported H4 are short: "…, but
+   only by spreading its trading more evenly, and not under every robustness check." Heading measure widened from 40ch
+   to the text measure: the qualified win is 4 lines at 1440 (was 7), the null 3. Closed-loop tables: units moved to the
+   column header ("Minus classic, points (95% CI)"), cells are "+1.0 (0.0 to 2.0)", the interval drops to its own line
+   below 560 px, and the table title is a paragraph that wraps instead of a caption that ran off the edge. Pending copy:
+   "A null result will appear here, in the same place and type as a win." Stale fixture renders regenerated (the iter8
+   null file is overwritten with the current render).
+10. **Naming.** One scheme on both pages: "R01 persona active, bot 3"; pool "Part 2 search batch R01 persona active";
+   card-pool bots "SPQ P40 (persona replication)"; part 1 pools "(part 1)". Bot keys inside the data's explanation
+   sentence are shown under the same names ("Closest archived bot: A301 from the plain + be original pool"); numbers are
+   untouched. The rug marks the pile at zero with a heavier tick and "169 at 0", and the caption says "169 of the 388
+   active bots score exactly 0".
+
+### Not changed, and why
+- The scanner keeps its master-detail structure (generic 4). The lead's list targeted phone order, tab stops and
+  badges; those are fixed, and the detail-first order already removes the admin-panel feel on phones.
+- The win heading is still four lines at 1440: the pre-registered qualifiers must stay in the heading.
+- The trace panels still show a whole tape downsampled to 100 points (the data's resolution).
+
+### Checks
+Build passes check-dist: JS 79.5 KB gz total; initial 52.8 KB; lazy chunks v2 10.8, scanner 8.0. CSS 7.4 KB.
+Console: 0 errors, 0 warnings on every route, width and mode shot. No horizontal overflow at 360 on `#v2`,
+`#scanner/P/P40` or the story page. Screenshots in `screenshots/iter9/`.

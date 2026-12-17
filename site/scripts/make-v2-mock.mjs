@@ -15,6 +15,7 @@ const win = variant === 'win';
 const pool = (neff_w, kish, act) => ({ neff_w, kish, ratio: neff_w / kish, median_activity: act, neff_w_ci95: [neff_w - 1, neff_w + 1], n_slots: 40, n_valid: 40, idle_by_reason: { clock: 1 } });
 real.final = {
   run_id: 'FIXTURE',
+  tapes: 'FIXTURE held-out tapes',
   guards: { winner: 'R07_critic', head: 'FIXTURE', binding_changed_since_lock: [] },
   pools: { W: pool(win ? 12 : 8, 20, 3000), C: pool(8, 24, 1500), P: pool(5, 9, 60), N: pool(3, 39, 4000) },
   primary: {
@@ -38,12 +39,14 @@ real.final = {
     overfitting_check: { winner_search_score: 0.7, W_heldout_score: 0.5 },
   },
   'final-cl': {
+    run_id: 'FIXTURE-cl',
     label: 'locked v2 engine',
     aggregate: { W: { max_dev_mean: 0.04 }, C: { max_dev_mean: 0.03 }, P: { max_dev_mean: 0.04 }, N: { max_dev_mean: 0.07 }, none: { max_dev_mean: 0.015 } },
     vs_C: { 'W-C': { point: 0.01, ci95: [0, 0.02] }, 'P-C': { point: 0.01, ci95: [-0.01, 0.02] }, 'N-C': { point: 0.04, ci95: [0.03, 0.05] }, 'none-C': { point: -0.02, ci95: [-0.03, -0.01] } },
     neff_w: { W: { neff_w: 9 }, C: { neff_w: 7 }, P: { neff_w: 4 }, N: { neff_w: 3 } },
   },
   'final-cl-band': {
+    run_id: 'FIXTURE-cl-band',
     label: 'band-only variant (exploratory)',
     aggregate: { W: { max_dev_mean: 0.03 }, C: { max_dev_mean: 0.02 }, P: { max_dev_mean: 0.035 }, N: { max_dev_mean: 0.03 }, none: { max_dev_mean: 0.015 } },
     vs_C: { 'W-C': { point: 0.01, ci95: [0, 0.02] }, 'P-C': { point: 0.015, ci95: [0.01, 0.02] }, 'N-C': { point: 0.01, ci95: [0, 0.02] }, 'none-C': { point: -0.005, ci95: [-0.01, 0] } },

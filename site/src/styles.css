@@ -1979,7 +1979,7 @@ p .tag:first-child,
 .verdict h3 {
   font-size: 1.5rem;
   line-height: 1.25;
-  max-width: 40ch;
+  max-width: var(--measure);
   text-wrap: pretty;
 }
 .verdict .lede {
@@ -2016,7 +2016,8 @@ p .tag:first-child,
 
 /* ---------- scanner ---------- */
 .scan-models {
-  margin-top: 4px;
+  margin-bottom: 0;
+  margin-top: clamp(28px, 4vw, 44px);
 }
 .scan-grid {
   display: grid;
@@ -2025,10 +2026,44 @@ p .tag:first-child,
   align-items: start;
   margin-top: clamp(20px, 3vw, 32px);
 }
+/* The detail is first in the DOM (phones read it first); on wide screens the picker sits in the left column. */
+.scan-grid > .scan-pick {
+  grid-column: 1;
+  grid-row: 1;
+}
+.scan-grid > .scan-detail {
+  grid-column: 2;
+  grid-row: 1;
+}
 @media (max-width: 900px) {
   .scan-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .scan-grid > .scan-pick,
+  .scan-grid > .scan-detail {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .scan-pick {
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+  }
+}
+.scan-pick-h {
+  font-size: 1.25rem;
+  margin: 0;
+}
+.scan-archive {
+  margin-top: 10px;
+  max-width: var(--measure);
+}
+.scan-default {
+  margin: 0 0 10px;
+}
+.scan-same {
+  margin: 12px 0 0;
+  max-width: var(--measure);
+  font-weight: 600;
 }
 .scan-pick {
   display: grid;
@@ -2085,12 +2120,39 @@ p .tag:first-child,
   border-bottom: 1px solid var(--rule-soft);
   overscroll-behavior: contain;
 }
+/* Phones and narrow tablets (critique v2-1, fix 6): no inner scroll box (a scroll trap on touch); the list shows its
+   first rows and a "Show all" button. The detail comes first in the DOM, so it is also first on screen. */
 @media (max-width: 900px) {
   .scan-list {
-    max-height: 300px;
+    max-height: none;
+    overflow: visible;
+  }
+  .scan-list.collapsed li:nth-child(n + 9) {
+    display: none;
+  }
+}
+.scan-more {
+  justify-self: start;
+  font: 600 0.9375rem/1.2 var(--sans);
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  min-height: 44px;
+  padding: 0 1em;
+  cursor: pointer;
+}
+.scan-more:hover {
+  background: var(--diff);
+}
+@media (min-width: 901px) {
+  .scan-more {
+    display: none;
   }
 }
 .scan-list a {
+  /* Positioned, so the visually hidden badge letters inside stay inside the scroll box (they made the page 24,000 px tall). */
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0 12px;
@@ -2107,6 +2169,11 @@ p .tag:first-child,
   border-left-color: var(--ink);
   background: var(--diff);
 }
+/* Iteration 9 (critique v2-1, fix 7): the chosen row's grey text measured 4.26:1 light / 3.88:1 dark on --diff. */
+.scan-list a[aria-current='true'] .sl-sum,
+.scan-list a[aria-current='true'] .sl-c {
+  color: var(--ink);
+}
 .scan-list a:focus-visible {
   outline-offset: -2px;
 }
@@ -2114,6 +2181,11 @@ p .tag:first-child,
   font-weight: 600;
   font-size: 0.9375rem;
   overflow-wrap: anywhere;
+}
+.sl-name .badge-solo,
+.nb-text .badge-solo {
+  vertical-align: -9px;
+  margin-right: 6px;
 }
 .sl-pool {
   font-weight: 400;
@@ -2216,6 +2288,13 @@ p .tag:first-child,
   stroke-width: 1;
   opacity: 0.32;
 }
+.scan-crowd .rug-zero {
+  stroke: var(--ink-2);
+  stroke-width: 3;
+}
+.scan-crowd text.zero-n {
+  font-size: 11px;
+}
 .scan-crowd .rug-me {
   stroke: var(--ink);
   stroke-width: 3;
@@ -2295,7 +2374,9 @@ p .tag:first-child,
 .nb-c {
   color: var(--ink-2);
   margin-left: 6px;
-  white-space: nowrap;
+}
+.nb-c.neg {
+  font-style: italic;
 }
 .nb-l {
   display: -webkit-box;
@@ -2333,4 +2414,44 @@ table.v2-table th[scope='row'] {
 }
 table.v2-table .ci-cell {
   color: var(--ink-2);
+}
+table.v2-table .ci-cell::before {
+  content: '(';
+}
+table.v2-table .ci-cell::after {
+  content: ')';
+}
+.v2-table-title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin: 18px 0 4px;
+  max-width: var(--measure);
+}
+/* Phones (critique v2-1, fix 9): the interval sits on its own line under the difference. */
+@media (max-width: 560px) {
+  table.v2-table .ci-cell {
+    display: block;
+    white-space: nowrap;
+  }
+  table.v2-table {
+    font-size: 0.8125rem;
+  }
+  table.v2-table th,
+  table.v2-table td {
+    padding-right: 8px;
+    white-space: normal;
+  }
+}
+/* The status line under the #v2 heading while the held-out test has not run (critique v2-1, fix 3). */
+.v2-status {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  max-width: var(--measure);
+  margin: 10px 0 22px;
+}
+.next-part .v2-status {
+  margin-top: 14px;
 }

@@ -268,3 +268,25 @@ Requests for the aggregate:
    pre-registration fixes to the same model).
 4. scanner.json explanations still use the old holding-time wording ("holding positions for about 1 steps"); v2/scan.py
    now writes "keeping a nonzero position unchanged for N steps on average". Regenerate scans.json and the aggregate.
+
+### Iteration 9 changes (v2.json and scanner.json)
+- `v2.json` top level: `model`, `models_reported` (preferred; joined with "and"), `generated_month`. `search.run_id` and
+  `search.tapes` are printed in the leaderboard caption; `final.run_id`, `final.tapes` and `final["final-cl" |
+  "final-cl-band"].{run_id, tapes}` likewise (directory names are only a fallback). The leaderboard no longer reads
+  `search.reference` for ticks; it reads `reference.C.n_slots` (part 1's pool size, for the "not drawn" sentence) and
+  each recipe's `floor_met`. `final === null` drives the "has not run yet" status line on `#v2` and on the story page's
+  part 2 entry. The held-out heading is chosen from the H4 x H5 label pair (`finalHeading` in src/v2.ts); qualifier and
+  fragility clauses are added to a supported H4 only.
+- `scanner.json` top level: `run_id` (printed), `built_at` and `git_head` (null = "provisional archive" note), `pools`
+  (list of pool ids; null = derived from the bots). Per bot: `crowding` and `n_similar` count SAME-SIDE bots only;
+  `mirror` and `n_mirror` count bots below the negative cut and are shown separately. The cut is parsed from the
+  explanation ("correlation above 0.5"). The explanation's sentences before "Crowding score" are printed with bot keys
+  shown as display names; its crowding sentences are replaced by a caption built from the four fields above. Pools whose
+  label starts "v2 search: <recipe>" or "v2 final: <recipe>" are named "Part 2 search batch <recipe>" / "Part 2 held-out
+  pool, recipe <recipe>"; the archive line lists `v2.json` search recipes that the archive has not scanned.
+
+Requests for the aggregate (iteration 9):
+5. The explanation still ends with the crowding sentences; the site drops them for display. If they are kept, keep the
+   "Crowding score" lead so the split still works.
+6. Neighbours are ranked by |correlation|, so a bot's "closest archived bot" in the explanation can be a counterparty in
+   principle; the site labels each neighbour "trades with it" / "trades against it" by sign.
