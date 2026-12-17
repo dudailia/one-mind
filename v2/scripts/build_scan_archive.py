@@ -81,7 +81,13 @@ def collect() -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--run-id", default="scan-archive")
+    ap.add_argument("--rescan-only", action="store_true",
+                    help="recompute scans.json from the existing archive (no replays), e.g. after a wording change")
     a = ap.parse_args()
+    if a.rescan_only:
+        write_scans(np.load(ARCHIVE / "archive.npz")["X"], json.loads((ARCHIVE / "archive.json").read_text())["bots"])
+        return
     bots = collect()
     jobs = [(b["key"], (ROOT / b["file"]).read_text()) for b in bots]
     with get_context("spawn").Pool(a.workers, initializer=_init) as pool:
@@ -93,7 +99,18 @@ def main() -> None:
         b.update(fingerprint=fp, activity=fp["activity"], idle_reason=fp["idle_reason"])
     ARCHIVE.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(ARCHIVE / "archive.npz", X=X)
-    (ARCHIVE / "archive.json").write_text(json.dumps({"scan_tapes": SCAN_SEEDS, "bin_size": 10, "bots": bots}, indent=1))
+    import datetime
+    import subprocess
+
+    head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    meta = {"run_id": a.run_id, "built_at": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"),
+            "git_head": head, "pools": sorted({b["pool"] for b in bots})}
+    (ARCHIVE / "archive.json").write_text(json.dumps({**meta, "scan_tapes": SCAN_SEEDS, "bin_size": 10, "bots": bots},
+                                                     indent=1))
+    write_scans(X, bots)
+
+
+def write_scans(X: np.ndarray, bots: list[dict]) -> None:
     from v2.scan import Fingerprint
 
     scans = {}

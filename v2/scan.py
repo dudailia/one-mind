@@ -9,7 +9,8 @@ reports:
   signals (short momentum, long trend, order flow, touch imbalance, spread);
 - its nearest neighbours among every archived bot (v1 and v2 pools), by correlation of binned position changes;
 - a crowding score: the share of the archive's trading (activity-weighted, active bots only) done by bots whose behavior
-  correlates with this one above 0.5, from 0 (nobody trades like it) to 100 (everyone does), with a plain-English summary.
+  correlates with this one above +0.5 (same side), from 0 (nobody trades like it) to 100 (everyone does); bots below
+  -0.5 (trading against it) are reported separately as a mirror score; with a plain-English summary.
 The archive (v2/results/scan_archive/archive.npz + archive.json) is built by v2/scripts/build_scan_archive.py.
 """
 
@@ -135,12 +136,16 @@ def neighbours_and_crowding(x: np.ndarray, X: np.ndarray, bots: list[dict], top:
     mask = np.array([b["key"] != exclude for b in bots])
     active = np.array([not b["idle_reason"] for b in bots]) & mask
     w = np.array([b["activity"] for b in bots]) * active
-    crowd = float(100 * w[np.abs(r) > CROWD_R].sum() / w.sum()) if w.sum() > 0 and x.std() > 0 else 0.0
+    ok = w.sum() > 0 and x.std() > 0
+    # crowding = same-side only (bots that buy when it buys); bots that mirror it are reported separately
+    crowd = float(100 * w[r > CROWD_R].sum() / w.sum()) if ok else 0.0
+    mirror = float(100 * w[r < -CROWD_R].sum() / w.sum()) if ok else 0.0
     order = [i for i in np.argsort(-np.abs(r)) if mask[i]][:top]
     near = [{"key": bots[i]["key"], "pool": bots[i]["pool"], "label": bots[i].get("label", ""),
              "summary": bots[i].get("summary", ""), "corr": float(r[i])} for i in order]
-    return {"crowding_score": crowd, "n_archive": int(mask.sum()), "n_active_archive": int(active.sum()),
-            "n_similar": int((np.abs(r[active]) > CROWD_R).sum()), "neighbours": near}
+    return {"crowding_score": crowd, "mirror_score": mirror, "n_archive": int(mask.sum()),
+            "n_active_archive": int(active.sum()), "n_similar": int((r[active] > CROWD_R).sum()) if ok else 0,
+            "n_mirror": int((r[active] < -CROWD_R).sum()) if ok else 0, "neighbours": near}
 
 
 def explain(fp: Fingerprint, nc: dict) -> str:
@@ -159,7 +164,10 @@ def explain(fp: Fingerprint, nc: dict) -> str:
     if n:
         s += f"Closest archived bot: {n['key']} (correlation {n['corr']:+.2f}). "
     s += (f"Crowding score {nc['crowding_score']:.0f}/100: {nc['n_similar']} of {nc['n_active_archive']} active archived "
-          f"bots trade like it (|correlation| > {CROWD_R}), weighted by how much they trade.")
+          f"bots trade on the same side as it (correlation above {CROWD_R}), weighted by how much they trade.")
+    if nc.get("n_mirror"):
+        s += (f" A further {nc['n_mirror']} trade against it (correlation below -{CROWD_R}; "
+              f"{nc['mirror_score']:.0f}/100 by the same weighting).")
     return s
 
 

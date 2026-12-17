@@ -37,9 +37,12 @@ def test_scan_finds_twin_and_scores_crowding(small):
     near = res["neighbours"][0]
     assert near["key"] in ("A/mom", "A/contra") and abs(near["corr"]) > 0.99  # identical or mirror image
     assert res["fingerprint"]["exposures"]["short_momentum"] > 0
-    # noise bot is idle in the archive: only mom and contra count; both are |r| ~ 1 -> crowding 100
-    assert res["n_active_archive"] == 2 and res["crowding_score"] == pytest.approx(100.0)
-    assert "Crowding score" in res["explanation"]
+    # noise bot is idle in the archive: only mom (same side, r ~ +1) and contra (mirror, r ~ -1) count;
+    # crowding counts same-side bots only, the mirror is reported separately
+    assert res["n_active_archive"] == 2 and res["n_similar"] == 1 and res["n_mirror"] == 1
+    assert res["crowding_score"] > 0 and res["mirror_score"] > 0
+    assert res["crowding_score"] + res["mirror_score"] == pytest.approx(100.0)
+    assert "Crowding score" in res["explanation"] and "trade against it" in res["explanation"]
 
 
 def test_scan_excludes_itself_and_reports_idle(small):

@@ -4,6 +4,167 @@ Newest round on top. Standard: `/DESIGN.md`. Honesty standard: `/CLAUDE.md` and 
 
 ---
 
+## Round v2-1 (Part 2 + scanner), 16 December 2026: commit 4f9ea9c (designer iteration 8)
+
+Scope: the `#v2` page (`src/v2.ts`), the crowding scanner (`#scanner`, `#scanner/<pool>/<id>`, `src/scanner.ts`) and the "Part 2: can we fix it?" entry section on the story page (`index.html`, between Results and Method). Everything else on the site was out of scope this round.
+
+Build: `npm run build` passes check-dist. JS is 76.6 KB gz in total: initial 52.6 KB, `v2` chunk 10.0 KB, `scanner` chunk 5.7 KB. `scanner.json` is 649 KB raw and is fetched only when the route opens. I served `dist/` with `vite preview` on port 4291. For the null fixture I also ran the dev server on 4292 (`?mock=v2`). Both are stopped. Console: 0 errors and 0 warnings on `#v2`, `#scanner`, `#scanner/P/P40` and the story page, at 1440 and 390, light and dark.
+
+Heights: `#v2` is 3,831 px at 1440 and 5,682 at 390. The scanner (default bot) is 2,121 at 1440 and 3,493 at 390.
+
+Screenshots in `site/screenshots/critique-v2-1/`:
+- **v2, full pages:** `v2-1440-light-full.png`, `v2-1440-dark-full.png`, `v2-390-light-full.png`, `v2-390-dark-full.png`, `v2-360-light-full.png`
+- **v2, details:** `v2-1440-light-fold.png`, `v2-390-light-fold.png`, `v2-1440-light-simchart.png`, `v2-1440-light-board.png`, `v2-390-light-v2-p15.png`, `v2-390-light-v2-board.png`, `v2-390-light-v2-final.png`, `v2-390-light-v2-hyp.png`, `v2-1440-light-focus-summary.png`, `v2-1440-light-recipes-open.png`
+- **Scanner, full pages:** `scanner-1440-light-full.png`, `scanner-1440-dark-full.png`, `scanner-390-light-full.png`, `scanner-390-dark-full.png`, `scanner-P40-{1440-dark,390-light,390-dark}-full.png`
+- **Scanner, details:** `scanner-1440-light-fold.png`, `scanner-390-light-fold.png`, `scanner-1440-light-P40.png`, `scanner-390-light-detail.png`, `scanner-390-light-picker.png`, `scanner-1440-light-focus.png`, `scanner-1440-light-focus-after-enter.png`
+- **Entry section:** `entry-1440-dark.png`, `entry-390-light.png`, `entry-390-dark.png`
+- **Final-test fixture (synthetic, dev only), re-rendered from the current build:** `FIXTURE-null-final-1440-light.png`, `FIXTURE-null-final-390-light.png`
+
+### Verdict in one paragraph
+Both pages are honest in their bones:
+- every number I checked traces to `v2.json`, `scanner.json`, `e1.json` or `e2.json`;
+- "in this simulator" is in both ledes;
+- the Phase 15 figure and the scanner say they are exploratory or not a test;
+- the pending state does not fake a result.
+
+They are also the least designed pages on the site. `#v2` is a 3,800 px research memo: three text sections and two dot plots, no badge anywhere, and nothing above the fold except prose (`v2-1440-light-fold.png`). The scanner is a stock master-detail admin panel (select, search box, segmented toggle, scrolling list, detail pane) with snake_case ids as headlines.
+
+There are three honesty problems that matter more than the look:
+- The search leaderboard visually shows 13 of 15 recipes beating the classic designs by 2 to 5 times. That comparison is not like-for-like, and the only warning is the margin caption.
+- The scanner calls anti-correlated bots ones that "trade like it".
+- Neither the page top nor the story-page entry says the answer does not exist yet.
+
+### The one memorable thing
+- **`#v2`: there isn't one.** The nearest candidate is the search leaderboard (`v2-1440-light-board.png`), and it is a generic forest plot with a grey "round 1/round 2" tag on every row. The pit badges, the site's one device, appear nowhere on the page, not even where they are earned: SPQ is named twice in the Phase 15 section, and the "Persona bots without SPQ" row has no badge. The H3 chart on the story page set that precedent in round 4.
+- **Scanner: the idea, not the picture.** "Pick a bot, see its crowd" is the best interaction idea on the site. The best moment in the data is hidden: SPQ P40's third-nearest neighbour is **SPQ P40 again**, the same persona card written in a different session (correlation +0.69, `scanner-1440-light-P40.png`). It is shown as an identical, confusing label, not as the point. The 64 px badge only appears when the selected bot is a card-pool bot, and the default bot (R01_persona_active_s03) is not one, so a first-time visitor sees no badge at all (`scanner-1440-light-fold.png`).
+- **The paired position traces** (ink against blue, five panels) are the scanner's signature figure. At about 300 px wide over a whole 5,000-step tape, for bots that hold positions for about 2 steps, they are two overlapping scribbles. You cannot see a −0.81 correlation in them (`scanner-1440-light-full.png`, rows 2 to 4).
+- **Entry section:** quiet and correctly placed, with two plain links and no arrows (`entry-1440-dark.png`, `entry-390-dark.png`). It does its job, except that it does not say the test is pending (fix 3).
+
+### Null vs win: same prominence?
+**Yes, structurally.** Both outcomes use the same `h3` in the same slot, at the same size (24 px at 1440, 20.8 px at 390). Both have the same verdict paragraphs, the same bolded labels, both charts and the same filled and hollow rule (`FIXTURE-null-final-1440-light.png` against `iter8/FIXTURE-v2-final-win-1440-light.png`). Three caveats:
+1. **`iter8/FIXTURE-v2-final-null-1440-light.png` is a stale render and should not be used as evidence.** Its closed-loop tables are unstyled, centred serif, and its pool caption starts with a lower-case "the fresh pool". The win fixture, shot 18 s later, has neither problem. My re-render from the current build (`FIXTURE-null-final-1440-light.png`) is styled correctly. Replace the iter8 file.
+2. **The null heading silently drops H5.** `finalSection` appends the H5 clause with a regex that ends in `independent traders than the classic designs$`. The null H4 sentence ends "more diverse than the classic designs", so the regex never matches. With H4 null and H5 supported, the null heading omits a positive result, while the win heading names both. This is not unfair to the null, but the two templates are asymmetric. Match on `than the classic designs$`.
+3. **The win heading is 7 lines of heading type** because both qualifiers are appended to it (round 4 made the same complaint about the H3 heading). The null heading is 3 lines. The win does not look *more important* for being longer, but it reads as a paragraph. Cap the heading at about 2 lines (wording in fix 9). The qualifiers must stay in the heading.
+
+### What looks generic
+1. **`#v2` above the fold is a memo** (`v2-1440-light-fold.png`, `v2-390-light-fold.png`). At 1440 the fold holds an h1, a 5-line lede, a three-row definition list and a 4-line grey caption. The right half of the screen is empty, and there is no figure or badge. A stranger gets the question in ten seconds but not the state of the answer.
+2. **The leaderboard's grey "round 1/round 2" tag on every row** (`v2-1440-light-board.png`). Rounds matter only for the winner rule, which the paragraph already explains. Fifteen tags turn the chart into a table of metadata.
+3. **The pending block's left-rule callout** (`v2-1440-light-full.png`, bottom). It is the blog "note" box. It is acceptable only because the real verdict uses the same box, which keeps parity.
+4. **The scanner as an admin panel** (`scanner-1440-light-fold.png`):
+   - a bordered select reading "All pools (420)";
+   - a bordered search input;
+   - an underline segmented control;
+   - a 300 px inner-scrolling list with right-aligned scores and a clipped last row;
+   - a detail pane.
+   It is the CRUD layout every generated dashboard uses.
+5. **Machine ids as headlines.** "R01_persona_active_s03" is set in the 2rem h2, with the meta line "V2 search: R01_persona_active." and neighbour links like "R10_crowd_aware_s03". The v2 page writes the same recipes as "R13 critic strict". There are two naming schemes for one thing (`scanner-1440-light-fold.png`, `v2-1440-light-board.png`).
+6. **The trace sparkline wall** (`scanner-1440-dark-full.png`): five identical scribble panels. It reads as texture.
+7. **The "What it trades on" factor bars** are a stock factor-exposure widget, and the labels sit far from their bars at 1440. This is acceptable but anonymous.
+
+There are no eyebrows, gradients, shadows, cards, "→" on buttons, monospace labels, scroll reveals or Signal red on any of the three surfaces. The only "→" is inside the Phase 15 value labels ("11.3% → 3.7%"). That is data notation, not a button, so it is acceptable. Caps appear only on badges.
+
+### What to remove
+1. **The three "reference pool" rows in the leaderboard** (classic 0.18, persona 0.01, plain prompt 0.09), as they stand. See fix 1.
+2. **The 15 "round N" tags** on the leaderboard rows. Keep "winner" once there is one.
+3. **The duplicated crowding sentence on the scanner.** The verbatim explanation says "Crowding score 21/100: 55 of 387 active archived bots trade like it". The rug caption directly below says "Crowding score 20.6 of 100: 55 bots trade like it". That is the same fact twice, at two precisions, and with two denominators (the lede says 388). Keep the caption. Ask the aggregate to drop the crowding clause from `explanation`.
+4. **"…that is the headline, here, in this place and in this type."** The fixtures already prove parity, and the sentence reads as protesting too much. Replace it with: "A null result will appear here, in the same place and type as a win."
+5. **On phones: the 300 px inner-scrolling bot list above the detail** (fix 6).
+
+### What misleads (honesty)
+1. **The leaderboard puts 16-bot recipe scores on the same axis as 40-bot reference pools** (`v2-1440-light-board.png`, `v2-390-light-v2-board.png`). Thirteen of fifteen recipes sit at 0.41 to 0.84 against a classic tick at 0.18, so a screenshot says "the search beat classic designs by up to 4.7 times, before any test". Only the margin caption says minds per bot fall as a pool grows, so the ticks are "a rough guide, not a like-for-like comparison". On phones the caption sits under an 18-row chart. Activity-weighted minds per bot is strongly size-dependent, which is exactly why the held-out test uses equal pools. A rough guide that is off by an unknown factor in the flattering direction should not be drawn.
+2. **The scanner counts anti-correlated bots as the crowd.**
+   - The score uses |correlation| > 0.5, and the lede says so ("or below −0.5").
+   - Every sentence that interprets it then says "N bots trade like it".
+   - For the default bot, three of its five "nearest neighbours" have correlations of −0.81, −0.80 and −0.77. Those bots trade *against* it: they are its counterparties, the opposite of a crowd.
+   - In crowding language a crowded trade is a same-side trade. As built, a bot surrounded by its mirror images scores as "crowded".
+3. **No status at the top.** Neither the `#v2` lede nor the story-page entry says the held-out test has not run. The entry ends "its result is shown in the same place whether it is a win or not", which implies there is a result to show. A recruiter who reads the entry, opens Part 2 and sees a leaderboard topping out at 0.84 against a classic tick of 0.18 leaves thinking Part 2 succeeded. You have to scroll 3,100 px to the word "Pending".
+4. **"On the locked engine, persona markets were no further from value than classic ones"** (`v2-1440-light-simchart.png`).
+   - This is true, but half of the reason is that **classic markets got worse**: 2.3% rose to 3.5%, and 9 of 50 seeds went more than 5% off value (`v2.json phase15.e2-v1fixed.aggregate.C`).
+   - The chart shows it. The prose never says it, and the section title, "First, fix the simulator", claims a fix that the next paragraph partly takes back (the plain-prompt market became volatile).
+   - "+8.99 points in part 1" has no interval, and two decimals disagree with the story page's "+9.0 [5.5, 12.8]" for the same quantity (`e2.json verdicts.H3.ci95`).
+5. **The scanner archive stops at search round 1.** It holds R01 to R10 only. The `#v2` page's three leaders (R13, R11, R12) and all of round 2 are absent, yet `#v2` links to the scanner as "Pick a bot, see its crowd" right after the leaderboard. Nothing on the scanner says when the archive was frozen.
+6. **Traceability of the scanner.** The caption cites the path `v2/results/scan_archive`, not a run ID. Per the git status at the start of this session, both `v2/results/scan_archive/` and `site/data/scanner.json` are untracked. The page cites an artefact that is not in the repository yet (lead item: commit it and give the scan a run ID that the caption prints).
+7. **Minor:** the lede's "a fresh 40-bot pool" takes its 40 from `search.reference.C.n_slots`, the classic pool's size, not from any field describing W. Read it from the pre-registered W size in `v2.json`, or say "a pool the size of part 1's".
+
+### Mobile problems (390 and 360)
+- No horizontal overflow at 360 on `#v2`, three scanner bots or the story page.
+- **The scanner puts the payoff 1.3 screens down.** The detail starts at y = 1,078 at 390, after the lede, the models caption, three controls and a 300 px inner-scrolling list (`scanner-390-light-fold.png`, `scanner-390-light-picker.png`). An inner scroll box inside a scrolling page is a scroll trap on touch.
+- **The exposure axis clips "−0.8" to "0.8"** at the left edge (`scanner-390-light-detail.png`, bottom left). It reads as positive. Edge tick labels are also clipped on the Phase 15 axis ("12%") and the leaderboard axis ("0.0").
+- **The leaderboard is about 930 px of 18 stacked rows** at 390 (`v2-390-light-v2-board.png`). The persona reference tick at 0.01 sits on the axis origin and is nearly invisible.
+- **Final state, from the fixture** (`FIXTURE-null-final-390-light.png`):
+  - the closed-loop tables' "Minus classic" cells wrap one word per line ("+1.00 / points / (95% / CI / 0.00 / to / 2.00)"), giving about 120 px rows;
+  - the "Band-only variant (exploratory), run final-cl-band" caption runs off the right edge.
+  This is not visible today because `final` is null, but it will be on launch day.
+- `#v2` at 390 is 5,682 px. That is acceptable for its content once the leaderboard is shorter.
+
+---
+
+### Fixes, ranked by impact (each under 30 minutes)
+
+1. **Take the 40-bot reference ticks off the 16-bot leaderboard** (`v2.ts searchSection`).
+   - Delete the `refRows` block. Replace it with one sentence in the caption: "Part 1's pools are not drawn: they have 40 bots against 16, and this score falls as a pool grows. The held-out test compares pools of equal size."
+   - *Lead follow-up:* if a reference is wanted, `aggregate_v2.py` should score C, P and N on random 16-bot subsets (mean and spread over draws) and write them. Only then draw them, as ticks with that spread.
+2. **Stop calling counterparties "the crowd"** (copy in `scanner.ts`; `explanation` comes verbatim from `aggregate_v2.py scanner()`).
+   - Minimum, copy only:
+     - replace "N bots trade like it" with "N bots move with or against it";
+     - lede: "…done by bots whose trading moves with it or against it (correlation above 0.5 or below −0.5)";
+     - mark each negative neighbour row with "trades against it" beside the correlation.
+   - *Better, lead:* compute crowding on same-side bots only (corr > 0.5) and show "against it" as a second number. That matches what a quant means by crowding.
+3. **Say "pending" at the top, generated from `final === null`.**
+   - Under the `#v2` h1: "The held-out test has not run yet. Below: the simulator check, and the search so far (N recipes, not a test)."
+   - Entry section, last sentence: "The held-out test has not run yet; this section will say how it came out, win or not." That needs a small hook in `main.ts` that reads `v2.json`. Otherwise use static text until `final` exists, and treat a failure to update it as a launch blocker.
+4. **Phase 15 copy and title** (`v2.ts phase15Section`).
+   - Retitle the section "First, check the simulator".
+   - Add the clause, from the same fields: "classic markets were also further from value than in part 1 (2.3% to 3.5%; more than 5% off in 9 of 50 seeds), so part of the gap closed from below."
+   - Print part 1 as "+9.0 points (95% CI 5.5 to 12.8)" from `e2.verdicts.H3.ci95`, at the story page's precision.
+5. **Date the scanner archive and point it at a run.**
+   - Lede, generated from the pools present: "The archive holds part 1's pools and part 2's search round 1 (R01 to R10); later rounds are not scanned yet."
+   - Caption: the scan run ID, not a path.
+   - *Lead:* commit `v2/results/scan_archive` and `site/data/scanner.json`, or rescan with rounds 2 and 3 before launch.
+6. **Phone scanner: detail first, list below, no inner scroll** (`styles.css` media query below 700 px, about 15 lines).
+   - Order the detail above the picker. Drop `max-height: 300px` on `.scan-list` and show 8 rows with a "Show all N bots" button.
+   - Fix the clipped edge labels: in `drawExposures`, anchor the first tick `start` and the last tick `end` when narrow, and do the same in `phase15Chart` and the leaderboard axis.
+7. **Keyboard and contrast on the scanner list.**
+   - The list puts up to 420 links in the tab order between the controls and the detail. Use a roving tabindex: only the current item gets `tabindex=0`, and Up/Down move between items. Alternatively, add a "Skip to the chosen bot" link after the order toggle.
+   - The selected row's summary and score (`.sl-sum`, `.sl-c` on `aria-current`) are 4.26:1 in light and 3.88:1 in dark at 13 to 14 px, which fails AA. Use `--ink` on the selected row.
+8. **Put the badge device where it is earned.**
+   - Scanner: draw a 20 px badge beside every card-pool bot in the list and in the neighbour rows (`badgeSvg` is already imported).
+   - Disambiguate the same-card neighbour: "SPQ P40, replication session". Add one generated sentence when a neighbour shares the bot's persona card: "Its own persona card, written in another session, is neighbour 3 (+0.69)." That sentence is the scanner's best story.
+   - `#v2`: put SPQ's badge on the "Persona bots without SPQ" row, as the H3 chart does on the story page.
+   - Pick the default bot as the most crowded **card-pool** bot, so the first view has a badge, and say so ("Default: the most crowded persona bot").
+9. **Final-state template, before it is needed** (`v2.ts finalSection`, `styles.css`).
+   - Fix the H5 regex (see "Null vs win" above).
+   - Shorten the qualified win heading to two lines: "…more independent traders than the classic designs and the persona bots, but only by spreading its trading more evenly, and not under every robustness check."
+   - Below 560 px, put the closed-loop CI on its own line (`.ci-cell { display: block }`), drop "points" and "95% CI" inside cells (keep them in the column header) and let the caption wrap.
+   - Replace the stale iter8 null fixture PNG.
+10. **One name per recipe, and the rug's pile at zero.**
+    - Scanner: run ids through the same `recipeName`: h2 "R01 persona active, bot 3", meta "Part 2 search batch R01 persona active".
+    - Remove the "round N" tags from the leaderboard.
+    - The crowding rug hides that 163 of the 388 active bots score exactly 0 (42%); they collapse into one hairline at the origin. Add to the caption, generated: "163 of 388 active bots score 0". Or stack the zero bin as a short bar.
+
+### Quality-floor checklist
+
+| Item | Result |
+|---|---|
+| Responsive to 360 px, no horizontal overflow | **Pass.** `scrollWidth` 360 on `#v2`, `#scanner/P/P40`, `#scanner/R01…s03`, `#scanner/C/C01` and the story page. Clipped edge tick labels noted (fix 6) |
+| Visible keyboard focus | **Pass.** A 2 px solid outline on every tab stop on both pages, including `summary`, the select, the input, the radios, list links and the focused detail `h2` after Enter (`scanner-1440-light-focus.png`, `scanner-1440-light-focus-after-enter.png`, `v2-1440-light-focus-summary.png`). Mouse selection shows no ring on the heading (correct) |
+| Keyboard usability | **Fail (scanner).** Up to 420 sequential tab stops in the list (fix 7) |
+| `prefers-reduced-motion` | **Pass / not applicable.** `document.getAnimations()` is 0 on both pages with and without the preference. Neither page animates |
+| Contrast AA | **Fail (scanner, selected row only):** 4.26:1 light and 3.88:1 dark (fix 7). `#v2`: 0 failures of 567 text nodes, both modes. The script also flagged "SPQ" at 1.02:1 in dark; that is an artefact (letters measured against the page instead of the jacket rect) |
+| Light and dark | **Pass.** Both pages render correctly in both (`v2-1440-dark-full.png`, `scanner-1440-dark-full.png`) |
+| Console errors | **Pass.** 0 errors and 0 warnings across all routes, widths and modes |
+| JS budget (≤ 200 KB gz initial) | **Pass.** Initial 52.6 KB, route chunks 10.0 and 5.7 KB |
+| Every number from `site/data` | **Pass with one nit:** "40-bot pool" is read from the classic pool's size (misleads 7). No placeholders in the production build. Fixture numbers appear only under `?mock=` in dev, with a banner |
+| "In this simulator", no real-market claims | **Pass.** Both ledes. The scanner adds "it says nothing about real markets" |
+| Exploratory items labelled | **Pass.** Phase 15 is tagged in the heading, caption and band-only paragraph. The scanner says "research prototype … not a test, not pre-registered" twice. The leaderboard caption says "not a test", but the heading "The search" carries no qualifier; consider "The search (not a test)" |
+| Null gets the same prominence as a win | **Pass structurally.** Template asymmetry and stale fixture noted (Null vs win, fix 9) |
+| No tells (eyebrows, "A · B · C", arrows on buttons, monospace labels, gradients, cards, scroll reveals) | **Pass.** The admin-panel layout of the scanner is the one generic pattern (generic 4) |
+| Signal red only for crash and clones | **Pass.** No Signal on any of the three surfaces |
+| Uppercase only on badges | **Pass** |
+| The one memorable device used | **Fail on `#v2`** (no badge anywhere). **Weak on the scanner** (badge only when a card-pool bot is selected; not on the default view) |
+
+---
+
 ## Critique round 4 (16 December 2026): site iteration 6 (commit d6812f1). Last Phase 10 round
 
 Build: `npm run build` passes check-dist. JS is 59.2 KB gz in total: the initial chunk is 51.0 KB, the explorer chunk 6.9 KB and the mixer chunk 3.3 KB. CSS is 6.0 KB gz. The only build warning is the known empty `SITE_ORIGIN`. I served `dist/` with `vite preview` on port 4191 and stopped it afterwards. Console: 0 errors and 0 warnings across the story page, `#mixer`, `#bot/P/P40` and `#compare`, in both modes, with the replay played into the shock window.

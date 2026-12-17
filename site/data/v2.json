@@ -272,8 +272,8 @@
   "models_reported": [
    "claude-opus-5-5"
   ],
-  "n_search_calls": 359,
-  "n_usage_limit": 47,
+  "n_search_calls": 431,
+  "n_usage_limit": 70,
   "reference": {
    "C": {
     "neff_w": 7.343030449346561,
@@ -1384,6 +1384,10 @@
  },
  "final": null,
  "scanner_summary": {
+  "run_id": "scan-archive",
+  "built_at": null,
+  "git_head": null,
+  "pools": null,
   "scan_tapes": [
    7000,
    7001,
@@ -1400,23 +1404,23 @@
   "median_crowding_by_pool": {
    "P": 0.0,
    "N": 12.6944687535952,
-   "C": 0.6468496184649943,
+   "C": 0.3733333114986148,
    "P2": 0.0,
    "PS": 0.0,
    "PH": 0.0,
    "A1": 0.0,
    "A2": 0.0,
    "A3": 6.251510245445088,
-   "R01_persona_active": 2.212732309021156,
+   "R01_persona_active": 1.3409039671886342,
    "R02_plain_active": 10.75903395530463,
-   "R03_taxonomy": 2.447189781663635,
-   "R04_channel": 1.789220525432925,
+   "R03_taxonomy": 1.8582705875163015,
+   "R04_channel": 0.507998496907281,
    "R05_horizon": 0.1225809076961675,
    "R06_sequential": 0.5165251849570518,
    "R07_critic": 0.4267542439000764,
-   "R08_factorial": 0.44490016575838154,
+   "R08_factorial": 0.2058538406719804,
    "R09_persona_constraints": 0.0,
-   "R10_crowd_aware": 6.829077764354351
+   "R10_crowd_aware": 5.391314571728547
   }
  }
 }

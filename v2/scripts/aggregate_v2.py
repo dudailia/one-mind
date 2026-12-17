@@ -96,8 +96,11 @@ def search(L: list[str]) -> dict | None:
     calls = [json.loads(x) for x in (ROOT / "v2" / "generation" / "raw" / "calls.jsonl").read_text().splitlines()]
     lim = load(ROOT / "v2" / "generation" / "raw" / "usage_limit_calls.json") or []
     n_search = sum(c["phase"] == "search" for c in calls)
+    # usage-limit replies: DV1's 47 (logged before the detector was fixed) plus every reply flagged rate_limited since
+    lim = sorted(set(lim) | {c["call"] for c in calls if c["phase"] == "search" and c.get("rate_limited")})
     L += ["## Phase 17 — search (search tapes 7000–7019 only)", "",
-          f"Search calls: {n_search} of 520 (including {len(lim)} usage-limit replies, DV1). "
+          f"Search calls: {n_search} of 520 (including {len(lim)} usage-limit replies: no model ran; they count toward "
+          f"the cap; DV1). "
           f"Recipes scored: {len(scores)}.", "",
           "S = activity-weighted N_eff / 16 × min(1, median activity / C's median activity). SE = leave-one-bot-out jackknife.", "",
           "| rank | recipe | round | S | SE | N_eff_w | ceiling | median activity | N_eff_w (100-step bins) | valid |",
@@ -204,18 +207,23 @@ def scanner(L: list[str]) -> dict | None:
                      "passive_share": round(fp["passive_share"], 3), "holding_steps": round(fp["holding_steps"], 1),
                      "exposures": {k: round(v, 3) for k, v in fp["exposures"].items()},
                      "crowding": round(sc["crowding_score"], 1), "n_similar": sc["n_similar"],
+                     "mirror": round(sc.get("mirror_score", 0.0), 1), "n_mirror": sc.get("n_mirror", 0),
                      "neighbours": [{"key": n["key"], "corr": round(n["corr"], 3)} for n in sc["neighbours"]],
                      "explanation": sc["explanation"], "trace": trace})
         if not fp["idle_reason"]:
             by.setdefault(b["pool"], []).append(sc["crowding_score"])
-    L += ["## Phase 19 — crowding scanner (research prototype; scan tapes 7000–7009)", "",
-          f"Archive: {len(bots)} bots ({sum(not b['idle'] for b in bots)} active). Crowding score = share of the archive's "
-          "activity-weighted trading done by active bots with |correlation| > 0.5 with the scanned bot (0–100).", "",
+    L += [f"## Phase 19 — crowding scanner (research prototype; run `{a.get('run_id', 'scan-archive')}`; scan tapes 7000–7009)",
+          "",
+          f"Archive: {len(bots)} bots ({sum(not b['idle'] for b in bots)} active), built {a.get('built_at', 'n/a')} at "
+          f"commit {a.get('git_head', 'n/a')}. Crowding score = share of the archive's activity-weighted trading done by "
+          "active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading "
+          "against it) are reported separately as the mirror score.", "",
           "| pool | active bots | median crowding score |", "|---|---|---|"]
     for p in sorted(by):
         L.append(f"| {p} | {len(by[p])} | {np.median(by[p]):.1f} |")
     L.append("")
-    return {"scan_tapes": a["scan_tapes"], "n_bots": len(bots), "bots": bots,
+    return {"run_id": a.get("run_id", "scan-archive"), "built_at": a.get("built_at"), "git_head": a.get("git_head"),
+            "pools": a.get("pools"), "scan_tapes": a["scan_tapes"], "n_bots": len(bots), "bots": bots,
             "median_crowding_by_pool": {p: float(np.median(v)) for p, v in by.items()}}
 
 
