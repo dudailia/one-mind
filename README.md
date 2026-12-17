@@ -75,6 +75,26 @@ pool.
 
 What this does and does not show: see `docs/paper.md` ([PDF](docs/paper.pdf)) and `docs/limitations.md`.
 
+## Part 2: can we fix it? (v2, "the diversity engine")
+Can an automated search over ways of prompting the same model find bots that are both active and genuinely different?
+Pre-registered in `v2/PREREGISTRATION_v2.md`; every number is in `v2/results/aggregate/tables_v2.md`.
+- An automated search tried 20 prompting recipes on search tapes, three rounds of 16 bots each. The winner was a
+  feedback loop. Each new bot hears what the earlier bots do; a critic replays it on separate test markets and asks for
+  one revision if it correlates above 0.2 with an earlier bot.
+- On 30 held-out tapes, 40 fresh bots from that recipe behaved like **25.5** activity-weighted effective minds. The
+  classic designs reached **6.8**, the persona pool **5.3** (run `final`; both pre-registered tests supported and
+  robust). A second fresh draw reached 32.5.
+- A recipe that only warned the model about typical AI strategies was the least diverse of all (search score 0.183).
+- Caveats:
+  - "different" means uncorrelated position changes, the quantity the critic pushed on; profitability was not measured;
+  - the intervals are over tapes, not draws of bots;
+  - the winner's search score was inflated by luck in its 16 bots;
+  - the pre-registered closed-loop crash test on the locked engine detected no difference from the classic designs
+    (run `final-cl`).
+- A crowding scanner (research prototype): `uv run onemind scan path/to/strategy.py`.
+
+Details: `docs/paper_addendum_v2.md`, `v2/README.md`, the site's Part 2 and scanner pages.
+
 ## What is in the repository
 | Path | What |
 |---|---|
