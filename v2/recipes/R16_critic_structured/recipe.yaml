@@ -1,0 +1,9 @@
+id: R16_critic_structured
+round: 3
+parents: [R13_critic_strict]
+kind: mutation
+description: "R13's critic loop unchanged (|r| > 0.3, activity < 25% of steps, noise- or clock-driven; one revision), with a template built for long lists: each bot's one-line strategy comment must name its main input, typical holding period and reaction (follow or fade), and each new bot is asked to find which combinations are common or missing in the earlier list and build on a rare or missing one, instead of ruling out entries one by one. Adds R14/R15's sentence that decisions must respond to market data, not random draws or the step counter. Same template as R19_seq_structured, so the pair isolates the critic."
+rationale: "R13_critic_strict (S 0.842, SE 0.044) and R11_critic_horizon (0.839, SE 0.046) are tied, and R13 is the more robust of the two (N_eff_w 12.10 with gross weights and 13.46 with 100-step bins, against 7.29 and 11.65 for R11), but in the final pool its instruction asks each bot to differ from up to thirty-nine free-form summaries, which a model cannot check entry by entry, so this keeps R13's critic and makes the list usable at that length through structured summaries and a rare-or-missing instruction. The market-data sentence comes from R14 and R15, which had no idle bots against three in R12_seq_horizon; since R13 already had no idle bots and a ratio to ceiling of 0.85, a difference from R13 smaller than about one jackknife SE (0.04 to 0.05) at sixteen slots would be noise, and the change is aimed mainly at the forty-slot scale-up."
+params:
+  sequential: true
+  critic: {max_corr: 0.3, min_activity: 0.25, revisions: 1}

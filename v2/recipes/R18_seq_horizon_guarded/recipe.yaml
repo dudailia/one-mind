@@ -1,0 +1,9 @@
+id: R18_seq_horizon_guarded
+round: 3
+parents: [R12_seq_horizon]
+kind: mutation
+description: "R12_seq_horizon (assigned holding period plus sequential 'unlike these' list, no critic) with one added sentence, taken from R14/R15: decisions must respond to the market data in the observation, not to random draws or to the step counter. At most two calls per slot."
+rationale: "R12_seq_horizon (S 0.716) lost three of sixteen bots to the guards (two noise, one clock), which cut its ceiling to 12.40 against 15.06 for R11_critic_horizon with the same template, while R14 and R15, which carried one sentence asking decisions to respond to market data rather than random draws or the step counter, had no idle bots. This adds only that sentence, testing whether a cheap instruction closes most of R12's 0.12 gap to R11 without the critic: R12's ratio of N_eff_w to ceiling was 0.92, so a full ceiling would put it near the critic recipes, although the gap is only about one and a half jackknife SEs (0.084) and R12's drop under 100-step bins (8.10 vs 11.46) may persist."
+params:
+  horizon: true
+  sequential: true

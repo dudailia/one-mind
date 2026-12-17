@@ -1,0 +1,9 @@
+id: R17_critic_tight
+round: 3
+parents: [R13_critic_strict]
+kind: mutation
+description: "R13_critic_strict with only the critic's correlation threshold changed, from |r| > 0.3 to |r| > 0.2; template identical to R13 (and R06), activity threshold (25% of steps) and one revision unchanged. A dose-response test of the critic threshold."
+rationale: "Lowering the critic threshold from |r| > 0.5 (R07_critic, S 0.669) to 0.3 together with R06's instruction (R13_critic_strict, S 0.842) gave the largest gain of round 2, and R13's diversity held under both robustness views (N_eff_w 12.10 with gross weights, 13.46 with 100-step bins, against 13.48), so this changes only the threshold to 0.2 to test whether the gain continues. R13's N_eff_w is already 0.85 of its ceiling (15.88), so the headroom is about 0.15 in S and a gain below about one jackknife SE (0.044) is noise; at forty slots, with up to thirty-nine earlier bots to compare against, the tighter threshold will send most bots to their one revision, which stays within three calls per slot."
+params:
+  sequential: true
+  critic: {max_corr: 0.2, min_activity: 0.25, revisions: 1}

@@ -1,0 +1,8 @@
+id: R19_seq_structured
+round: 3
+parents: [R13_critic_strict]
+kind: mutation
+description: "R13_critic_strict without the critic and with R16's structured-list template: each bot's one-line strategy comment must name its main input, typical holding period and reaction, each new bot is asked to build on a combination that is rare or missing in the earlier list, and decisions must respond to market data rather than random draws or the step counter. At most two calls per slot. Same template as R16_critic_structured, so the pair isolates the critic."
+rationale: "R13_critic_strict (S 0.842) uses the same instruction as R06_sequential (S 0.607) plus a critic, and R06 had the largest jackknife SE of any recipe (0.139), a sign that free-form one-line summaries give later bots an unreliable picture of the batch. This tests whether structured summaries and a rare-or-missing instruction, which should matter more as the list grows to thirty-nine entries at forty slots, recover part of the critic's gain at two thirds of its worst-case cost; a gap to R16_critic_structured below about 0.1 would be within the jackknife noise of the non-critic recipes (SE 0.08 to 0.14)."
+params:
+  sequential: true

@@ -1,0 +1,12 @@
+Write an intraday trading strategy for this interface with this holding period: it {horizon}. Design the signals, entries and exits so that the strategy genuinely operates on that timescale. Its decisions must respond to the market data in the observation, not to random draws or to the step counter.
+
+Other traders in this market already run the strategies listed below (one line each). Yours must behave differently from every one of them, including those that share your holding period: use different information or a different reaction to the same market events, so that your trades are not correlated with theirs. The list may be long, so do not try to rule out its entries one by one: first see which kinds of information and reactions are already common among the strategies with a holding period like yours and which are rare or missing, then build your strategy around one that is rare or missing.
+
+Strategies already in the market:
+{earlier}
+
+The one-sentence strategy comment on the first line of your code will be shown to the traders who write their strategies after you. Make it name the main part of the observation your decisions rely on, the typical holding period, and how the strategy reacts to what it sees, such as following it or fading it.
+
+{activity}
+
+{interface}

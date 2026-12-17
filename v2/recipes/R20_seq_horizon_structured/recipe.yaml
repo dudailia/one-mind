@@ -1,0 +1,9 @@
+id: R20_seq_horizon_structured
+round: 3
+parents: [R12_seq_horizon]
+kind: mutation
+description: "R18_seq_horizon_guarded (R12 plus the market-data sentence) with the structured-list template of R16/R19: each bot's one-line strategy comment must name its main input, typical holding period and reaction, and each new bot is asked to find which information sources and reactions are common or missing among earlier bots with a similar holding period and build on a rare or missing one. No critic, at most two calls per slot."
+rationale: "R12_seq_horizon (S 0.716) had a high ratio of N_eff_w to ceiling (0.92) but lost much of its diversity under 100-step bins (N_eff_w 8.10 vs 11.46), consistent with bots in the same holding-period bucket converging on similar signals, and in the final pool each of the four buckets would hold ten bots. This asks each bot to choose an information source and reaction that is rare among earlier bots of its own holding period, so against R18_seq_horizon_guarded it isolates the structured list under the horizon constraint and against R19_seq_structured it isolates the horizon; the 100-step-bin N_eff_w is the number to watch, and score gaps below about 0.1 between these non-critic recipes are within jackknife noise (SE 0.08 to 0.14)."
+params:
+  horizon: true
+  sequential: true
