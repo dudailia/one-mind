@@ -1100,3 +1100,46 @@ new; the result now comes first). Screenshots: `screenshots/iter11/`.
 - Secondary-measures table: compact phone styling (same rules as the closed-loop tables), shorter first header
   "Unweighted, per bot (part 1)" explained in the caption; 320 px at the 360 viewport (was 488). Screenshots
   `screenshots/iter11/b-*.png`.
+
+## Iteration 12: noise baseline, Part 2 re-titled (owner)
+
+The owner asked Part 2 to lead with "uncorrelated on paper, not more resilient in the crash test", not with a fix.
+New data: v2.json `noise_baseline` (exploratory, run noise-baseline): forty random traders matched to W's activity (Z)
+and every pool's price response on the held-out tapes.
+
+1. **Title.** "Part 2: can we fix it?" is gone everywhere: #v2 h1 and document title, the story page's h2, the
+   method footer link and the scanner nav (short form "Part 2: uncorrelated, not more resilient"). On #v2 the heading
+   is chosen from the data (`pageTitle`): the owner's wording while H4 is supported and the closed-loop W − C interval
+   is not below zero, a neutral "a held-out test of a diversity recipe" otherwise (checked with the null mock).
+2. **Verdict lead** under the h1, before the intro, two paragraphs (one paragraph of four long sentences read as a wall
+   in the first screenshot). First: the pre-registered result, then the noise baseline ("W is 65% of pure noise, so
+   low correlation alone is not evidence of different minds", exploratory, run id). Second: price response (34 of 40
+   W bots detectable vs 1 of 40 random traders; W's median response 49% of C's above the noise floor) and the crash
+   test (shock's own part 2.00% vs 1.99%, fills, recovery, "no difference detected", pre-specified secondary, run id).
+   Each sentence renders only with its data; verbs follow the numbers. Body face one step above the intro; no rule,
+   box or highlight (DESIGN.md: no stat-card hero, no single highlighted word).
+3. **Pools chart.** Z on top as a hollow exploratory row with its ceiling tick, so the axis reads C ... W ... noise.
+   Caption: what Z is, its interval (38.85 to 38.96, just below its point, with the reason), and Z_fresh (score 0.0,
+   all 40 marked idle for noise). Phones use a short label ("Z, random traders"; new optional `Row.short`), because
+   label + tag + value overflowed at 390.
+4. **Price response** now uses the held-out numbers: median |r| of position change with the previous 10-step move,
+   Z drawn as a grey row tagged "noise floor" (last, whatever its value) instead of per-row sign-randomized ticks.
+   Detectable counts and the 3/√n threshold are in the text; X13 responds more than W; mid-price-only caveat kept;
+   crowding scanner paragraph kept (and rendered alone when `noise_baseline` is null). The scan-tape block is no
+   longer read; the old "weakest of all 32 pools" ranking went with it.
+5. **Story entry.** First sentence: "... were uncorrelated on paper but not more resilient in the crash test: ...
+   yet forty random traders that never read market data, matched to their activity, behaved like 39.0 (exploratory,
+   run noise-baseline)." The crash clause is its own sentence. Both halves are conditional on the data.
+6. **Null check.** `scripts/make-v2-mock.mjs` sets `noise_baseline: null`; `?mock=v2` renders with no Z row, no price
+   figure, a two-paragraph lead without the noise and price sentences, 0 console errors.
+
+Rules check: no new colour (Signal red not used), no new motion, no eyebrow, no card; the lead is plain body text.
+Build: JS 88.7 KB gz total, initial 54.8 KB, lazy v2 18.0 KB; CSS 7.7 KB. Screenshots `screenshots/iter12/`
+(1440 and 390, light and dark; 360 light; clips of the pools and price figures and the story entry; FIXTURE-* =
+null-noise mock, synthetic). No horizontal overflow, 0 console errors or warnings.
+
+### Open
+- The verdict lead and the numbers under the "held-out test" heading repeat W 25.5 vs C 6.8; acceptable for now
+  (the lead is the owner's), a candidate for removal in the next critique round.
+- "W’s median crowding score there is 0.0" in the scanner paragraph is unchanged from iteration 11 and reads oddly.
+- The story page's h2 and the two nav links are static text, not chosen from data like the #v2 heading.

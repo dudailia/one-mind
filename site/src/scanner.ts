@@ -83,7 +83,7 @@ let state: {
 } | null = null;
 
 function nav(): string {
-  return `<nav class="ex-nav" aria-label="Scanner"><a href="#part-2">Back to part 1</a><a href="#v2">Part 2: can we fix it?</a></nav>`;
+  return `<nav class="ex-nav" aria-label="Scanner"><a href="#part-2">Back to part 1</a><a href="#v2">Part 2: uncorrelated, not more resilient</a></nav>`;
 }
 
 const idOf = (key: string): string => key.slice(key.indexOf('/') + 1);

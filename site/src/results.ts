@@ -30,6 +30,8 @@ export interface Row {
   secondary?: boolean;
   /** A short grey tag after the label (e.g. "pre-registered"). */
   tag?: string;
+  /** Shorter label for phones (stacked rows), where label, tag and value share one line (iteration 12). */
+  short?: string;
 }
 
 interface ChartOpts {
@@ -109,7 +111,7 @@ export function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void 
     const lx = r.badge ? bw + 8 : 0;
     const sec = r.secondary ? ' sec' : '';
     const tagT = r.tag ? `<tspan class="row-tag" dx="6">${esc(r.tag)}</tspan>` : '';
-    if (stacked) s += `<text class="row-label" x="${x.range()[0] + lx}" y="${y0 + (o.compact ? 14 : 16)}">${esc(r.label)}${tagT}${r.value ? `<tspan class="val${sec}" dx="8">${esc(r.value)}</tspan>` : ''}</text>`;
+    if (stacked) s += `<text class="row-label" x="${x.range()[0] + lx}" y="${y0 + (o.compact ? 14 : 16)}">${esc(r.short ?? r.label)}${tagT}${r.value ? `<tspan class="val${sec}" dx="8">${esc(r.value)}</tspan>` : ''}</text>`;
     else s += `<text class="row-label" x="${lx}" y="${mid}" dominant-baseline="middle">${esc(r.label)}${tagT}</text>`;
     if (isCI(r.ci)) s += ciMarks(r.ci, cy, `ci${sec || (r.explo ? ' sec' : '')}`);
     if (r.alt && isCI(r.alt.ci)) s += ciMarks(r.alt.ci, cyAlt, 'ci alt');

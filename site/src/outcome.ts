@@ -112,10 +112,73 @@ export function mechanismShort(m: Mechanism | null): string {
   return `with the winning prompt recipe (${esc(recipeName(m.winner))})`;
 }
 
+// ---------------------------------------------------------------- iteration 12: noise baseline and crash test facts
+
+/** Exploratory run noise-baseline: random traders matched to W's activity, scored on the same held-out tapes. */
+export interface NoiseFacts {
+  run: string;
+  /** How many random traders (one per W bot). */
+  nZ: number | null;
+  zNeff: number;
+  zKish?: number;
+  wNeff?: number;
+  /** W's activity-weighted N_eff as a share of the random traders'. */
+  share?: number;
+}
+export function noiseFacts(v2: V2Data | null): NoiseFacts | null {
+  const nb = v2?.noise_baseline;
+  const Z = nb?.pools?.Z;
+  if (!nb || !Z || !isNum(Z.neff_w)) return null;
+  const nA = nb.price_response?.Z?.n_active;
+  const nW = v2?.final?.pools?.W?.n_slots;
+  return {
+    run: nb.run_id ?? 'not recorded',
+    nZ: isNum(nA) ? nA : isNum(nW) ? nW : null,
+    zNeff: Z.neff_w,
+    zKish: Z.kish,
+    wNeff: nb.pools?.W?.neff_w,
+    share: nb.vs_Z?.W?.share_of_Z,
+  };
+}
+
+export type Side = 'above' | 'below' | 'spans' | null;
+export interface CrashFacts {
+  run: string;
+  /** Where the W minus C interval of the largest gap after the shock lies (locked engine, run final-cl). */
+  side: Side;
+  eW?: number;
+  eC?: number;
+  fW?: number;
+  fC?: number;
+  rW?: number;
+  rC?: number;
+}
+type CLAgg = { excess_max_dev_mean?: number; shock_filled_mean?: number; recovery_mean?: number };
+/** The closed-loop sell-shock comparison on the locked engine (pre-specified secondary, not a test). */
+export function crashFacts(v2: V2Data | null): CrashFacts | null {
+  const b = v2?.final?.['final-cl'] as { run_id?: string; aggregate?: Record<string, CLAgg>; vs_C?: Record<string, { ci95?: unknown }> } | undefined;
+  if (!b || !b.aggregate) return null;
+  const ci = b.vs_C?.['W-C']?.ci95;
+  const ok = Array.isArray(ci) && ci.length === 2 && isNum(ci[0]) && isNum(ci[1]);
+  const side: Side = !ok ? null : (ci as number[])[0] > 0 ? 'above' : (ci as number[])[1] < 0 ? 'below' : 'spans';
+  const W = b.aggregate.W;
+  const C = b.aggregate.C;
+  return { run: b.run_id ?? 'final-cl', side, eW: W?.excess_max_dev_mean, eC: C?.excess_max_dev_mean, fW: W?.shock_filled_mean, fC: C?.shock_filled_mean, rW: W?.recovery_mean, rC: C?.recovery_mean };
+}
+
+/** The H4 and H5 labels word for word, one phrase for any label pair. */
+export function labelsPhrase(v2: V2Data | null): string {
+  const l4 = v2?.final?.primary?.H4_W_vs_C?.label ?? 'label missing';
+  const l5 = v2?.final?.primary?.H5_W_vs_P?.label ?? 'label missing';
+  return l4 === l5 ? `both pre-registered tests ${esc(l4)}` : `pre-registered tests: H4 ${esc(l4)}, H5 ${esc(l5)}`;
+}
+
 /** The outcome paragraph for the story page's "Part 2" entry, or null while the held-out test has not run.
  *  Iteration 11 (critique v2-2, fix 5): first in the entry, at body size; the model and month; the measure named on
  *  the plain-prompt number (part 1 printed 3.6 unweighted for the same bots); what the intervals cover; profit not
- *  measured; and DV3. The labels are printed word for word, the same sentence shape for every label pair. */
+ *  measured; and DV3. The labels are printed word for word, the same sentence shape for every label pair.
+ *  Iteration 12 (owner): the first sentence carries the lead, "uncorrelated on paper, not more resilient in the crash
+ *  test", with the noise baseline number. Each half is printed only when the data say so. */
 export function storyOutcome(v2: V2Data | null): string | null {
   const f = v2?.final;
   const pools = f?.pools;
@@ -123,9 +186,7 @@ export function storyOutcome(v2: V2Data | null): string | null {
   const C = pools?.C;
   const P = pools?.P;
   if (!f || !f.primary || !isNum(W?.neff_w) || !isNum(C?.neff_w) || !isNum(P?.neff_w)) return null;
-  const l4 = f.primary.H4_W_vs_C?.label ?? 'label missing';
-  const l5 = f.primary.H5_W_vs_P?.label ?? 'label missing';
-  const labels = l4 === l5 ? `both pre-registered tests ${esc(l4)}` : `pre-registered tests: H4 ${esc(l4)}, H5 ${esc(l5)}`;
+  const labels = labelsPhrase(v2);
   const models = (v2?.models_reported ?? []).filter((x) => typeof x === 'string' && x);
   const who = models.length ? `, with bots written by ${esc(models.join(' and '))}${v2?.generated_month ? ` in ${esc(v2.generated_month)}` : ''}` : '';
   const n = isNum(W!.n_slots) ? `${words(W!.n_slots)} ` : '';
@@ -134,5 +195,13 @@ export function storyOutcome(v2: V2Data | null): string | null {
   // DV3: the search's pick is not established; the runner-up's fresh pool (exploratory).
   const X = v2?.dv3?.x13?.pools?.X13;
   const dv3 = v2?.dv3?.dv3 && isNum(X?.neff_w) ? ` A generator bug found in review means the search might have picked the runner-up recipe instead; a fresh pool from it reached ${fmt(X!.neff_w, 1)} (exploratory).` : '';
-  return `In this simulator${who}: ${n}fresh bots from the selected recipe, made ${mechanismShort(mechanism(v2))}, behaved like ${fmt(W!.neff_w, 1)} independent traders on held-out market paths, against ${fmt(C!.neff_w, 1)} for the classic designs and ${fmt(P!.neff_w, 1)} for the persona bots, ${labels} (run ${esc(f.run_id ?? 'not recorded')}).${plain}${dv3} Intervals cover market paths, not which bots were drawn; profit was not measured.`;
+  const nz = noiseFacts(v2);
+  const cr = crashFacts(v2);
+  const paper = f.primary.H4_W_vs_C?.label === 'supported';
+  const notMore = cr?.side === 'spans' || cr?.side === 'above';
+  const claim = paper ? ` were uncorrelated on paper${notMore ? ' but not more resilient in the crash test' : ''}:` : '';
+  const noise = nz ? `, yet ${nz.nZ ? `${words(nz.nZ)} ` : ''}random traders that never read market data, matched to their activity, behaved like ${fmt(nz.zNeff, 1)} (exploratory, run ${esc(nz.run)})` : '';
+  const crashVerb = cr?.side === 'spans' ? 'absorbed a forced sale no better than the classic designs’ markets' : cr?.side === 'below' ? 'stayed closer to value after a forced sale than the classic designs’ markets' : cr?.side === 'above' ? 'moved further from value after a forced sale than the classic designs’ markets' : '';
+  const crash = crashVerb ? ` In the closed-market crash test their markets ${crashVerb} (run ${esc(cr!.run)}).` : '';
+  return `In this simulator${who}, ${n}fresh bots from the selected recipe, made ${mechanismShort(mechanism(v2))},${claim ? `${claim} they` : ''} behaved like ${fmt(W!.neff_w, 1)} independent traders on held-out market paths, against ${fmt(C!.neff_w, 1)} for the classic designs and ${fmt(P!.neff_w, 1)} for the persona bots, ${labels} (run ${esc(f.run_id ?? 'not recorded')})${noise}.${crash}${plain}${dv3} Intervals cover market paths, not which bots were drawn; profit was not measured.`;
 }

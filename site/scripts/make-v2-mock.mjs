@@ -54,5 +54,7 @@ real.final = {
   },
 };
 mkdirSync(resolve(root, 'fixtures/mock'), { recursive: true });
+// Iteration 12: the mock has no noise baseline, so the page is checked without it (every block that reads it renders nothing).
+real.noise_baseline = null;
 writeFileSync(resolve(root, 'fixtures/mock/v2.json'), JSON.stringify(real));
 console.log(`wrote fixtures/mock/v2.json (final: ${variant}, FIXTURE values)`);

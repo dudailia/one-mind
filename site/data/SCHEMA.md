@@ -306,3 +306,21 @@ Requests for the aggregate (iteration 9):
   would make this exact.
 - Iteration 11b: both requests above are met and read: `budget.cap`, `budget.search_cap`, and scanner.json
   `bots[].summary_truncated`.
+
+### Iteration 12 (v2.json `noise_baseline`, exploratory, run noise-baseline)
+Written by v2/scripts/aggregate_v2.py from v2/results/noise-baseline/. Null or absent: every block that reads it
+renders nothing (the dev mock `?mock=v2` sets it to null to check this).
+- `run_id`, `exploratory`, `heldout_tapes` (caption range), `noise_design` (not printed; the caption paraphrases it).
+- `pools.<Z|W|W2|X13|C|P>`: `neff_w`, `neff_w_ci95`, `kish`, `n_idle`. The pools chart draws `Z` as a hollow
+  exploratory row with its ceiling tick (`kish`); its interval is drawn as given, even when it lies below the point.
+- `pools.Z_fresh`: `neff_w`, `n_idle`, `idle_by_reason` (pools-chart caption: what the noise guard does to fresh
+  random numbers).
+- `vs_Z.W.share_of_Z`: printed as a whole percentage in the #v2 verdict lead.
+- `price_response.<C|X13|W|W2|P|Z>`: `median_abs_r_after_move` (plotted value and lead), `share_detectable` and
+  `n_active` (counts of detectable bots = round(share × n_active)), `threshold_abs_r`, `n_bins` (the 3/√n sentence).
+  Z is drawn as a row, the empirical noise floor. The lead's "x% of the classic designs’" is
+  (W − Z) / (C − Z) on `median_abs_r_after_move`.
+- The scan-tape `price_response` block (run price-response) is no longer read by the site.
+- The #v2 heading reads "uncorrelated on paper, not more resilient in the crash test" only while
+  `final.primary.H4_W_vs_C.label` is "supported" and the `final["final-cl"].vs_C["W-C"].ci95` interval is not below
+  zero; otherwise a neutral heading. The story page's h2 and the two nav links are static text.

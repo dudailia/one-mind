@@ -1868,8 +1868,25 @@ p .tag:first-child,
 .scan-page h1 {
   max-width: 26ch;
 }
+.v2-page h1 {
+  max-width: 32ch;
+}
 .v2-page .ex-lede {
   font-size: 1.125rem;
+}
+/* Iteration 12: the verdict lead under the #v2 heading, one step above the intro, body face; no rule, no box. */
+.v2-page .v2-lead {
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+  max-width: var(--measure);
+  margin: 14px 0 0;
+}
+.v2-page .v2-lead + .v2-lead {
+  margin-top: 0.7em;
+}
+.v2-page .v2-lead + .v2-intro {
+  margin-top: 28px;
 }
 .v2-hyp {
   margin: 22px 0 0;

@@ -10,7 +10,7 @@ import { scaleLinear } from 'd3-scale';
 import { cap1, dataLink, esc, fmt, footDate as setFootDate, modelPhrase, pct, signed, tag, tagEnd, words } from './copy';
 import { isCI, isNum, load, type CI, type E1, type E2, type Meta, type Persona } from './data';
 import { intervalChart, type Row } from './results';
-import { finalHeading, mechanism, recipeName } from './outcome';
+import { crashFacts, finalHeading, labelsPhrase, mechanism, noiseFacts, recipeName } from './outcome';
 
 // ---------------------------------------------------------------- v2.json types (contract: aggregate_v2.py)
 
@@ -153,6 +153,43 @@ export interface V2Data {
   dv3?: { dv3?: { run_id?: string; recipes?: Record<string, { slot?: string; lost_call?: number; recorded_score?: number; score_with_lost_first_attempt?: number }> }; x13?: X13Block } | null;
   /** Exploratory (run price-response): how strongly each pool's position changes follow mid-price returns. */
   price_response?: { run_id?: string; exploratory?: boolean; scan_tapes?: number[]; pools?: Record<string, { n_active?: number; median_max_abs_price_corr?: number; median_abs_next_bin_corr?: number; noise_floor_median?: number }> } | null;
+  /** Exploratory, not pre-registered (run noise-baseline, iteration 12): random traders matched to W's activity (Z),
+   *  and every pool's price response, on the held-out tapes. Null or absent: the blocks that use it render nothing. */
+  noise_baseline?: NoiseBaseline | null;
+}
+interface NBPool {
+  neff_w?: number;
+  kish?: number;
+  ratio?: number;
+  median_activity?: number;
+  neff_w_ci95?: CI;
+  n_idle?: number;
+  idle_by_reason?: Record<string, number>;
+}
+export interface NBResponse {
+  n_active?: number;
+  n_bins?: number;
+  threshold_abs_r?: number;
+  median_abs_r_after_move?: number;
+  median_abs_r_same_bin?: number;
+  median_abs_r_next_bin?: number;
+  median_max_abs_r?: number;
+  share_detectable?: number;
+  share_detectable_after_move?: number;
+  median_signed_r_after_move?: number;
+}
+export interface NoiseBaseline {
+  run_id?: string;
+  exploratory?: boolean;
+  pre_registered?: boolean;
+  git_head?: string;
+  heldout_tapes?: number[];
+  noise_design?: string;
+  /** Z, Z_fresh, and W, W2, X13, C, P recomputed on the same tapes. */
+  pools?: Record<string, NBPool>;
+  vs_Z?: Record<string, { diff?: number; diff_ci95?: CI; share_of_Z?: number; share_of_Z_ci95?: CI }>;
+  price_response?: Record<string, NBResponse>;
+  activity_match?: { W_median?: number; Z_median?: number; corr_per_bot?: number; max_abs_rel_diff?: number };
 }
 interface X13Block {
   run_id?: string;
@@ -245,17 +282,19 @@ export function pendingLine(v2: V2Data | null): string | null {
 }
 
 export async function renderV2Page(el: HTMLElement, ctx: V2Context): Promise<void> {
-  document.title = 'ONE MIND, part 2: can we fix it?';
   el.innerHTML = `${nav()}<p class="missing loading">Loading the part 2 data.</p>`;
   const v2 = await load<V2Data>('v2');
+  const title = pageTitle(v2);
+  document.title = `ONE MIND, part 2: ${title}`;
   const renders: (() => void)[] = [];
   const badgeOf = (id: string): string => ctx.personas.find((p) => p.id === id)?.badge ?? id;
 
   // Iteration 11 (critique v2-2, fix 2): the result comes straight after the intro, the pools chart directly under its
   // lede; the simulator check and the search follow as "how we got here". The top "Result, ..." line is gone.
   el.innerHTML = `${nav()}<div class="ex-body v2-page">
-    <h1 tabindex="-1">Part 2: can we fix it?</h1>
+    <h1 tabindex="-1">Part 2: ${esc(title)}</h1>
     ${pendingLine(v2) ? `<p class="v2-status">${esc(pendingLine(v2))}</p>` : ''}
+    ${verdictLead(v2, ctx)}
     <div class="v2-intro">${introHtml(v2, ctx)}</div>
     <section class="v2-sec v2-sec-first" id="v2-final" aria-labelledby="v2-final-h"></section>
     <section class="v2-sec" id="v2-sim" aria-labelledby="v2-sim-h"></section>
@@ -295,6 +334,65 @@ function introHtml(v2: V2Data | null, ctx: V2Context): string {
   // Iteration 11 (critique v2-2, generic 1): the hypotheses in one paragraph, not a bold-label definition list.
   const hyp = `<p class="v2-prereg">Two tests were fixed in v2/PREREGISTRATION_v2.md before any part 2 bot was written. H4: the fresh pool (W) behaves like more independent traders than the classic designs (C). H5: W also beats the persona bots from part 1 (P). The measure is activity-weighted N<sub>eff</sub>, the effective number of independent minds with each bot weighted by its share of the pool’s trading steps; bots that never trade, or trade on random numbers or the step counter, count as idle. A win counts only if W’s median bot trades at least as often as C’s.</p>`;
   return lede + hyp;
+}
+
+/** Iteration 12 (owner): the page heading leads with "uncorrelated on paper, not more resilient in the crash test".
+ *  It is printed only while the data say both halves (H4 supported; the closed-loop W minus C interval not below zero);
+ *  otherwise a neutral heading, so the headline still comes from results (DESIGN.md). */
+export function pageTitle(v2: V2Data | null): string {
+  const paper = v2?.final?.primary?.H4_W_vs_C?.label === 'supported';
+  const side = crashFacts(v2)?.side;
+  if (paper && (side === 'spans' || side === 'above')) return 'uncorrelated on paper, not more resilient in the crash test';
+  return 'a held-out test of a diversity recipe';
+}
+
+/** Iteration 12 (owner): the verdict lead under the heading, before the intro. Four sentences, each generated from
+ *  v2.json and printed only when its data exist: the pre-registered result; the noise baseline (exploratory); price
+ *  response against the noise floor; the closed-market crash test. Verbs follow the numbers, not the other way round. */
+function verdictLead(v2: V2Data | null, ctx: V2Context): string {
+  const f = v2?.final;
+  const W = f?.pools?.W;
+  const C = f?.pools?.C;
+  if (!f || !f.primary || !isNum(W?.neff_w) || !isNum(C?.neff_w)) return '';
+  const s: string[] = [];
+  s.push(`In this simulator, with ${v2Model(v2, ctx.meta)}, the fresh pool W behaved like ${fmt(W!.neff_w, 1)} independent traders on held-out market paths, against ${fmt(C!.neff_w, 1)} for the classic designs (C); ${labelsPhrase(v2)} (run ${esc(f.run_id ?? RUN_FINAL)}).`);
+  const nz = noiseFacts(v2);
+  if (nz) {
+    const share = isNum(nz.share) ? `: on this measure W is ${pct(nz.share, 0)} of pure noise, so low correlation alone is not evidence of different minds` : '';
+    s.push(`But ${nz.nZ ? `${words(nz.nZ)} ` : ''}random traders that never read market data, matched to W’s trading activity, behaved like ${fmt(nz.zNeff, 1)}${share} (exploratory, run ${esc(nz.run)}).`);
+  }
+  const pr = v2?.noise_baseline?.price_response ?? {};
+  const pW = pr.W;
+  const pC = pr.C;
+  const pZ = pr.Z;
+  const cnt = (p: NBResponse | undefined): number | null => (p && isNum(p.share_detectable) && isNum(p.n_active) ? Math.round(p.share_detectable * p.n_active) : null);
+  const aW = pW?.median_abs_r_after_move;
+  const aC = pC?.median_abs_r_after_move;
+  const aZ = pZ?.median_abs_r_after_move;
+  let priced = false;
+  if (cnt(pW) !== null && cnt(pZ) !== null && isNum(aW) && isNum(aC) && isNum(aZ) && aC > aZ) {
+    priced = true;
+    const notNoise = pW!.share_detectable! >= 0.5 && pZ!.share_detectable! < 0.1;
+    const rel = (aW - aZ) / (aC - aZ);
+    s.push(
+      `${notNoise ? 'W is not noise in how it responds to prices' : 'On price response'}: ${cnt(pW)} of its ${pW!.n_active} bots respond detectably, against ${cnt(pZ)} of the ${pZ!.n_active} random traders; ${rel < 1 ? 'but' : 'and'} its median response after a price move is ${pct(rel, 0)} of the classic designs’, both measured above the random traders’ level.`,
+    );
+  }
+  const cr = crashFacts(v2);
+  if (cr && cr.side) {
+    const qty = ctx.e2?.shock?.total_qty;
+    const verb = cr.side === 'spans' ? 'absorbed the forced sale no better than C’s' : cr.side === 'below' ? 'stayed closer to value than C’s' : 'moved further from value than C’s';
+    const bits: string[] = [];
+    if (isNum(cr.eW) && isNum(cr.eC)) bits.push(`the part of the price gap the shock itself caused was ${pct(cr.eW, 2)} against ${pct(cr.eC, 2)}`);
+    if (isNum(cr.fW) && isNum(cr.fC)) bits.push(`${cr.fW < cr.fC ? 'fewer' : 'more'} of the seller’s ${isNum(qty) ? `${qty} ` : ''}shares were filled (${fmt(cr.fW, 0)} against ${fmt(cr.fC, 0)})`);
+    if (isNum(cr.rW) && isNum(cr.rC)) bits.push(`recovery took ${cr.rW > cr.rC ? 'longer' : 'less time'} (${fmt(cr.rW, 0)} against ${fmt(cr.rC, 0)} steps)`);
+    const list = bits.length > 1 ? `${bits.slice(0, -1).join(', ')} and ${bits[bits.length - 1]}` : bits.join('');
+    const read = cr.side === 'spans' ? 'no difference detected' : cr.side === 'below' ? 'interval below zero' : 'interval above zero';
+    s.push(`${priced ? 'And in' : 'In'} the closed-market crash test W’s markets ${verb}${list ? `: ${list}` : ''}; largest gap, W minus C, ${read} (pre-specified secondary comparison, run ${esc(cr.run)}).`);
+  }
+  // Two paragraphs (iteration 12 screenshot: four long sentences read as a wall): the measure, then what it misses.
+  const cut = nz ? 2 : 1;
+  return [s.slice(0, cut), s.slice(cut)].filter((x) => x.length).map((x) => `<p class="v2-lead">${x.join(' ')}</p>`).join('');
 }
 
 // ---------------------------------------------------------------- (b) first, change the simulator (Phase 15)
@@ -733,6 +831,12 @@ function poolsChart(sec: HTMLElement, v2: V2Data | null, run: string, renders: (
   const label = (k: string): string => (k === 'W' && winS ? `W, selected recipe ${winS}` : k === 'W2' && winS ? `W2, second draw of ${winS}` : (FINAL_POOL[k] ?? k));
   const xAfter = pools.W2 ? 'W2' : 'W';
   const poolRows: Row[] = [];
+  // Iteration 12: the noise baseline (exploratory, run noise-baseline) on top, so the axis reads C ... W ... noise.
+  const nb = v2?.noise_baseline;
+  const Z = nb?.pools?.Z;
+  const nz = noiseFacts(v2);
+  if (Z && isNum(Z.neff_w))
+    poolRows.push({ label: 'Z, random traders matched to W', short: 'Z, random traders', tag: 'exploratory', point: Z.neff_w, ci: Z.neff_w_ci95, ref: Z.kish, explo: true, value: `${fmt(Z.neff_w, 1)}${isNum(Z.kish) ? ` of ${fmt(Z.kish, 1)}` : ''}` });
   for (const k of pk) {
     const p = pools[k];
     const primary = k === 'W' || k === 'C' || k === 'P';
@@ -756,10 +860,20 @@ function poolsChart(sec: HTMLElement, v2: V2Data | null, run: string, renders: (
   const idleTxt = `${validTxt} ${idleParts.length ? `Idle: ${idleParts.join('; ')}.` : 'No pool has idle bots.'}${xTxt}`;
   const changed = (f.guards?.binding_changed_since_lock ?? []).filter((x) => typeof x === 'string');
   const changedTxt = changed.length ? ` Pre-registered files changed after the lock: ${esc(changed.join(', '))} (logged in v2/DEVIATIONS_v2.md).` : '';
-  const hollow = [pools.W2 ? 'W2, the pre-registered second draw' : '', X && isNum(X.neff_w) ? `X13, exploratory (run ${esc(x13?.run_id ?? 'not recorded')})` : '', pools.N ? 'N, secondary' : ''].filter(Boolean);
+  const hollow = [Z && isNum(Z.neff_w) ? `Z, exploratory (run ${esc(nb?.run_id ?? 'not recorded')})` : '', pools.W2 ? 'W2, the pre-registered second draw' : '', X && isNum(X.neff_w) ? `X13, exploratory (run ${esc(x13?.run_id ?? 'not recorded')})` : '', pools.N ? 'N, secondary' : ''].filter(Boolean);
+  // What Z is, its interval (which sits just below its point), and what the noise guard does with fresh random numbers.
+  let zTxt = '';
+  if (Z && isNum(Z.neff_w)) {
+    const zf = nb?.pools?.Z_fresh;
+    const out = isCI(Z.neff_w_ci95) && Z.neff_w > Z.neff_w_ci95[1] ? ` Z’s interval, ${ciRaw(Z.neff_w_ci95)}, sits just below its point: resampling tapes inflates squared chance correlations near zero.` : '';
+    const rs = Object.entries(zf?.idle_by_reason ?? {}).filter(([, n]) => n > 0);
+    const why = rs.length === 1 && rs[0][1] === zf?.n_idle ? `, all for ${esc(rs[0][0].replace(/_/g, ' '))}` : rs.length ? ` (${esc(rs.map(([r, n]) => `${n} ${r.replace(/_/g, ' ')}`).join(', '))})` : '';
+    const fresh = zf && isNum(zf.neff_w) ? ` The same traders with fresh random numbers in each replay score ${fmt(zf.neff_w, 1)}: the pre-registered guards mark ${isNum(zf.n_idle) ? `${zf.n_idle} of ${nz?.nZ ?? zf.n_idle}` : 'them'} idle${why}.` : '';
+    zTxt = ` Z: ${nz?.nZ ? `${nz.nZ} ` : ''}random traders that never read market data, each copying one W bot’s trading frequency and trade sizes with a fair-coin side, and the same random numbers in both replays.${out}${fresh}`;
+  }
   const w1 = document.createElement('div');
   w1.className = 'result v2-pools';
-  w1.innerHTML = `<div class="chart"></div><p class="cap">Dot: activity-weighted minds, 95% CI over held-out market tapes, not over draws of bots. Filled: the pools in H4 and H5. ${hollow.length ? `Hollow: ${hollow.join('; ')}.` : ''} Tick: the ceiling if the bots were uncorrelated, set by how evenly they trade. ${esc(idleTxt)}${changedTxt} From ${dataLink('v2.json')} (final${X ? ', dv3.x13' : ''}), run ${esc(run)}.</p>`;
+  w1.innerHTML = `<div class="chart"></div><p class="cap">Dot: activity-weighted minds, 95% CI over held-out market tapes, not over draws of bots. Filled: the pools in H4 and H5. ${hollow.length ? `Hollow: ${hollow.join('; ')}.` : ''} Tick: the ceiling if the bots were uncorrelated, set by how evenly they trade.${zTxt} ${esc(idleTxt)}${changedTxt} From ${dataLink('v2.json')} (final${X ? ', dv3.x13' : ''}), run ${esc(run)}${Z && isNum(Z.neff_w) ? `; noise_baseline, run ${esc(nb?.run_id ?? 'not recorded')}` : ''}.</p>`;
   sec.appendChild(w1);
   const c1 = w1.querySelector<HTMLElement>('.chart')!;
   const max1 = Math.max(...poolRows.flatMap((r) => [r.point, r.ci?.[1], r.ref]).filter(isNum), 1);
@@ -767,7 +881,7 @@ function poolsChart(sec: HTMLElement, v2: V2Data | null, run: string, renders: (
     intervalChart(c1, poolRows, {
       domain: [0, max1],
       tick: (v) => fmt(v, 0),
-      labelWidth: 250,
+      labelWidth: Z ? 300 : 250,
       axis: 'Activity-weighted N<sub>eff</sub> on the held-out tapes.',
       aria: `Activity-weighted minds by pool. ${poolRows.map((r) => `${r.label}${r.tag ? ` (${r.tag})` : ''} ${r.value}`).join(', ')}.`,
     }),
@@ -871,56 +985,67 @@ function measureNote(f: Final): string {
   return `<p>H5 depends on the measure. On part 1’s unweighted measure the persona bots score ${higher ? 'higher' : 'lower'} per bot than W (${fmt(P.neff_norm, 3)} of ${P.n_included ?? '–'} included bots, against ${fmt(W.neff_norm, 3)} of ${W.n_included ?? '–'}). H5 is pre-registered on the activity-weighted measure because ${why}.</p>`;
 }
 
-/** "What different means" (exploratory, run price-response) plus the pointer to the crowding scanner. */
+/** "What different means" (exploratory) plus the pointer to the crowding scanner. Iteration 12: held-out numbers from
+ *  noise_baseline.price_response (run noise-baseline), with the random traders Z as the empirical noise floor; the
+ *  scan-tape block (run price-response) is no longer read. Without noise_baseline only the scanner paragraph renders. */
 function differentBlock(sec: HTMLElement, v2: V2Data | null, renders: (() => void)[]): void {
-  const pr = v2?.price_response;
-  const ps = pr?.pools ?? {};
-  const v = (k: string): number | undefined => ps[k]?.median_max_abs_price_corr;
-  const show = ['C', 'N', 'X13', 'P', 'W', 'W2'].filter((k) => isNum(v(k)));
-  if (!pr || show.length < 2) return;
-  const winId = v2?.final?.guards?.winner ?? v2?.search?.winner?.winner;
-  const xId = v2?.dv3?.x13?.recipe;
-  const sh = (id: string | undefined): string => (id ? recipeName(id).split(' ')[0] : '');
-  const NAMES: Record<string, string> = { C: 'C, classic designs', N: 'N, plain prompt', X13: `X13, fresh ${sh(xId) || 'runner-up'} pool`, P: 'P, persona bots', W: `W, fresh ${sh(winId) || 'selected'} pool`, W2: `W2, second ${sh(winId) || 'selected'} pool` };
-  const rows: Row[] = show
-    .sort((a, b) => v(b)! - v(a)!)
-    .map((k) => ({ label: NAMES[k] ?? k, point: v(k), ref: ps[k]?.noise_floor_median, explo: true, value: fmt(v(k), 3) }));
-  const floors = Object.values(ps).map((p) => p.noise_floor_median).filter(isNum).sort((a, b) => a - b);
-  const floorMed = floors.length ? floors[Math.floor(floors.length / 2)] : undefined;
-  const all = Object.entries(ps).filter(([, p]) => isNum(p.median_max_abs_price_corr));
-  const nPools = all.length;
-  const s: string[] = [];
-  const W = v('W');
-  const W2 = v('W2');
-  if (isNum(W) && isNum(W2) && isNum(v('C')) && isNum(v('N'))) {
-    // Lead's correction (iteration 11): rank W and W2 among all archive pools; "the weakest" only for the pool that is.
-    const asc = all.map(([k, p]) => [k, p.median_max_abs_price_corr!] as const).sort((a, b) => a[1] - b[1]);
-    const rank = (k: string): number => asc.findIndex(([kk]) => kk === k) + 1;
-    const rk = (k: string): string => (rank(k) === 1 ? `the weakest of all ${nPools} pools in the archive` : `${ordinal(rank(k))} weakest`);
-    const weak = Math.max(W, W2) < Math.min(v('C')!, v('N')!);
-    s.push(
-      `${weak ? 'W’s and W2’s trades respond to prices weakly' : 'W’s and W2’s trades respond to prices'}: W2 ${fmt(W2, 3)} (${rk('W2')}), W ${fmt(W, 3)} (${rk('W')}), against ${fmt(v('C'), 3)} for the classic designs and ${fmt(v('N'), 3)} for the plain-prompt bots${isNum(floorMed) ? `; the noise floor is about ${fmt(floorMed, 2)}` : ''}.`,
-    );
-  }
-  const X = v('X13');
-  const xN = v2?.dv3?.x13?.pools?.X13?.neff_w;
-  const rX = xId ? v(xId) : undefined;
-  const rW = winId ? v(winId) : undefined;
-  if (isNum(X) && isNum(W) && X > W)
-    s.push(`Whether this comes with critic recipes, the evidence is mixed: the fresh ${esc(sh(xId) || 'runner-up')} pool X13 responds ${isNum(v('N')) && Math.abs(X - v('N')!) < 0.02 ? 'about as strongly as the plain-prompt bots' : 'more strongly than W'} (${fmt(X, 3)})${isNum(xN) ? ` and still reaches ${fmt(xN, 1)} minds` : ''}${isNum(rX) && isNum(rW) && rX < X ? `, but ${esc(sh(xId))}’s own search batch responds ${Math.abs(rX - rW) < 0.02 ? 'about as weakly as' : rX < rW ? 'more weakly than' : 'less weakly than'} ${esc(sh(winId))}’s (${fmt(rX, 3)} against ${fmt(rW, 3)})` : ''}.`);
-  // Next-bin prediction: shown only with its own noise floor (field noise_floor_next_bin); otherwise no claim.
-  const nb = (k: string): number | undefined => ps[k]?.median_abs_next_bin_corr;
-  const nbf = (k: string): number | undefined => (ps[k] as Record<string, number | undefined> | undefined)?.noise_floor_next_bin;
-  if (isNum(nb('W')) && isNum(nb('W2')) && isNum(nbf('W')) && isNum(nbf('W2')))
-    s.push(`Correlation with the next bin’s move alone: W ${fmt(nb('W'), 3)} (noise floor ${fmt(nbf('W'), 3)}), W2 ${fmt(nb('W2'), 3)} (noise floor ${fmt(nbf('W2'), 3)}).`);
-  s.push('The check covers mid-price moves only, not the order-book or trade-flow features many of these bots say they read.');
   const nArch = v2?.scanner_summary?.n_bots;
   const wMed = v2?.scanner_summary?.median_crowding_by_pool?.W;
   const scan = `<p>The critic compared each bot only with earlier bots of its own batch. The <a href="#scanner">crowding scanner</a> compares every bot with the whole ${isNum(nArch) ? `${nArch}-bot ` : ''}archive${isNum(wMed) ? `: W’s median crowding score there is ${fmt(wMed, 1)}, but` : ', and'} <a href="#scanner/W/W03">W03</a>, one of W’s bots, has its nearest neighbours in other pools.</p>`;
+  const nb = v2?.noise_baseline;
+  const ps = nb?.price_response ?? {};
+  const v = (k: string): number | undefined => ps[k]?.median_abs_r_after_move;
+  const show = ['C', 'X13', 'W', 'W2', 'P', 'Z'].filter((k) => isNum(v(k)));
+  if (!nb || show.length < 2) {
+    sec.insertAdjacentHTML('beforeend', `<div class="col v2-after">${scan}</div>`);
+    return;
+  }
+  const winId = v2?.final?.guards?.winner ?? v2?.search?.winner?.winner;
+  const xId = v2?.dv3?.x13?.recipe;
+  const sh = (id: string | undefined): string => (id ? recipeName(id).split(' ')[0] : '');
+  const NAMES: Record<string, string> = {
+    C: 'C, classic designs',
+    X13: `X13, fresh ${sh(xId) || 'runner-up'} pool`,
+    P: 'P, persona bots',
+    W: `W, fresh ${sh(winId) || 'selected'} pool`,
+    W2: `W2, second ${sh(winId) || 'selected'} pool`,
+    Z: 'Z, random traders matched to W',
+  };
+  // Z last whatever its value: it is the floor the other rows are read against, drawn at reference weight.
+  const rows: Row[] = show
+    .filter((k) => k !== 'Z')
+    .sort((a, b) => v(b)! - v(a)!)
+    .concat(show.includes('Z') ? ['Z'] : [])
+    .map((k) => ({ label: NAMES[k] ?? k, point: v(k), explo: k !== 'Z', secondary: k === 'Z', tag: k === 'Z' ? 'noise floor' : undefined, short: k === 'Z' ? 'Z, random traders' : undefined, value: fmt(v(k), 3) }));
+  const cnt = (k: string): string | null => {
+    const p = ps[k];
+    return p && isNum(p.share_detectable) && isNum(p.n_active) ? `${Math.round(p.share_detectable * p.n_active)} of ${p.n_active}` : null;
+  };
+  const s: string[] = [];
+  const W = v('W');
+  const W2 = v('W2');
+  const C = v('C');
+  const Z = v('Z');
+  if (isNum(W) && isNum(C) && isNum(Z)) {
+    const weaker = Math.max(W, isNum(W2) ? W2 : W) < C;
+    s.push(
+      `W’s trades respond to prices${weaker ? ', more weakly than the classic designs’' : ''}: median absolute correlation with the previous price move ${fmt(W, 3)}${isNum(W2) ? `, W2 ${fmt(W2, 3)}` : ''}, against ${fmt(C, 3)} for C and ${fmt(Z, 3)} for the random traders.`,
+    );
+  }
+  const det = show.map((k) => (cnt(k) ? `${k === 'Z' ? 'random traders' : k} ${cnt(k)}` : null)).filter(Boolean);
+  const thr = ps.W?.threshold_abs_r ?? ps.C?.threshold_abs_r;
+  const nBins = ps.W?.n_bins ?? ps.C?.n_bins;
+  if (det.length)
+    s.push(`Bots with a detectable response, any of the three correlations above 3/√n${isNum(thr) ? ` = ${fmt(thr, 3)}` : ''}${isNum(nBins) ? ` (n = ${nBins.toLocaleString('en-US')} bins)` : ''}: ${det.join(', ')}.`);
+  const X = v('X13');
+  const xN = nb.pools?.X13?.neff_w ?? v2?.dv3?.x13?.pools?.X13?.neff_w;
+  if (isNum(X) && isNum(W))
+    s.push(`The fresh ${esc(sh(xId) || 'runner-up')} pool X13 responds ${X > W ? 'more' : 'less'} strongly than W (${fmt(X, 3)})${isNum(xN) ? ` and reaches ${fmt(xN, 1)} minds` : ''}.`);
+  s.push('The check covers mid-price moves only, not the order-book or trade-flow features many of these bots say they read.');
 
   const w = document.createElement('div');
   w.className = 'result v2-diff';
-  w.innerHTML = `<div class="col"><h3 class="minor">What “different” means here${tagEnd(true)}</h3><p>Low correlation between bots can come from bots that read the market differently, or from trades that have little to do with prices. For each active bot, this check takes the largest correlation of its 10-step position changes with the mid-price move of the previous, same or next bin.</p></div><div class="chart"></div><p class="cap">Hollow dot: median over the pool’s active bots of that largest absolute correlation. Tick: the noise floor, the same statistic with randomized signs. Scan tapes ${esc(fmtRange(pr.scan_tapes))}. From ${dataLink('v2.json')} (price_response), run ${esc(pr.run_id ?? 'not recorded')}.</p><div class="col v2-after"><p>${s.join(' ')}</p>${scan}</div>`;
+  w.innerHTML = `<div class="col"><h3 class="minor">What “different” means here${tagEnd(true)}</h3><p>Low correlation between bots can come from bots that read the market differently, or from trades that have little to do with prices. This check asks how much each active bot’s position changes after a price move, on the same held-out tapes, with the random traders as the floor: they never read prices, so whatever they score is chance.</p></div><div class="chart"></div><p class="cap">Hollow dot: median over the pool’s active bots of the absolute correlation between a bot’s position change over 10 steps and the mid-price move of the 10 steps before. Grey: Z, the random traders, the empirical noise floor. A bot counts as detectable if its correlation with the previous, same or next 10-step move exceeds 3/√n. Held-out tapes ${esc(fmtRange(nb.heldout_tapes))}. From ${dataLink('v2.json')} (noise_baseline.price_response), run ${esc(nb.run_id ?? 'not recorded')}.</p><div class="col v2-after"><p>${s.join(' ')}</p>${scan}</div>`;
   sec.appendChild(w);
   const host = w.querySelector<HTMLElement>('.chart')!;
   const max = Math.max(...rows.map((r) => r.point).filter(isNum), 0.05);
@@ -929,9 +1054,9 @@ function differentBlock(sec: HTMLElement, v2: V2Data | null, renders: (() => voi
       domain: [0, max],
       tick: (x) => fmt(x, 2),
       compact: 26,
-      labelWidth: 250,
-      axis: 'Largest absolute correlation with a nearby price move, median.',
-      aria: `Price response by pool. ${rows.map((r) => `${r.label} ${r.value}`).join(', ')}.`,
+      labelWidth: 290,
+      axis: 'Correlation of position change with the previous price move, median absolute value.',
+      aria: `Price response by pool, held-out tapes. ${rows.map((r) => `${r.label} ${r.value}`).join(', ')}.`,
     }),
   );
 }
