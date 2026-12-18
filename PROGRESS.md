@@ -1,6 +1,17 @@
 # ONE MIND — progress log
 
-## READ THIS FIRST (updated 2026-12-16 ~19:10 UTC; keep current)
+## READ THIS FIRST (updated 2026-12-17; keep current)
+**Latest (owner request 2026-12-17, exploratory, run `noise-baseline`, commit 2449fd1): how close is W to pure noise?**
+40 random traders that never read prices, each matched to one W bot's activity and trade sizes (`v2/scripts/noise_baseline.py`),
+replayed on the 30 held-out tapes and scored like W: N_eff_w **39.01** (ceiling 39.11). W 25.47 = **65%** of noise (W2 83%,
+X13 61%, C 17%). The same traders with fresh random numbers per replay are all idled by the noise guard (N_eff_w 0).
+Price response on held-out tapes (median |r| of 10-step position change with the previous bin's return): C 0.182, X13
+0.118, W 0.093, W2 0.060, P 0.053, noise 0.007; detectable 100/95/85/95/85/2.5%. W is far from noise on price response
+but about half of C above noise (49%). Part 2 copy (addendum title + summary + new §7, all three LinkedIn posts,
+README Part 2, pitch, v2/README) now leads with "uncorrelated on paper, not more resilient in the crash test";
+`check_v2_copy.py` passes (posts 1225/1246/1295 chars). Site #v2 page: designer iteration 12 (same lead, Z row in the
+pools chart, held-out price-response chart) - see the next commit. H4/H5 labels unchanged (not pre-registered).
+
 **v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
 (no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
 for v2 (D12). v2 COMPLETE (Phases 14–21). Result (pre-registered, run `final`): R17's fresh 40-bot pool W N_eff_w 25.47 vs C 6.82, P 5.29; H4, H5 supported and robust; W2 32.52. DV3 (resume bug, found by the skeptic): the search's choice of R17 is not established; declared sensitivity pool X13 (fresh R13) 23.61 vs C, so the conclusion holds. Caveats in every write-up: diversity by construction (critic optimizes correlation), weak price response (W2 weakest), closed loop no better than C, CIs over tapes. Skeptic re-review: pass with notes, all applied. Calls 647/700. Docs: `docs/paper_addendum_v2.md`, `docs/linkedin_part2.md`, `docs/pitch.md` (Part 2), README Part 2; site pages #v2 and #scanner (iteration 11b; two design-critic rounds v2-1, v2-2). Owner actions left: push the repo and deploy the site (not allowed in this session), then post. Details in the "v2" section below.
