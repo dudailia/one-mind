@@ -9,8 +9,9 @@ Price response on held-out tapes (median |r| of 10-step position change with the
 0.118, W 0.093, W2 0.060, P 0.053, noise 0.007; detectable 100/95/85/95/85/2.5%. W is far from noise on price response
 but about half of C above noise (49%). Part 2 copy (addendum title + summary + new §7, all three LinkedIn posts,
 README Part 2, pitch, v2/README) now leads with "uncorrelated on paper, not more resilient in the crash test";
-`check_v2_copy.py` passes (posts 1225/1246/1295 chars). Site #v2 page: designer iteration 12 (same lead, Z row in the
-pools chart, held-out price-response chart) - see the next commit. H4/H5 labels unchanged (not pre-registered).
+`check_v2_copy.py` passes (posts 1225/1246/1295 chars). Site #v2 page: designer iteration 12 committed (same lead, data-driven h1;
+Z row in the pools chart; held-out price-response chart with the noise floor; story entry; build exit 0, JS 88.7 KB gz).
+No design-critic round for iteration 12 yet (optional). Owner actions left: push, deploy, post. H4/H5 labels unchanged (not pre-registered).
 
 **v2 in progress ("the diversity engine", owner request 2026-12-16 evening; PLAN.md Phases 14–21).** v1 is frozen
 (no v1 result, bot, run or pre-registration changes). v2 lives in `v2/`. Owner authorized `ONE_MIND_MAX_CALLS = 700`
