@@ -69,7 +69,10 @@ international bodies (FSB 2024, Bank of England 2025, IMF 2024) have publicly na
 - Limits that matter for a buyer:
   - the critic optimizes exactly the correlation the test measures, so "different" means behaviorally uncorrelated, not
     better;
-  - these bots' trades respond weakly to prices, and their profitability was not measured;
+  - random traders matched to these bots' activity score higher still (39.0 against 25.5; exploratory, run
+    `noise-baseline`), so low correlation alone is no evidence of different ideas;
+  - these bots' trades respond to prices about half as much as the classic designs', and their profitability was not
+    measured;
   - in the crash test their markets absorbed a forced sale no better than the classic designs' did;
   - crowding scores are relative to the archive they are computed against, so a real product needs a real, growing
     archive of strategies or fills.

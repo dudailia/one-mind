@@ -77,3 +77,10 @@ the old code).
 (the winner on the computable bound), pool `X13`. It is generated with the fixed generator from the remaining budget
 (worst case 120 of the 122 calls left; the cap stops it at 700 if usage-limit replies consume calls). It is evaluated on
 the held-out tapes the same way as W, against the saved C and P runs (run `final-x13`), and reported as exploratory.
+
+## Exploratory addition (owner request after the final results): noise baseline (run `noise-baseline`)
+Not pre-registered; changes no label. 40 random traders that never read market data, each copying one W bot's per-step
+trade probability and trade-size distribution (`v2/scripts/noise_baseline.py`), replayed on the held-out tapes and
+scored like W, plus price response on the same tapes for W, W2, X13, C, P and the noise pool. The script reads the
+held-out configuration and is listed in `tests/v2/test_v2_isolation.py`'s allowed set with the other exploratory
+held-out scripts.

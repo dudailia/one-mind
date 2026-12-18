@@ -232,6 +232,36 @@ Per active bot: largest abs correlation of its 10-step position change with the 
 | W2 | 40 | 0.073 | 0.020 | 0.014 | 0.0098 |
 | X13 | 40 | 0.195 | 0.017 | 0.030 | 0.0091 |
 
+## Exploratory — noise baseline on held-out tapes (run `noise-baseline`; not pre-registered)
+
+Pool Z: 40 random traders that never read market data, each copying one W bot's per-step trade probability and per-step trade-size distribution (run `final`); fair-coin side; replayed and scored exactly like W. Activity match: median 4387.9 (W) vs 4388.7 (Z) trade-steps per tape, per-bot correlation 1.0000. 'Frozen' noise draws the same numbers in both replays; 'fresh' noise is salted like every bot and is screened out by the noise guard (40 of 40 traders, N_eff_w = 0.0).
+
+| pool | N_eff_w | 95% CI | ceiling (1/Σw²) | N_eff_w / ceiling | share of noise pool's N_eff_w |
+|---|---|---|---|---|---|
+| Z (frozen noise) | 39.01 | [38.85, 38.96] | 39.11 | 0.997 | 100% |
+| W2 | 32.52 | [32.27, 32.58] | 39.15 | 0.831 | 83% |
+| W | 25.47 | [25.18, 25.63] | 39.11 | 0.651 | 65% |
+| X13 | 23.61 | [23.34, 23.78] | 38.95 | 0.606 | 61% |
+| C | 6.82 | [6.51, 7.16] | 24.36 | 0.280 | 17% |
+| P | 5.29 | [5.19, 5.39] | 8.75 | 0.605 | 14% |
+
+| pool − Z | difference | 95% CI | share of Z | 95% CI |
+|---|---|---|---|---|
+| W − Z | -13.54 | [-13.72, -13.28] | 65.3% | [64.7%, 65.9%] |
+| W2 − Z | -6.49 | [-6.64, -6.33] | 83.4% | [82.9%, 83.7%] |
+| X13 − Z | -15.40 | [-15.56, -15.12] | 60.5% | [60.0%, 61.1%] |
+
+Price response on the same held-out tapes. Per active bot: correlation r of its 10-step position change with the mid return of the previous bin (after a price move), the same bin, and the next bin. Detectable = any of the three |r| above 3/√n = 0.0245 (n = 14970 bins). Last column: the pool's median |r| after a move, above the noise pool's, as a share of C's above the noise pool's.
+
+| pool | active bots | median abs r after a move | same bin | next bin | median max abs r | share detectable | after a move, share of C above noise | (median abs r after a move)², % |
+|---|---|---|---|---|---|---|---|---|
+| C | 40 | 0.182 | 0.128 | 0.038 | 0.248 | 100.0% | 100% | 3.3% |
+| X13 | 40 | 0.118 | 0.126 | 0.026 | 0.192 | 95.0% | 64% | 1.4% |
+| W | 40 | 0.093 | 0.080 | 0.018 | 0.115 | 85.0% | 49% | 0.9% |
+| W2 | 40 | 0.060 | 0.045 | 0.010 | 0.072 | 95.0% | 30% | 0.4% |
+| P | 34 | 0.053 | 0.088 | 0.010 | 0.101 | 85.3% | 26% | 0.3% |
+| Z (noise) | 40 | 0.007 | 0.005 | 0.008 | 0.012 | 2.5% | 0% | 0.0% |
+
 ## Phase 19 — crowding scanner (research prototype; run `scan-archive`; scan tapes 7000–7009)
 
 Archive: 700 bots (665 active), built 2026-12-17T11:59:16+00:00 at commit 803f3cf; 440 of them from part 2. Crowding score = share of the archive's activity-weighted trading done by active bots whose correlation with the scanned bot is above +0.5 (same side), 0–100; bots below −0.5 (trading against it) are reported separately as the mirror score.

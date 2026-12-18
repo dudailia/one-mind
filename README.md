@@ -75,8 +75,10 @@ pool.
 
 What this does and does not show: see `docs/paper.md` ([PDF](docs/paper.pdf)) and `docs/limitations.md`.
 
-## Part 2: can we fix it? (v2, "the diversity engine")
+## Part 2: uncorrelated on paper, not more resilient in the crash test (v2, "the diversity engine")
 Can an automated search over ways of prompting the same model find bots that are both active and behaviorally different?
+On paper, yes; in substance, much less. Pure noise matched to the bots scores higher, and their markets were not more
+resilient in the crash test.
 Pre-registered in `v2/PREREGISTRATION_v2.md`; every number is in `v2/results/aggregate/tables_v2.md`.
 - An automated search tried 20 prompting recipes on search tapes, three rounds of 16 bots each. The top three were
   feedback loops: each new bot hears what the earlier bots do, and a critic replays it on separate test markets and
@@ -87,9 +89,13 @@ Pre-registered in `v2/PREREGISTRATION_v2.md`; every number is in `v2/results/agg
 - **A generator bug (DV3, found by the independent review)** means the search's choice between the two leading
   recipes is not established. A fresh pool from the runner-up, declared in advance, reached 23.6 (run `final-x13`), so
   the conclusion does not depend on the choice.
+- **Noise baseline (exploratory, run `noise-baseline`):** 40 random traders that never look at prices, each matched to
+  one W bot's activity and trade sizes, reach **39.0** on the same tapes and measure; W is at 65% of pure noise. W is
+  not noise on price response (85% of its bots respond detectably, against 2.5% of the random traders), but its median
+  response after a price move is about half the classic designs' (49%, above the noise level).
 - Caveats:
   - "different" means uncorrelated position changes, the quantity the critic pushed on;
-  - these bots' trades respond weakly to prices, and their profitability was not measured;
+  - their profitability was not measured;
   - the intervals are over tapes, not draws of bots;
   - in the pre-registered closed-loop crash test on the locked engine, their markets were no better than the classic
     designs' (run `final-cl`).

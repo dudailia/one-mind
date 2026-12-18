@@ -320,6 +320,48 @@ def price_response(L: list[str]) -> dict | None:
     return e
 
 
+def noise_baseline(L: list[str]) -> dict | None:
+    e = load(R / "noise-baseline" / "summary.json")
+    if not e:
+        return None
+    P, pr, am = e["pools"], e["price_response"], e["activity_match"]
+    z = P["Z"]["neff_w"]
+    L += ["## Exploratory — noise baseline on held-out tapes (run `noise-baseline`; not pre-registered)", "",
+          "Pool Z: 40 random traders that never read market data, each copying one W bot's per-step trade probability "
+          "and per-step trade-size distribution (run `final`); fair-coin side; replayed and scored exactly like W. "
+          f"Activity match: median {am['W_median']:.1f} (W) vs {am['Z_median']:.1f} (Z) trade-steps per tape, "
+          f"per-bot correlation {am['corr_per_bot']:.4f}. 'Frozen' noise draws the same numbers in both replays; "
+          f"'fresh' noise is salted like every bot and is screened out by the noise guard "
+          f"({P['Z_fresh']['idle_by_reason'].get('noise', 0)} of 40 traders, N_eff_w = {P['Z_fresh']['neff_w']:.1f}).", "",
+          "| pool | N_eff_w | 95% CI | ceiling (1/Σw²) | N_eff_w / ceiling | share of noise pool's N_eff_w |",
+          "|---|---|---|---|---|---|"]
+    for p in ("Z", "W2", "W", "X13", "C", "P"):
+        v = P[p]
+        L.append(f"| {p if p != 'Z' else 'Z (frozen noise)'} | {v['neff_w']:.2f} | {ci(v['neff_w_ci95'], 2)} | "
+                 f"{v['kish']:.2f} | {v['ratio']:.3f} | {100 * v['neff_w'] / z:.0f}% |")
+    L += ["", "| pool − Z | difference | 95% CI | share of Z | 95% CI |", "|---|---|---|---|---|"]
+    for p, v in e["vs_Z"].items():
+        L.append(f"| {p} − Z | {v['diff']:+.2f} | {ci(v['diff_ci95'], 2)} | {100 * v['share_of_Z']:.1f}% | "
+                 f"[{100 * v['share_of_Z_ci95'][0]:.1f}%, {100 * v['share_of_Z_ci95'][1]:.1f}%] |")
+    c_after, z_after = pr["C"]["median_abs_r_after_move"], pr["Z"]["median_abs_r_after_move"]
+    thr = pr["W"]["threshold_abs_r"]
+    L += ["", "Price response on the same held-out tapes. Per active bot: correlation r of its 10-step position change "
+          "with the mid return of the previous bin (after a price move), the same bin, and the next bin. Detectable = "
+          f"any of the three |r| above 3/√n = {thr:.4f} (n = {pr['W']['n_bins']} bins). Last column: the pool's median "
+          "|r| after a move, above the noise pool's, as a share of C's above the noise pool's.", "",
+          "| pool | active bots | median abs r after a move | same bin | next bin | median max abs r | "
+          "share detectable | after a move, share of C above noise | (median abs r after a move)², % |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for p in ("C", "X13", "W", "W2", "P", "Z"):
+        v = pr[p]
+        rel = (v["median_abs_r_after_move"] - z_after) / (c_after - z_after)
+        L.append(f"| {p if p != 'Z' else 'Z (noise)'} | {v['n_active']} | {v['median_abs_r_after_move']:.3f} | "
+                 f"{v['median_abs_r_same_bin']:.3f} | {v['median_abs_r_next_bin']:.3f} | {v['median_max_abs_r']:.3f} | "
+                 f"{100 * v['share_detectable']:.1f}% | {100 * rel:.0f}% | {100 * v['median_abs_r_after_move'] ** 2:.1f}% |")
+    L.append("")
+    return e
+
+
 def scanner(L: list[str]) -> dict | None:
     a = load(R / "scan_archive" / "archive.json")
     s = load(R / "scan_archive" / "scans.json")
@@ -380,6 +422,7 @@ def main() -> None:
     ex = explore_search(L)
     xs = x13(L)
     prr = price_response(L)
+    nb = noise_baseline(L)
     sc = scanner(L)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "tables_v2.md").write_text("\n".join(L) + "\n")
@@ -387,7 +430,7 @@ def main() -> None:
     import datetime
 
     doc = {"generated_at": datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds"), "model": "claude-opus-5-5", "models_reported": models_reported(), "generated_month": "December 2026",
-           "phase15": p15, "search": se, "final": fi, "final_diagnostics": dg, "budget": bu, "explore_search": ex, "dv3": xs, "price_response": prr,
+           "phase15": p15, "search": se, "final": fi, "final_diagnostics": dg, "budget": bu, "explore_search": ex, "dv3": xs, "price_response": prr, "noise_baseline": nb,
            "scanner_summary": sc and {k: v for k, v in sc.items() if k != "bots"}}
     (SITE / "v2.json").write_text(json.dumps(clean(doc), indent=1, allow_nan=False))
     if sc:

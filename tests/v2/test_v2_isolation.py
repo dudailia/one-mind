@@ -15,7 +15,9 @@ ALLOWED = {"v2/scripts/final_eval.py", "v2/scripts/final_closed_loop.py",
            # exploratory, written and run after the primary results were committed
            "v2/scripts/final_explore_search.py",
            # DV3 sensitivity pool X13, declared in DEVIATIONS_v2.md before generation
-           "v2/scripts/final_x13.py"}
+           "v2/scripts/final_x13.py",
+           # exploratory noise baseline, written and run after the primary results were committed
+           "v2/scripts/noise_baseline.py"}
 
 
 def _seeds(start: int, n: int) -> set[int]:
@@ -53,7 +55,8 @@ def test_only_final_eval_reads_heldout():
             continue
         if rel == "v2/results/aggregate/tables_v2.md":  # the reporter's output (reads final outputs only)
             continue
-        if rel.startswith(("v2/generation/raw", "v2/bots", "v2/results/final", "v2/docs", "v2/site")):
+        if rel.startswith(("v2/generation/raw", "v2/bots", "v2/results/final", "v2/results/noise-baseline", "v2/docs",
+                           "v2/site")):
             continue
         if HELD_RE.search(f.read_text(errors="ignore")):
             offenders.append(rel)

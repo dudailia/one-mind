@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T12:17:16+00:00",
+ "generated_at": "2026-12-18T04:24:41+00:00",
  "model": "claude-opus-5-5",
  "models_reported": [
   "claude-opus-5-5"
@@ -2888,6 +2888,239 @@
     "noise_floor_median": 0.016839267477295534,
     "noise_floor_next_bin": 0.009097305541239034
    }
+  }
+ },
+ "noise_baseline": {
+  "run_id": "noise-baseline",
+  "exploratory": true,
+  "pre_registered": false,
+  "git_head": "a539b50ad68db1d344b2961c3ca845570f0b885c",
+  "heldout_tapes": [
+   9000,
+   9001,
+   9002,
+   9003,
+   9004,
+   9005,
+   9006,
+   9007,
+   9008,
+   9009,
+   9010,
+   9011,
+   9012,
+   9013,
+   9014,
+   9015,
+   9016,
+   9017,
+   9018,
+   9019,
+   9020,
+   9021,
+   9022,
+   9023,
+   9024,
+   9025,
+   9026,
+   9027,
+   9028,
+   9029
+  ],
+  "noise_design": "Z_i copies W_i's per-step trade probability and per-step |position change| distribution (run final); fair-coin side (flipped only at the position limit); market orders",
+  "pools": {
+   "W": {
+    "neff_w": 25.46955803141494,
+    "kish": 39.11068967420067,
+    "ratio": 0.6512173076870058,
+    "median_activity": 4387.866666666667,
+    "neff_w_ci95": [
+     25.180849573883005,
+     25.62722987416893
+    ],
+    "n_idle": 0
+   },
+   "W2": {
+    "neff_w": 32.524734495315876,
+    "kish": 39.150394730413694,
+    "ratio": 0.8307638969997224,
+    "median_activity": 4657.05,
+    "neff_w_ci95": [
+     32.267930039834916,
+     32.57735994372017
+    ],
+    "n_idle": 0
+   },
+   "C": {
+    "neff_w": 6.82419579567198,
+    "kish": 24.364395841793524,
+    "ratio": 0.2800888575273465,
+    "median_activity": 1471.05,
+    "neff_w_ci95": [
+     6.513556205653896,
+     7.161368391145086
+    ],
+    "n_idle": 0
+   },
+   "P": {
+    "neff_w": 5.293419299112645,
+    "kish": 8.752037385355374,
+    "ratio": 0.6048213765597057,
+    "median_activity": 65.01666666666667,
+    "neff_w_ci95": [
+     5.192466376067482,
+     5.393976311871345
+    ],
+    "n_idle": 6
+   },
+   "X13": {
+    "neff_w": 23.611065962261513,
+    "kish": 38.946610757748445,
+    "ratio": 0.6062418655406127,
+    "median_activity": 4564.183333333333,
+    "neff_w_ci95": [
+     23.34221572419827,
+     23.777771240683062
+    ],
+    "n_idle": 0
+   },
+   "Z": {
+    "neff_w": 39.01031391460858,
+    "kish": 39.108523107076074,
+    "ratio": 0.997488803343491,
+    "median_activity": 4388.666666666666,
+    "neff_w_ci95": [
+     38.85316205655763,
+     38.95583820740186
+    ],
+    "n_idle": 0
+   },
+   "Z_fresh": {
+    "neff_w": 0.0,
+    "kish": 0.0,
+    "n_idle": 40,
+    "idle_by_reason": {
+     "noise": 40
+    }
+   }
+  },
+  "vs_Z": {
+   "W": {
+    "diff": -13.54075588319364,
+    "diff_ci95": [
+     -13.72187891016399,
+     -13.278052385939418
+    ],
+    "share_of_Z": 0.652892926910724,
+    "share_of_Z_ci95": [
+     0.6473292257575646,
+     0.6587117956753806
+    ]
+   },
+   "W2": {
+    "diff": -6.485579419292705,
+    "diff_ci95": [
+     -6.636100309134519,
+     -6.332411724564748
+    ],
+    "share_of_Z": 0.8337470589575546,
+    "share_of_Z_ci95": [
+     0.8294664131528834,
+     0.8372295034247329
+    ]
+   },
+   "X13": {
+    "diff": -15.399247952347068,
+    "diff_ci95": [
+     -15.563378519436242,
+     -15.123800286389256
+    ],
+    "share_of_Z": 0.6052518832313124,
+    "share_of_Z_ci95": [
+     0.5999724264249915,
+     0.6111601730424049
+    ]
+   }
+  },
+  "price_response": {
+   "W": {
+    "n_active": 40,
+    "n_bins": 14970,
+    "threshold_abs_r": 0.024519429128950356,
+    "median_abs_r_after_move": 0.09309885772814455,
+    "median_abs_r_same_bin": 0.08005390069647486,
+    "median_abs_r_next_bin": 0.017765325836730288,
+    "median_max_abs_r": 0.1145262159513131,
+    "share_detectable": 0.85,
+    "share_detectable_after_move": 0.775,
+    "median_signed_r_after_move": 0.020773933993629888
+   },
+   "W2": {
+    "n_active": 40,
+    "n_bins": 14970,
+    "threshold_abs_r": 0.024519429128950356,
+    "median_abs_r_after_move": 0.05977519451473119,
+    "median_abs_r_same_bin": 0.044935470580882646,
+    "median_abs_r_next_bin": 0.010261093865770243,
+    "median_max_abs_r": 0.07215414827706916,
+    "share_detectable": 0.95,
+    "share_detectable_after_move": 0.85,
+    "median_signed_r_after_move": 0.04104326622506309
+   },
+   "X13": {
+    "n_active": 40,
+    "n_bins": 14970,
+    "threshold_abs_r": 0.024519429128950356,
+    "median_abs_r_after_move": 0.11836341974299652,
+    "median_abs_r_same_bin": 0.12569443962704085,
+    "median_abs_r_next_bin": 0.025980614940965832,
+    "median_max_abs_r": 0.19191778067347637,
+    "share_detectable": 0.95,
+    "share_detectable_after_move": 0.8,
+    "median_signed_r_after_move": 0.023804507086503515
+   },
+   "C": {
+    "n_active": 40,
+    "n_bins": 14970,
+    "threshold_abs_r": 0.024519429128950356,
+    "median_abs_r_after_move": 0.18180392308392362,
+    "median_abs_r_same_bin": 0.1275351559418439,
+    "median_abs_r_next_bin": 0.03777614395521106,
+    "median_max_abs_r": 0.24769866664955145,
+    "share_detectable": 1.0,
+    "share_detectable_after_move": 1.0,
+    "median_signed_r_after_move": 0.08353947355435164
+   },
+   "P": {
+    "n_active": 34,
+    "n_bins": 14970,
+    "threshold_abs_r": 0.024519429128950356,
+    "median_abs_r_after_move": 0.05299578428661897,
+    "median_abs_r_same_bin": 0.08776970337703853,
+    "median_abs_r_next_bin": 0.010393554623516495,
+    "median_max_abs_r": 0.1012063077316528,
+    "share_detectable": 0.8529411764705882,
+    "share_detectable_after_move": 0.7058823529411765,
+    "median_signed_r_after_move": -0.005201360318425229
+   },
+   "Z": {
+    "n_active": 40,
+    "n_bins": 14970,
+    "threshold_abs_r": 0.024519429128950356,
+    "median_abs_r_after_move": 0.006967714270365669,
+    "median_abs_r_same_bin": 0.004894454255500218,
+    "median_abs_r_next_bin": 0.007874541386265522,
+    "median_max_abs_r": 0.011854261960841453,
+    "share_detectable": 0.025,
+    "share_detectable_after_move": 0.0,
+    "median_signed_r_after_move": -0.002909166061929554
+   }
+  },
+  "activity_match": {
+   "W_median": 4387.866666666667,
+   "Z_median": 4388.666666666666,
+   "corr_per_bot": 0.9999780787623374,
+   "max_abs_rel_diff": 0.003071970567946621
   }
  },
  "scanner_summary": {
