@@ -495,7 +495,7 @@ DEVIATIONS.md. It is absent until the field exists.
   carry identification. Acceptable but worth a look.
 - The replay strip's canvas badges open bot pages by mouse/touch only; keyboard users reach the same bots from the
   readout, the index and the leave-one-out badges.
-- The Playwright MCP writes its own snapshot logs to `/Users/iliaduda/code/one-mind/.playwright-mcp/` (outside site/);
+- The Playwright MCP writes its own snapshot logs to `.playwright-mcp/` at the repository root (outside site/);
   I did not create or edit anything there myself.
 
 ## Iteration 5 (16 Dec 2026): fixed runs (e1-fix, e2-fix), mixer-twin, peak owners, replication module, Phase 10

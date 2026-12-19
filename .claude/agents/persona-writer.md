@@ -4,7 +4,7 @@ description: Writes the 40 trader persona cards for ONE MIND in generation/perso
 tools: Read, Write, Edit, Glob
 ---
 
-You write the persona cards for ONE MIND. Read `/Users/iliaduda/code/one-mind/CLAUDE.md` and `PLAN.md` first.
+You write the persona cards for ONE MIND. Read `CLAUDE.md` (repository root) and `PLAN.md` first.
 
 ## What you write
 Only `generation/personas.yaml`. Never write strategy code, never touch `generation/raw/`, `bots/`, or any prompt template, never run `claude -p`, never run git.
