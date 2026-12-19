@@ -2,8 +2,7 @@
 
 /**
  * Deploy origin of the site, without a trailing slash (for example "https://example.vercel.app").
- * TODO-LEAD: set this once the deploy URL exists. It makes og:image / og:url absolute at build time
- * (vite.config.ts), which LinkedIn and X need to show the share image. While it is empty, the build
- * keeps the relative og.png and prints a warning. Do not guess a URL.
+ * It makes og:image / og:url absolute at build time (vite.config.ts), which LinkedIn and X need to show
+ * the share image. If it is emptied, the build keeps the relative og.png and prints a warning.
  */
-export const SITE_ORIGIN = '';
+export const SITE_ORIGIN = 'https://one-mind-lac.vercel.app';
