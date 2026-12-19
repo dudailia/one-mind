@@ -10,7 +10,7 @@ repository link in the first comment or below the text.
 
 ## A. Finding first
 <!-- post A -->
-I asked one AI model for a trading bot 40 times, in fresh sessions, with the same plain request. The 40 bots behaved like 3.6 independent traders.
+I asked Claude for a trading bot 40 times, in fresh sessions, with the same plain request. The 40 bots behaved like 3.6 independent traders.
 
 That is the clearest result of a pre-registered experiment I ran in a simulated market. claude-opus-5-5 (December 2026) wrote those 40 bots and 40 more for very different trader personas. As a benchmark I coded 40 classic strategy designs.
 
@@ -25,7 +25,7 @@ Simulation only, no real money or market data. Code and raw model outputs are in
 
 ## B. Story first
 <!-- post B -->
-Last night an AI coding agent ran a pre-registered experiment for me while I slept: are forty AI-written trading bots forty different minds?
+Last night an AI coding agent ran a pre-registered experiment for me while I slept: are forty Claude-written trading bots forty different minds?
 
 Not if they all get the same request. One model, 40 fresh sessions, one plain prompt: the bots behaved like 3.6 independent traders, mostly the same inventory-skewed market maker.
 
@@ -40,10 +40,10 @@ Simulation only. Code and every raw model output are in the repo.
 
 ## C. Visual first (to go with the site's hero image)
 <!-- post C -->
-Forty badges on the left, forty on the right. Same AI model, same simulator, December 2026.
+Forty badges on the left, forty on the right. Same Claude model, same simulator, December 2026.
 
-Right: bots written from one plain request. They collapse into a few stacks, 3.6 independent minds out of 40. Most are the same inventory-skewed market maker.
-Left: bots written for 40 different trader personas. By count, 27.9 independent minds out of 37. But most of them barely trade: weighted by how often each bot trades, 5.4. For scale, 40 classic strategy designs I coded score 6.7 on that measure.
+Left: bots written from one plain request. They collapse into a few stacks, 3.6 independent minds out of 40. Most are the same inventory-skewed market maker.
+Right: bots written for 40 different trader personas. By count, 27.9 independent minds out of 37. But most of them barely trade: weighted by how often each bot trades, 5.4. For scale, 40 classic strategy designs I coded score 6.7 on that measure.
 
 The crash test has a twist. Persona markets dropped further after the same shock, as I had pre-registered, but that came from one bot and a weakness of my simulator, and a second batch of persona bots didn't repeat it.
 

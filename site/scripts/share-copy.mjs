@@ -32,7 +32,7 @@ export function shareCopy({ e1, e2, meta }) {
   const ci = N.neff_ci95;
   const tight = Array.isArray(ci) && ci.length === 2 && Math.round(ci[0]) === r && Math.round(ci[1]) === r && N.n_included === N.n_bots;
   let headline;
-  if (tight) headline = `Ask an AI for a trading bot ${words(N.n_bots)} times. You get about ${words(r)}.`;
+  if (tight) headline = `Ask Claude for a trading bot ${words(N.n_bots)} times. You get about ${words(r)}.`;
   else {
     const cl = e2?.closed_loop_neff?.pools?.N?.neff;
     const b = Number.isFinite(cl) ? Math.round(cl) : r;

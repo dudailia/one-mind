@@ -271,7 +271,7 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
     const ci = NP!.neff_ci95;
     const tight = isCI(ci) && Math.round(ci[0]) === r && Math.round(ci[1]) === r && isNum(nAll) && nAll === nN;
     const h1 = tight
-      ? `Ask an AI for a trading bot ${words(nAll!)} times. You get about ${words(r)}.`
+      ? `Ask Claude for a trading bot ${words(nAll!)} times. You get about ${words(r)}.`
       : `Without a persona, ${nW} AI-written trading bots behaved like ${minds(neffN, cl?.neff)} in this simulator.`;
     // One number on the first screen (sprint r1, owner's item 5); the rest moves under the figure.
     const dek = tight

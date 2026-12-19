@@ -14,7 +14,7 @@ import { select, type Selection } from 'd3-selection';
 import 'd3-transition';
 import { easeCubicInOut } from 'd3-ease';
 import { badgeMarkup, botHref } from './badge';
-import { cap1, dataLink, esc, heroHeadline, missing, pct, rid, source, stretches, words } from './copy';
+import { cap1, dataLink, esc, heroHeadline, missing, pct, rareTradersCarry, rid, source, stretches, words } from './copy';
 import { didNotLoad, isNum, type E1, type E2, type Meta, type Persona, type Personas } from './data';
 
 interface Pos {
@@ -118,9 +118,17 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
   const nN = e1?.pools?.N?.n_bots ?? (nItems.length || null);
   const nP = pItems.length || null;
   titleN.textContent = nN ? `The same request, ${words(nN)} times` : 'The same request, again and again';
-  titleP.textContent = nP
-    ? `${words(nP).charAt(0).toUpperCase() + words(nP).slice(1)} requests, each with a different trader persona`
-    : 'Each request with a different trader persona';
+  // Owner's copy fix (after critique sprint 3): the persona title says most of these bots rarely trade, so the
+  // spread on the first screen is not read as diversity (the 5.4 activity-weighted count is below the fold).
+  // Printed only when the median persona bot changed position in at most a tenth of the stretches and the
+  // subset analysis says rare traders carry the spread (the same gate as the caveat under the figure).
+  const medP = e1?.subsets?.median_activity?.P;
+  const rare = isNum(medP) && medP <= 0.1 && rareTradersCarry(e1);
+  titleP.textContent = nP && rare
+    ? `Written for ${words(nP)} different personas — most rarely trade`
+    : nP
+      ? `${words(nP).charAt(0).toUpperCase() + words(nP).slice(1)} requests, each with a different trader persona`
+      : 'Each request with a different trader persona';
 
   // ---- the source line under the floor (sprint r2, critique item 2): the run ID within reach of the dek's number
   srcEl.innerHTML = e1?.run_id
