@@ -3,6 +3,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_ORIGIN } from './src/config';
+import { readData, shareCopy } from './scripts/share-copy.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
@@ -34,6 +35,15 @@ function absoluteOg(): Plugin {
       if (!origin) {
         console.warn('[one-mind] SITE_ORIGIN is empty: og:image stays relative (set it in src/config.ts once the site is deployed).');
         return html;
+      }
+      // og:title and og:description from the data (scripts/share-copy.mjs, the same rule as the hero headline).
+      const copy = shareCopy(readData(resolve(root, 'data')));
+      const attr = (t: string): string => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      if (copy) {
+        html = html
+          .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${attr(copy.headline)}" />`)
+          .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${attr(copy.description)}" />`)
+          .replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${attr(copy.alt)}" />`);
       }
       return html
         .replace('<meta property="og:image" content="og.png" />', `<meta property="og:image" content="${origin}/og.png" />\n    <meta property="og:url" content="${origin}/" />`);

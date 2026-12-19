@@ -175,6 +175,14 @@ function bonferroni(outcome: string, ci: CI | undefined, survives: boolean | nul
 export interface Headline {
   h1: string; // plain text
   dek: string; // html
+  /** Below-the-fold paragraphs under the hero figure (html): the plain-prompt numbers with their run IDs, then the
+   *  persona-activity caveat. Empty when the data that supports them is missing. */
+  more?: string[];
+}
+
+/** The behavior unit in plain words: "ten-step stretches" (e1.bin_size steps per measurement interval). */
+export function stretches(binSize: number | undefined | null): string {
+  return isNum(binSize) ? `${words(binSize)}-step stretches` : 'fixed-length stretches';
 }
 
 /** Size of the largest behavior cluster in one pool (from e1.json points). */
@@ -219,28 +227,67 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
   const plainCollapsed = o2 === 'contradicted' && e1.verdicts?.H2?.direction !== 'P less diverse than N' && isNum(NP?.neff);
   if (plainCollapsed) {
     const nN = NP!.n_included ?? NP!.n_bots;
+    const nAll = NP!.n_bots ?? nN;
+    const neffN = NP!.neff!;
     const cl = e2?.closed_loop_neff?.pools?.N;
     const nW = isNum(nN) ? words(nN) : 'the';
-    const h1 = `Without a persona, ${nW} AI-written trading bots behaved like ${minds(NP!.neff!, cl?.neff)} in this simulator.`;
     const mn = modelName(meta);
-    const model = mn ? esc(mn) : 'one Claude model';
+    const model = mn ? `<span class="nowrap">${esc(mn)}</span>` : 'one Claude model';
     const month = esc(meta?.generated_month ?? 'the generation month');
+    // Sprint r1: the short headline is printed only when the pre-registered interval rounds to the same whole
+    // number as the point estimate (3.54 to 3.73 -> 4), so "about four" holds across the whole interval.
+    const r = Math.round(neffN);
+    const ci = NP!.neff_ci95;
+    const tight = isCI(ci) && Math.round(ci[0]) === r && Math.round(ci[1]) === r && isNum(nAll) && nAll === nN;
+    const h1 = tight
+      ? `Ask an AI for a trading bot ${words(nAll!)} times. You get about ${words(r)}.`
+      : `Without a persona, ${nW} AI-written trading bots behaved like ${minds(neffN, cl?.neff)} in this simulator.`;
+    // One number on the first screen (sprint r1, owner's item 5); the rest moves under the figure.
+    const dek = tight
+      ? `Each request went to a fresh session of ${model}, in ${month}, with no trader persona. In this simulator, the bots it wrote behave like ${fmt(neffN, 1)} independent minds.`
+      : `${cap1(nW)} fresh sessions of ${model}, in ${month}, got the same request for a trading bot with no trader persona. In this simulator they behave like ${fmt(neffN, 1)} independent minds.`;
+
     const big = largestCluster(e1, 'N');
-    // Iteration 6 (SHOULD-10): name the cut. The piles are average-linkage clusters cut at a correlation read
+    // Iteration 6 (SHOULD-10): name the cut. The stacks are average-linkage clusters cut at a correlation read
     // from e1.embedding_method ("... (corr 0.5) ..."); "trade as one" overclaimed at that cut.
     const cut = /corr\s*([0-9.]+)/.exec(e1.embedding_method ?? '')?.[1];
-    const pile = isNum(big) && big > 1 ? ` ${cap1(words(big))} of them fall into one cluster that trades alike${cut ? ` (correlation ${cut} or more)` : ''}.` : '';
-    const closed = isNum(cl?.neff)
-      ? ` and ${fmt(cl!.neff!, 1)} when they trade with each other`
-      : '';
     // TODO-LEAD: "most wrote the same passive market maker" is a reading of the N pool's code and
-    // behaviour, not a field. It is printed only while the largest N pile holds more than half the pool
+    // behaviour, not a field. It is printed only while the largest N cluster holds more than half the pool
     // and the N pool's passive (maker) share is above one half; re-check it after the regeneration.
     const passive = e1.activity?.N?.passive_share;
     const most = isNum(big) && isNum(nN) && big > nN / 2 && isNum(passive) && passive > 0.5;
-    const what = most ? ', and most wrote the same passive market maker' : '';
-    const dek = `${cap1(nW)} fresh sessions of ${model}, in ${month}, got the same request for a trading bot with no trader persona${what}.${pile} They count as ${fmt(NP!.neff!, 1)} independent minds of ${nN} on fixed test tapes (pre-registered)${closed}.`;
-    return { h1, dek };
+    const run1 = e1.run_id ? `, run ${esc(e1.run_id)}` : '';
+    const ciT = isCI(ci) ? `${ciText(ci, 2)}; ` : '';
+    const closed = isNum(cl?.neff)
+      ? `, and ${fmt(cl!.neff!, 1)} when they trade with each other in one market${e2?.run_id ? ` (run ${esc(e2.run_id)})` : ''}`
+      : '';
+    const pile = isNum(big) && big > 1
+      ? `${cap1(words(big))} of the ${nW} plain-prompt bots fall into one cluster that trades alike${cut ? ` (correlation ${cut} or more)` : ''}${most ? ', and most of the pool wrote the same passive market maker' : ''}. `
+      : '';
+    const more = [`${pile}On fixed test tapes they count as ${fmt(neffN, 1)} independent minds of ${nN} (${ciT}pre-registered${run1})${closed}.`];
+
+    // The persona caveat (owner's item 1): most persona bots barely trade. Kept in words under the figure now that
+    // the figure no longer sorts persona badges by activity.
+    const nP = P!.n_included;
+    const nPb = P!.n_bots;
+    const who = isNum(nP) && isNum(nPb) ? (nP === nPb ? `all ${words(nPb)} traded on the test tapes` : `${nP} of the ${nPb} traded on the test tapes`) : '';
+    let cav = `The persona bots look far more varied: ${who ? `${who}, and ` : ''}they count as ${fmt(neffP, 1)} independent minds.`;
+    const med = e1.subsets?.median_activity?.P;
+    const unit = stretches(e1.bin_size);
+    if (isNum(med)) {
+      // The "barely trade" reading is printed only when the subset analysis supports it (rareTradersCarry).
+      cav += rareTradersCarry(e1)
+        ? ` But much of that spread comes from bots that barely trade: the median persona bot changed position in only ${pct(med, 0)} of ${unit}.`
+        : ` The median persona bot changed position in ${pct(med, 0)} of ${unit}.`;
+    }
+    const w = e1.activity_robustness?.weighted;
+    if (isNum(w?.P?.neff_w) && isNum(w?.N?.neff_w)) {
+      const wc = isNum(w?.C?.neff_w) ? ` and ${fmt(w!.C!.neff_w!, 1)} for the classic hand-written designs` : '';
+      const runs = [e1.subsets?.run_id, e1.activity_robustness?.run_id].filter(Boolean).map((x) => esc(x)).join(' and ');
+      cav += ` Counted by how often each bot trades, the persona bots are worth only ${fmt(w!.P!.neff_w!, 1)} minds, against ${fmt(w!.N!.neff_w!, 1)} for the plain-prompt bots${wc} (exploratory${runs ? `, runs ${runs}` : ''}).`;
+    }
+    more.push(cav);
+    return { h1, dek, more };
   }
 
   const ciP = isCI(P?.neff_ci95) ? ` (${ciText(P!.neff_ci95!, 1)})` : '';

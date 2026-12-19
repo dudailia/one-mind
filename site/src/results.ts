@@ -4,7 +4,7 @@
 
 import { scaleLinear } from 'd3-scale';
 import { botHref } from './badge';
-import { bonf, esc, fmt, h1Copy, h2Copy, h3PairCopy, looBots, looTiers, missing, pct, POOL_NAME, signed, source, tag, tagEnd, words, type ResultCopy } from './copy';
+import { bonf, esc, fmt, h1Copy, h2Copy, h3PairCopy, looBots, looTiers, missing, pct, POOL_NAME, signed, source, stretches, tag, tagEnd, words, type ResultCopy } from './copy';
 import { isCI, isNum, type CI, type Diff, type E1, type E2, type E3, type Persona } from './data';
 
 export interface Row {
@@ -257,17 +257,17 @@ function subsetsBlock(body: HTMLElement, e1: E1 | null, renders: (() => void)[])
   }
   const keys = Object.keys(th).sort((a, b) => Number(a) - Number(b));
   const lastK = keys[keys.length - 1];
+  const unit = stretches(e1.bin_size);
   const last = th[lastK];
   const frac = last?.C_frac_subsets_at_or_above_P;
   const notMore = isNum(frac) && frac >= 0.025;
   const sentence = notMore
-    ? `Among bots that trade in at least ${pct(Number(lastK), 0)} of bins, persona bots were not more diverse than classic ones.${tagEnd()}`
+    ? `Among bots that change position in at least ${pct(Number(lastK), 0)} of ${unit}, persona bots were not more diverse than classic ones.${tagEnd()}`
     : `Persona bots stayed more diverse than classic ones even among the most active bots.${tagEnd()}`;
-  const bin = isNum(e1.bin_size) ? `${e1.bin_size}-step` : 'fixed-length';
-  const lastRow = isNum(last?.n_P) && isNum(frac) ? ` Among the ${words(last.n_P!)} persona bots active in at least ${pct(Number(lastK), 0)} of bins, ${pct(frac, 0)} of random classic subsets of the same size score at least as high (minds per bot rise as a pool shrinks, hence the size matching).` : '';
+  const lastRow = isNum(last?.n_P) && isNum(frac) ? ` Among the ${words(last.n_P!)} persona bots that change position in at least ${pct(Number(lastK), 0)} of ${unit}, ${pct(frac, 0)} of random classic subsets of the same size score at least as high (minds per bot rise as a pool shrinks, hence the size matching).` : '';
   // Iteration 5 (page length): no heading of its own; a run-in paragraph under the H1 chart, like the H3
   // exploratory paragraph. The sentence's verdict leads it.
-  wrap.innerHTML = `<div class="col"><p class="lede">${tag()}. ${sentence.replace(tagEnd(), '')} The median persona bot traded in ${pct(sub!.median_activity?.P, 0)} of ${bin} bins, the median classic bot in ${pct(sub!.median_activity?.C, 0)}.${lastRow}</p></div>`;
+  wrap.innerHTML = `<div class="col"><p class="lede">${tag()}. ${sentence.replace(tagEnd(), '')} The median persona bot changed position in ${pct(sub!.median_activity?.P, 0)} of ${unit}, the median classic bot in ${pct(sub!.median_activity?.C, 0)}.${lastRow}</p></div>`;
   // The chart sits behind <details> (iteration 4, page length): the sentence carries the finding.
   const det = document.createElement('details');
   det.innerHTML = `<summary>Show every activity threshold</summary>`;
@@ -310,14 +310,14 @@ function sensitivityBlock(body: HTMLElement, e1: E1 | null): void {
   const thrBins = sens?.active_only?.threshold_frac_bins;
   const thrTapes = sens?.drop_mostly_disabled?.threshold_frac_tapes;
   const label: Record<string, string> = {
-    bin1: '1-step bins',
-    bin50: '50-step bins',
-    active_only: `Active bots only (≥ ${isNum(thrBins) ? pct(thrBins, 0) : '5%'} of bins)`,
+    bin1: 'One-step stretches',
+    bin50: 'Fifty-step stretches',
+    active_only: `Active bots only (changing position in ≥ ${isNum(thrBins) ? pct(thrBins, 0) : '5%'} of stretches)`,
     drop_mostly_disabled: `Without bots disabled on ${thrTapes === 0.5 || !isNum(thrTapes) ? 'half' : pct(thrTapes, 0)} the tapes`,
   };
   const order = ['bin1', 'bin50', 'active_only', 'drop_mostly_disabled'] as const;
   const rows = [
-    `<tr><th scope="row">Primary${isNum(e1.bin_size) ? ` (${e1.bin_size}-step bins)` : ''}</th><td class="num">${cell(e1.diffs['C-P'])}</td><td class="num">${cell(e1.diffs['P-N'])}</td></tr>`,
+    `<tr><th scope="row">Primary${isNum(e1.bin_size) ? ` (${stretches(e1.bin_size)})` : ''}</th><td class="num">${cell(e1.diffs['C-P'])}</td><td class="num">${cell(e1.diffs['P-N'])}</td></tr>`,
     ...order.map((k) => {
       const sv = sens?.[k];
       if (!sv) return `<tr><th scope="row">${esc(label[k])}</th><td colspan="2">not available yet</td></tr>`;

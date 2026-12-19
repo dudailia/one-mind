@@ -764,7 +764,7 @@ function finalSection(sec: HTMLElement, v2: V2Data | null, ctx: V2Context, rende
     for (const [k, v] of Object.entries(r ?? {})) {
       if (k === 'final_label' || !v || typeof v !== 'object') continue;
       const c = v as Test;
-      const lab = k === 'gross_change_weights' ? 'gross-change weights' : /^bins_(\d+)$/.test(k) ? `${/^bins_(\d+)$/.exec(k)![1]}-step bins` : k.replace(/_/g, ' ');
+      const lab = k === 'gross_change_weights' ? 'gross-change weights' : /^bins_(\d+)$/.test(k) ? `${/^bins_(\d+)$/.exec(k)![1]}-step stretches` : k.replace(/_/g, ' ');
       diffRows.push({ label: `${name.split(':')[0]} check: ${lab}`, point: c.point, ci: c.ci95, secondary: true, value: isNum(c.point) ? signed(c.point, 2) : 'n/a' });
     }
   };
@@ -1036,7 +1036,7 @@ function differentBlock(sec: HTMLElement, v2: V2Data | null, renders: (() => voi
   const thr = ps.W?.threshold_abs_r ?? ps.C?.threshold_abs_r;
   const nBins = ps.W?.n_bins ?? ps.C?.n_bins;
   if (det.length)
-    s.push(`Bots with a detectable response, any of the three correlations above 3/√n${isNum(thr) ? ` = ${fmt(thr, 3)}` : ''}${isNum(nBins) ? ` (n = ${nBins.toLocaleString('en-US')} bins)` : ''}: ${det.join(', ')}.`);
+    s.push(`Bots with a detectable response, any of the three correlations above 3/√n${isNum(thr) ? ` = ${fmt(thr, 3)}` : ''}${isNum(nBins) ? ` (n = ${nBins.toLocaleString('en-US')} stretches)` : ''}: ${det.join(', ')}.`);
   const X = v('X13');
   const xN = nb.pools?.X13?.neff_w ?? v2?.dv3?.x13?.pools?.X13?.neff_w;
   if (isNum(X) && isNum(W))

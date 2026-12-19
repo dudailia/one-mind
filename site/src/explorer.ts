@@ -46,7 +46,8 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
   crashMeta = ex?.crash;
   const personas = new Map(ctx.personas.map((p) => [p.id, p]));
   const keys = ex ? Object.keys(ex.bots) : bots ? Object.keys(bots.bots) : [];
-  const bin = isNum(ctx.e1?.bin_size) ? `${ctx.e1!.bin_size}-step` : 'fixed-length';
+  // Plain words for the measurement interval (sprint r1: no "bins" in user-facing copy).
+  const stretch = isNum(ctx.e1?.bin_size) ? `${words(ctx.e1!.bin_size)}-step stretch` : 'fixed-length stretch';
 
   const who = (key: string): Who => {
     const [pool, id] = key.split('/');
@@ -238,9 +239,9 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
   function behaviorSentence(eb: ExplorerBot, w: Who): string {
     const nT = isNum(ctx.e1?.n_tapes) ? `all ${ctx.e1!.n_tapes} test tapes` : 'all test tapes';
     if (w.silent && (!isNum(eb.activity) || eb.activity === 0))
-      return `${esc(w.badge)} never changed position at the ${bin} bin edges on ${nT}${isNum(eb.turnover) && eb.turnover > 0 ? ` (it traded ${num(eb.turnover)} shares per tape within bins)` : ''}, so it has no behavior correlation and no twin.`;
+      return `${esc(w.badge)} never changed position over any ${stretch} on ${nT}${isNum(eb.turnover) && eb.turnover > 0 ? ` (it traded ${num(eb.turnover)} shares per tape inside those stretches)` : ''}, so it has no behavior correlation and no twin.`;
     const parts = [
-      isNum(eb.activity) ? `changed position in ${pct(eb.activity, eb.activity < 0.01 ? 1 : 0)} of ${bin} bins across ${nT}` : null,
+      isNum(eb.activity) ? `changed position in ${pct(eb.activity, eb.activity < 0.01 ? 1 : 0)} of ${stretch}es across ${nT}` : null,
       isNum(eb.mean_abs_position) ? `held ${fmt(eb.mean_abs_position, 1)} shares on average (long or short)` : null,
       isNum(eb.turnover) ? `traded ${num(eb.turnover)} shares per tape` : null,
     ].filter(Boolean) as string[];
@@ -248,7 +249,7 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
   }
 
   function twinLines(eb: ExplorerBot, w: Who): string {
-    if (!eb.nearest) return `<p>None: ${esc(w.badge)} never changed position at the ${bin} bin edges, so its behavior correlation with other bots is undefined.</p>`;
+    if (!eb.nearest) return `<p>None: ${esc(w.badge)} never changed position over any ${stretch}, so its behavior correlation with other bots is undefined.</p>`;
     const line = (t: NonNullable<ExplorerBot['nearest']>, label: string): string => {
       const o = who(t.id);
       return `<li><a class="twin-a" href="${botHref(t.id)}">${badge(o, 34)}</a><span>${label ? `${label}: ` : ''}<a href="${botHref(t.id)}"><b>${esc(o.badge)}</b></a> (${esc(o.title)}). Behavior correlation ${fmt(t.corr)}${isNum(t.token_jaccard) ? `; their code shares ${pct(t.token_jaccard, 0)} of their token 4-grams (Jaccard: shared ÷ either)` : ''}. <a href="${compareHref(w.key, t.id)}">Compare ${esc(w.badge)} and ${esc(o.badge)}</a></span></li>`;
@@ -309,14 +310,14 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
 
   function sourcesLine(): string {
     const runs = [ex?.e1_run_id, ex?.e2_run_id].filter(Boolean).map((r) => esc(r)).join(' and ');
-    return `Descriptive, not a test. From ${dataLink('explorer.json')}${runs ? ` (runs ${runs})` : ''}, ${dataLink('bots.json')}${bots?.run_id ? ` (run ${esc(bots.run_id)})` : ''} and ${dataLink('personas.json')}. Behavior correlation is the correlation of ${bin} position changes on the E1 test tapes; code overlap is the Jaccard similarity of token 4-grams, as in E3.`;
+    return `Descriptive, not a test. From ${dataLink('explorer.json')}${runs ? ` (runs ${runs})` : ''}, ${dataLink('bots.json')}${bots?.run_id ? ` (run ${esc(bots.run_id)})` : ''} and ${dataLink('personas.json')}. Behavior correlation is the correlation of position changes over ${stretch}es on the E1 test tapes; code overlap is the Jaccard similarity of token 4-grams, as in E3.`;
   }
 
   function pairCorr(a: string, b: string, ea?: ExplorerBot, eb?: ExplorerBot): string {
     const A = who(a);
     const B = who(b);
     if (a === b) return 'The same bot twice.';
-    if (A.silent || B.silent) return `No correlation: ${esc((A.silent ? A : B).badge)} never changed position at the ${bin} bin edges, so its behavior correlation is undefined.`;
+    if (A.silent || B.silent) return `No correlation: ${esc((A.silent ? A : B).badge)} never changed position over any ${stretch}, so its behavior correlation is undefined.`;
     const fromNearest = (x?: ExplorerBot, other?: string) => [x?.nearest, x?.nearest_same_pool].find((t) => t && t.id === other) ?? null;
     const t = fromNearest(ea, b) ?? fromNearest(eb, a);
     if (t && isNum(t.corr))
@@ -330,7 +331,7 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
     }
     const r = isNum(ea?.fingerprint?.length) && isNum(eb?.fingerprint?.length) ? fpCorr(ea!.fingerprint!, eb!.fingerprint!) : null;
     return isNum(r)
-      ? `On these ${ex?.fingerprint?.tapes ? words(ex.fingerprint.tapes) : ''} tapes only, their ${ex?.fingerprint?.every ?? ''}-step position changes correlate <b>${fmt(r)}</b>. This is a rough check computed in your browser from the plotted samples, not the study’s measure, which uses ${bin} bins on every test tape.`
+      ? `On these ${ex?.fingerprint?.tapes ? words(ex.fingerprint.tapes) : ''} tapes only, their ${ex?.fingerprint?.every ?? ''}-step position changes correlate <b>${fmt(r)}</b>. This is a rough check computed in your browser from the plotted samples, not the study’s measure, which uses ${stretch}es on every test tape.`
       : 'Their behavior correlation is not in the data for this pair.';
   }
 

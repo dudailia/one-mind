@@ -1,5 +1,77 @@
 # ONE MIND site: design notes
 
+## Sprint round 1 (19 Dec 2026): one encoding for the hero, the short headline, the share image
+
+Owner's critique of the 1440 px hero (`screenshots/sprint-before/hero-chromium-1440-light-fold.png`), item by item.
+No number changed; every number is still read from `site/data/*.json` at load time.
+
+### Plan, checked against the rules before building
+- **Encoding.** One badge size, one stack rule (each badge in a behavior cluster sits a constant `off` px above the
+  one in front of it, no slant, no rotation), one floor line under both pools. Plain-prompt pool on the **left**: it
+  is what the headline says, so it comes first in reading order (and first on phones). Persona pool on the right:
+  seven columns, lone bots in card order, then the stacks, then the never-traded bots, so the stacks and the dashed
+  badges stand on the floor in the bottom row, exactly like the plain-prompt stacks.
+- **Equal weight, no empty space.** `off` is solved so the tallest plain-prompt stack is exactly as tall as the
+  persona field: `bh + (24 − 1)·off = rows·bh + (rows − 1)·gap + (3 − 1)·off` (clamped to 0.18–0.36 of the badge
+  height). The 24-bot stack is the tallest thing on the page and touches the top of the persona field; nothing
+  floats above or below it. Count labels ("24 bots", Schibsted 600, ink) sit under the floor, attached to each stack.
+- **Front badge last.** Within a stack the front (bottom) badge is drawn last; the ones behind show only their jacket
+  band and clip slot, so the 24-stack reads as 24 countable badges, not a grey slab.
+- **Motion.** The only motion on the page: on load the plain side is forty separate badges in a grid as tall as the
+  stacks, then each slides into its stack, front badge first (26 ms per badge, 70 ms per stack, 900 ms, cubic in-out).
+  Reduced motion: a crossfade. The persona side never moves.
+- **First instincts revised.** (1) A "40 → 4" arrow between the two sides: cut, the headline already says it and an
+  arrow is decoration. (2) Counts as big numerals on top of each stack (bar-chart value labels): cut, they turn the
+  hero into a stat chart; the counts stay small and under the floor. (3) Darker jacket for the plain badges to add
+  weight: rejected, the height does that and grey keeps meaning "no persona".
+
+### What changed
+1. **One encoding** (items 1, 2). `src/hero.ts` rewritten. The persona activity bands ("Trade in half the bins or
+   more" etc.) are gone from the figure; the activity caveat is now a paragraph under it, worded plainly: persona bots
+   count as 27.9 minds, "but much of that spread comes from bots that barely trade: the median persona bot changed
+   position in only 5% of ten-step stretches", and weighted by activity they are worth 5.4 against 3.6 (plain) and
+   6.7 (classic), exploratory, runs e1-subsets-fix and e1-activity. Gated as before by `rareTradersCarry`.
+2. **Data note.** The brief said persona stacks of 3, 3, 2. `e1.json` points give one stack of 3 (VGQ, P16/P24/P39),
+   one of 2 (P25/P33) and three bots with no cluster (P10, P28, P29, never traded); a quick count that treats "no
+   cluster" as a cluster reads 3, 3, 2. The figure draws what the points say: 32 lone, 3 alike, 2 alike, 3 dashed.
+3. **Headline** (item 4). `heroHeadline` prints "Ask an AI for a trading bot forty times. You get about four." only
+   when `Math.round` of the plain-prompt CI bounds equals `Math.round(neff)` (3.54 and 3.73 → 4) and all bots traded;
+   otherwise the older hedged headline. One sentence per line (`.h1-line`), Schibsted 700.
+4. **Dek** (item 5): one number. "Each request went to a fresh session of claude-opus-5-5, in December 2026, with no
+   trader persona. In this simulator, the bots it wrote behave like 3.6 independent minds." The 24, the 0.5 cut, the
+   CI, 6.4 closed loop and "pre-registered" moved to the first paragraph under the figure, with runs e1-fix and e2-fix.
+5. **Bugs** (item 6). (a) The old readout column, button row and caption stack are gone; the readout is one block
+   under the whole figure with no fixed height (`min-height` only), so it cannot clip. (b) "Show them unsorted" is
+   now "Replay" in the plain-prompt side's title row: it resets the forty badges and plays the collapse again.
+   (c) "bins" is gone from user-facing copy: hero, explorer, results (sensitivity table rows now "One-step stretches",
+   "Fifty-step stretches", "Primary (ten-step stretches)"), Method and Part 2. A helper `stretches(bin_size)` in
+   `copy.ts` writes "ten-step stretches" from `e1.bin_size`. Checked by scanning the rendered text of ten routes.
+   (d) The stray grey pill could not be reproduced in Chromium or Firefox; the markup it lived in is replaced. WebKit
+   still needs a look (the lead shoots WebKit separately).
+6. **Share image** (item 7). `scripts/make-og.mjs` now draws the hero's own picture: headline in two lines at 58 px,
+   the plain-prompt stacks with "24 bots" … labels at 22 px, the persona field (eight columns here so it fits under
+   the headline), one floor, a 16 px source line with the runs and the site origin. Headline, `og:title`,
+   `og:description` and `og:image:alt` come from one module, `scripts/share-copy.mjs` (same rounding rule as the
+   site), injected at build by `vite.config.ts`. **Rasterize:** `npm run og`, then
+   `PLAYWRIGHT_MODULE=… node scripts/raster-og.mjs [preview.png]` (opens og.svg in headless Chromium so the Google
+   font loads, screenshots 1200×630 to `public/og.png`, optionally writes a 550 px preview). Checked at 550 px:
+   `screenshots/sprint-r1/og-550.png`.
+
+### Removed
+- The three persona activity bands and their labels (the figure's second encoding).
+- The per-field summary paragraph under the persona badges (its numbers moved to the paragraphs under the figure).
+- The right-column readout / button / caption stack, and the slight rotation and jitter of badges in the loose grid.
+- From the first screen: 24, correlation 0.5, 6.4 and "pre-registered" (all still on the page, under the figure).
+
+### Checks
+JS 89.3 KB gzipped in total (initial chunk about 55 KB), CSS 7.8 KB. Screenshots (viewport only) in
+`screenshots/sprint-r1/`: hero at 1440/1024/768/390/360 light and dark (Chromium), 1440 and 390 light and dark
+(Firefox), the start frame at 1440 and 390, a reduced-motion frame, and the paragraphs under the figure. No horizontal
+overflow and no console errors at any width. Keyboard: skip link → Replay → plain-prompt badges (one tab stop, arrows
+walk stack by stack) → persona badges → the readout's "Open …'s page" link; the outline is drawn on top of the stack
+so a half-hidden badge still shows which one is selected.
+
+
 ## 1. Token plan (iteration 1, written before any code)
 
 ### Subject, audience, job

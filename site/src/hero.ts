@@ -1,19 +1,21 @@
-// Hero: two fields of pit badges, the persona bots and the plain-prompt bots, in loose grids.
-// The one orchestrated motion of the page: every badge slides onto a pile with the bots it
-// behaves like (E1 clusters from e1.json points / personas.json). Persona badges barely move;
-// the plain-prompt badges collapse into a few piles. The headline is written from e1/e2 verdicts.
+// Hero (sprint r1): one encoding for both pools. Every bot is one pit badge, all badges are the same size, and bots
+// in the same behavior cluster (e1.json points: average linkage, cut at correlation 0.5) stand in one vertical stack
+// with a constant offset per badge. Both sides stand on one shared floor line.
+//   Left, the plain-prompt pool: a few stacks (24, 10, 4, 1, 1 in e1-fix).
+//   Right, the persona pool: mostly lone badges, a few small stacks; bots that never traded are dashed.
+// The one orchestrated motion of the page: on load the plain-prompt side starts as forty separate badges and
+// collapses into its stacks. Reduced motion: a crossfade. The persona side never moves.
 
 import { select, type Selection } from 'd3-selection';
 import 'd3-transition';
 import { easeCubicInOut } from 'd3-ease';
-import { badgeMarkup, botHref, hash01 } from './badge';
-import { dataLink, esc, fmt, heroHeadline, missing, pct, rareTradersCarry, source, words } from './copy';
-import { isNum, type E1, type E2, type Meta, type Persona, type Personas, type Pool } from './data';
+import { badgeMarkup, botHref } from './badge';
+import { dataLink, esc, heroHeadline, missing, pct, source, stretches, words } from './copy';
+import { isNum, type E1, type E2, type Meta, type Persona, type Personas } from './data';
 
 interface Pos {
   x: number;
   y: number;
-  r: number;
 }
 
 interface Item {
@@ -22,109 +24,102 @@ interface Item {
   label: string;
   jacket: string | null;
   cluster: number | null;
+  silent: boolean; // persona bot that never traded (no behavior, no cluster)
   persona?: Persona;
 }
 
-interface FieldState {
-  pool: 'P' | 'N';
+interface Label {
+  x: number;
+  y: number;
+  text: string;
+  strong: boolean;
+}
+
+interface Side {
+  pool: 'N' | 'P';
   items: Item[];
-  el: HTMLElement;
+  host: HTMLElement;
   svg: Selection<SVGSVGElement, unknown, null, undefined>;
+  floor: Selection<SVGLineElement, unknown, null, undefined>;
   labelLayer: Selection<SVGGElement, unknown, null, undefined>;
   layer: Selection<SVGGElement, unknown, null, undefined>;
+  ring: Selection<SVGRectElement, unknown, null, undefined>;
   badges?: Selection<SVGGElement, Item, SVGGElement, unknown>;
-  grid: Pos[];
-  sorted: Pos[];
-  labels: { x: number; y: number; text: string; anchor?: 'start' | 'middle' }[];
-  rank: number[]; // animation order
-  groupOf: Map<string, number>; // item key -> size of its pile
-  bw: number;
-  bh: number;
-  height: number;
-  lastW: number;
+  start: Pos[]; // separate badges (plain side before the collapse; equals `end` on the persona side)
+  end: Pos[]; // stacks on the floor
+  labels: Label[];
+  seq: number[]; // item indices in keyboard and draw order (draw: front badge of a stack last)
+  delay: number[]; // per item, ms
+  stackOf: Map<string, number>; // item key -> size of its stack
   active: number;
 }
 
 const reduced = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function initHero(
-  personasDoc: Personas | null,
-  e1: E1 | null,
-  e2: E2 | null,
-  meta: Meta | null,
-): void {
-  const onRead = (key: string): void => {
-    window.location.hash = botHref(key);
-  };
+/** Persona columns. Seven keeps letters near 11 px at 360 px and puts the small stacks in the bottom row. */
+const P_COLS = 7;
+
+export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | null, meta: Meta | null): void {
   const personas = personasDoc?.personas ?? null;
   const h1 = document.getElementById('headline')!;
   const dek = document.getElementById('dek')!;
   const readout = document.getElementById('readout')!;
   const actions = document.getElementById('field-actions')!;
-  const cap = document.getElementById('field-cap')!;
+  const more = document.getElementById('hero-more')!;
+  const figure = document.getElementById('stacks')!;
 
   const head = heroHeadline(personas?.length ?? null, e1, meta, e2);
-  // Keep "AI-written" on one line (the headline otherwise breaks after the hyphen).
-  h1.innerHTML = esc(head.h1).replace(/AI-written/g, '<span class="nowrap">AI-written</span>');
+  // One sentence per line when the headline is two short sentences.
+  const parts = head.h1.match(/[^.]+\.(\s|$)/g);
+  h1.innerHTML =
+    parts && parts.length === 2
+      ? parts.map((p) => `<span class="h1-line">${esc(p.trim())}</span>`).join(' ')
+      : esc(head.h1).replace(/AI-written/g, '<span class="nowrap">AI-written</span>');
+  h1.classList.toggle('two', !!parts && parts.length === 2);
   dek.innerHTML = head.dek;
 
   // ---- items per pool
   const pointCluster = new Map<string, number | null>();
   for (const pt of e1?.points ?? []) pointCluster.set(pt.id, isNum(pt.cluster) ? pt.cluster : null);
-  const silent = new Set<string>(e1?.activity?.P?.zero_variance_bots ?? []);
+  const silentIds = new Set<string>(e1?.activity?.P?.zero_variance_bots ?? []);
+  const activity = e1?.activity?.P?.frac_active_bins ?? null;
+  const unit = stretches(e1?.bin_size);
 
   const pItems: Item[] = (personas ?? []).map((p) => {
     const key = `P/${p.id}`;
     const c = pointCluster.has(key) ? pointCluster.get(key)! : isNum(p.cluster) ? p.cluster : null;
-    return { key, id: p.id, label: p.badge, jacket: p.jacket, cluster: c, persona: p };
+    return { key, id: p.id, label: p.badge, jacket: p.jacket, cluster: c, silent: silentIds.has(p.id), persona: p };
   });
   const nItems: Item[] = (e1?.points ?? [])
     .filter((pt) => pt.pool === 'N')
     .map((pt) => {
       const id = pt.id.replace(/^N\//, '');
-      return { key: pt.id, id, label: id, jacket: null, cluster: isNum(pt.cluster) ? pt.cluster : null };
+      return { key: pt.id, id, label: id, jacket: null, cluster: isNum(pt.cluster) ? pt.cluster : null, silent: false };
     })
     .sort((a, b) => a.id.localeCompare(b.id));
 
-  const fieldEls = { P: document.getElementById('field-P')!, N: document.getElementById('field-N')! };
-  const activity = e1?.activity?.P?.frac_active_bins ?? null;
-  const subsets = e1?.subsets ?? null;
-  const bin = isNum(e1?.bin_size) ? `${e1!.bin_size}-step` : 'fixed-length';
-  const summary = (pool: Pool): string => {
-    const p = e1?.pools?.[pool];
-    if (!p || !isNum(p.neff)) return 'Behavior not measured yet (experiment E1).';
-    const nb = p.n_bots;
-    const ni = p.n_included;
-    const who = isNum(ni) && isNum(nb) && ni === nb ? `All ${words(nb)} traded on the test tapes` : `${ni ?? '?'} of ${nb ?? '?'} traded on the test tapes`;
-    let s = `${who} and behave like ${fmt(p.neff, 1)} independent minds.`;
-    if (pool === 'P' && isNum(subsets?.median_activity?.P)) {
-      // The "rarely trade" reading is printed only when the subset analysis supports it (copy.rareTradersCarry).
-      s += rareTradersCarry(e1)
-        ? ` But the median persona bot traded in only ${pct(subsets!.median_activity!.P, 0)} of ${bin} bins: much of that spread is bots that rarely trade.`
-        : ` The median persona bot traded in ${pct(subsets!.median_activity!.P, 0)} of ${bin} bins.`;
-    }
-    // Exploratory activity weighting (run e1-activity): each bot counts by how often it trades.
-    const w = e1?.activity_robustness?.weighted;
-    if (pool === 'P' && isNum(w?.P?.neff_w) && isNum(w?.N?.neff_w)) {
-      // The run id is in the field caption (runs ... e1-activity).
-      const wc = isNum(w?.C?.neff_w) ? `, classic designs ${fmt(w!.C!.neff_w!, 1)}` : '';
-      s += ` Weighted by how often each bot trades, they count as only ${fmt(w!.P!.neff_w!, 1)} minds (plain-prompt bots ${fmt(w!.N!.neff_w!, 1)}${wc}; exploratory).`;
-    }
-    return s;
-  };
-  if (pItems.length) fieldEls.P.querySelector('.field-title')!.textContent = `Written for ${words(pItems.length)} different personas`;
-  fieldEls.P.querySelector('.field-sum')!.textContent = summary('P');
-  // Removal (critique round 2, #3): the plain-prompt field's summary repeated the dek word for word.
-  fieldEls.N.querySelector('.field-sum')!.remove();
+  const nN = e1?.pools?.N?.n_bots ?? (nItems.length || null);
+  const nP = pItems.length || null;
+  document.querySelector('#head-N .side-title')!.textContent = nN ? `The same request, ${words(nN)} times` : 'The same request, again and again';
+  document.querySelector('#head-P .side-title')!.textContent = nP
+    ? `${words(nP).charAt(0).toUpperCase() + words(nP).slice(1)} requests, each with a different trader persona`
+    : 'Each request with a different trader persona';
 
-  const legend = silent.size ? 'Grey badges have no persona; dashed badges never traded.' : 'Grey badges have no persona.';
-  readout.innerHTML = `<span class="hint">Hover or tap a badge to meet that bot; click it, or tap it again, to open its page. ${legend}</span>`;
-  const runs = [e1?.run_id, subsets?.run_id, e1?.activity_robustness?.run_id].filter(Boolean).map((r) => esc(r)).join(' and ');
-  cap.innerHTML = `Each badge is one bot, run in this simulator. Bots that trade alike pile up; persona bots line up by how often they trade (method under Method). ${runs ? `From ${dataLink('e1.json')}, runs ${runs}` : source('e1.json', e1).replace(/\.$/, '')}; badges from ${dataLink('personas.json')}. <a href="#bots">Every bot has its own page</a>.`;
+  // ---- below the fold: the numbers that left the first screen, with their run IDs, then the caption
+  const runs = [e1?.run_id, e1?.subsets?.run_id, e1?.activity_robustness?.run_id].filter(Boolean).map((r) => esc(r)).join(', ');
+  const cap = `Each badge is one bot, run in this simulator. Bots in one stack trade alike (behavior clusters; method under Method). ${
+    runs ? `From ${dataLink('e1.json')}, runs ${runs}` : source('e1.json', e1).replace(/\.$/, '')
+  }${e2?.run_id ? `; ${dataLink('e2.json')}, run ${esc(e2.run_id)}` : ''}; badges from ${dataLink('personas.json')}. <a href="#bots">Every bot has its own page</a>.`;
+  more.innerHTML = `${(head.more ?? []).map((p) => `<p>${p}</p>`).join('')}<p class="cap">${cap}</p>`;
 
-  const fields: FieldState[] = [];
-  const mk = (pool: 'P' | 'N', items: Item[]): void => {
-    const host = fieldEls[pool].querySelector<HTMLElement>('.field')!;
+  const legend = pItems.some((i) => i.silent) ? 'Grey badges have no persona; dashed badges never traded.' : 'Grey badges have no persona.';
+  const hint = `<span class="hint">Hover or tap a badge to meet that bot; click it, or tap it again, to open its page. ${legend}</span>`;
+  readout.innerHTML = hint;
+
+  // ---- the two sides
+  const sides: Side[] = [];
+  const mk = (pool: 'N' | 'P', items: Item[]): void => {
+    const host = document.getElementById(`fig-${pool}`)!;
     if (!items.length) {
       host.innerHTML =
         pool === 'P'
@@ -132,227 +127,268 @@ export function initHero(
           : missing('The plain-prompt bots', 'e1.json (points)', 'experiment E1');
       return;
     }
-    const svg = select(host).append('svg').attr('role', 'group').attr('aria-label', pool === 'P' ? 'Persona bots' : 'Plain-prompt bots');
+    const sizes = stackSizes(items);
+    const label =
+      pool === 'N'
+        ? `Plain-prompt bots: ${items.length} badges${sizes.length ? `, in stacks of ${sizes.join(', ')}` : ''}`
+        : `Persona bots: ${items.length} badges, mostly standing alone${sizes.some((s) => s > 1) ? `; stacks of ${sizes.filter((s) => s > 1).join(', ')}` : ''}`;
+    const svg = select(host).append('svg').attr('role', 'group').attr('aria-label', label);
+    const floor = svg.append('line').attr('class', 'floor').attr('aria-hidden', 'true');
     const labelLayer = svg.append('g').attr('class', 'labels').attr('aria-hidden', 'true');
     const layer = svg.append('g').attr('class', 'badges');
-    fields.push({ pool, items, el: host, svg, labelLayer, layer, grid: [], sorted: [], labels: [], rank: [], groupOf: new Map(), bw: 50, bh: 35, height: 200, lastW: 0, active: 0 });
+    const ring = svg.append('rect').attr('class', 'ring').attr('aria-hidden', 'true').attr('rx', 4);
+    sides.push({ pool, items, host, svg, floor, labelLayer, layer, ring, start: [], end: [], labels: [], seq: [], delay: [], stackOf: new Map(), active: 0 });
   };
-  mk('P', pItems);
   mk('N', nItems);
-  if (!fields.length) return;
+  mk('P', pItems);
+  if (!sides.length) return;
+  const sideN = sides.find((s) => s.pool === 'N') ?? null;
+  const sideP = sides.find((s) => s.pool === 'P') ?? null;
+  const hasClusters = nItems.some((i) => i.cluster !== null);
+  let collapsed = !hasClusters; // the plain side starts separate and collapses once
+  let animating = false;
 
-  const hasClusters = fields.some((f) => f.items.some((i) => i.cluster !== null));
-  let state: 'grid' | 'sorted' = 'grid';
-
-  function layout(f: FieldState, W: number): void {
-    const n = f.items.length;
-    // Phones: six columns, so badge letters stay near 11 px at 360 (critique round 2, SHOULD-10).
-    const cols = W < 480 && f.pool === 'P' ? 6 : 8;
-    const rows = Math.ceil(n / cols);
-    const cellW = W / cols;
-    f.bw = Math.min(58, cellW * 0.8);
-    f.bh = f.bw * 0.7;
-    const cellH = f.bh * 1.42;
-    const gridH = rows * cellH;
-    f.grid = f.items.map((it, i) => {
-      const c = i % cols;
-      const r = Math.floor(i / cols);
-      return {
-        x: c * cellW + (cellW - f.bw) / 2 + (hash01(it.key, 1) - 0.5) * cellW * 0.12,
-        y: r * cellH + (cellH - f.bh) / 2 + (hash01(it.key, 2) - 0.5) * f.bh * 0.24,
-        r: (hash01(it.key, 3) - 0.5) * 7,
-      };
+  function stackSizes(items: Item[]): number[] {
+    const m = new Map<string, number>();
+    for (const it of items) if (it.cluster !== null) m.set(`c${it.cluster}`, (m.get(`c${it.cluster}`) ?? 0) + 1);
+    return [...m.values()].sort((a, b) => b - a);
+  }
+  /** Groups of item indices: one per cluster, then each never-traded bot on its own. Largest first. */
+  function groups(items: Item[]): number[][] {
+    const m = new Map<string, number[]>();
+    items.forEach((it, i) => {
+      const k = it.cluster !== null ? `c${it.cluster}` : `x${i}`;
+      if (!m.has(k)) m.set(k, []);
+      m.get(k)!.push(i);
     });
-    f.sorted = f.grid.map((g) => ({ ...g }));
-    f.labels = [];
-    f.rank = f.items.map((_, i) => i);
-    f.height = gridH + 20;
-    if (!hasClusters) return;
-    if (f.pool === 'P' && activity) return bandLayout(f, cols, cellW, cellH);
-
-    // Groups: one per behavior cluster, largest first; bots that never traded form the last pile.
-    const groups = new Map<string, number[]>();
-    f.items.forEach((it, i) => {
-      const k = it.cluster !== null ? `c${it.cluster}` : 'silent';
-      if (!groups.has(k)) groups.set(k, []);
-      groups.get(k)!.push(i);
-    });
-    const manyGroups = groups.size > cols;
-    const ordered = [...groups.entries()].sort(([ka, a], [kb, b]) => {
-      if (ka === 'silent') return 1;
-      if (kb === 'silent') return -1;
-      // few groups: largest pile first; many groups: lone bots first (in card order), piles after
-      return manyGroups ? a.length - b.length || a[0] - b[0] : b.length - a.length || a[0] - b[0];
-    });
-    f.groupOf = new Map();
-    for (const [, m] of ordered) for (const i of m) f.groupOf.set(f.items[i].key, m.length);
-
-    const single = ordered.length <= cols;
-    const slotW = single ? W / ordered.length : cellW;
-    // Grid of slots (many groups): lone bots first in reading order, then the piles on fresh rows
-    // at the bottom, so each pile's count label has free space under it.
-    const slots: { cx: number; cy: number }[] = [];
-    let stride = 1;
-    if (single) {
-      ordered.forEach((_, g) => slots.push({ cx: (g + 0.5) * slotW, cy: gridH / 2 - 6 }));
-    } else {
-      const lone = ordered.filter(([k, m]) => m.length === 1 && k !== 'silent').length;
-      const pileRow = Math.ceil(lone / cols);
-      // On narrow fields each pile takes two cells, so its label ("never traded") has room.
-      stride = cellW < 72 && (ordered.length - lone) * 2 <= cols ? 2 : 1;
-      ordered.forEach(([k, m], g) => {
-        const isLone = m.length === 1 && k !== 'silent';
-        const pos = isLone ? g : pileRow * cols + (g - lone) * stride + (stride - 1) * 0.5;
-        slots.push({ cx: ((pos % cols) + 0.5) * cellW, cy: Math.floor(pos / cols) * cellH + cellH / 2 - 4 });
-      });
-      const lastRow = Math.floor((pileRow * cols + (ordered.length - lone) * stride - 1) / cols);
-      f.height = Math.max(f.height, (lastRow + 1) * cellH + 22);
-    }
-    let r = 0;
-    ordered.forEach(([k, members], g) => {
-      const m = members.length;
-      const { cx, cy } = slots[g];
-      const room = Math.max(0, slotW * 0.92 - f.bw);
-      const dx = m > 1 ? Math.min(f.bw * 0.07, room / (m - 1)) : 0;
-      const dy = m > 1 ? Math.min(f.bh * 0.09, (single ? gridH * 0.5 : f.bh * 0.3) / (m - 1)) : 0;
-      const pw = f.bw + (m - 1) * dx;
-      const ph = f.bh + (m - 1) * dy;
-      const left = cx - pw / 2;
-      const top = cy - ph / 2;
-      members.forEach((i, j) => {
-        f.sorted[i] = { x: left + j * dx, y: top + (m - 1 - j) * dy, r: 0 };
-        f.rank[i] = r++;
-      });
-      if (k === 'silent') f.labels.push({ x: cx, y: top + ph + 14, text: 'never traded' });
-      else if (m > 1) f.labels.push({ x: cx, y: top + ph + 14, text: (single ? slotW : cellW * stride) > 56 ? `${m} bots` : String(m) });
-    });
+    return [...m.values()];
   }
 
+  // ---- geometry: one badge size, one stack offset, one floor for both sides
+  interface Geo {
+    bw: number;
+    bh: number;
+    off: number;
+    floorY: number;
+    height: number;
+  }
 
-  /** Persona field, sorted: three bands by how often each bot traded on the test tapes (e1 activity),
-   *  most active first; behavior clusters still pile up inside a band; bots that never traded pile last. */
-  function bandLayout(f: FieldState, cols: number, cellW: number, cellH: number): void {
-    const act = (it: Item): number => activity![it.id] ?? 0;
-    const bands = [
-      { label: 'Trade in half the bins or more', test: (a: number) => a >= 0.5 },
-      { label: 'Trade in 5 to 50% of bins', test: (a: number) => a >= 0.05 && a < 0.5 },
-      { label: 'Trade in under 5% of bins, or never', test: (a: number) => a < 0.05 },
-    ];
-    f.labels = [];
-    f.groupOf = new Map();
-    let y = 0;
-    let r = 0;
-    for (const band of bands) {
-      const members = f.items.map((it, i) => ({ it, i })).filter(({ it }) => band.test(act(it)));
-      if (!members.length) continue;
-      const groups = new Map<string, number[]>();
-      members
-        .sort((a, b) => act(b.it) - act(a.it) || a.i - b.i)
-        .forEach(({ it, i }) => {
-          const k = it.cluster !== null ? `c${it.cluster}` : 'silent';
-          if (!groups.has(k)) groups.set(k, []);
-          groups.get(k)!.push(i);
+  function layout(): Geo | null {
+    const wP = sideP?.host.clientWidth ?? 0;
+    const wN = sideN?.host.clientWidth ?? 0;
+    const wRef = wP || wN;
+    if (!wRef) return null;
+    const bw = Math.min(64, (wRef / P_COLS) * 0.84);
+    const bh = bw * 0.7;
+    const gapY = bh * 0.45;
+
+    // Persona slots: lone bots in card order, then stacks (largest first), then the bots that never traded.
+    // The stacks and the never-traded bots come last, so they stand on the floor in the bottom row.
+    const pg = sideP ? groups(sideP.items) : [];
+    const lone = pg.filter((g) => g.length === 1 && !sideP!.items[g[0]].silent);
+    const piles = pg.filter((g) => g.length > 1).sort((a, b) => b.length - a.length);
+    const silent = pg.filter((g) => g.length === 1 && sideP!.items[g[0]].silent);
+    const slots = [...lone, ...piles, ...silent];
+    const rows = Math.max(1, Math.ceil(slots.length / P_COLS));
+    const mP = piles.length ? piles[0].length : 1;
+    const ng = sideN ? groups(sideN.items).sort((a, b) => b.length - a.length || a[0] - b[0]) : [];
+    const mN = ng.length ? ng[0].length : 1;
+
+    // Offset per stacked badge, chosen so the tallest stack is exactly as tall as the persona field:
+    //   bh + (mN - 1) * off = rows * bh + (rows - 1) * gapY + (mP - 1) * off
+    const denom = mN - 1 - (mP - 1);
+    const raw = denom > 0 ? ((rows - 1) * (bh + gapY)) / denom : bh * 0.28;
+    const off = Math.max(bh * 0.18, Math.min(bh * 0.36, raw));
+    const fieldH = rows * bh + (rows - 1) * gapY + (mP - 1) * off;
+    const towerH = bh + (mN - 1) * off;
+    const top = 6;
+    const floorY = top + Math.max(fieldH, towerH);
+    const height = floorY + 30;
+
+    if (sideP) {
+      const s = sideP;
+      const pitch = wP / P_COLS;
+      // The partial row is the top row, filled from the left (reading order); every later row is full.
+      const firstRow = slots.length - (rows - 1) * P_COLS;
+      const lead = P_COLS - firstRow;
+      s.end = s.items.map(() => ({ x: 0, y: 0 }));
+      s.labels = [];
+      s.seq = [];
+      s.stackOf = new Map();
+      const rowTop = (r: number): number => floorY - bh - (rows - 1 - r) * (bh + gapY) - (r < rows - 1 ? (mP - 1) * off : 0);
+      let silentRun: number[] = [];
+      slots.forEach((g, k) => {
+        const cell = k < firstRow ? k : k + lead;
+        const c = cell % P_COLS;
+        const r = Math.floor(cell / P_COLS);
+        const x = c * pitch + (pitch - bw) / 2;
+        const y0 = rowTop(r);
+        g.forEach((i, j) => {
+          s.end[i] = { x, y: y0 - j * off };
+          s.stackOf.set(s.items[i].key, g.length);
         });
-      const ordered = [...groups.entries()].sort(([ka, a], [kb, b]) => {
-        if (ka === 'silent') return 1;
-        if (kb === 'silent') return -1;
-        const pa = a.length > 1 ? 1 : 0;
-        const pb = b.length > 1 ? 1 : 0;
-        return pa - pb; // lone bots first (most active first), piles after
+        for (const i of g) s.seq.push(i);
+        const bottom = r === rows - 1;
+        if (g.length > 1) s.labels.push({ x: x + bw / 2, y: bottom ? floorY + 18 : y0 + bh + 13, text: pitch > 40 ? `${g.length} alike` : `${g.length}`, strong: false });
+        if (s.items[g[0]].silent && bottom) silentRun.push(x + bw / 2);
       });
-      f.labels.push({ x: 0, y: y + 12, text: band.label, anchor: 'start' });
-      const top = y + 20;
-      const rows = Math.ceil(ordered.length / cols);
-      const piles = ordered.some(([k, m]) => m.length > 1 || k === 'silent');
-      ordered.forEach(([k, m], g) => {
-        for (const i of m) f.groupOf.set(f.items[i].key, m.length);
-        const cx = ((g % cols) + 0.5) * cellW;
-        const cy = top + Math.floor(g / cols) * cellH + cellH / 2 - 4;
-        const dx = m.length > 1 ? Math.min(f.bw * 0.07, (cellW * 0.92 - f.bw) / (m.length - 1)) : 0;
-        const dy = m.length > 1 ? Math.min(f.bh * 0.09, (f.bh * 0.3) / (m.length - 1)) : 0;
-        const pw = f.bw + (m.length - 1) * dx;
-        const ph = f.bh + (m.length - 1) * dy;
-        m.forEach((i, j) => {
-          f.sorted[i] = { x: cx - pw / 2 + j * dx, y: cy - ph / 2 + (m.length - 1 - j) * dy, r: 0 };
-          f.rank[i] = r++;
-        });
-        if (k === 'silent') f.labels.push({ x: cx, y: cy + ph / 2 + 14, text: cellW > 56 ? 'never traded' : 'never' });
-        else if (m.length > 1) f.labels.push({ x: cx, y: cy + ph / 2 + 14, text: `${m.length} alike` });
-      });
-      y = top + rows * cellH + (piles ? 12 : 0) + 6;
+      if (silentRun.length) {
+        const cx = (silentRun[0] + silentRun[silentRun.length - 1]) / 2;
+        s.labels.push({ x: cx, y: floorY + 18, text: silentRun.length > 1 || pitch > 70 ? 'never traded' : 'never', strong: false });
+        silentRun = [];
+      }
+      s.start = s.end.map((p) => ({ ...p }));
+      s.delay = s.items.map(() => 0);
     }
-    f.height = Math.max(f.height, y + 4);
+
+    if (sideN) {
+      const s = sideN;
+      const n = s.items.length;
+      // Stacks: largest on the left, spread over the side's width.
+      const step = ng.length > 1 ? Math.min((wN - bw) / (ng.length - 1), bw * 2.3) : 0;
+      s.end = s.items.map(() => ({ x: 0, y: 0 }));
+      s.delay = s.items.map(() => 0);
+      s.labels = [];
+      s.seq = [];
+      s.stackOf = new Map();
+      ng.forEach((g, k) => {
+        const x = k * step;
+        g.forEach((i, j) => {
+          s.end[i] = { x, y: floorY - bh - j * off };
+          s.delay[i] = j * 26 + k * 70;
+          s.stackOf.set(s.items[i].key, g.length);
+        });
+        for (const i of g) s.seq.push(i);
+        s.labels.push({ x: x + bw / 2, y: floorY + 20, text: step > 58 ? `${g.length} ${g.length === 1 ? 'bot' : 'bots'}` : String(g.length), strong: true });
+      });
+      // Before the collapse: forty separate badges in a grid as tall as the stacks, standing on the same floor.
+      let cols = 8;
+      while (cols > 4 && cols * bw * 1.1 > wN) cols--;
+      const rowsN = Math.ceil(n / cols);
+      const stepX = cols > 1 ? (wN - bw) / (cols - 1) : 0;
+      const stepY = rowsN > 1 ? Math.min((Math.max(fieldH, towerH) - bh) / (rowsN - 1), bh * 1.8) : 0;
+      s.start = s.items.map((_, i) => {
+        const c = i % cols;
+        const r = Math.floor(i / cols);
+        return { x: c * stepX, y: floorY - bh - (rowsN - 1 - r) * stepY };
+      });
+      if (!hasClusters) s.end = s.start.map((p) => ({ ...p }));
+    }
+    return { bw, bh, off, floorY, height };
   }
 
-  const tf = (f: FieldState, p: Pos): string =>
-    `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${p.r.toFixed(2)},${(f.bw / 2).toFixed(1)},${(f.bh / 2).toFixed(1)})`;
+  const tf = (p: Pos): string => `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`;
+  const posOf = (s: Side, i: number): Pos => (s.pool === 'N' && !collapsed ? s.start[i] : s.end[i]);
 
-  function render(f: FieldState): void {
-    const W = f.el.clientWidth;
-    if (!W || W === f.lastW) return;
-    f.lastW = W;
-    layout(f, W);
-    f.svg.attr('viewBox', `0 0 ${W} ${f.height}`).attr('height', f.height);
-    f.badges = f.layer
-      .selectAll<SVGGElement, Item>('g.badge')
-      .data(f.items, (d) => d.key)
-      .join('g')
-      .attr('class', (d) => `badge${d.jacket ? '' : ' plain'}${d.persona && silent.has(d.id) ? ' silent' : ''}`)
-      .attr('role', 'button')
-      .attr('aria-label', (d) => (d.persona ? `${d.label}: ${d.persona.archetype ?? 'persona'}` : `${d.label}: plain-prompt bot, no persona`))
-      .attr('tabindex', (_, i) => (i === f.active ? 0 : -1))
-      .html((d) => badgeMarkup(esc(d.label), d.jacket ?? undefined, f.bw, f.bh, true, !!d.persona && silent.has(d.id)));
-    // DOM order = pile order, so later members of a pile sit on top.
-    const nodes = f.badges.nodes();
-    const byRank = f.items.map((_, i) => i).sort((a, b) => f.rank[a] - f.rank[b]);
-    for (const i of byRank) f.layer.node()!.appendChild(nodes[i]);
-    f.badges.interrupt().attr('transform', (_, i) => tf(f, state === 'sorted' ? f.sorted[i] : f.grid[i]));
-    drawLabels(f, state === 'sorted' ? 1 : 0, false);
-    wire(f);
+  let geo: Geo | null = null;
+  let lastKey = '';
+  function render(): void {
+    const key = sides.map((s) => s.host.clientWidth).join('x');
+    if (key === lastKey) return;
+    const g = layout();
+    if (!g) return;
+    lastKey = key;
+    geo = g;
+    // Side by side, the plain side's floor runs on under the gap, so both sides read as standing on one line.
+    const together = !!(sideN && sideP && Math.abs(sideN.host.getBoundingClientRect().top - sideP.host.getBoundingClientRect().top) < 2);
+    const gap = together ? sideP!.host.getBoundingClientRect().left - sideN!.host.getBoundingClientRect().right : 0;
+    for (const s of sides) {
+      const W = s.host.clientWidth;
+      s.svg.attr('viewBox', `0 0 ${W} ${g.height}`).attr('height', g.height);
+      s.floor
+        .attr('x1', 0)
+        .attr('x2', W + (s.pool === 'N' && together ? gap : 0))
+        .attr('y1', g.floorY + 0.5)
+        .attr('y2', g.floorY + 0.5);
+      s.badges = s.layer
+        .selectAll<SVGGElement, Item>('g.badge')
+        .data(s.items, (d) => d.key)
+        .join('g')
+        .attr('class', (d) => `badge${d.jacket ? '' : ' plain'}${d.silent ? ' silent' : ''}`)
+        .attr('role', 'button')
+        .attr('aria-label', (d) => ariaFor(s, d))
+        .html((d) => badgeMarkup(esc(d.label), d.jacket ?? undefined, g.bw, g.bh, true, d.silent));
+      // Draw order: within a stack the front (bottom) badge last, so the badges behind show their jacket bands.
+      const nodes = s.badges.nodes();
+      const drawOrder = [...s.seq].sort((a, b) => stackIndex(s, a) - stackIndex(s, b) || s.end[a].y - s.end[b].y);
+      for (const i of drawOrder) s.layer.node()!.appendChild(nodes[i]);
+      s.badges.attr('tabindex', (_, i) => (i === s.active ? 0 : -1));
+      s.badges.interrupt().attr('transform', (_, i) => tf(posOf(s, i)));
+      s.layer.interrupt().attr('opacity', 1);
+      drawLabels(s, s.pool === 'P' || collapsed ? 1 : 0);
+      s.ring.attr('width', g.bw + 7).attr('height', g.bh + 7);
+      placeRing();
+      wire(s);
+    }
   }
 
-  function drawLabels(f: FieldState, opacity: number, animate: boolean): void {
-    const t = f.labelLayer
-      .selectAll<SVGTextElement, { x: number; y: number; text: string; anchor?: 'start' | 'middle' }>('text')
-      .data(f.labels)
+  /** Stack membership index for draw ordering: same stack -> same index. */
+  function stackIndex(s: Side, i: number): number {
+    const it = s.items[i];
+    return it.cluster !== null ? it.cluster : 1000 + i;
+  }
+
+  function ariaFor(s: Side, d: Item): string {
+    const n = s.stackOf.get(d.key) ?? 1;
+    const where = d.silent ? 'never traded' : n > 1 ? `one of ${n} that trade alike` : 'trades like no other bot in its pool';
+    return d.persona ? `${d.label}: ${d.persona.archetype ?? 'persona'}; ${where}` : `${d.label}: plain-prompt bot, no persona; ${where}`;
+  }
+
+  function drawLabels(s: Side, opacity: number, delayMs = 0): void {
+    const t = s.labelLayer
+      .selectAll<SVGTextElement, Label>('text')
+      .data(s.labels)
       .join('text')
-      .attr('class', (d) => (d.anchor === 'start' ? 'cluster-label band-label' : 'cluster-label'))
+      .attr('class', (d) => (d.strong ? 'stack-count' : 'stack-note'))
       .attr('x', (d) => d.x)
       .attr('y', (d) => d.y)
-      .attr('text-anchor', (d) => d.anchor ?? 'middle')
+      .attr('text-anchor', 'middle')
       .text((d) => d.text);
-    if (animate) t.attr('opacity', 0).transition().delay(1300).duration(400).attr('opacity', opacity);
+    t.interrupt();
+    if (delayMs) t.attr('opacity', 0).transition().delay(delayMs).duration(350).attr('opacity', opacity);
     else t.attr('opacity', opacity);
   }
 
-  function show(f: FieldState, i: number): void {
-    const it = f.items[i];
-    for (const g of fields) g.badges?.classed('active', (_, k) => g === f && k === i);
-    f.active = i;
-    f.badges!.attr('tabindex', (_, k) => (k === i ? 0 : -1));
-    const pile = f.groupOf.get(it.key);
-    const pileText =
-      it.cluster === null
-        ? ' It never traded on the test tapes, so it is left out of the count of minds.'
-        : pile && pile > 1
-          ? ` It trades in a pile of ${pile} bots that behave alike.`
-          : pile === 1
-            ? ' No other bot in its pool behaves like it.'
-            : '';
+  function placeRing(): void {
+    for (const s of sides) {
+      const on = activeSide === s && !animating;
+      s.ring.attr('display', on ? null : 'none');
+      if (on) {
+        const p = posOf(s, s.active);
+        s.ring.attr('x', p.x - 3.5).attr('y', p.y - 3.5);
+      }
+    }
+  }
+
+  let activeSide: Side | null = null;
+  function show(s: Side, i: number): void {
+    const it = s.items[i];
+    activeSide = s;
+    s.active = i;
+    s.badges!.attr('tabindex', (_, k) => (k === i ? 0 : -1));
+    for (const o of sides) o.badges?.classed('active', (_, k) => o === s && k === i);
+    placeRing();
+    const n = s.stackOf.get(it.key);
+    const stackText = it.silent
+      ? ' It never traded on the test tapes, so it is left out of the count of minds.'
+      : n && n > 1
+        ? ` It stands in a stack of ${n} bots that trade alike.`
+        : n === 1
+          ? ' No other bot in its pool trades like it.'
+          : '';
     const a = it.persona && activity ? activity[it.id] : undefined;
-    const actText = isNum(a) && a > 0 ? ` It traded in ${pct(a, a < 0.01 ? 1 : 0)} of 10-step bins.` : '';
+    const actText = isNum(a) && a > 0 ? ` It changed position in ${pct(a, a < 0.01 ? 1 : 0)} of ${unit}.` : '';
     if (it.persona) {
       const p = it.persona;
       const where = [p.venue, p.era].filter(Boolean).map(esc).join(', ');
       readout.innerHTML =
         `<b>${esc(p.badge)}</b> ${esc(p.archetype ?? '')}${where ? `. ${where}.` : '.'}` +
         (p.voice ? ` <span class="voice">“${esc(p.voice)}”</span>` : '') +
-        `<span class="hint">${esc(actText + pileText)}</span>` +
-        ` <a class="link" href="${botHref(it.key)}">Open ${esc(p.badge)}’s page</a>`;
+        `<span class="hint">${esc((actText + stackText).trim())} <a class="link" href="${botHref(it.key)}">Open ${esc(p.badge)}’s page</a></span>`;
     } else {
       readout.innerHTML =
-        `<b>${esc(it.label)}</b> Written from the same request, with no persona.<span class="hint">${esc(pileText)}</span>` +
-        ` <a class="link" href="${botHref(it.key)}">Open ${esc(it.label)}’s page</a>`;
+        `<b>${esc(it.label)}</b> Written from the same request, with no persona.` +
+        `<span class="hint">${esc(stackText.trim())} <a class="link" href="${botHref(it.key)}">Open ${esc(it.label)}’s page</a></span>`;
     }
   }
 
@@ -362,107 +398,124 @@ export function initHero(
   let armed = '';
   document.addEventListener('pointerdown', (e) => (lastPointer = e.pointerType), { capture: true, passive: true });
 
-  function wire(f: FieldState): void {
-    f.badges!
-      .on('mouseenter', (_, d) => show(f, f.items.indexOf(d)))
-      .on('focus', (_, d) => show(f, f.items.indexOf(d)))
+  function wire(s: Side): void {
+    s.badges!
+      .on('mouseenter', (_, d) => show(s, s.items.indexOf(d)))
+      .on('focus', (_, d) => show(s, s.items.indexOf(d)))
       .on('click', (_, d) => {
         if (lastPointer === 'touch' && armed !== d.key) {
           armed = d.key;
-          show(f, f.items.indexOf(d));
+          show(s, s.items.indexOf(d));
           return;
         }
-        onRead(d.key);
+        window.location.hash = botHref(d.key);
       })
       .on('keydown', (ev: KeyboardEvent, d) => {
-        const i = f.items.indexOf(d);
-        const n = f.items.length;
+        const i = s.items.indexOf(d);
+        const k = s.seq.indexOf(i);
+        const n = s.seq.length;
         let j = -1;
-        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') j = (i + 1) % n;
-        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') j = (i - 1 + n) % n;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') j = (k + 1) % n;
+        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') j = (k - 1 + n) % n;
         else if (ev.key === 'Home') j = 0;
         else if (ev.key === 'End') j = n - 1;
         else if (ev.key === 'Enter' || ev.key === ' ') {
           ev.preventDefault();
-          onRead(d.key);
+          window.location.hash = botHref(d.key);
           return;
         }
         if (j >= 0) {
           ev.preventDefault();
-          (f.badges!.nodes()[j] as SVGGElement).focus();
+          (s.badges!.nodes()[s.seq[j]] as SVGGElement).focus();
         }
       });
   }
 
-  function go(to: 'grid' | 'sorted', animate: boolean): void {
-    state = to;
-    updateButton();
-    for (const f of fields) {
-      const target = to === 'sorted' ? f.sorted : f.grid;
-      if (!f.badges) continue;
-      if (!animate) {
-        f.badges.interrupt().attr('transform', (_, i) => tf(f, target[i]));
-        drawLabels(f, to === 'sorted' ? 1 : 0, false);
-        continue;
-      }
-      if (reduced()) {
-        // Reduced motion: a crossfade replaces the slide.
-        f.layer.interrupt().transition().duration(220).attr('opacity', 0).on('end', () => {
-          f.badges!.attr('transform', (_, i) => tf(f, target[i]));
-          drawLabels(f, to === 'sorted' ? 1 : 0, false);
-          f.layer.transition().duration(320).attr('opacity', 1);
+  /** The collapse: plain-prompt badges move from the separate grid into their stacks. */
+  function collapse(): void {
+    const s = sideN;
+    if (!s?.badges || !geo) return;
+    collapsed = true;
+    if (reduced()) {
+      // Reduced motion: a crossfade replaces the movement.
+      animating = true;
+      placeRing();
+      s.layer.interrupt().transition().duration(240).attr('opacity', 0).on('end', () => {
+        s.badges!.attr('transform', (_, i) => tf(s.end[i]));
+        drawLabels(s, 1);
+        s.layer.transition().duration(360).attr('opacity', 1).on('end', () => {
+          animating = false;
+          placeRing();
         });
-        continue;
-      }
-      f.labelLayer.selectAll('text').interrupt().attr('opacity', 0);
-      f.badges
-        .interrupt()
-        .transition()
-        .delay((_, i) => (to === 'sorted' ? f.rank[i] * 18 : 0))
-        .duration(to === 'sorted' ? 1200 : 650)
-        .ease(easeCubicInOut)
-        .attr('transform', (_, i) => tf(f, target[i]));
-      if (to === 'sorted') drawLabels(f, 1, true);
+      });
+      return;
     }
+    animating = true;
+    placeRing();
+    const maxDelay = Math.max(...s.delay);
+    let left = s.items.length;
+    s.badges
+      .interrupt()
+      .transition()
+      .delay((_, i) => s.delay[i])
+      .duration(900)
+      .ease(easeCubicInOut)
+      .attr('transform', (_, i) => tf(s.end[i]))
+      .on('end interrupt', () => {
+        if (--left === 0) {
+          animating = false;
+          placeRing();
+        }
+      });
+    drawLabels(s, 1, maxDelay + 700);
   }
 
-  let btn: HTMLButtonElement | null = null;
-  function updateButton(): void {
-    if (btn) btn.textContent = state === 'sorted' ? 'Show them unsorted' : 'Sort by behavior';
+  /** Replay: put the badges back as forty separate ones (instantly), then collapse again. */
+  function replay(): void {
+    const s = sideN;
+    if (!s?.badges) return;
+    collapsed = false;
+    s.badges.interrupt().attr('transform', (_, i) => tf(s.start[i]));
+    s.layer.interrupt().attr('opacity', 1);
+    drawLabels(s, 0);
+    placeRing();
+    window.setTimeout(collapse, reduced() ? 400 : 650);
   }
-  if (hasClusters) {
-    btn = document.createElement('button');
+
+  if (hasClusters && sideN) {
+    const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'btn quiet';
-    btn.addEventListener('click', () => go(state === 'sorted' ? 'grid' : 'sorted', true));
+    btn.className = 'btn quiet small';
+    btn.textContent = 'Replay';
+    btn.setAttribute('aria-label', 'Replay: show the plain-prompt bots as separate badges, then stack them again');
+    btn.addEventListener('click', replay);
     actions.appendChild(btn);
-    updateButton();
-  } else if (fields.length) {
-    fieldEls.P.insertAdjacentHTML('afterend', missing('Sorting the badges by behavior', 'e1.json (points)', 'experiment E1'));
+  } else if (sides.length) {
+    figure.insertAdjacentHTML('afterend', missing('Stacking the badges by behavior', 'e1.json (points)', 'experiment E1'));
   }
 
-  for (const f of fields) render(f);
+  render();
   let raf = 0;
   const ro = new ResizeObserver(() => {
     cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => fields.forEach(render));
+    raf = requestAnimationFrame(render);
   });
-  for (const f of fields) ro.observe(f.el);
+  for (const s of sides) ro.observe(s.host);
 
-  // The one orchestrated motion: plays once, when the fields are on screen.
-  if (hasClusters) {
+  // The one orchestrated motion: plays once, on load, when the figure is on screen.
+  if (hasClusters && sideN) {
     let played = false;
     const io = new IntersectionObserver(
       (entries) => {
         if (played || !entries.some((e) => e.isIntersecting)) return;
         played = true;
         io.disconnect();
-        // Wait for the web fonts (badge letters are measured once), but never more than 1.5 s.
+        // Wait for the web fonts (badge letters), but never more than 1.5 s.
         const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]);
-        fontsReady.then(() => window.setTimeout(() => state === 'grid' && go('sorted', true), 900));
+        fontsReady.then(() => window.setTimeout(() => !collapsed && collapse(), 700));
       },
       { threshold: 0.3 },
     );
-    io.observe(fields[0].el);
+    io.observe(sideN.host);
   }
 }
