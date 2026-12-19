@@ -110,7 +110,11 @@ def test_bootstrap_point_matches_direct():
     assert bs["boot"]["A"].shape == (50, 3)
 
 
-@pytest.mark.skipif(not (ROOT / "results/e1-activity/e1_activity.json").exists(), reason="v1 results absent")
+@pytest.mark.skipif(
+    not (ROOT / "results/e1-activity/e1_activity.json").exists()
+    or not all((ROOT / f"results/e1-fix/e1_positions_{p}.npy").exists() for p in ("P", "N", "C")),
+    reason="v1 results absent (e1_positions_*.npy are gitignored; regenerate with `make reproduce`)",
+)
 def test_reproduces_v1_exploratory_weighted_neff():
     """With guards off, v2's weighted N_eff equals v1's exploratory e1-activity numbers on the e1-fix data."""
     ref = json.loads((ROOT / "results/e1-activity/e1_activity.json").read_text())["weighted"]
