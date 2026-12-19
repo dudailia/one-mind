@@ -4,6 +4,114 @@ Newest round on top. Standard: `/DESIGN.md`. Honesty standard: `/CLAUDE.md` and 
 
 ---
 
+## Sprint round 1, 19 December 2026: commit c55f8c5 (hero rebuilt as one encoding)
+
+Scope: the story page's first screen (headline, dek, the two badge pools, readout, Replay), the two paragraphs and caption under the figure, and `public/og.png`. I built `dist/` (JS 89.3 KB gz, check-dist passes), served it with `vite preview` on port 4420, and shot it in Chromium with the Playwright MCP and small scripts. WebKit evidence is the lead's `screenshots/sprint-r1/webkit/`. My viewport shots are in `site/screenshots/critique-sprint-1/`:
+- `hero-{1440,1024,768,390,360}-{light,dark}-fold.png`
+- `collapse-load-{1440,390}-*.png`: the load sequence. The file names say 0/250/500/800/1200/2000 ms, but the frames were taken at about 330, 630, 1190, 2040, 3290 and 5380 ms after DOMContentLoaded.
+- `collapse-replay-*`, `reduced-load-1440-*`, `focus-*`
+- `hover-persona-1440x820.png`, `hover-persona-1024x700.png`, `hover-persona-390x664.png`
+- `below-*`, `below2-*`
+
+Checks:
+- **Overflow and console:** no horizontal overflow at any width (scrollWidth equals the width at 360) and 0 console errors or warnings.
+- **Numbers:** every figure on the first screen and in the two paragraphs matches `site/data`.
+  - `e1.json`: N clusters 24/10/4/1/1; P stacks 3 and 2 plus 3 zero-variance bots; N neff 3.629 (CI 3.537 to 3.73); P 27.85 of 37 included; median P activity 0.0518; weighted 5.354 / 3.566 / 6.750.
+  - `e2.json`: closed-loop N 6.408.
+  - "bins" no longer appears anywhere in the rendered text of the story page (innerText scan).
+
+### The one memorable thing
+The tall grey 24-badge stack on the left, next to a field of colored, mostly single badges standing on the same floor line.
+- **At 1440** it lands in one glance: the 24-stack is 390 px tall (y 388 to 778), exactly as tall as the persona field, and the floor runs unbroken from x 164 to 1276 (`hero-1440-light-fold.png`). This is the first version of the hero where the picture says the headline without help.
+- **At 390** it half-lands. The plain side is first and strong (`hero-390-light-fold.png`). But the persona pool's floor row, with the 3-stack, the 2-stack and the three dashed never-traded badges, sits at y ≈ 940 to 983. That is below an 844 px phone fold, so the comparison needs a scroll and the "same baseline" is never on screen at once on a phone.
+
+### What still looks generic
+1. **The plain side reads as a sorted bar chart** (`hero-1440-light-fold.png`, `hero-768-dark-fold.png`):
+   - five grey columns in descending height on a baseline, each with a bold "24 bots / 10 bots / 4 bots / 1 bot / 1 bot" label under the axis, at 15 px / 600;
+   - the badge-ness survives only in the front badge of each stack; the 23 behind show as a white-strip "ladder" every 15 px (12 px at 390);
+   - it is honest and legible, but it is a dashboard bar chart wearing badges.
+
+   The persona side's labels ("3 alike", "2 alike", "never traded") use a second label style (13 px / 400, grey), so the figure has two label systems for one encoding.
+2. **The persona field is a 7-column keycap grid with a wrapped-flexbox orphan row.** PZK and ANQ sit alone at top-left (y 388), with five empty cells to their right. There is also a dead band before the floor row: rows are 63 px apart, but the gap above the floor row is 93 px (y 685 to 735 at 1440), reserved for the 30 px the 3-stack rises. It reads as "the grid did not divide evenly", not as "37 bots standing alone" (`hero-1440-light-fold.png`, `below-390-light-fold.png`, and the same five-cell hole in `public/og.png`).
+3. **The interaction line under the figure is UI-instruction copy:** "Hover or tap a badge to meet that bot; click it, or tap it again, to open its page. Grey badges have no persona; dashed badges never traded." (`hero-1440-light-fold.png`, y 835 to 875). It takes the only first-screen space below the figure, and half of it repeats labels the figure already has ("never traded" is printed under the dashed badges).
+4. **Replay is a default outlined ghost button** in the title row (74×36 px, 2 px border, x 610 to 684, y 336 to 372 at 1440). It is bottom-aligned with the title's 22 px line box (y 350 to 372) but 36 px tall, so it towers 14 px above the title and floats out at the right end of the plain side, 200 px from the words it belongs to. At 768 it sits at x 291 to 365, right between the two titles, and reads as belonging to the persona side (`hero-768-light-fold.png`).
+5. **Below the fold it is a memo again** (`below-1440-light-fold.png`):
+   - two long serif paragraphs, each packed with parenthetical statistics and run IDs, then a 13 px grey source caption that sits about 400 px below the figure it describes;
+   - run IDs break at their hyphens: "e1-" / "subsets-fix" at 1440 and "e1-" / "activity" at 360 (`below2-360-dark-fold.png`).
+6. **A widow in the dek at 1440:** "independent minds." sits alone on line 3 (`hero-1440-light-fold.png`).
+
+### What to remove
+1. **Remove the instruction line** ("Hover or tap a badge to meet that bot; … dashed badges never traded."). The readout should open pre-filled with one bot (N01, "It stands in a stack of 24 bots that trade alike. Open N01's page"), so the space always shows content, never instructions. The legend half is already said by the side title ("The same request…") and the "never traded" label. Its slot goes to the source line (see Must fix 2).
+2. **Remove the 30 px dead band** above the persona floor row: the gap between FDQ…HDZ and NBQ…TBZ at 1440. Either let the upper rows keep their 63 px pitch and lay the field out so no upper-row badge stands over the two stacks, or accept that the 3-stack's back badges peek into a normal gap.
+3. **Remove Replay's border box.** Keep the action, but make it a plain text button set on the title's baseline, right after "The same request, forty times".
+
+### Owner's list
+1. **One encoding: landed at 768 and wider, partly on phones.**
+   - Same badge size on both sides: 62×43 at 1440, about 39×27 at 768, 42×29 at 390 (measured from focus boxes).
+   - Same stack offset on both sides; one floor line under both at 768, 1024 and 1440. The difference is visible in one glance at those widths.
+   - At 390 and 360 the sides stack vertically, each with its own floor, and the persona floor row is below the fold.
+2. **Plain side as the punchline: landed.**
+   - The 24-stack is a vertical, unslanted, countable tower, exactly as tall as the persona field, with nothing floating above or below it.
+   - The left half now carries at least as much ink as the right; in dark mode it carries more (`hero-1440-dark-fold.png`).
+3. **One motion: landed, with a slow start.**
+   - The start frame is forty separate grey badges in a 7×6 grid, the same height as the stacks (`collapse-load-1440-0000ms.png`). They slide into stacks front-first, and the persona side never moves.
+   - Reduced motion is a crossfade: opacity 240 ms out, 360 ms in, and `document.getAnimations()` is 0 (`reduced-load-1440-*`).
+   - No other ambient motion: no keyframes in `styles.css`, and the only IntersectionObserver motion is this one.
+   - **But the uncollapsed grid sits still for about 1.1 to 1.2 s** (the frames at 330 ms, 630 ms and 1,190 ms are all the static grid), because of a 700 ms `setTimeout` after the font wait. The stacks are not settled until about 2.4 s and the count labels until about 2.9 s. A stranger reads the static grid as the result first.
+4. **Headline: landed.**
+   - "Ask an AI for a trading bot forty times. You get about four." is gated in code on both rounded CI bounds equalling `Math.round(neff)`.
+   - The model, "December 2026" and "In this simulator" are in the dek.
+   - **One exposure for a technical reader:** the picture shows **five** stacks under a headline that says **four**. Nothing on the first screen, and nothing in the paragraphs under it, says the 3.6 is a correlation-spectrum count (participation ratio), not a count of stacks. Someone will ask "I count five, why four?" in the first minute.
+5. **One number on the first screen: landed.**
+   - The dek carries only 3.6. The 24, the 0.5, the CI, the 6.4 and "pre-registered" are below the fold. The stack counts are figure labels, which is fine.
+   - Honesty cost: the first screen now has **no run ID** for that 3.6. The nearest "run e1-fix" is at y ≈ 1,020 at 1440, and the figure's source caption is at about 1,250.
+6. **Bugs: partly.**
+   - (a) **Stray grey pill: gone.** I could not find it in Chromium at any width, and the lead's WebKit shots are clean (`sprint-r1/webkit/hero-webkit-1440-light-fold.png`, `readout-*`).
+   - (b) **Panel text cut off: the CSS clip is gone, but the readout is now cut off by the fold.**
+     - At 1440×820, a real Safari window at 1440, the readout's top is at y 832, so hovering any badge changes nothing visible (`hover-persona-1440x820.png`). At 1024×700 its top is at 704.
+     - On a phone, tapping a plain badge (stacks at y 313 to 611) writes to a readout at y 1,007, about 400 px below the viewport.
+     - This is the owner's complaint in a new form.
+   - (c) **Replay: landed at 1024 and 1440,** anchored in the plain side's title row. Not at 768 (see "What still looks generic", item 4).
+   - (d) **"bins": landed.** It is gone from the rendered copy; "ten-step stretches" replaces it.
+7. **OG image: landed.**
+   - It is the same picture with the new headline, which is legible at 550 px (`sprint-r1/og-550.png`), and "24 bots" is still readable.
+   - Persona letters are about 5 px at 550; the colors carry the field. The source line is about 7 px, which is decoration at thumbnail size but fine.
+   - `og:image` and `og:url` are absolute (`https://one-mind-lac.vercel.app/og.png`), with `og:title` equal to the headline.
+   - It has the same orphan-row problem: PZK…BKJ top-left with three empty cells.
+
+### Must fix next round
+1. **Make the readout visible where the user is looking.** At 1440×820 the readout starts at y 832, entirely below the fold; on phones, a tap on the plain stacks writes 400 px off screen.
+   - At 1024 and wider: put the readout in the empty plain-side area above the short stacks (about x 290 to 700, y 390 to 590 at 1440).
+   - On phones: render it directly under the floor of the side that was tapped, or scroll it into view.
+   - Test at 1440×820 and 390×664.
+2. **Put a run ID within reach of the first-screen number.** Replace the instruction line with the source line, "From e1.json, run e1-fix (pre-registered). In this simulator.", directly under the floor. Today the 3.6 in the dek has no run ID until about 1,020 px down. This is honesty.
+3. **Explain five stacks against "about four"** in one sentence in the first paragraph under the figure. For example: "The stacks come from one cut (correlation 0.5 or more); the 3.6 counts all the correlations at once, so it need not equal the number of stacks." Without it, the headline and the picture contradict each other for any reader who counts.
+4. **Start the collapse sooner.** Drop the 700 ms post-font delay to 200 ms or less, so motion begins within about 0.5 s of the figure entering view, and bring the count labels in with the last badge (today they arrive about 2.9 s after load). Keep the reduced-motion crossfade as it is.
+5. **Replay at 768 and on the baseline.** Set it inline after the plain side's title, on the title's baseline, as text with no border box. At 768 it currently sits between the two titles (x 291 to 365) and reads as the persona side's control.
+6. **Remove the persona field's dead band and fix the orphan row** (y 685 to 735 at 1440; five empty cells at top-left; the same in `og.png`). Either lay out the persona slots so no upper-row badge stands over a stack, or right-align the partial top row so the left edge and the first row line up with the plain side's 24-stack top.
+7. **Keep run IDs whole.** Wrap them in a `white-space: nowrap` span: "e1-" / "subsets-fix" breaks at 1440 and "e1-" / "activity" at 360.
+8. **Readout link focus ring overlaps the line above.** The ring on "Open ANQ's page" spans y 437 to 463 while the line above has its baseline at about 427 (`focus-tab5-1440-light.png`). Put the link on its own line with 4 px top margin, or use `outline-offset: 1px` plus some line-height.
+9. **One label style for the figure.** Use the same size and weight for "24 bots" and "3 alike", or drop the bold. That removes the bar-chart value-label look.
+
+### Quality floor (this round, hero only)
+| Item | Result |
+|---|---|
+| Responsive to 360 px, no horizontal overflow | pass |
+| Visible keyboard focus: skip link, Replay, badge ring drawn over the stack, readout link | pass (ring overlap, Must fix 8) |
+| Keyboard path: skip → Replay → plain badges (one stop, arrows) → persona badges → readout link | pass |
+| `prefers-reduced-motion`: crossfade, no movement | pass |
+| One orchestrated motion, nothing ambient | pass |
+| Contrast AA: ink on Fog 12.3:1; figure labels and dashed-badge letters #55626E on Fog 5.07:1; dark mode uses Slate on Night | pass |
+| Light and dark | pass |
+| Console errors | pass (0) |
+| Every number from `site/data` | pass |
+| Run ID near each number | fail on the first screen (Must fix 2) |
+| "In this simulator", model and date near the headline | pass |
+| No uppercase outside badges, no eyebrows, no "→", no highlighted word | pass |
+| Signal red used decoratively | pass (none in the hero) |
+
+---
+
 ## Round v2-2 (final data), 17 December 2026: commit 581ba66 (designer iteration 10)
 
 Scope: `#v2`, `#scanner` (default bot and `#scanner/W/W03`), and the story page's "Part 2: can we fix it?" entry. These now render the real held-out results (runs `final`, `final-cl`, `final-cl-band`, `final-explore-search`, `scan-archive`). Honesty reference: `v2/results/aggregate/tables_v2.md`.
