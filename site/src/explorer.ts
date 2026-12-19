@@ -6,8 +6,8 @@
 
 import { scaleLinear } from 'd3-scale';
 import { badgeSvg, botHref, compareHref } from './badge';
-import { dataLink, esc, fmt, pct, signed, words, rid } from './copy';
-import { isCI, isNum, load, type Bots, type E1, type E2, type E3, type Explorer, type ExplorerBot, type Meta, type Persona } from './data';
+import { dataLink, esc, fmt, notLoadedNote, pct, signed, words, rid } from './copy';
+import { didNotLoad, isCI, isNum, load, type Bots, type E1, type E2, type E3, type Explorer, type ExplorerBot, type Meta, type Persona } from './data';
 
 export type Route = { kind: 'bots' } | { kind: 'bot'; key: string } | { kind: 'compare'; a: string; b: string };
 export interface ExplorerContext {
@@ -66,7 +66,7 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
 
   document.title = 'ONE MIND: bot explorer';
   if (!ex && !bots) {
-    el.innerHTML = `${nav(route)}<div class="ex-body"><h1 tabindex="-1">The bot explorer</h1><p class="missing"><strong>Not available yet: the bot data.</strong> This view fills in once scripts/explorer_data.py writes site/data/explorer.json and the aggregate writes site/data/bots.json.</p></div>`;
+    el.innerHTML = `${nav(route)}<div class="ex-body"><h1 tabindex="-1">The bot explorer</h1>${didNotLoad('explorer') && didNotLoad('bots') ? notLoadedNote('The bot data', 'explorer.json') : '<p class="missing"><strong>Not available yet: the bot data.</strong> This view fills in once scripts/explorer_data.py writes site/data/explorer.json and the aggregate writes site/data/bots.json.</p>'}</div>`;
     return;
   }
 
@@ -83,7 +83,11 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
         <ul class="ex-index">${ks
           .map((k) => {
             const w = who(k);
-            return `<li><a href="${botHref(k)}" title="${esc(w.title)}" aria-label="${esc(w.badge)}${w.badge !== w.id ? ` (${esc(w.id)})` : ''}: ${esc(w.title)}">${badge(w, 52)}${pool === 'C' ? `<span class="ex-id">${esc(w.id)}</span>` : ''}</a></li>`;
+            // Classic designs show their id under the badge; their name is that visible id plus hidden text, not an
+            // aria-label that leaves the visible text out (axe label-content-name-mismatch, sprint r3).
+            if (pool === 'C')
+              return `<li><a href="${botHref(k)}" title="${esc(w.title)}">${badge(w, 52)}<span class="ex-id">${esc(w.id)}</span><span class="visually-hidden">${w.badge !== w.id ? ` (${esc(w.badge)})` : ''}: ${esc(w.title)}</span></a></li>`;
+            return `<li><a href="${botHref(k)}" title="${esc(w.title)}" aria-label="${esc(w.badge)}${w.badge !== w.id ? ` (${esc(w.id)})` : ''}: ${esc(w.title)}">${badge(w, 52)}</a></li>`;
           })
           .join('')}</ul></section>`;
     }).join('');
@@ -252,7 +256,7 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
     if (!eb.nearest) return `<p>None: ${esc(w.badge)} never changed position over any ${stretch}, so its behavior correlation with other bots is undefined.</p>`;
     const line = (t: NonNullable<ExplorerBot['nearest']>, label: string): string => {
       const o = who(t.id);
-      return `<li><a class="twin-a" href="${botHref(t.id)}">${badge(o, 34)}</a><span>${label ? `${label}: ` : ''}<a href="${botHref(t.id)}"><b>${esc(o.badge)}</b></a> (${esc(o.title)}). Behavior correlation ${fmt(t.corr)}${isNum(t.token_jaccard) ? `; their code shares ${pct(t.token_jaccard, 0)} of their token 4-grams (Jaccard: shared ÷ either)` : ''}. <a href="${compareHref(w.key, t.id)}">Compare ${esc(w.badge)} and ${esc(o.badge)}</a></span></li>`;
+      return `<li><a class="twin-a" href="${botHref(t.id)}" tabindex="-1" aria-hidden="true">${badge(o, 34)}</a><span>${label ? `${label}: ` : ''}<a href="${botHref(t.id)}"><b>${esc(o.badge)}</b></a> (${esc(o.title)}). Behavior correlation ${fmt(t.corr)}${isNum(t.token_jaccard) ? `; their code shares ${pct(t.token_jaccard, 0)} of their token 4-grams (Jaccard: shared ÷ either)` : ''}. <a href="${compareHref(w.key, t.id)}">Compare ${esc(w.badge)} and ${esc(o.badge)}</a></span></li>`;
     };
     const sameIsOverall = eb.nearest_same_pool && eb.nearest_same_pool.id === eb.nearest.id;
     return `<ul class="twins-list">${line(eb.nearest, sameIsOverall ? '' : 'Overall, among all bots')}${eb.nearest_same_pool && !sameIsOverall ? line(eb.nearest_same_pool, 'In its own pool') : ''}</ul>`;

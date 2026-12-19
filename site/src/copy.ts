@@ -1,7 +1,9 @@
 // Every sentence that states a result is composed here from site/data/*.json.
 // Nothing in this file contains a result number; numbers arrive as arguments.
 
+import { PAPER_PDF, REPO_URL } from './config';
 import {
+  didNotLoad,
   isCI,
   isNum,
   type CI,
@@ -66,6 +68,11 @@ export function dateOnly(iso?: string): string | null {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
+/** A model name that never breaks at its hyphens ("claude-opus-" / "5-5"), escaped (sprint r3). */
+export function mname(m: unknown): string {
+  return `<span class="nowrap">${esc(m)}</span>`;
+}
+
 /** A run ID that never breaks at its hyphens ("e1-" / "fix"), escaped. */
 export function rid(id: unknown): string {
   return `<span class="nowrap">${esc(id)}</span>`;
@@ -81,6 +88,7 @@ export function dataLink(file: string): string {
 /** Caption sentence naming the source file and run. File names are plain caption text, not monospace,
  *  linked to the data file shipped with the page. */
 export function source(file: string, stamp: { run_id?: string; generated_at?: string } | null): string {
+  if (!stamp && didNotLoad(file)) return `Source: site/data/${esc(file)}, which did not load.`;
   if (!stamp) return `Source: site/data/${esc(file)} (not available yet).`;
   const run = stamp.run_id ? `run ${rid(stamp.run_id)}` : 'run id missing';
   return `From ${dataLink(file)}, ${run}.`;
@@ -108,7 +116,19 @@ export function setPrimaryCount(n: number | null): void {
 }
 export const bonf = (): { tests: string; level: string } => BONF;
 
+/** Where the study's numbers live when this page cannot show them: the paper (PDF) and the repository. */
+export function studyLinks(): string {
+  return `The study’s numbers are in the <a href="${esc(`${REPO_URL}/blob/main/${PAPER_PDF}`)}">paper (PDF)</a> and the <a href="${esc(REPO_URL)}">repository</a>.`;
+}
+
+/** A results file that was requested and did not arrive (sprint r3, critique item 1). It says only what is known:
+ *  the file did not load; it never claims that the experiment has not run. */
+export function notLoadedNote(what: string, file: string): string {
+  return `<p class="missing"><strong>${esc(cap1(what))} did not load.</strong> The data file site/data/${esc(file.replace(/\s.*$/, ''))} did not reach this page, so this part cannot be drawn. ${studyLinks()}</p>`;
+}
+
 export function missing(what: string, file: string, producer: string): string {
+  if (didNotLoad(file)) return notLoadedNote(what, file);
   return `<p class="missing"><strong>Not available yet: ${esc(what.charAt(0).toLowerCase() + what.slice(1))}.</strong> This part fills in once ${esc(producer)} writes site/data/${esc(file)}. Nothing on this page is filled in by hand.</p>`;
 }
 
@@ -126,7 +146,7 @@ export function modelName(meta: Meta | null): string | null {
 export function modelPhrase(meta: Meta | null): string {
   const month = meta?.generated_month ?? 'the generation month (not available yet)';
   const m = modelName(meta);
-  if (m) return `bots written by ${esc(m)} in ${esc(month)}`;
+  if (m) return `bots written by ${mname(m)} in ${esc(month)}`;
   if (Array.isArray(meta?.model) && meta!.model.length)
     return `bots written in ${esc(month)} by ${esc(meta!.model.join(' or '))} (meta.json does not yet say which)`;
   return `bots written by one Claude model in ${esc(month)} (the exact model name is not available yet)`;
@@ -216,6 +236,12 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
   const o1 = directionalOutcome(e1?.verdicts?.H1);
   const o2 = h2Outcome(e1?.verdicts?.H2);
 
+  if (!e1 && didNotLoad('e1')) {
+    return {
+      h1: `${N}, one model. How many minds?`,
+      dek: `The results file did not load, so this page cannot show the measurement. ${studyLinks()}`,
+    };
+  }
   if (!e1 || !isNum(P?.neff) || o1 === null) {
     return {
       h1: `${N}, one model. How many minds?`,
@@ -277,9 +303,11 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
     const how = linkage ? `${esc(linkage)}-linkage clustering` : 'clustering';
     const why =
       nStacks > 1 && cut
-        ? ` The figure’s ${words(nStacks)} stacks come from one cut: ${how} that merges bots while their average behavior correlation is ${esc(cut)} or more. The ${fmt(neffN, 1)} instead counts all the correlations at once (the participation ratio of the correlation matrix’s eigenvalues), so it need not equal the number of stacks.`
+        ? `The figure’s ${words(nStacks)} stacks come from one cut: ${how} that merges bots while their average behavior correlation is ${esc(cut)} or more. The ${fmt(neffN, 1)} instead counts all the correlations at once (the participation ratio), so it need not equal the number of stacks.`
         : '';
-    const more = [`${pile}On fixed test tapes they count as ${fmt(neffN, 1)} independent minds of ${nN} (${ciT}pre-registered${run1})${closed}.${why}`];
+    // Sprint r3 (critique item 7): the stacks-versus-count explanation is its own paragraph, after the numbers.
+    const more = [`${pile}On fixed test tapes they count as ${fmt(neffN, 1)} independent minds of ${nN} (${ciT}pre-registered${run1})${closed}.`];
+    if (why) more.push(why);
 
     // The persona caveat (owner's item 1): most persona bots barely trade. Kept in words under the figure now that
     // the figure no longer sorts persona badges by activity.

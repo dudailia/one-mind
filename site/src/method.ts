@@ -3,6 +3,7 @@
 // meta.json repo_url is empty.
 
 import { botHref } from './badge';
+import { PAPER_PDF } from './config';
 import { dateOnly, rid, esc, fmt, modelPhrase, pct, signed, words } from './copy';
 import { isCI, isNum, type E1, type E2, type FixComparison, type Meta, type Persona } from './data';
 import { e1Disablements, e2Disablements } from './results';
@@ -11,7 +12,10 @@ import { e1Disablements, e2Disablements } from './results';
 export function repoLink(meta: Meta | null, path: string): string | null {
   const base = meta?.repo_url?.replace(/\/$/, '');
   if (!base) return null;
-  return path ? `${base}/blob/main/${path}` : base;
+  if (!path) return base;
+  // Directories (no file extension in the last segment, e.g. generation/raw, bots) use /tree/; files use /blob/.
+  const isDir = !/\.[A-Za-z0-9]+$/.test(path.split('/').pop() ?? '');
+  return `${base}/${isDir ? 'tree' : 'blob'}/main/${path}`;
 }
 
 export function initMethod(meta: Meta | null, nPersonas: number | null, e1: E1 | null = null, e2: E2 | null = null, personas: Persona[] = []): void {
@@ -72,12 +76,20 @@ export function initMethod(meta: Meta | null, nPersonas: number | null, e1: E1 |
     <p>Every bot trades the same${tapes} pre-generated tapes; its behavior is its position change over each ${isNum(e1?.bin_size) ? words(e1!.bin_size) : 'ten'}-step stretch. The effective number of minds is the participation ratio of the eigenvalues λ of a pool's correlation matrix, <span class="formula">N<sub>eff</sub> = (Σλ)² / Σλ²</span>. Intervals resample tapes (and seeds in the shock test) with the bots fixed${boots}.${clusterMethod ? ` The piles in the opening figure come from ${esc(clusterMethod.split(';')[0]).replace(/ - /g, ' − ')}.` : ''} ${prereg}</p>
     ${rules.length ? `<details class="rules-d"><summary>How verdicts were assigned (the pre-registered rules, quoted)</summary><ul class="rules">${rules.map(([h, r]) => `<li><strong>${esc(h)}</strong>: ${esc(r)}.</li>`).join('')}</ul></details>` : '<p>The verdict rules are not available yet.</p>'}
     ${fx.note}
-    <p>Limits. This is a simulation: one synthetic ticker, FLSH, no real money, no live trading, no real exchange data. ${modelsLimit} Nothing here shows that real markets behave this way. More in ${P('docs/limitations.md')}; the full method is in ${P('docs/paper.md')}.</p>
+    <p>Limits. This is a simulation: one synthetic ticker, FLSH, no real money, no live trading, no real exchange data. ${modelsLimit} Nothing here shows that real markets behave this way. More in ${P('docs/limitations.md')}; the full method is in ${P('docs/paper.md')}${hasRepo ? ` (also as a ${L(PAPER_PDF, 'PDF')})` : ''}.</p>
     <p>To check a number: each figure names its data file (linked) and run; ${P('scripts/aggregate.py')} rebuilds every file from the saved results, next to the raw model outputs in ${P('generation/raw')} and the bots in ${P('bots')}${hasRepo ? '' : ' (paths in the project repository, not linked from this page yet)'}.</p>`;
+}
 
+/** The footer, on every route (sprint r3: sub-routes no longer build the story page, which used to write it). */
+export function initFoot(meta: Meta | null): void {
+  const hasRepo = !!repoLink(meta, '');
+  const L = (path: string, text: string): string => {
+    const href = repoLink(meta, path);
+    return href ? `<a href="${esc(href)}">${esc(text)}</a>` : esc(text);
+  };
   const foot = document.getElementById('foot')!;
   const when = dateOnly(meta?.generated_at);
-  foot.innerHTML = `<p>One Mind is a simulation study by Ilia Duda. Every number on this page is read at load time from the site's data files${when ? `, generated on ${esc(when)}` : ''}<span class="foot-v2"></span>, from the runs named in each caption. Synthetic ticker FLSH. No real companies, people, money or exchange data. Also here: <a href="#bots">every bot’s page</a>, the exploratory <a href="#mixer">market mixer</a>, <a href="#v2">part 2: uncorrelated, not more resilient</a> and the <a href="#scanner">crowding scanner</a>.${hasRepo ? ` Source: ${L('', 'repository')}.` : ''}</p>`;
+  foot.innerHTML = `<p>One Mind is a simulation study by Ilia Duda. Every number on this page is read at load time from the site's data files${when ? `, generated on ${esc(when)}` : ''}<span class="foot-v2"></span>, from the runs named in each caption. Synthetic ticker FLSH. No real companies, people, money or exchange data. Also here: <a href="#bots">every bot’s page</a>, the exploratory <a href="#mixer">market mixer</a>, <a href="#v2">part 2: uncorrelated, not more resilient</a> and the <a href="#scanner">crowding scanner</a>.${hasRepo ? ` Source: ${L('', 'repository')}; the paper as a ${L(PAPER_PDF, 'PDF')}.` : ''}</p>`;
 }
 
 /** The post-lock sandbox fix, from meta.json fix_comparison: one short sentence for the main column

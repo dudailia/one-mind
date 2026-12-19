@@ -397,13 +397,28 @@ function url(name: string): string {
 
 const cache = new Map<string, Promise<unknown>>();
 
+/** The response of a download the inline script in index.html started before this module loaded, or null. */
+function started(name: string): Promise<Response | null> {
+  if (import.meta.env.DEV) return Promise.resolve(null);
+  const pre = (window as unknown as { __omData?: Record<string, Promise<Response | null> | undefined> }).__omData;
+  const p = pre?.[name];
+  if (!p) return Promise.resolve(null);
+  delete pre![name];
+  return p;
+}
+/** Files that were requested and did not arrive (network error, HTTP error, not JSON). Sprint r3, critique item 1:
+ *  the page says a file "did not load" instead of claiming the experiment has not run. */
+const notLoaded = new Set<string>();
+export const didNotLoad = (name: string): boolean => notLoaded.has(name.replace(/\.json.*$/, ''));
+
 export function load<T>(name: string): Promise<T | null> {
   if (!cache.has(name)) {
     cache.set(
       name,
-      // Production uses the default cache mode so the <link rel="preload"> responses in index.html are reused
-      // (the host already revalidates the data files); the dev server always refetches.
-      fetch(url(name), import.meta.env.DEV ? { cache: 'no-cache' } : undefined)
+      // A request already started by the inline script in index.html (vite.config.ts, startHeroData) is used once;
+      // if it failed, fetch again. The dev server always refetches.
+      started(name)
+        .then((r) => r ?? fetch(url(name), import.meta.env.DEV ? { cache: 'no-cache' } : undefined))
         .then((r) => {
           if (!r.ok) return null;
           const type = r.headers.get('content-type') ?? '';
@@ -419,7 +434,11 @@ export function load<T>(name: string): Promise<T | null> {
             }
           });
         })
-        .catch(() => null),
+        .catch(() => null)
+        .then((v) => {
+          if (v === null) notLoaded.add(name);
+          return v;
+        }),
     );
   }
   return cache.get(name) as Promise<T | null>;
@@ -435,6 +454,8 @@ export function whenNear(el: Element, cb: () => void, margin = 1200): void {
   let done = false;
   const check = (): void => {
     if (done) return;
+    // Not rendered (the story is hidden while a sub-page is shown): wait; the router re-checks on return.
+    if (!el.getClientRects().length) return;
     if (el.getBoundingClientRect().top < window.innerHeight + margin) {
       done = true;
       window.removeEventListener('scroll', check);

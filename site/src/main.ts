@@ -5,13 +5,16 @@ import { initMade } from './made';
 import { initCrash } from './crash';
 import { initResults } from './results';
 import { renderStretch, replicationPointer, type Stretch } from './stretch';
-import { initMethod } from './method';
+import { initFoot, initMethod } from './method';
 import { footDate, looShare, nPrimary, setPrimaryCount } from './copy';
 import type { ExplorerContext, Route } from './explorer';
 import { storyOutcome } from './outcome';
 import type { V2Data } from './v2';
 
 async function main(): Promise<void> {
+  // The script has started: the inline 4 s fallback in index.html no longer reveals the static shell; the hero shows once
+  // the data has written it (or written its "did not load" state).
+  document.documentElement.classList.add('booted');
   if (import.meta.env.DEV && FIXTURES) {
     const b = document.createElement('div');
     b.className = 'fixture-banner';
@@ -25,20 +28,36 @@ async function main(): Promise<void> {
     document.body.appendChild(b);
   }
 
-  // Replays, bots.json, explorer.json and mixer.json load lazily (critique round 2, SHOULD-11).
-  // The hero reads meta, personas, e1 and e2 (preloaded in index.html); it is written before e3 is awaited, so the
-  // headline and dek do not wait on data the first screen does not show (sprint r2, Lighthouse LCP).
-  const e3p = load<E3>('e3');
+  // Sprint r3 (lead's Lighthouse on /#v2: CLS up to 0.95, and the route downloaded the story's bots.json and replays):
+  // the story page is built only when it is shown. On a sub-route (#v2, #scanner, #bot/...) the inline script in
+  // index.html has already hidden <main> before the first paint (html.sub), so nothing above the route moves, and
+  // the story's sections (and their lazy data) wait until the reader goes back to the story.
+  // The four files below were requested by the inline script in index.html (vite.config.ts); every route reads them.
   const [meta, personas, e1, e2] = await Promise.all([load<Meta>('meta'), load<Personas>('personas'), load<E1>('e1'), load<E2>('e2')]);
   setPrimaryCount(nPrimary(e1, e2));
+  initFoot(meta);
+  const list = personas?.personas ?? [];
+  const ctx: ExplorerContext = { personas: list, e1, e2, e3: null, meta };
+
+  let storyP: Promise<void> | null = null;
+  const story = (): Promise<void> => (storyP ??= initStory(ctx, personas));
+  initRouter(ctx, story);
+}
+
+/** Builds the story page: the hero first (written before e3 is awaited, so the headline and dek do not wait on data
+ *  the first screen does not show), then the sections. Replays, bots.json, stretch and v2 load when their section
+ *  nears the viewport (whenNear ignores sections that are not rendered). */
+async function initStory(ctx: ExplorerContext, personas: Personas | null): Promise<void> {
+  const { meta, e1, e2 } = ctx;
+  const list = ctx.personas;
   initHero(personas, e1, e2, meta);
-  const e3 = await e3p;
+  const e3 = await load<E3>('e3');
+  ctx.e3 = e3;
   if (import.meta.env.DEV && meta && !meta.fix_comparison) {
     // Dev only (?mock=fix_comparison): lay out the before/after note before the aggregate writes it.
     const fc = await load<FixComparison>('fix_comparison');
     if (fc) meta.fix_comparison = fc;
   }
-  const list = personas?.personas ?? [];
 
   const plainIds = (e1?.points ?? [])
     .filter((p) => p.pool === 'N')
@@ -80,8 +99,6 @@ async function main(): Promise<void> {
       });
     });
   }
-
-  initRouter({ personas: list, e1, e2, e3, meta });
 }
 
 // ---------------------------------------------------------------- hash routes for the bot explorer
@@ -106,11 +123,13 @@ function parse(hash: string): AnyRoute | null {
   return null;
 }
 
-function initRouter(ctx: ExplorerContext): void {
+function initRouter(ctx: ExplorerContext, story: () => Promise<void>): void {
   const mainEl = document.getElementById('main')!;
   const ex = document.getElementById('explorer')!;
+  const root = document.documentElement;
   const storyTitle = document.title;
   let inExplorer = false;
+  let storyBuilt = false;
   let storyScroll = 0;
   let explorerMod: Promise<typeof import('./explorer')> | null = null;
   let mixerMod: Promise<typeof import('./mixer')> | null = null;
@@ -120,21 +139,31 @@ function initRouter(ctx: ExplorerContext): void {
   const go = async (): Promise<void> => {
     const r = parse(window.location.hash);
     if (!r) {
-      if (inExplorer) {
+      const first = !storyBuilt;
+      storyBuilt = true;
+      if (inExplorer || first) {
+        const wasExplorer = inExplorer;
         inExplorer = false;
         ex.hidden = true;
         ex.innerHTML = '';
+        root.classList.remove('sub');
         mainEl.hidden = false;
         document.title = storyTitle;
-        const id = window.location.hash.slice(1);
-        const target = id && id !== 'story' ? document.getElementById(id) : null;
-        if (target) target.scrollIntoView();
-        else window.scrollTo(0, storyScroll);
+        await story();
+        if (wasExplorer || window.location.hash.length > 1) {
+          const id = window.location.hash.slice(1);
+          const target = id && id !== 'story' ? document.getElementById(id) : null;
+          if (target) target.scrollIntoView();
+          else window.scrollTo(0, storyScroll);
+        }
+        // Sections that waited while <main> was hidden check their distance again (whenNear).
+        window.dispatchEvent(new Event('scroll'));
       }
       return;
     }
-    if (!inExplorer) storyScroll = window.scrollY;
+    if (!inExplorer && storyBuilt) storyScroll = window.scrollY;
     inExplorer = true;
+    root.classList.add('sub');
     mainEl.hidden = true;
     ex.hidden = false;
     if (r.kind === 'scanner') {

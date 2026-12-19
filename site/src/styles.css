@@ -361,6 +361,10 @@ select option {
 .js .hero:not(.ready) > * {
   visibility: hidden;
 }
+/* The static shell (the script did not start, or no JS): no empty figure frame under the dek that says so. */
+html:not(.booted) .stacks {
+  display: none;
+}
 
 .headline {
   font-size: clamp(2rem, 4.1vw, 3.6rem);
@@ -431,6 +435,7 @@ select option {
   font: 400 0.875rem/1.45 var(--sans);
   color: var(--ink-2);
   margin: 2px 0 0;
+  text-wrap: pretty; /* no one-word "simulator." line at 390 and 360 */
 }
 .stacks #readout {
   grid-area: ro;
@@ -458,10 +463,15 @@ select option {
   visibility: hidden;
   transition: none;
 }
+/* Under the figure (about 761 to 1000 px): the readout first, then the source line (sprint r3, polish). */
+.stacks.ro-below {
+  grid-template-areas: 'hn hp' 'fn fp' 'ro ro' 'src src';
+}
 @media (max-width: 760px) {
-  .stacks {
+  .stacks,
+  .stacks.ro-below {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'hn' 'fn' 'src' 'ro' 'hp' 'fp' 'rp';
+    grid-template-areas: 'hn' 'fn' 'ro' 'src' 'hp' 'fp' 'rp';
   }
   .stacks #readout-p {
     display: block;
@@ -612,12 +622,12 @@ select option {
 .readout .voice {
   font-style: italic;
 }
-.readout .hint {
-  display: block;
-  color: var(--ink-2);
-  font-family: var(--sans);
-  font-size: 0.9375em;
-  margin-top: 2px;
+/* Sprint r3 (critique remove 3): persona line, quote and stats are one serif paragraph in ink; the grey sans stats
+   style is gone. Three treatments: bold ID, the paragraph (quote italic), the link. */
+/* Phones: a readout appears only after a tap, and takes no room before that (critique remove 1). */
+.readout:empty {
+  min-height: 0;
+  margin: 0;
 }
 /* The link on its own line, clear of the line above, so its focus ring does not cover text (critique r1 item 8). */
 .readout .go {
@@ -641,6 +651,11 @@ select option {
 }
 .hero-more .cap {
   margin-top: 0.4em;
+  line-height: 1.6;
+}
+/* A link's ring in 13 px caption text clears the line above (sprint r3, critique item 5). */
+.cap a:focus-visible {
+  outline-offset: 1px;
 }
 
 /* ---------- sections ---------- */
@@ -745,7 +760,7 @@ select option {
 pre.code {
   margin: 0;
   font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.55;
   background: var(--code-ground);
   color: var(--ink);
@@ -755,6 +770,11 @@ pre.code {
   border-left: 3px solid var(--rule);
   tab-size: 4;
   white-space: pre;
+}
+/* Code in a code block is 12 px, not 0.86 of 13 px (11.2 px): Lighthouse flags text under 12 px as illegible on
+   phones, and the bot pages are mostly code (sprint r3). */
+pre.code code {
+  font-size: inherit;
 }
 pre.code:focus-visible {
   outline-offset: 0;
@@ -1404,10 +1424,22 @@ pre.code.wrap {
 }
 
 /* ---------- bot explorer ---------- */
+/* Sub-pages (sprint r3): the story is hidden from the first paint, and the sub-page holds at least a screen, so the
+   footer starts below the fold and nothing on screen moves while the page's data arrives. */
+.sub #main {
+  display: none;
+}
+.sub .explorer[hidden] {
+  display: block;
+}
 .explorer {
   max-width: var(--max);
   margin: 0 auto;
   padding: clamp(18px, 3vw, 36px) var(--pad) 0;
+}
+.sub .explorer {
+  min-height: 100vh;
+  min-height: 100svh;
 }
 .ex-nav {
   display: flex;

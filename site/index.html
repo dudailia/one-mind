@@ -25,15 +25,23 @@
       content="The share image: the site's headline over its figure, plain-prompt bots standing in behavior stacks beside the persona badges."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Self-hosted fonts (OFL, public/fonts). Only the headline face is preloaded. -->
+    <!-- Self-hosted fonts (OFL, public/fonts). The sans and the roman serif are preloaded: the serif sets the hero's dek
+         and every sub-page's body, and discovered late it swapped in after the text had rendered (CLS 0.2 on /#v2). -->
     <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- The data files the first screen reads are preloaded by vite.config.ts (preloadHeroData). -->
+    <link rel="preload" href="/fonts/newsreader-latin-o18-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The data files the route reads are requested by an inline script that vite.config.ts adds (startHeroData). -->
     <script>
       // The hero stays hidden (its space reserved) until the data has written it, so nothing on screen shifts.
       document.documentElement.classList.add('js');
+      // A sub-page (#v2, #scanner, #bot/..., #bots, #compare, #mixer): hide the story before the first paint, so
+      // nothing above the sub-page moves when it arrives (sprint r3, Lighthouse CLS on /#v2).
+      if (/^#(bots|mixer|v2|scanner(\/.*)?|bot\/.+|compare(\/.*)?)$/.test(decodeURIComponent(location.hash))) {
+        document.documentElement.classList.add('sub');
+      }
+      // If the page's script has not started after 4 s, show the static shell (its dek says the figure did not load).
       setTimeout(function () {
         var h = document.getElementById('hero');
-        if (h) h.classList.add('ready');
+        if (h && !document.documentElement.classList.contains('booted')) h.classList.add('ready');
       }, 4000);
     </script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Crect width='32' height='24' rx='2' fill='%233555A3'/%3E%3Crect x='3' y='5' width='26' height='16' rx='1' fill='%23F6F7F8'/%3E%3C/svg%3E" />
@@ -44,20 +52,21 @@
       <header class="hero" id="hero" aria-labelledby="headline">
         <div class="col">
           <h1 id="headline" class="headline" aria-live="polite">One model, many personas.</h1>
-          <p class="dek" id="dek"></p>
+          <p class="dek" id="dek">The figure did not load. The study’s numbers are in the <a href="https://github.com/dudailia/one-mind/blob/main/docs/paper.pdf">paper (PDF)</a> and the <a href="https://github.com/dudailia/one-mind">repository</a>.</p>
         </div>
         <figure class="stacks" id="stacks">
           <div class="side-head" id="head-N">
-            <p class="side-title"><span id="title-N">The same request, again and again</span></p>
+            <p class="side-title"><span id="title-N"></span></p>
           </div>
           <div class="side-fig" id="fig-N"></div>
           <div class="side-head" id="head-P">
-            <p class="side-title"><span id="title-P">Each request with a different trader persona</span></p>
+            <p class="side-title"><span id="title-P"></span></p>
           </div>
           <div class="side-fig" id="fig-P"></div>
-          <p class="fig-src" id="fig-src"></p>
+          <!-- The readouts come before the source line so Tab goes badges, readout link, source line (sprint r3). -->
           <p class="readout" id="readout" aria-live="polite"></p>
           <p class="readout" id="readout-p" aria-live="polite"></p>
+          <p class="fig-src" id="fig-src"></p>
         </figure>
         <div class="col hero-more" id="hero-more"></div>
       </header>

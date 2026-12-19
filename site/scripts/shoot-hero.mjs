@@ -1,6 +1,7 @@
-// Visual QA of the story page's first screen (sprint r2): viewport screenshots of the hero after the collapse has
-// settled, the readout with a badge hovered or tapped, reduced motion, Firefox, plus overflow, console errors and the
-// cumulative layout shift of the load (Chromium, with and without throttling).
+// Visual QA of the story page's first screen (sprint r2, r3): viewport screenshots of the hero after the collapse has
+// settled, the readout with a badge hovered or tapped, reduced motion, keyboard focus, the data-fails and script-fails
+// states, Firefox, plus overflow, console errors and the cumulative layout shift of the load (Chromium, with and
+// without throttling) and of the sub-pages.
 //   PLAYWRIGHT_MODULE=/path/to/node_modules/playwright node scripts/shoot-hero.mjs <base-url> <out-dir>
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
@@ -50,7 +51,7 @@ async function facts(page) {
 }
 
 // ---- Chromium: hero at five widths, light and dark
-const chromium = await pw.chromium.launch();
+const chromium = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 for (const [w, h] of SIZES) {
   for (const scheme of ['light', 'dark']) {
     const { ctx, page, errors } = await open(chromium, w, h, scheme);
@@ -107,6 +108,95 @@ for (const scheme of ['light', 'dark']) {
   await page.screenshot({ path: out(f) });
   report.push({ engine: 'chromium', shot: f, anims, ...(await facts(page)), errors });
   await ctx.close();
+}
+
+// ---- sprint r3: keyboard focus on the third Tab stop (skip link, Replay, N01): the ring appears only now
+{
+  const { ctx, page, errors } = await open(chromium, 1440, 900, 'light');
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(SETTLE);
+  const before = await page.evaluate(() => [...document.querySelectorAll('.side-fig .ring')].filter((r) => r.getAttribute('display') !== 'none').length);
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
+  await page.waitForTimeout(200);
+  const focused = await page.evaluate(() => document.activeElement?.getAttribute('aria-label')?.slice(0, 40) ?? document.activeElement?.tagName);
+  const after = await page.evaluate(() => [...document.querySelectorAll('.side-fig .ring')].filter((r) => r.getAttribute('display') !== 'none').length);
+  const f = 'focus-1440-tab3.png';
+  await page.screenshot({ path: out(f) });
+  report.push({ engine: 'chromium', shot: f, ringsOnLoad: before, ringsAfterTab3: after, focused, errors });
+  await ctx.close();
+}
+
+// ---- sprint r3: the caption link's focus ring at 1440 (critique item 5): it must clear the line above
+{
+  const { ctx, page, errors } = await open(chromium, 1440, 900, 'light');
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(SETTLE);
+  await page.keyboard.press('Tab');
+  await page.evaluate(() => {
+    const a = document.querySelector('.hero-more .cap a');
+    a?.scrollIntoView({ block: 'center' });
+    a?.focus();
+  });
+  await page.waitForTimeout(200);
+  const box = await page.locator('.hero-more .cap').boundingBox();
+  const f = 'focus-caption-1440-light.png';
+  if (box) await page.screenshot({ path: out(f), clip: { x: Math.max(0, box.x - 20), y: Math.max(0, box.y - 60), width: Math.min(900, box.width + 40), height: box.height + 80 } });
+  report.push({ engine: 'chromium', shot: f, errors });
+  await ctx.close();
+}
+
+// ---- sprint r3: phones open with no readout; how many persona rows stand above an 844 px fold
+{
+  const { ctx, page, errors } = await open(chromium, 390, 844, 'light', { hasTouch: true, isMobile: true });
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(SETTLE);
+  const m = await page.evaluate(() => {
+    const ys = [...document.querySelectorAll('#fig-P g.badge')].map((g) => g.getBoundingClientRect()).filter((r) => r.bottom <= innerHeight).map((r) => Math.round(r.top));
+    return { personaRowsAboveFold: new Set(ys).size, readoutText: (document.getElementById('readout')?.textContent ?? '') + (document.getElementById('readout-p')?.textContent ?? '') };
+  });
+  report.push({ engine: 'chromium', check: 'phone-fold-390x844', ...m, errors });
+  await ctx.close();
+}
+
+// ---- sprint r3: failure states. e1.json does not load; the page's script does not load (static shell after 4 s)
+for (const [w, h] of [
+  [1440, 900],
+  [390, 844],
+]) {
+  const { ctx, page, errors } = await open(chromium, w, h, 'light');
+  await page.route('**/data/e1.json', (r) => r.abort());
+  await page.goto(base + '/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(SETTLE);
+  const f = `data-fails-e1-${w}-light.png`;
+  await page.screenshot({ path: out(f) });
+  const dek = await page.evaluate(() => document.getElementById('dek')?.textContent);
+  report.push({ engine: 'chromium', shot: f, dek, errors: errors.filter((e) => !/e1\.json|Failed to load resource/.test(e)) });
+  await ctx.close();
+}
+{
+  const { ctx, page, errors } = await open(chromium, 1440, 900, 'light');
+  await page.route('**/assets/index-*.js', (r) => r.abort());
+  await page.goto(base + '/', { waitUntil: 'load' });
+  await page.waitForTimeout(4700);
+  const f = 'script-fails-1440-light.png';
+  await page.screenshot({ path: out(f) });
+  report.push({ engine: 'chromium', shot: f });
+  await ctx.close();
+}
+
+// ---- sprint r3: layout shift on the sub-pages (they used to shift by up to 0.95)
+for (const route of ['/#v2', '/#scanner', '/#bot/P/P01']) {
+  for (const [w, h] of [
+    [1350, 940],
+    [412, 823],
+  ]) {
+    const { ctx, page, errors } = await open(chromium, w, h, 'light');
+    await page.goto(base + route, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(2500);
+    const res = await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name.split('/').pop()).filter((n) => n.endsWith('.json')));
+    report.push({ engine: 'chromium', route, width: w, cls: (await facts(page)).cls, json: res, errors });
+    await ctx.close();
+  }
 }
 
 // ---- layout shift of the load under a slow network and a slow CPU (Lighthouse-like mobile and desktop)

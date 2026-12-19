@@ -10,8 +10,8 @@
 
 import { scaleLinear } from 'd3-scale';
 import { badgeSvg, botHref } from './badge';
-import { cap1, dataLink, esc, fmt, footDate, signed, words, rid } from './copy';
-import { isNum, load, type Meta, type Persona } from './data';
+import { cap1, dataLink, esc, fmt, footDate, mname, notLoadedNote, signed, words, rid } from './copy';
+import { didNotLoad, isNum, load, type Meta, type Persona } from './data';
 import type { V2Data } from './v2';
 
 interface ScanBot {
@@ -142,7 +142,7 @@ export async function renderScanner(el: HTMLElement, key: string | null, ctx: Sc
   const [data, v2] = await Promise.all([dataP, load<V2Data>('v2')]);
   const bots = data?.bots ?? [];
   if (!data || !bots.length) {
-    el.innerHTML = `${nav()}<div class="ex-body"><h1 tabindex="-1">Pick a bot, see its crowd</h1><p class="missing"><strong>Not available yet: the crowding scanner.</strong> This page fills in once the aggregate script writes scanner.json. Nothing here is filled in by hand.</p></div>`;
+    el.innerHTML = `${nav()}<div class="ex-body"><h1 tabindex="-1">Pick a bot, see its crowd</h1>${!data && didNotLoad('scanner') ? notLoadedNote('The crowding scanner', 'scanner.json') : '<p class="missing"><strong>Not available yet: the crowding scanner.</strong> This page fills in once the aggregate script writes scanner.json. Nothing here is filled in by hand.</p>'}</div>`;
     state = null;
     return false;
   }
@@ -289,7 +289,7 @@ function modelsLine(bots: ScanBot[], meta: Meta | null, v2: V2Data | null): stri
   const oth = others.length ? ` The ${others.map((x) => `“${esc(label(x.p))}” pool by ${esc(x.m)}`).join(', the ')}.` : '';
   const v2m = v2Models(v2);
   const v2txt = v2m && v2m !== main ? ` Part 2’s search batches by ${esc(v2m)}${v2?.generated_month ? ` in ${esc(v2.generated_month)}` : ''}.` : '';
-  return `${main ? `Bots written by ${esc(main)}${month ? ` in ${esc(month)}` : ''}` : 'Bots written by Claude models'}, except the classic designs, which were written by hand.${oth}${v2txt}`;
+  return `${main ? `Bots written by ${mname(main)}${month ? ` in ${esc(month)}` : ''}` : 'Bots written by Claude models'}, except the classic designs, which were written by hand.${oth}${v2txt}`;
 }
 
 /** The model(s) v2.json reports for part 2's bots. */

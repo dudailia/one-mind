@@ -51,23 +51,30 @@ function absoluteOg(): Plugin {
   };
 }
 
-// Preloads the data files the hero reads, so they download in parallel with the script (sprint r2, Lighthouse LCP).
-// Injected after Vite's HTML processing, so the hrefs stay data/<file>.json, the exact URLs src/data.ts fetches
-// (written in index.html, Vite would bundle them as hashed assets and the preloads would go unused).
-// Numbers are still written by the script at load time; nothing from the data is put into the HTML here.
-const HERO_DATA = ['e1', 'personas', 'meta', 'e2'];
-function preloadHeroData(): Plugin {
+// Starts the data downloads a route needs from an inline script in <head>, before the module script has loaded
+// (sprint r2 used <link rel="preload" as="fetch">; sprint r3: WebKit never matched those preloads to the later fetch()
+// and warned "preloaded ... but not used within a few seconds", so Safari downloaded each file twice). src/data.ts
+// load() takes the started request from window.__omData and falls back to its own fetch. Every route reads the four
+// hero files; #v2, #scanner and the bot pages also start their own files. The URLs are data/<file>.json, exactly the
+// ones load() fetches. Nothing from the data is put into the HTML here.
+const startData = `(function () {
+  if (!window.fetch) return;
+  var h = decodeURIComponent(location.hash), f = ['e1', 'personas', 'meta', 'e2'];
+  if (h === '#v2') f.push('v2');
+  else if (/^#scanner(\\/|$)/.test(h)) f.push('scanner', 'v2');
+  else if (/^#(bots$|bot\\/|compare(\\/|$))/.test(h)) f.push('explorer', 'bots');
+  var p = (window.__omData = {});
+  f.forEach(function (n) {
+    p[n] = fetch('./data/' + n + '.json').catch(function () { return null; });
+  });
+})();`;
+function startHeroData(): Plugin {
   return {
-    name: 'one-mind-preload-hero-data',
+    name: 'one-mind-start-data',
     apply: 'build',
     transformIndexHtml: {
       order: 'post',
-      handler: () =>
-        HERO_DATA.map((f) => ({
-          tag: 'link',
-          attrs: { rel: 'preload', href: `./data/${f}.json`, as: 'fetch', crossorigin: '' },
-          injectTo: 'head' as const,
-        })),
+      handler: () => [{ tag: 'script', children: startData, injectTo: 'head' as const }],
     },
   };
 }
@@ -76,5 +83,5 @@ export default defineConfig({
   base: './',
   publicDir: 'public',
   build: { outDir: 'dist', emptyOutDir: true, target: 'es2020' },
-  plugins: [copyData(), absoluteOg(), preloadHeroData()],
+  plugins: [copyData(), absoluteOg(), startHeroData()],
 });

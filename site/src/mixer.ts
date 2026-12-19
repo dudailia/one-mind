@@ -7,8 +7,8 @@
 
 import { scaleLinear } from 'd3-scale';
 import { botHref } from './badge';
-import { dataLink, esc, fmt, pct, tagEnd, words, rid } from './copy';
-import { isNum, load, type E2, type Mixer, type MixerCell, type Persona } from './data';
+import { dataLink, esc, fmt, notLoadedNote, pct, tagEnd, words, rid } from './copy';
+import { didNotLoad, isNum, load, type E2, type Mixer, type MixerCell, type Persona } from './data';
 import type { Stretch } from './stretch';
 
 type AIPool = 'P' | 'N';
@@ -42,7 +42,7 @@ export async function renderMixerPage(el: HTMLElement, ctx: MixerContext): Promi
   const head = `<h1 tabindex="-1">What if part of a classic market were AI-written?${tagEnd()}</h1>`;
   const cells = (mx?.cells ?? []).filter((c) => (c.ai_pool === 'P' || c.ai_pool === 'N') && isNum(c.share));
   if (!mx || !cells.length) {
-    el.innerHTML = `${nav()}<div class="ex-body mixer-page">${head}<p class="missing"><strong>Not available yet: the market mixer.</strong> This page fills in once scripts/mixer.py writes site/data/mixer.json.</p></div>`;
+    el.innerHTML = `${nav()}<div class="ex-body mixer-page">${head}${!mx && didNotLoad('mixer') ? notLoadedNote('The market mixer', 'mixer.json') : '<p class="missing"><strong>Not available yet: the market mixer.</strong> This page fills in once scripts/mixer.py writes site/data/mixer.json.</p>'}</div>`;
     return;
   }
 

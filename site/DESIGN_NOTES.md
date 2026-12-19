@@ -1,5 +1,113 @@
 # ONE MIND site: design notes
 
+## Sprint round 3 (19 Dec 2026): true failure copy, selection is not focus, phones open on the picture, routes load only their data
+
+Answers `CRITIQUE.md` "Sprint round 2" (must fix 1–8, remove 1–3) and the lead's stranger tests on the round-2 build
+(Lighthouse per route, WebKit preload warnings, axe, links). No number changed; every number is still read from
+`site/data/*.json` at load time. Screenshots ("after" set, viewport only): `screenshots/sprint-r3/`.
+
+### Removed (named, as the sprint rule asks)
+1. **The pre-filled readouts on phones** (critique remove 1). Below 761 px the two readouts are empty (and take no
+   room, `.readout:empty`) until a badge is tapped. The persona field rises: three full persona rows stand above an
+   844 px fold at 390 (measured in `scripts/shoot-hero.mjs`, `phone-fold-390x844`), and "It stands in a stack of 24"
+   no longer appears before any stack exists. The pre-filled readout stays at 761 px and wider (inset in the corner at
+   1024+, under the figure at 768), without a ring.
+2. **The selection ring on load, at every width** (critique remove 2). The ring is drawn only for a badge the reader
+   chose (hover, focus or tap: `Side.picked`). Tabbing to N01 now changes the screen: 0 rings on load, 1 after the
+   third Tab (`focus-1440-tab3.png`).
+3. **The readout's grey sans stats style** (critique remove 3). Persona line, quote and stats are one serif paragraph
+   in ink, the quote italic; three treatments remain (bold ID, the paragraph, the link).
+4. Also gone: the four `<link rel="preload" as="fetch">` tags (replaced, see WebKit below), the static figure titles in
+   `index.html` ("The same request, again and again" over empty space), the empty figure frame in the static shell,
+   and the third "did not load" note under the figure when e1.json fails (the dek and the plain side already say it).
+
+### Must fix 1: the missing-data copy is true
+- `load()` (src/data.ts) records every file that was requested and did not arrive (network error, HTTP error, not
+  JSON); `didNotLoad(name)` reads it. Copy that used to say "not measured yet: experiment E1 has not written its
+  results" or "fills in once … writes site/data/…" now checks first: a file that did not load is described as such.
+- Hero dek when e1.json does not load: "The results file did not load, so this page cannot show the measurement. The
+  study’s numbers are in the paper (PDF) and the repository." (links: `docs/paper.pdf` and the repository, from
+  `REPO_URL` / `PAPER_PDF` in `src/config.ts`, so they work when meta.json fails too). The plain side says "The
+  plain-prompt bots did not load (site/data/e1.json)."; the source line "Source: site/data/e1.json, which did not
+  load. In this simulator." (`data-fails-e1-{1440,390}-light.png`.)
+- Every other section and sub-page (`missing()`, `missingV2()`, explorer, mixer, scanner) uses `notLoadedNote()`:
+  "<What> did not load. The data file site/data/<file> did not reach this page, so this part cannot be drawn. The
+  study’s numbers are in the paper (PDF) and the repository." The old "not available yet" text stays only where the
+  file loaded and the block is genuinely absent.
+- Static shell: the dek in `index.html` reads "The figure did not load. The study’s numbers are in the paper (PDF) and
+  the repository." The inline 4 s fallback now reveals it only when the page's script has not started
+  (`html.booted` is set first thing in `main()`); a slow but running script keeps the hero hidden until the data has
+  written it, so the shell sentence never flashes over a page that is still loading. Without `booted` the empty figure
+  is not drawn (`script-fails-1440-light.png`).
+
+### Must fix 2–8
+2. Selection is not focus: see removed 2.
+3. Phones: see removed 1 (`hero-390-light-fold.png`, three persona rows above the fold).
+4. Focus order follows the picture at 1440: `#readout` and `#readout-p` come before `#fig-src` in the DOM (the grid
+   places them). Measured Tab order: skip link, Replay, N01, PZK, "Open PZK’s page", e1.json.
+5. Caption link ring: `.hero-more .cap` line-height 1.6 and `.cap a:focus-visible { outline-offset: 1px }`; the ring
+   clears the line above (`focus-caption-1440-light.png`).
+6. One serif paragraph in the readout: see removed 3.
+7. The five-stacks explanation is its own two-sentence paragraph after the numbers; the parenthesis is "(the
+   participation ratio)". The method section still carries "of the eigenvalues λ of a pool's correlation matrix".
+8. Polish: the model name never breaks at its hyphens (`mname()` in copy.ts, used by `modelPhrase`, the part 2 model
+   phrase and the scanner's source line); between 761 and 1000 px the readout sits above the source line
+   (`.stacks.ro-below` areas); on phones the tapped readout sits directly under its floor, then the source line; the
+   source line is `text-wrap: pretty` (no one-word "simulator." line at 390/360).
+
+### Lead's findings
+1. **Routes load only their data, and nothing shifts.**
+   - The inline script in `index.html` adds `html.sub` before the first paint when the hash is a sub-page; CSS hides
+     `<main>` and gives the sub-page at least a screen of height, so the footer starts below the fold.
+   - `main.ts` builds the story page only when it is shown (`initStory`, once). On `#v2`, `#scanner` and the bot pages
+     the story's sections, and so bots.json, the replays, e3, stretch, are never requested. `whenNear()` ignores an
+     element that is not rendered (it used to fire at once inside the hidden `<main>`), and the router re-checks after
+     showing the story. The footer is written for every route (`initFoot`).
+   - The remaining shift on `/#v2` mobile (0.20, `p.v2-lead`) was the serif face arriving late (discovered only when
+     the page's text rendered) and reflowing the lead; the roman Newsreader is now preloaded next to the sans.
+   - Code in code blocks is 12 px (`pre.code code { font-size: inherit }`, `pre.code` 0.75rem); it was 11.2 px, which
+     Lighthouse flagged as illegible on the bot pages (best practices 96).
+2. **WebKit preload warnings.** WebKit never matched `<link rel="preload" as="fetch" crossorigin>` to the later
+   `fetch()` and warned on every route. The preloads are replaced by an inline script (added by `vite.config.ts`,
+   `startHeroData`) that starts the downloads itself and leaves the promises on `window.__omData`; `load()` takes each
+   one once and fetches again if it failed. It also starts the route's own big file early (`#v2`: v2.json;
+   `#scanner`: scanner.json and v2.json; bot pages: explorer.json and bots.json). Checked in WebKit (Playwright 1.66
+   in Docker): every data file and font is requested once on `/`, `/#v2`, `/#scanner`, `/#bot/P/P01`, and the console
+   is empty.
+3. **axe (WCAG 2.0/2.1 A and AA):** charts whose rows carry badge links are `role="group"` with their name
+   (`intervalChart`, part 2's pools chart); charts without links stay `role="img"`. The twin badge link on bot pages
+   (a duplicate of the text link next to it) is `tabindex="-1" aria-hidden="true"`. The classic designs on `#bots`
+   have no aria-label: their name is the visible id plus visually hidden text. Result: 0 violations on `/`, `/#v2`,
+   `/#scanner`, `/#bot/P/P01`, `/#bots` at 1440, 1024, 768, 390 and 360, light, light with reduced motion, and dark
+   (75 page states). The keyboard walk finds a visible ring on every stop.
+4. **Links:** `repoLink()` uses `/tree/main/` for directories (no extension in the last path segment: generation/raw,
+   bots) and `/blob/main/` for files. The paper PDF is linked next to the paper in Method ("docs/paper.md (also as a
+   PDF)") and in the footer ("the paper as a PDF").
+
+### Lighthouse (12, headless Chrome for Testing, behind `gzserve.mjs`)
+Performance / accessibility / best practices / SEO; CLS in brackets. Before = the round-2 build (dist as of a5c08d5).
+
+| Route | Preset | Before | After |
+|---|---|---|---|
+| `/` | mobile | 98 / 100 / 100 / 100 (0) | 97 / 100 / 100 / 100 (0) |
+| `/` | desktop | 100 / 100 / 100 / 100 (0) | 100 / 100 / 100 / 100 (0) |
+| `/#v2` | mobile | 73 / 100 / 100 / 100 (0.355) | 96 / 100 / 100 / 100 (0) |
+| `/#v2` | desktop | 75 / 100 / 100 / 100 (0.951) | 100 / 100 / 100 / 100 (0) |
+| `/#scanner` | mobile | 59 / 100 / 100 / 100 (0.497) | 91 / 100 / 100 / 100 (0) |
+| `/#scanner` | desktop | 74 / 100 / 100 / 100 (0.983) | 100 / 100 / 100 / 100 (0) |
+| `/#bot/P/P01` | mobile | 77 / 96 / 96 / 100 (0.475) | 92 / 100 / 100 / 100 (0) |
+| `/#bot/P/P01` | desktop | 76 / 96 / 100 / 100 (0.999) | 100 / 100 / 100 / 100 (0) |
+
+Bytes per route after: `/` 213 KB, `/#v2` 234 KB (was 539), `/#scanner` 426 KB (was 732), `/#bot/P/P01` 410 KB (was
+576). Mobile LCP: `/` 2.5 s, `/#v2` 2.6 s, `/#scanner` 3.5 s (scanner.json is 1.25 MB raw; the page needs it),
+`/#bot/P/P01` 3.3 s. `/` mobile moved 98 → 97 within run-to-run noise (LCP 2.2–2.5 s over three runs).
+
+### Not done
+- The plain side is still drawn as stacked badges whose back badges read as a ladder of strips (critique generic 5);
+  the critique treats it as polish and does not ask for it in the last round.
+- The stale static headline ("One model, many personas.") still shows in the script-fails shell; the critique accepts
+  it. No headline is put into the HTML, because the headline is written from data.
+
 ## Sprint round 2 (19 Dec 2026): the readout where the eye is, a run ID on the first screen, five stacks explained, self-hosted fonts
 
 Answers `CRITIQUE.md` "Sprint round 1" (must fix 1–9, remove 1–3) and the lead's Lighthouse findings. No number

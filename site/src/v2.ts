@@ -7,8 +7,8 @@
 // test; tick = reference value. On this page only the held-out test draws filled dots.
 
 import { scaleLinear } from 'd3-scale';
-import { cap1, dataLink, esc, fmt, footDate as setFootDate, modelPhrase, pct, signed, tag, tagEnd, words, rid } from './copy';
-import { isCI, isNum, load, type CI, type E1, type E2, type Meta, type Persona } from './data';
+import { cap1, dataLink, esc, fmt, footDate as setFootDate, mname, modelPhrase, notLoadedNote, pct, signed, tag, tagEnd, words, rid } from './copy';
+import { didNotLoad, isCI, isNum, load, type CI, type E1, type E2, type Meta, type Persona } from './data';
 import { intervalChart, type Row } from './results';
 import { crashFacts, finalHeading, labelsPhrase, mechanism, noiseFacts, recipeName } from './outcome';
 
@@ -269,7 +269,7 @@ function nav(): string {
 function v2Model(v2: V2Data | null, meta: Meta | null): string {
   const reported = (v2?.models_reported ?? []).filter((m) => typeof m === 'string' && m);
   const models = reported.length ? reported : v2?.model ? [v2.model] : [];
-  if (models.length && v2?.generated_month) return `bots written by ${esc(models.join(' and '))} in ${esc(v2.generated_month)}`;
+  if (models.length && v2?.generated_month) return `bots written by ${models.map(mname).join(' and ')} in ${esc(v2.generated_month)}`;
   return modelPhrase(meta);
 }
 
@@ -543,7 +543,8 @@ function phase15Chart(host: HTMLElement, rows: P15Row[], labA: string, labB: str
   const value = (r: P15Row): string =>
     [isNum(r.v1) && isNum(r.a) ? `${pct(r.v1, 1)} → ${pct(r.a, 1)}` : isNum(r.a) ? pct(r.a, 1) : '', isNum(r.b) ? `band only ${pct(r.b, 1)}` : ''].filter(Boolean).join(', ');
   const aria = `Mean largest gap after the shock by pool. ${rows.map((r) => `${r.label}: part 1 ${pct(r.v1, 1)}, ${labA} ${pct(r.a, 1)}, ${labB} ${pct(r.b, 1)}`).join('; ')}.`;
-  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(aria)}">`;
+  // Rows with badge links: a named group, not an image (axe nested-interactive, sprint r3).
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="${rows.some((r) => r.badge) ? 'group' : 'img'}" aria-label="${esc(aria)}">`;
   const plotTop = top;
   const plotBot = H - 22;
   // Phones: grid lines only inside each row's plot band, so none runs through a row label (as in intervalChart).
@@ -1214,5 +1215,6 @@ function closedLoop(sec: HTMLElement, f: Final, ctx: V2Context): void {
 }
 
 function missingV2(what: string, block: string): string {
+  if (didNotLoad('v2')) return notLoadedNote(cap1(what), 'v2.json');
   return `<p class="missing"><strong>Not available yet: ${esc(what)}.</strong> This part fills in once v2/scripts/aggregate_v2.py writes the ${esc(block)} block of site/data/v2.json. Nothing on this page is filled in by hand.</p>`;
 }

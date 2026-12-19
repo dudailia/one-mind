@@ -15,7 +15,7 @@ import 'd3-transition';
 import { easeCubicInOut } from 'd3-ease';
 import { badgeMarkup, botHref } from './badge';
 import { cap1, dataLink, esc, heroHeadline, missing, pct, rid, source, stretches, words } from './copy';
-import { isNum, type E1, type E2, type Meta, type Persona, type Personas } from './data';
+import { didNotLoad, isNum, type E1, type E2, type Meta, type Persona, type Personas } from './data';
 
 interface Pos {
   x: number;
@@ -55,7 +55,7 @@ interface Side {
   delay: number[]; // per item, ms
   stackOf: Map<string, number>; // item key -> size of its stack
   active: number;
-  chosen: boolean; // the readout describes one of this side's badges
+  picked: boolean; // the reader chose one of this side's badges (hover, focus or tap); only then is a ring drawn
 }
 
 type Mode = 'inset' | 'below' | 'split';
@@ -133,6 +133,12 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
   const mk = (pool: 'N' | 'P', items: Item[]): void => {
     const host = document.getElementById(`fig-${pool}`)!;
     if (!items.length) {
+      // A file that did not arrive: one short line here; the dek carries the links to the paper and the repository.
+      const file = pool === 'P' ? 'personas' : 'e1';
+      if (didNotLoad(file)) {
+        host.innerHTML = `<p class="missing">${pool === 'P' ? 'The persona badges' : 'The plain-prompt bots'} did not load (site/data/${file}.json).</p>`;
+        return;
+      }
       host.innerHTML =
         pool === 'P'
           ? missing('The persona badges', 'personas.json', 'scripts/aggregate.py')
@@ -149,7 +155,7 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
     const labelLayer = svg.append('g').attr('class', 'labels').attr('aria-hidden', 'true');
     const layer = svg.append('g').attr('class', 'badges');
     const ring = svg.append('rect').attr('class', 'ring').attr('aria-hidden', 'true').attr('rx', 4);
-    sides.push({ pool, items, host, svg, floor, labelLayer, layer, ring, start: [], end: [], labels: [], seq: [], delay: [], stackOf: new Map(), active: 0, chosen: false });
+    sides.push({ pool, items, host, svg, floor, labelLayer, layer, ring, start: [], end: [], labels: [], seq: [], delay: [], stackOf: new Map(), active: 0, picked: false });
   };
   mk('N', nItems);
   mk('P', pItems);
@@ -414,10 +420,15 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
     figure.classList.toggle('ro-inset', mode === 'inset');
     figure.classList.toggle('ro-below', mode === 'below');
     figure.classList.toggle('ro-split', mode === 'split');
-    // Re-show the current choices in the readouts that apply at this width.
+    // Re-show the current choices in the readouts that apply at this width. Phones (split) show a readout only after
+    // a tap (sprint r3, critique remove 1); wider layouts open on the front badge of the tallest stack, with no ring.
     if (mode === 'split') {
-      for (const s of sides) show(s, s.active, true);
+      for (const s of sides) {
+        if (s.picked) show(s, s.active, true);
+        else (s.pool === 'P' ? roP : roN).innerHTML = '';
+      }
     } else {
+      roP.innerHTML = '';
       const cur = activeSide ?? sideN ?? sideP;
       if (cur) show(cur, cur.active, true);
     }
@@ -476,7 +487,7 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
   function placeRing(): void {
     for (const s of sides) {
       const settled = s.pool === 'P' || (collapsed && !animating);
-      const on = settled && (mode === 'split' ? s.chosen : activeSide === s);
+      const on = settled && s.picked && (mode === 'split' || activeSide === s);
       s.ring.attr('display', on ? null : 'none');
       if (on) {
         const p = posOf(s, s.active);
@@ -504,20 +515,21 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
       return (
         `<b>${esc(p.badge)}</b> ${esc(p.archetype ?? '')}${where ? `. ${where}.` : '.'}` +
         (p.voice ? ` <span class="voice">“${esc(p.voice)}”</span>` : '') +
-        `<span class="hint">${esc(actText + stackText)}</span>${go(p.badge)}`
+        ` ${esc(actText + stackText)}${go(p.badge)}`
       );
     }
-    return `<b>${esc(it.label)}</b> Written from the same request, with no persona.<span class="hint">${esc(stackText)}</span>${go(it.label)}`;
+    return `<b>${esc(it.label)}</b> Written from the same request, with no persona. ${esc(stackText)}${go(it.label)}`;
   }
 
   /** Writes a bot into the readout that serves its side. `quiet`: a layout pass, not a reader's choice. */
   function show(s: Side, i: number, quiet = false): void {
-    if (!quiet) activeSide = s;
-    else if (!activeSide && s.pool === 'N') activeSide = s;
+    if (!quiet) {
+      activeSide = s;
+      s.picked = true;
+    } else if (!activeSide && s.pool === 'N') activeSide = s;
     s.active = i;
-    s.chosen = true;
     s.badges?.attr('tabindex', (_, k) => (k === i ? 0 : -1));
-    for (const o of sides) o.badges?.classed('active', (_, k) => k === o.active && (mode === 'split' ? o.chosen : o === activeSide));
+    for (const o of sides) o.badges?.classed('active', (_, k) => k === o.active && o.picked && (mode === 'split' || o === activeSide));
     const target = mode === 'split' && s.pool === 'P' ? roP : roN;
     target.innerHTML = readoutHtml(s, i);
     placeRing();
@@ -631,7 +643,8 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
     btn.setAttribute('aria-label', 'Replay: show the plain-prompt bots as separate badges, then stack them again');
     btn.addEventListener('click', replay);
     titleN.after(' ', btn);
-  } else if (sides.length) {
+  } else if (sides.length && !didNotLoad('e1')) {
+    // (When e1.json did not load, the dek and the plain side already say so, with the links.)
     figure.insertAdjacentHTML('afterend', missing('Stacking the badges by behavior', 'e1.json (points)', 'experiment E1'));
   }
 

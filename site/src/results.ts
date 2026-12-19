@@ -59,7 +59,10 @@ export function intervalChart(el: HTMLElement, rows: Row[], o: ChartOpts): void 
   const H = top + rows.reduce((s, r) => s + rowH(r), 0) + 26;
   const x = scaleLinear().domain(o.domain).nice().range([labW + 8, W - valW - 8]);
   const ticks = x.ticks(stacked ? 4 : 6);
-  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(o.aria)}">`;
+  // A chart whose rows carry badge links is a named group, not an image: an image may not hold focusable parts
+  // (axe nested-interactive, sprint r3). Charts without links stay role="img".
+  const role = rows.some((r) => r.badge) ? 'group' : 'img';
+  let s = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="${role}" aria-label="${esc(o.aria)}">`;
   // Phones (stacked rows): grid and zero lines are drawn only inside each row's plot band, with a gap above
   // and below, so no vertical line runs through a row label (critique round 3, SHOULD-2; round 2's per-row
   // zero line touched the next label and the full-height grid line still crossed every label).
