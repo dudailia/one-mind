@@ -25,12 +25,17 @@
       content="The share image: the site's headline over its figure, plain-prompt bots standing in behavior stacks beside the persona badges."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
-    />
+    <!-- Self-hosted fonts (OFL, public/fonts). Only the headline face is preloaded. -->
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The data files the first screen reads are preloaded by vite.config.ts (preloadHeroData). -->
+    <script>
+      // The hero stays hidden (its space reserved) until the data has written it, so nothing on screen shifts.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        var h = document.getElementById('hero');
+        if (h) h.classList.add('ready');
+      }, 4000);
+    </script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Crect width='32' height='24' rx='2' fill='%233555A3'/%3E%3Crect x='3' y='5' width='26' height='16' rx='1' fill='%23F6F7F8'/%3E%3C/svg%3E" />
   </head>
   <body>
@@ -43,15 +48,16 @@
         </div>
         <figure class="stacks" id="stacks">
           <div class="side-head" id="head-N">
-            <p class="side-title">The same request, again and again</p>
-            <div class="side-actions" id="field-actions"></div>
+            <p class="side-title"><span id="title-N">The same request, again and again</span></p>
           </div>
           <div class="side-fig" id="fig-N"></div>
           <div class="side-head" id="head-P">
-            <p class="side-title">Each request with a different trader persona</p>
+            <p class="side-title"><span id="title-P">Each request with a different trader persona</span></p>
           </div>
           <div class="side-fig" id="fig-P"></div>
+          <p class="fig-src" id="fig-src"></p>
           <p class="readout" id="readout" aria-live="polite"></p>
+          <p class="readout" id="readout-p" aria-live="polite"></p>
         </figure>
         <div class="col hero-more" id="hero-more"></div>
       </header>

@@ -80,7 +80,7 @@ export function initMade(
     ];
     cardEl.innerHTML = `
       <a class="card-badge" href="${botHref(`P/${p.id}`)}" aria-label="Open ${esc(p.badge)}’s page">${badgeSvg(esc(p.badge), p.jacket, 80, p.valid !== false)}</a>
-      <h4>${esc(p.archetype ?? p.id)}</h4>
+      <h3>${esc(p.archetype ?? p.id)}</h3>
       <dl>${rows
         .filter(([, v]) => v)
         .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`)
@@ -93,7 +93,7 @@ export function initMade(
   function renderPlainCard(id: string): void {
     cardEl.innerHTML = `
       <a class="card-badge" href="${botHref(`N/${id}`)}" aria-label="Open ${esc(id)}’s page">${badgeSvg(esc(id), undefined, 80, true)}</a>
-      <h4>No persona</h4>
+      <h3>No persona</h3>
       <p class="plain-note">${esc(id)} came from the same instruction as the persona bots, with the persona card left out. Its pit badge is grey because there is no trader behind it.</p>
       <p class="card-more"><a href="${botHref(`N/${id}`)}">How ${esc(id)} traded, and its nearest twin</a></p>`;
   }
@@ -103,17 +103,17 @@ export function initMade(
     const [pool, id] = current.split('/');
     const name = pool === 'P' ? byId.get(id)?.badge ?? id : id;
     if (bots === undefined) {
-      codeEl.innerHTML = `<h4>Code written for ${esc(name)}</h4><p class="missing">Loading the raw code.</p>`;
+      codeEl.innerHTML = `<h3>Code written for ${esc(name)}</h3><p class="missing">Loading the raw code.</p>`;
       return;
     }
     const bot = bots?.bots?.[current];
     if (!bots || !bot || !bot.code) {
-      codeEl.innerHTML = `<h4>Code written for ${esc(name)}</h4>${missing('The raw code for this bot', 'bots.json', 'generation and validation')}`;
+      codeEl.innerHTML = `<h3>Code written for ${esc(name)}</h3>${missing('The raw code for this bot', 'bots.json', 'generation and validation')}`;
       return;
     }
     const lines = bot.code.split('\n').length;
     codeEl.innerHTML = `
-      <h4>Code written for ${esc(name)}, ${lines} lines, unedited</h4>
+      <h3>Code written for ${esc(name)}, ${lines} lines, unedited</h3>
       <pre class="code" tabindex="0" aria-label="Raw generated code for ${esc(name)}"><code>${esc(bot.code)}</code></pre>
       ${bot.prompt ? `<details><summary>Show the full prompt</summary><pre class="code"><code>${esc(bot.prompt)}</code></pre></details>` : ''}
       <p class="cap">${source('bots.json', bots)}</p>`;
@@ -170,9 +170,9 @@ export function initMade(
       const tail = code && hold ? `${code}; ${hold}` : code || (hold ? cap1(hold) : '');
       const rank = twins.length === 1 ? 'The closest pair' : k === 0 ? `The closest of ${words(twins.length)} pairs above ${thr ?? 'the threshold'}` : `Pair ${k + 1} of ${twins.length}`;
       const one = (p: Persona): string => `
-        <a class="one" href="${botHref(`P/${p.id}`)}" aria-label="Open ${esc(p.badge)}’s page">
+        <a class="one" href="${botHref(`P/${p.id}`)}">
           ${badgeSvg(esc(p.badge), p.jacket, 56, p.valid !== false)}
-          <span>${esc(p.archetype ?? p.id)}</span>
+          <span><span class="visually-hidden">${esc(p.badge)} </span>${esc(p.archetype ?? p.id)}</span>
         </a>`;
       twinsEl.innerHTML = `
         <div class="twin-row"><p class="twin-line">${tag(false)}. ${rank} of persona bots: ${who(a)} and ${who(b)}, whose trading correlates ${fmt(t.corr)} (position changes on the test tapes).${tail ? ` ${tail}.` : ''} <span class="src">${source('e3.json', e3)}</span></p>

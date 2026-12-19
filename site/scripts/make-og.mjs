@@ -63,24 +63,45 @@ const pg = groupsOf(pItems);
 const lone = pg.filter((g) => g.length === 1 && !g[0].silent);
 const piles = pg.filter((g) => g.length > 1).sort((a, b) => b.length - a.length);
 const silent = pg.filter((g) => g.length === 1 && g[0].silent);
-const slots = [...lone, ...piles, ...silent];
+const floorCount = piles.length + silent.length;
 
-// ---- geometry
+// ---- geometry (sprint r2, as src/hero.ts): lone bots in whole rows, the stacks and the never-traded bots on the floor
+// row, one even row gap that leaves the persona stacks room, the 24-stack exactly as tall as the persona field.
 const W = 1200;
 const H = 630;
 const M = 64;
-const COLS = 8; // one more column than the site, so the field is five rows and the stacks fit under the headline
-const gap = 72;
-const sideW = (W - 2 * M - gap) / 2;
+let COLS = 8;
+let carry = 0;
+for (const c of [8, 7]) {
+  const r = lone.length % c;
+  if (floorCount <= c && (r === 0 || r + floorCount <= c)) {
+    COLS = c;
+    carry = r;
+    break;
+  }
+}
+const topPartial = lone.length % COLS && !carry && (lone.length % COLS) + floorCount > COLS ? lone.length % COLS : 0;
+const gapX = 72;
+const sideW = (W - 2 * M - gapX) / 2;
 const pitch = sideW / COLS;
-const bw = Math.min(64, pitch * 0.84);
+const bw = Math.min(64, pitch * 0.78); // a little smaller than the site, so the 24-stack clears the headline
 const bh = bw * 0.7;
-const gapY = bh * 0.45;
-const rows = Math.ceil(slots.length / COLS);
+const fullRows = Math.floor((lone.length - carry - topPartial) / COLS);
+const rows = fullRows + (topPartial ? 1 : 0) + (floorCount || carry ? 1 : 0);
 const mP = piles.length ? piles[0].length : 1;
 const mN = ng.length ? ng[0].length : 1;
-const off = Math.max(bh * 0.18, Math.min(bh * 0.36, ((rows - 1) * (bh + gapY)) / Math.max(1, mN - mP)));
-const floorY = 538;
+const lo = bh * 0.18;
+const hi = bh * 0.36;
+const clamp = (v) => Math.max(lo, Math.min(hi, v));
+const dA = mN - 1 - (rows - 1) * (mP - 1);
+let off = dA > 0 ? clamp((1.2 * (rows - 1) * bh) / dA) : hi;
+let gapY = (mP - 1) * off + bh * 0.2;
+if (gapY < bh * 0.45) {
+  gapY = bh * 0.45;
+  off = mN > 1 ? clamp(((rows - 1) * (bh + gapY)) / (mN - 1)) : off;
+  gapY = Math.max(gapY, (mP - 1) * off + bh * 0.2);
+}
+const floorY = 542;
 
 let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
 <style>@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&amp;display=swap'); text{font-family:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif}</style>
@@ -107,36 +128,52 @@ lines.forEach((l, i) => {
 
 // floor
 s += `<line x1="${M}" x2="${W - M}" y1="${floorY + 0.5}" y2="${floorY + 0.5}" stroke="${RULE}" stroke-width="1.5"/>`;
+// one label style for the whole picture, as on the site
+const label = (x, text) => `<text x="${x.toFixed(1)}" y="${floorY + 27}" text-anchor="middle" font-size="20" font-weight="500" fill="${INK2}">${esc(text)}</text>`;
 
 // left: plain-prompt stacks
 const step = ng.length > 1 ? Math.min((sideW - bw) / (ng.length - 1), bw * 2.3) : 0;
 ng.forEach((g, k) => {
   const x = M + k * step;
   for (let j = g.length - 1; j >= 0; j--) s += badge(x, floorY - bh - j * off, bw, bh, j === 0 ? g[0].label : '', null);
-  s += `<text x="${x + bw / 2}" y="${floorY + 30}" text-anchor="middle" font-size="22" font-weight="600" fill="${INK}">${g.length} ${g.length === 1 ? 'bot' : 'bots'}</text>`;
+  s += label(x + bw / 2, g.length === 1 ? 'alone' : `${g.length} alike`);
 });
 s += `<text x="${M}" y="${floorY - bh - (mN - 1) * off - 16}" font-size="20" font-weight="600" fill="${INK}">The same request, ${words(nItems.length)} times</text>`;
 
-// right: persona badges, stacks and never-traded bots in the bottom row
-const px0 = M + sideW + gap;
-const firstRow = slots.length - (rows - 1) * COLS;
-const rowTop = (r) => floorY - bh - (rows - 1 - r) * (bh + gapY) - (r < rows - 1 ? (mP - 1) * off : 0);
-const silentX = [];
-slots.forEach((g, k) => {
-  const cell = k < firstRow ? k : k + (COLS - firstRow);
-  const c = cell % COLS;
-  const r = Math.floor(cell / COLS);
-  const x = px0 + c * pitch + (pitch - bw) / 2;
-  for (let j = g.length - 1; j >= 0; j--) s += badge(x, rowTop(r) - j * off, bw, bh, g[j].label, g[j].jacket, g[j].silent);
-  if (g.length > 1 && r === rows - 1) s += `<text x="${x + bw / 2}" y="${floorY + 26}" text-anchor="middle" font-size="16" fill="${INK2}">${g.length} alike</text>`;
-  if (g[0].silent && r === rows - 1) silentX.push(x + bw / 2);
-});
-if (silentX.length) s += `<text x="${(silentX[0] + silentX[silentX.length - 1]) / 2}" y="${floorY + 26}" text-anchor="middle" font-size="16" fill="${INK2}">never traded</text>`;
+// right: persona badges; lone bots in whole rows, the stacks and the never-traded bots on the floor row
+const px0 = M + sideW + gapX;
+const cx = (c) => px0 + c * pitch + (pitch - bw) / 2;
+const rowTop = (r) => floorY - bh - (rows - 1 - r) * (bh + gapY);
+const put = (g, c, r) => {
+  for (let j = g.length - 1; j >= 0; j--) s += badge(cx(c), rowTop(r) - j * off, bw, bh, g[j].label, g[j].jacket, g[j].silent);
+};
+let k = 0;
+let r = 0;
+if (topPartial) {
+  for (let c = COLS - topPartial; c < COLS; c++) put(lone[k++], c, r);
+  r++;
+}
+for (let fr = 0; fr < fullRows; fr++, r++) for (let c = 0; c < COLS; c++) put(lone[k++], c, r);
+if (floorCount || carry) {
+  const fr = rows - 1;
+  let c = 0;
+  for (; k < lone.length; k++) put(lone[k], c++, fr);
+  let spare = COLS - carry - floorCount;
+  for (const g of piles) {
+    put(g, c, fr);
+    s += label(cx(c) + bw / 2, `${g.length} alike`);
+    c += spare > 0 ? 2 : 1;
+    if (spare > 0) spare--;
+  }
+  const c0 = COLS - silent.length;
+  silent.forEach((g, j) => put(g, c0 + j, fr));
+  if (silent.length) s += label((cx(c0) + cx(COLS - 1)) / 2 + bw / 2, 'never traded');
+}
 s += `<text x="${px0}" y="${rowTop(0) - 16}" font-size="20" font-weight="600" fill="${INK}">${words(pItems.length).replace(/^./, (c) => c.toUpperCase())} requests, ${words(pItems.length)} trader personas</text>`;
 
 const runs = [e1?.run_id, e2?.run_id].filter(Boolean).join(', ');
 const by = copy.model ? `Bots written by ${copy.model}${copy.month ? `, ${copy.month}` : ''}. ` : '';
-s += `<text x="${M}" y="${H - 26}" font-size="16" fill="${INK2}">In this simulator. ${esc(by)}Data: runs ${esc(runs)}.${origin ? ` ${esc(origin)}` : ''}</text>`;
+s += `<text x="${M}" y="${H - 20}" font-size="16" fill="${INK2}">In this simulator. ${esc(by)}Data: runs ${esc(runs)}.${origin ? ` ${esc(origin)}` : ''}</text>`;
 s += '</svg>\n';
 mkdirSync(resolve(root, 'public'), { recursive: true });
 writeFileSync(resolve(root, 'public/og.svg'), s);

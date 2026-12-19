@@ -7,7 +7,7 @@
 
 import { scaleLinear } from 'd3-scale';
 import { botHref } from './badge';
-import { dataLink, esc, fmt, pct, tagEnd, words } from './copy';
+import { dataLink, esc, fmt, pct, tagEnd, words, rid } from './copy';
 import { isNum, load, type E2, type Mixer, type MixerCell, type Persona } from './data';
 import type { Stretch } from './stretch';
 
@@ -142,7 +142,7 @@ export async function renderMixerPage(el: HTMLElement, ctx: MixerContext): Promi
   el.innerHTML = `${nav()}<div class="ex-body mixer-page">${head}
     <p class="ex-lede">${[s1, s2, s3].filter(Boolean).join(' ')}</p>
     <figure class="mixer-fig"><div class="mixer-charts" data-c="max"></div>
-    <figcaption class="cap">Everything on this page is exploratory. Ink dots: persona bots in the mix; blue dots: plain-prompt bots. Median over all runs, runaway runs included${thr !== null ? `; a run ran away when the price left ${fmt(thr * 100, 0)}% of value` : ''}. A number above a mix counts its runaway runs with persona bots${nRunN === 0 ? '; no plain-prompt run ran away' : isNum(nRunN) ? `; plain-prompt runs that ran away: ${nRunN}` : ''}. None of it was pre-registered, and it does not replace the pre-registered results. From ${dataLink('mixer.json')}${mx.run_id ? `, run ${esc(mx.run_id)}` : ''}.${a1Src}</figcaption></figure>
+    <figcaption class="cap">Everything on this page is exploratory. Ink dots: persona bots in the mix; blue dots: plain-prompt bots. Median over all runs, runaway runs included${thr !== null ? `; a run ran away when the price left ${fmt(thr * 100, 0)}% of value` : ''}. A number above a mix counts its runaway runs with persona bots${nRunN === 0 ? '; no plain-prompt run ran away' : isNum(nRunN) ? `; plain-prompt runs that ran away: ${nRunN}` : ''}. None of it was pre-registered, and it does not replace the pre-registered results. From ${dataLink('mixer.json')}${mx.run_id ? `, run ${rid(mx.run_id)}` : ''}.${a1Src}</figcaption></figure>
   </div>`;
 
   if (!s2) {

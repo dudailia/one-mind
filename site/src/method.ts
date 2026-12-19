@@ -3,7 +3,7 @@
 // meta.json repo_url is empty.
 
 import { botHref } from './badge';
-import { dateOnly, esc, fmt, modelPhrase, pct, signed, words } from './copy';
+import { dateOnly, rid, esc, fmt, modelPhrase, pct, signed, words } from './copy';
 import { isCI, isNum, type E1, type E2, type FixComparison, type Meta, type Persona } from './data';
 import { e1Disablements, e2Disablements } from './results';
 
@@ -134,7 +134,7 @@ function fixNote(fc: FixComparison | undefined, L: (path: string, text: string) 
     return p ? `<a href="${botHref(`P/${p.id}`)}">${esc(p.badge)}</a>` : esc(id);
   });
   const who = sil.length ? `${words(sil.length)} persona ${sil.length === 1 ? 'bot' : 'bots'} (${silBadges.join(', ')})` : 'some persona bots';
-  const runs = fc.runs?.before?.length && fc.runs?.after?.length ? `Runs ${esc(fc.runs.before.join(', '))} → ${esc(fc.runs.after.join(', '))}.` : '';
+  const runs = fc.runs?.before?.length && fc.runs?.after?.length ? `Runs ${fc.runs.before.map(rid).join(', ')} → ${fc.runs.after.map(rid).join(', ')}.` : '';
   const fromRerun = !!fc.runs?.after?.length && current.every((r) => r && fc.runs!.after!.includes(r));
   const shortBits = [h3Short, vs.length ? (allSame ? 'verdicts unchanged' : `verdicts ${vs.join(', ')}`) : '', L('DEVIATIONS.md', 'DEVIATIONS.md')].filter(Boolean);
   const main = `<p>A sandbox bug found after the pre-registration silenced ${who}; ${fromRerun ? 'every primary number on this page comes from the re-run after the fix' : 'the experiments were re-run after the fix'} (${shortBits.join('; ')}).</p>`;

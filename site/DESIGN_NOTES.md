@@ -1,5 +1,93 @@
 # ONE MIND site: design notes
 
+## Sprint round 2 (19 Dec 2026): the readout where the eye is, a run ID on the first screen, five stacks explained, self-hosted fonts
+
+Answers `CRITIQUE.md` "Sprint round 1" (must fix 1–9, remove 1–3) and the lead's Lighthouse findings. No number
+changed; every number is still read from `site/data/*.json` at load time. Screenshots: `screenshots/sprint-r2/`.
+
+### Removed (the sprint rule: each round removes at least one thing)
+1. **The instruction line** ("Hover or tap a badge to meet that bot; … dashed badges never traded."). The readout now
+   opens on a bot: the front badge of the tallest plain-prompt stack (N01 in e1-fix, chosen in code as `seq[0]`, not
+   hard-coded). The legend half moved into the caption under the paragraphs.
+2. **The dead band above the persona floor row.** The persona field now has one even row gap (see below).
+3. **Replay's border box.** It is a text button after the title, on its baseline.
+4. Also gone: the bold count labels (the figure's second label style), `.btn.small` and the `.side-actions` slot, the
+   three Google Fonts requests, and the e1 run repeated in the caption (it is in the source line now).
+
+### What changed
+1. **Readout where the reader is looking** (must fix 1). Three placements, chosen in `placeReadout()`:
+   - side by side, when it fits: in the plain side's empty corner, right of the 24-stack, top-aligned with it, above
+     the 10-stack. JS measures every one of the 80 bot texts at 16, 15 and 14 px in that box and uses the largest
+     size at which the tallest one fits (1440: 16 px; 1024: 14 px), so a long persona never runs into a stack. While
+     the forty separate badges stand there before the collapse, the readout waits and arrives with the count labels.
+   - side by side without room (761–1000 px or so): under the figure, as before.
+   - phones: one readout per side, directly under that side's floor (plain: under the source line; persona: under
+     the persona floor). After a tap, if the readout is cut off by the bottom of the screen it scrolls up just enough
+     (`block: 'nearest'`, instant under reduced motion). Checked at 1440×820 and 390×664.
+   The ring marks the bot the readout describes (on phones one ring per side).
+2. **Run ID on the first screen** (must fix 2). Directly under the floor: "From e1.json, run e1-fix (pre-registered).
+   In this simulator." Built from `e1.run_id`; falls back to the generic source sentence when it is missing.
+3. **Five stacks against "about four"** (must fix 3), end of the first paragraph under the figure, from data (stack
+   count from `e1.points`, linkage and cut parsed from `e1.embedding_method`): "The figure’s five stacks come from one
+   cut: average-linkage clustering that merges bots while their average behavior correlation is 0.5 or more. The 3.6
+   instead counts all the correlations at once (the participation ratio of the correlation matrix’s eigenvalues), so
+   it need not equal the number of stacks." Average linkage on 1 − corr cut at 0.5 merges while the average
+   between-group correlation is at least 0.5, hence "average behavior correlation". The paragraph's first sentence now
+   says "stand in one stack" (the cut moved to the new sentence).
+4. **Collapse sooner** (must fix 4): the font wait is capped at 0.6 s (the headline face is preloaded) and the extra
+   delay is 120 ms, down from 1.5 s and 700 ms. The count labels start 600 ms after the last badge starts and finish
+   with it (they used to arrive about 0.5 s after it). Reduced motion: the same crossfade.
+5. **Replay** (must fix 5): `<button class="replay">` inside the title paragraph, underlined text in `--ink-2`,
+   500 weight, 24 px tall target (44 px on coarse pointers via padding with negative margin, so the line box does
+   not grow). At 768 it sits after "The same request, forty times", on the plain side.
+6. **Persona field** (must fix 6). Columns are chosen from [8, 7] so the lone bots fill whole rows (32 = 4 × 8 in
+   e1-fix); the floor row holds the stacks, each followed by a free cell while cells are spare (room for "3 alike"),
+   and the never-traded bots right-aligned under one label. If no choice divides evenly, the partial top row is
+   right-aligned. One even gap for every row, `max(0.45 bh, (mP − 1)·off + 0.2 bh)`, so the 3-stack rises into a
+   normal gap with 0.2 bh of air; the offset is solved so the 24-stack is still exactly as tall as the field.
+   Eight columns make badges smaller on phones (letters about 10 px at 390, 9.7 px at 360), so below 440 px the
+   badge takes 0.88 of its cell instead of 0.84. `og.png` uses the same rules.
+7. **Run IDs never break** (must fix 7): `rid()` in `copy.ts` wraps an escaped run ID in `.nowrap`; every
+   `run ${…}` / `runs ${…}` in the site's copy uses it (42 places plus the joined lists).
+8. **Readout link focus ring** (must fix 8): the link is on its own line (`.go`, 6 px top margin); the ring no longer
+   touches the line above (`focus-readout-link-1440x820-light.png`).
+9. **One label style** (must fix 9): every figure label is `.stack-note`, Schibsted 500 14 px (12.5 px on phones)
+   in `--ink-2`. The words are one vocabulary on both sides: "24 alike", "alone", "3 alike", "never traded".
+10. Smaller: the dek is `text-wrap: balance` (no one-word last line at 1440); the readout capitalizes the venue
+    ("Co-located high-frequency trading rack"); the caption now carries the legend.
+
+### Lighthouse findings (lead's run)
+- **CLS 0.63 → 0.** Rather than guessing the figure's height per breakpoint in CSS (it depends on the data: rows,
+  stack sizes), the hero is hidden (`visibility`) and holds `100svh` until `initHero` has written headline, dek and
+  figure (`.js .hero:not(.ready)`; a 4 s inline fallback adds `ready` if the script fails; without JS the static text
+  shows). Everything below the hero starts below the fold, so nothing on screen moves. Measured with a
+  layout-shift observer in `scripts/shoot-hero.mjs`: 0 to 0.009 at all widths, 0.0016 and 0 under throttling.
+- **Render-blocking Google Fonts → self-hosted.** `public/fonts/`: Schibsted Grotesk (variable 400–900, latin,
+  47 KB) and Newsreader roman (400–500) and italic (400), latin. Both SIL OFL 1.1 with no Reserved Font Name; the
+  licences are next to the files. Source: Fontsource 5.3.1 (`@fontsource-variable/*`, installed in a scratch
+  directory, not a site dependency). Newsreader was instanced with fontTools at its default optical size, 18, which
+  is the body size, cutting it from 132 KB to 37 KB (italic 147 → 23 KB). `font-display: swap`; only the headline face
+  is preloaded. Fallback faces `Schibsted Fallback` (Arial, size-adjust 103.4 %, ascent 94.5 %) and `Newsreader
+  Fallback` (Georgia, 91.3 %, 80.5 %), metrics measured with fontTools, so the swap barely moves a line.
+- **LCP (the dek).** The four files the hero reads (e1, personas, meta, e2) are preloaded; the tags are injected
+  after Vite's HTML step by `preloadHeroData()` in `vite.config.ts` (written in `index.html`, Vite bundled them as
+  hashed assets and the preloads went unused). In production `fetch` uses the default cache mode so the preloads
+  are reused (Vercel already revalidates). `main.ts` writes the hero before awaiting e3. No number is put into the HTML.
+- **heading-order:** the persona card and code pane used `<h4>` under an `<h2>`; now `<h3>`.
+- **label-content-name-mismatch:** the hidden-twin links (`a.one`) lose their `aria-label`; their name is their
+  content, the badge letters (visually hidden text) plus the visible archetype.
+- `public/robots.txt` (allow all): Lighthouse SEO flagged the missing file (the preview server answered with HTML).
+- Local Lighthouse after the changes (headless Chrome for Testing, `vite preview`): mobile 97 / 100 / 100 / 91,
+  desktop 100 / 100 / 100 / 91 (performance, accessibility, best practices, SEO), before robots.txt. CLS 0, mobile
+  LCP 2.5 s, desktop 0.5 s. Remaining: 300 ms render-blocking CSS on mobile (8 KB, our only stylesheet), 23 KB unused JS.
+
+### Not done, or done differently
+- The critique asked for the corner readout "at 1024 and wider"; it is used wherever the measured text fits, which
+  includes 1024 (at 14 px). Between about 761 and 1000 px it stays under the figure, which is on the first screen at
+  768×1024.
+- On phones the persona side is still below the fold (the two sides stack). Side by side at 390 px the badges would
+  be about 18 px wide.
+
 ## Sprint round 1 (19 Dec 2026): one encoding for the hero, the short headline, the share image
 
 Owner's critique of the 1440 px hero (`screenshots/sprint-before/hero-chromium-1440-light-fold.png`), item by item.

@@ -5,7 +5,7 @@
 // Iteration 10: the held-out result exists. The heading is still chosen from the H4 x H5 label table, so a null
 // heading and a win heading are built the same way (null/win symmetry, critique v2-1).
 
-import { cap1, esc, fmt, words } from './copy';
+import { cap1, esc, fmt, words, rid } from './copy';
 import { isNum } from './data';
 import type { V2Data } from './v2';
 
@@ -200,8 +200,8 @@ export function storyOutcome(v2: V2Data | null): string | null {
   const paper = f.primary.H4_W_vs_C?.label === 'supported';
   const notMore = cr?.side === 'spans' || cr?.side === 'above';
   const claim = paper ? ` were uncorrelated on paper${notMore ? ' but not more resilient in the crash test' : ''}:` : '';
-  const noise = nz ? `, yet ${nz.nZ ? `${words(nz.nZ)} ` : ''}random traders that never read market data, matched to their activity, behaved like ${fmt(nz.zNeff, 1)} (exploratory, run ${esc(nz.run)})` : '';
+  const noise = nz ? `, yet ${nz.nZ ? `${words(nz.nZ)} ` : ''}random traders that never read market data, matched to their activity, behaved like ${fmt(nz.zNeff, 1)} (exploratory, run ${rid(nz.run)})` : '';
   const crashVerb = cr?.side === 'spans' ? 'absorbed a forced sale no better than the classic designs’ markets' : cr?.side === 'below' ? 'stayed closer to value after a forced sale than the classic designs’ markets' : cr?.side === 'above' ? 'moved further from value after a forced sale than the classic designs’ markets' : '';
-  const crash = crashVerb ? ` In the closed-market crash test their markets ${crashVerb} (run ${esc(cr!.run)}).` : '';
-  return `In this simulator${who}, ${n}fresh bots from the selected recipe, made ${mechanismShort(mechanism(v2))},${claim ? `${claim} they` : ''} behaved like ${fmt(W!.neff_w, 1)} independent traders on held-out market paths, against ${fmt(C!.neff_w, 1)} for the classic designs and ${fmt(P!.neff_w, 1)} for the persona bots, ${labels} (run ${esc(f.run_id ?? 'not recorded')})${noise}.${crash}${plain}${dv3} Intervals cover market paths, not which bots were drawn; profit was not measured.`;
+  const crash = crashVerb ? ` In the closed-market crash test their markets ${crashVerb} (run ${rid(cr!.run)}).` : '';
+  return `In this simulator${who}, ${n}fresh bots from the selected recipe, made ${mechanismShort(mechanism(v2))},${claim ? `${claim} they` : ''} behaved like ${fmt(W!.neff_w, 1)} independent traders on held-out market paths, against ${fmt(C!.neff_w, 1)} for the classic designs and ${fmt(P!.neff_w, 1)} for the persona bots, ${labels} (run ${rid(f.run_id ?? 'not recorded')})${noise}.${crash}${plain}${dv3} Intervals cover market paths, not which bots were drawn; profit was not measured.`;
 }

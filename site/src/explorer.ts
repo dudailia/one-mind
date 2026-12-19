@@ -6,7 +6,7 @@
 
 import { scaleLinear } from 'd3-scale';
 import { badgeSvg, botHref, compareHref } from './badge';
-import { dataLink, esc, fmt, pct, signed, words } from './copy';
+import { dataLink, esc, fmt, pct, signed, words, rid } from './copy';
 import { isCI, isNum, load, type Bots, type E1, type E2, type E3, type Explorer, type ExplorerBot, type Meta, type Persona } from './data';
 
 export type Route = { kind: 'bots' } | { kind: 'bot'; key: string } | { kind: 'compare'; a: string; b: string };
@@ -262,7 +262,7 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
     const c = eb.crash!;
     const sh = ex?.crash?.shock;
     const win = sh ? `steps ${sh[0]} to ${sh[1]}` : 'the shock window';
-    const nSeeds = ctx.e2?.run_id === ex?.e2_run_id && isNum(ctx.e2?.n_seeds) ? `${words(ctx.e2!.n_seeds!)} seeds` : `all seeds of run ${esc(ex?.e2_run_id ?? 'n/a')}`;
+    const nSeeds = ctx.e2?.run_id === ex?.e2_run_id && isNum(ctx.e2?.n_seeds) ? `${words(ctx.e2!.n_seeds!)} seeds` : `all seeds of run ${rid(ex?.e2_run_id ?? 'n/a')}`;
     const dq = c.mean_shock_dq;
     const moved = !isNum(dq) ? '' : Math.abs(dq) < 0.005 ? 'its position did not change on average' : `it ${dq > 0 ? 'bought' : 'sold'} ${fmt(Math.abs(dq), Math.abs(dq) < 10 ? 2 : 0)} shares on average (net)`;
     const share = isNum(c.share_seeds_bought_into_shock) ? `it bought into the shock in ${pct(c.share_seeds_bought_into_shock, 0)} of seeds` : '';
@@ -309,8 +309,8 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
   }
 
   function sourcesLine(): string {
-    const runs = [ex?.e1_run_id, ex?.e2_run_id].filter(Boolean).map((r) => esc(r)).join(' and ');
-    return `Descriptive, not a test. From ${dataLink('explorer.json')}${runs ? ` (runs ${runs})` : ''}, ${dataLink('bots.json')}${bots?.run_id ? ` (run ${esc(bots.run_id)})` : ''} and ${dataLink('personas.json')}. Behavior correlation is the correlation of position changes over ${stretch}es on the E1 test tapes; code overlap is the Jaccard similarity of token 4-grams, as in E3.`;
+    const runs = [ex?.e1_run_id, ex?.e2_run_id].filter(Boolean).map((r) => rid(r)).join(' and ');
+    return `Descriptive, not a test. From ${dataLink('explorer.json')}${runs ? ` (runs ${runs})` : ''}, ${dataLink('bots.json')}${bots?.run_id ? ` (run ${rid(bots.run_id)})` : ''} and ${dataLink('personas.json')}. Behavior correlation is the correlation of position changes over ${stretch}es on the E1 test tapes; code overlap is the Jaccard similarity of token 4-grams, as in E3.`;
   }
 
   function pairCorr(a: string, b: string, ea?: ExplorerBot, eb?: ExplorerBot): string {
@@ -321,13 +321,13 @@ export async function renderExplorer(el: HTMLElement, route: Route, ctx: Explore
     const fromNearest = (x?: ExplorerBot, other?: string) => [x?.nearest, x?.nearest_same_pool].find((t) => t && t.id === other) ?? null;
     const t = fromNearest(ea, b) ?? fromNearest(eb, a);
     if (t && isNum(t.corr))
-      return `Behavior correlation on the E1 test tapes: <b>${fmt(t.corr)}</b>${isNum(t.token_jaccard) ? `; their code shares ${pct(t.token_jaccard, 0)} of their token 4-grams (Jaccard: shared ÷ either)` : ''}. ${esc(t.id === b ? B.badge : A.badge)} is ${esc(t.id === b ? A.badge : B.badge)}’s nearest twin (run ${esc(ex?.e1_run_id ?? 'n/a')}).`;
+      return `Behavior correlation on the E1 test tapes: <b>${fmt(t.corr)}</b>${isNum(t.token_jaccard) ? `; their code shares ${pct(t.token_jaccard, 0)} of their token 4-grams (Jaccard: shared ÷ either)` : ''}. ${esc(t.id === b ? B.badge : A.badge)} is ${esc(t.id === b ? A.badge : B.badge)}’s nearest twin (run ${rid(ex?.e1_run_id ?? 'n/a')}).`;
     const m = ctx.e1?.corr_P as { ids?: string[]; matrix?: number[][] } | undefined;
     if (A.pool === 'P' && B.pool === 'P' && m?.ids && m.matrix) {
       const i = m.ids.indexOf(A.id);
       const j = m.ids.indexOf(B.id);
       const v = i >= 0 && j >= 0 ? m.matrix[i]?.[j] : undefined;
-      if (isNum(v)) return `Behavior correlation on the E1 test tapes: <b>${fmt(v)}</b> (from ${dataLink('e1.json')}, run ${esc(ctx.e1?.run_id ?? 'n/a')}).`;
+      if (isNum(v)) return `Behavior correlation on the E1 test tapes: <b>${fmt(v)}</b> (from ${dataLink('e1.json')}, run ${rid(ctx.e1?.run_id ?? 'n/a')}).`;
     }
     const r = isNum(ea?.fingerprint?.length) && isNum(eb?.fingerprint?.length) ? fpCorr(ea!.fingerprint!, eb!.fingerprint!) : null;
     return isNum(r)

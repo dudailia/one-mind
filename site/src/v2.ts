@@ -7,7 +7,7 @@
 // test; tick = reference value. On this page only the held-out test draws filled dots.
 
 import { scaleLinear } from 'd3-scale';
-import { cap1, dataLink, esc, fmt, footDate as setFootDate, modelPhrase, pct, signed, tag, tagEnd, words } from './copy';
+import { cap1, dataLink, esc, fmt, footDate as setFootDate, modelPhrase, pct, signed, tag, tagEnd, words, rid } from './copy';
 import { isCI, isNum, load, type CI, type E1, type E2, type Meta, type Persona } from './data';
 import { intervalChart, type Row } from './results';
 import { crashFacts, finalHeading, labelsPhrase, mechanism, noiseFacts, recipeName } from './outcome';
@@ -355,11 +355,11 @@ function verdictLead(v2: V2Data | null, ctx: V2Context): string {
   const C = f?.pools?.C;
   if (!f || !f.primary || !isNum(W?.neff_w) || !isNum(C?.neff_w)) return '';
   const s: string[] = [];
-  s.push(`In this simulator, with ${v2Model(v2, ctx.meta)}, the fresh pool W behaved like ${fmt(W!.neff_w, 1)} independent traders on held-out market paths, against ${fmt(C!.neff_w, 1)} for the classic designs (C); ${labelsPhrase(v2)} (run ${esc(f.run_id ?? RUN_FINAL)}).`);
+  s.push(`In this simulator, with ${v2Model(v2, ctx.meta)}, the fresh pool W behaved like ${fmt(W!.neff_w, 1)} independent traders on held-out market paths, against ${fmt(C!.neff_w, 1)} for the classic designs (C); ${labelsPhrase(v2)} (run ${rid(f.run_id ?? RUN_FINAL)}).`);
   const nz = noiseFacts(v2);
   if (nz) {
     const share = isNum(nz.share) ? `: on this measure W is ${pct(nz.share, 0)} of pure noise, so low correlation alone is not evidence of different minds` : '';
-    s.push(`But ${nz.nZ ? `${words(nz.nZ)} ` : ''}random traders that never read market data, matched to W’s trading activity, behaved like ${fmt(nz.zNeff, 1)}${share} (exploratory, run ${esc(nz.run)}).`);
+    s.push(`But ${nz.nZ ? `${words(nz.nZ)} ` : ''}random traders that never read market data, matched to W’s trading activity, behaved like ${fmt(nz.zNeff, 1)}${share} (exploratory, run ${rid(nz.run)}).`);
   }
   const pr = v2?.noise_baseline?.price_response ?? {};
   const pW = pr.W;
@@ -388,7 +388,7 @@ function verdictLead(v2: V2Data | null, ctx: V2Context): string {
     if (isNum(cr.rW) && isNum(cr.rC)) bits.push(`recovery took ${cr.rW > cr.rC ? 'longer' : 'less time'} (${fmt(cr.rW, 0)} against ${fmt(cr.rC, 0)} steps)`);
     const list = bits.length > 1 ? `${bits.slice(0, -1).join(', ')} and ${bits[bits.length - 1]}` : bits.join('');
     const read = cr.side === 'spans' ? 'no difference detected' : cr.side === 'below' ? 'interval below zero' : 'interval above zero';
-    s.push(`${priced ? 'And in' : 'In'} the closed-market crash test W’s markets ${verb}${list ? `: ${list}` : ''}; largest gap, W minus C, ${read} (pre-specified secondary comparison, run ${esc(cr.run)}).`);
+    s.push(`${priced ? 'And in' : 'In'} the closed-market crash test W’s markets ${verb}${list ? `: ${list}` : ''}; largest gap, W minus C, ${read} (pre-specified secondary comparison, run ${rid(cr.run)}).`);
   }
   // Two paragraphs (iteration 12 screenshot: four long sentences read as a wall): the measure, then what it misses.
   const cut = nz ? 2 : 1;
@@ -502,7 +502,7 @@ function phase15Section(sec: HTMLElement, v2: V2Data | null, ctx: V2Context, bad
   wrap.className = 'result v2-p15';
   const labA = A?.label ?? RUN_LOCKED;
   const labB = B?.label ?? RUN_BAND;
-  wrap.innerHTML = `<div class="v2-key" aria-hidden="true"><span><svg width="14" height="16"><line class="reftick" x1="7" x2="7" y1="1" y2="15"/></svg>part 1 engine</span>${A ? `<span><svg width="14" height="16"><circle class="pt open" cx="7" cy="8" r="4.5"/></svg>${esc(labA)}</span>` : ''}${B ? `<span><svg width="14" height="16"><rect class="pt open sec" x="3" y="4" width="8" height="8"/></svg>${esc(labB)}</span>` : ''}</div><div class="chart"></div><p class="cap">Mean over seeds of the largest gap between price and value after the sell shock. Everything in this figure is exploratory: part 1’s pre-registered sell-shock design re-run on part 2’s engine. Part 1 values are run ${esc(ctx.e2?.run_id ?? 'e2-fix')}. From ${dataLink('v2.json')} (phase15), runs ${esc(RUN_LOCKED)}${B ? ` and ${esc(RUN_BAND)}` : ''}.</p>`;
+  wrap.innerHTML = `<div class="v2-key" aria-hidden="true"><span><svg width="14" height="16"><line class="reftick" x1="7" x2="7" y1="1" y2="15"/></svg>part 1 engine</span>${A ? `<span><svg width="14" height="16"><circle class="pt open" cx="7" cy="8" r="4.5"/></svg>${esc(labA)}</span>` : ''}${B ? `<span><svg width="14" height="16"><rect class="pt open sec" x="3" y="4" width="8" height="8"/></svg>${esc(labB)}</span>` : ''}</div><div class="chart"></div><p class="cap">Mean over seeds of the largest gap between price and value after the sell shock. Everything in this figure is exploratory: part 1’s pre-registered sell-shock design re-run on part 2’s engine. Part 1 values are run ${rid(ctx.e2?.run_id ?? 'e2-fix')}. From ${dataLink('v2.json')} (phase15), runs ${rid(RUN_LOCKED)}${B ? ` and ${esc(RUN_BAND)}` : ''}.</p>`;
   sec.appendChild(wrap);
   sec.insertAdjacentHTML('beforeend', `<div class="col v2-after">${paras.join('')}</div>`);
   const host = wrap.querySelector<HTMLElement>('.chart')!;
@@ -643,7 +643,7 @@ function searchSection(sec: HTMLElement, v2: V2Data | null, renders: (() => void
       : ` ${cap1(words(nFloor))} of the ${words(recipes.length)} recipes met the activity floor.`;
   const nC = ref.C?.n_slots;
   const notDrawn = ` Part 1’s pools are not drawn: they have ${isNum(nC) ? nC : 'more'} bots${slots ? ` against ${slots}` : ''}, and this score falls as a pool grows, so the only like-for-like comparison with the classic designs is the held-out test, which uses pools of equal size.`;
-  const srcRun = `${se.run_id ? `, run ${esc(se.run_id)}` : ''}${se.tapes ? `; ${esc(se.tapes)}` : ''}`;
+  const srcRun = `${se.run_id ? `, run ${rid(se.run_id)}` : ''}${se.tapes ? `; ${esc(se.tapes)}` : ''}`;
   wrap.innerHTML = `<div class="chart"></div><p class="cap">Hollow dot: a recipe’s score on the search tapes (not a test). Bar: ± one leave-one-bot-out jackknife standard error.${isCI(ciT) ? ` A bootstrap over tapes is far narrower (${esc(recipeName(top.recipe))}: ${ciRaw(ciT, 3)}) because it keeps the same bots.` : ''}${floorTxt}${notDrawn} From ${dataLink('v2.json')} (search${srcRun}).</p>`;
   sec.appendChild(wrap);
   sec.insertAdjacentHTML('beforeend', `<div class="col v2-after">${p.slice(1).join('')}</div>`);
@@ -779,7 +779,7 @@ function finalSection(sec: HTMLElement, v2: V2Data | null, ctx: V2Context, rende
   if (diffRows.length) {
     const w2 = document.createElement('div');
     w2.className = 'result';
-    w2.innerHTML = `<div class="chart"></div><p class="cap">Paired bootstrap over held-out market tapes, 95% CI. Filled: the two pre-registered tests. Hollow grey: the robustness checks and secondary comparisons. From ${dataLink('v2.json')} (final), run ${esc(run)}.</p>`;
+    w2.innerHTML = `<div class="chart"></div><p class="cap">Paired bootstrap over held-out market tapes, 95% CI. Filled: the two pre-registered tests. Hollow grey: the robustness checks and secondary comparisons. From ${dataLink('v2.json')} (final), run ${rid(run)}.</p>`;
     sec.appendChild(w2);
     const c2 = w2.querySelector<HTMLElement>('.chart')!;
     const ext = diffRows.flatMap((r) => [r.point, r.ci?.[0], r.ci?.[1]]).filter(isNum);
@@ -813,7 +813,7 @@ function finalSection(sec: HTMLElement, v2: V2Data | null, ctx: V2Context, rende
           const u = sd.unweighted_neff_norm_v1_metric?.[p];
           return `<tr><th scope="row">${esc(p)}</th><td class="num">${u ? `${cell(u.neff_norm, 3)} <span class="ci-cell">${cell(u.neff, 1)} of ${isNum(u.n_included) ? u.n_included : '–'}</span>` : '–'}</td><td class="num">${cell(sd.volume_weighted_neff?.[p])}</td><td class="num">${cell(sd.guards_off?.[p]?.neff_w)}</td><td class="num">${cell(sd.strict_guards?.[p]?.neff_w)}</td><td class="num">${cell(sd.disattenuated?.[p])}</td></tr>`;
         })
-        .join('')}</tbody></table></div><p class="cap">Reported, not tested. Unweighted, per bot: part 1’s measure, N<sub>eff</sub> divided by the bots included (in brackets: N<sub>eff</sub> of how many). The other columns are weighted N<sub>eff</sub> variants: by traded volume, then activity-weighted with the idle guards off, stricter, or corrected for reliability. Pools by letter: ${pk2.map((p) => `${esc(p)}, ${esc(SHORT_POOL[p] ?? p)}`).join('; ')}. From ${dataLink('v2.json')} (final.secondary), run ${esc(run)}.</p>`;
+        .join('')}</tbody></table></div><p class="cap">Reported, not tested. Unweighted, per bot: part 1’s measure, N<sub>eff</sub> divided by the bots included (in brackets: N<sub>eff</sub> of how many). The other columns are weighted N<sub>eff</sub> variants: by traded volume, then activity-weighted with the idle guards off, stricter, or corrected for reliability. Pools by letter: ${pk2.map((p) => `${esc(p)}, ${esc(SHORT_POOL[p] ?? p)}`).join('; ')}. From ${dataLink('v2.json')} (final.secondary), run ${rid(run)}.</p>`;
       sec.appendChild(det);
     }
   }
@@ -860,7 +860,7 @@ function poolsChart(sec: HTMLElement, v2: V2Data | null, run: string, renders: (
   const idleTxt = `${validTxt} ${idleParts.length ? `Idle: ${idleParts.join('; ')}.` : 'No pool has idle bots.'}${xTxt}`;
   const changed = (f.guards?.binding_changed_since_lock ?? []).filter((x) => typeof x === 'string');
   const changedTxt = changed.length ? ` Pre-registered files changed after the lock: ${esc(changed.join(', '))} (logged in v2/DEVIATIONS_v2.md).` : '';
-  const hollow = [Z && isNum(Z.neff_w) ? `Z, exploratory (run ${esc(nb?.run_id ?? 'not recorded')})` : '', pools.W2 ? 'W2, the pre-registered second draw' : '', X && isNum(X.neff_w) ? `X13, exploratory (run ${esc(x13?.run_id ?? 'not recorded')})` : '', pools.N ? 'N, secondary' : ''].filter(Boolean);
+  const hollow = [Z && isNum(Z.neff_w) ? `Z, exploratory (run ${rid(nb?.run_id ?? 'not recorded')})` : '', pools.W2 ? 'W2, the pre-registered second draw' : '', X && isNum(X.neff_w) ? `X13, exploratory (run ${rid(x13?.run_id ?? 'not recorded')})` : '', pools.N ? 'N, secondary' : ''].filter(Boolean);
   // What Z is, its interval (which sits just below its point), and what the noise guard does with fresh random numbers.
   let zTxt = '';
   if (Z && isNum(Z.neff_w)) {
@@ -873,7 +873,7 @@ function poolsChart(sec: HTMLElement, v2: V2Data | null, run: string, renders: (
   }
   const w1 = document.createElement('div');
   w1.className = 'result v2-pools';
-  w1.innerHTML = `<div class="chart"></div><p class="cap">Dot: activity-weighted minds, 95% CI over held-out market tapes, not over draws of bots. Filled: the pools in H4 and H5. ${hollow.length ? `Hollow: ${hollow.join('; ')}.` : ''} Tick: the ceiling if the bots were uncorrelated, set by how evenly they trade.${zTxt} ${esc(idleTxt)}${changedTxt} From ${dataLink('v2.json')} (final${X ? ', dv3.x13' : ''}), run ${esc(run)}${Z && isNum(Z.neff_w) ? `; noise_baseline, run ${esc(nb?.run_id ?? 'not recorded')}` : ''}.</p>`;
+  w1.innerHTML = `<div class="chart"></div><p class="cap">Dot: activity-weighted minds, 95% CI over held-out market tapes, not over draws of bots. Filled: the pools in H4 and H5. ${hollow.length ? `Hollow: ${hollow.join('; ')}.` : ''} Tick: the ceiling if the bots were uncorrelated, set by how evenly they trade.${zTxt} ${esc(idleTxt)}${changedTxt} From ${dataLink('v2.json')} (final${X ? ', dv3.x13' : ''}), run ${rid(run)}${Z && isNum(Z.neff_w) ? `; noise_baseline, run ${rid(nb?.run_id ?? 'not recorded')}` : ''}.</p>`;
   sec.appendChild(w1);
   const c1 = w1.querySelector<HTMLElement>('.chart')!;
   const max1 = Math.max(...poolRows.flatMap((r) => [r.point, r.ci?.[1], r.ref]).filter(isNum), 1);
@@ -898,7 +898,7 @@ function headNumbers(v2: V2Data | null, ctx: V2Context): string {
   const others: string[] = [];
   if (isNum(C?.neff_w)) others.push(`the ${count(C)}classic designs like ${fmt(C!.neff_w, 1)}`);
   if (isNum(P?.neff_w)) others.push(`the ${count(P)}persona bots from part 1 like ${fmt(P!.neff_w, 1)}`);
-  return `<p class="lede v2-head-nums">In this simulator, with ${v2Model(v2, ctx.meta)}: the ${count(W)}fresh bots from the selected recipe${win ? `, ${esc(recipeName(win))},` : ''} behaved like ${fmt(W!.neff_w, 1)} independent traders${others.length ? `, ${others.join(' and ')}` : ''}, counting each bot by how much it trades (run ${esc(v2?.final?.run_id ?? RUN_FINAL)}).</p>`;
+  return `<p class="lede v2-head-nums">In this simulator, with ${v2Model(v2, ctx.meta)}: the ${count(W)}fresh bots from the selected recipe${win ? `, ${esc(recipeName(win))},` : ''} behaved like ${fmt(W!.neff_w, 1)} independent traders${others.length ? `, ${others.join(' and ')}` : ''}, counting each bot by how much it trades (run ${rid(v2?.final?.run_id ?? RUN_FINAL)}).</p>`;
 }
 
 /** DV3 (the brief: visible next to the result). The resume bug in the search, then the runner-up's fresh pool. */
@@ -914,7 +914,7 @@ function dv3Text(v2: V2Data | null): string {
   const below = !!ru && bug.score_with_lost_first_attempt < ru.score!;
   const out: string[] = [];
   out.push(
-    `<p><strong class="outcome">The search’s choice of ${short(win)} is not established.</strong> A resume bug in the generator, found by the independent review after these results (DV3 in v2/DEVIATIONS_v2.md), redrew one of the ${isNum(slots) ? `${words(slots)} ` : ''}slots in ${short(win)}’s search batch. With the lost attempt in its place, its search score falls from ${fmt(bug.recorded_score, 3)} to ${fmt(bug.score_with_lost_first_attempt, 3)}${ru ? `, ${below ? 'below' : 'still above'} the runner-up, ${esc(recipeName(ru.recipe))}, at ${fmt(ru.score, 3)}` : ''} (run ${esc(v2?.dv3?.dv3?.run_id ?? 'not recorded')}).${below ? ` On that computable bound, ${short(ru!.recipe)} would have been picked; what a bug-free search would have picked is unknowable.` : ''} The test above is a valid test of ${short(win)}’s fresh pool, not of the search’s choice.</p>`,
+    `<p><strong class="outcome">The search’s choice of ${short(win)} is not established.</strong> A resume bug in the generator, found by the independent review after these results (DV3 in v2/DEVIATIONS_v2.md), redrew one of the ${isNum(slots) ? `${words(slots)} ` : ''}slots in ${short(win)}’s search batch. With the lost attempt in its place, its search score falls from ${fmt(bug.recorded_score, 3)} to ${fmt(bug.score_with_lost_first_attempt, 3)}${ru ? `, ${below ? 'below' : 'still above'} the runner-up, ${esc(recipeName(ru.recipe))}, at ${fmt(ru.score, 3)}` : ''} (run ${rid(v2?.dv3?.dv3?.run_id ?? 'not recorded')}).${below ? ` On that computable bound, ${short(ru!.recipe)} would have been picked; what a bug-free search would have picked is unknowable.` : ''} The test above is a valid test of ${short(win)}’s fresh pool, not of the search’s choice.</p>`,
   );
   const X = x?.pools?.X13;
   const xc = x?.tests?.X13_vs_C;
@@ -928,7 +928,7 @@ function dv3Text(v2: V2Data | null): string {
     const holds = xc.label === 'supported' && allRobust && x.activity_floor_met !== false;
     const nX = isNum(X.n_slots) ? X.n_slots : isNum(X.n_valid) ? X.n_valid : null;
     out.push(
-      `<p>Exploratory, declared in DV3 before it was generated: a fresh ${nX ? `${words(nX)}-bot ` : ''}pool from ${x.recipe ? short(x.recipe) : 'the runner-up'} (X13, the hollow row marked exploratory in the chart) behaved like ${fmt(X.neff_w, 1)} on the same held-out tapes${C && isNum(C.neff_w) ? `, against ${fmt(C.neff_w, 1)} for C` : ''}. X13 minus C, ${signed(xc.point, 2)} (95% CI ${ciRaw(xc.ci95)}), ${esc(xc.label ?? 'label missing')}${robust.length ? `, ${allRobust ? 'and under both robustness checks' : `with ${robust.filter((t) => t.label === 'supported').length} of ${robust.length} robustness checks supported`}` : ''} (run ${esc(x.run_id ?? 'not recorded')}). X13 minus W, ${xw && isNum(xw.point) ? `${signed(xw.point, 2)} (95% CI ${ciRaw(xw.ci95)})` : 'not available'}${isNum(gap) ? `, small next to the ${fmt(gap, 2)} between W and W2, two draws of the same recipe` : ''}. ${holds ? 'So the conclusion does not depend on which of the two leading critic recipes was picked.' : 'So the conclusion may depend on which recipe was picked.'}</p>`,
+      `<p>Exploratory, declared in DV3 before it was generated: a fresh ${nX ? `${words(nX)}-bot ` : ''}pool from ${x.recipe ? short(x.recipe) : 'the runner-up'} (X13, the hollow row marked exploratory in the chart) behaved like ${fmt(X.neff_w, 1)} on the same held-out tapes${C && isNum(C.neff_w) ? `, against ${fmt(C.neff_w, 1)} for C` : ''}. X13 minus C, ${signed(xc.point, 2)} (95% CI ${ciRaw(xc.ci95)}), ${esc(xc.label ?? 'label missing')}${robust.length ? `, ${allRobust ? 'and under both robustness checks' : `with ${robust.filter((t) => t.label === 'supported').length} of ${robust.length} robustness checks supported`}` : ''} (run ${rid(x.run_id ?? 'not recorded')}). X13 minus W, ${xw && isNum(xw.point) ? `${signed(xw.point, 2)} (95% CI ${ciRaw(xw.ci95)})` : 'not available'}${isNum(gap) ? `, small next to the ${fmt(gap, 2)} between W and W2, two draws of the same recipe` : ''}. ${holds ? 'So the conclusion does not depend on which of the two leading critic recipes was picked.' : 'So the conclusion may depend on which recipe was picked.'}</p>`,
     );
   }
   return out.join('');
@@ -1045,7 +1045,7 @@ function differentBlock(sec: HTMLElement, v2: V2Data | null, renders: (() => voi
 
   const w = document.createElement('div');
   w.className = 'result v2-diff';
-  w.innerHTML = `<div class="col"><h3 class="minor">What “different” means here${tagEnd(true)}</h3><p>Low correlation between bots can come from bots that read the market differently, or from trades that have little to do with prices. This check asks how much each active bot’s position changes after a price move, on the same held-out tapes, with the random traders as the floor: they never read prices, so whatever they score is chance.</p></div><div class="chart"></div><p class="cap">Hollow dot: median over the pool’s active bots of the absolute correlation between a bot’s position change over 10 steps and the mid-price move of the 10 steps before. Grey: Z, the random traders, the empirical noise floor. A bot counts as detectable if its correlation with the previous, same or next 10-step move exceeds 3/√n. Held-out tapes ${esc(fmtRange(nb.heldout_tapes))}. From ${dataLink('v2.json')} (noise_baseline.price_response), run ${esc(nb.run_id ?? 'not recorded')}.</p><div class="col v2-after"><p>${s.join(' ')}</p>${scan}</div>`;
+  w.innerHTML = `<div class="col"><h3 class="minor">What “different” means here${tagEnd(true)}</h3><p>Low correlation between bots can come from bots that read the market differently, or from trades that have little to do with prices. This check asks how much each active bot’s position changes after a price move, on the same held-out tapes, with the random traders as the floor: they never read prices, so whatever they score is chance.</p></div><div class="chart"></div><p class="cap">Hollow dot: median over the pool’s active bots of the absolute correlation between a bot’s position change over 10 steps and the mid-price move of the 10 steps before. Grey: Z, the random traders, the empirical noise floor. A bot counts as detectable if its correlation with the previous, same or next 10-step move exceeds 3/√n. Held-out tapes ${esc(fmtRange(nb.heldout_tapes))}. From ${dataLink('v2.json')} (noise_baseline.price_response), run ${rid(nb.run_id ?? 'not recorded')}.</p><div class="col v2-after"><p>${s.join(' ')}</p>${scan}</div>`;
   sec.appendChild(w);
   const host = w.querySelector<HTMLElement>('.chart')!;
   const max = Math.max(...rows.map((r) => r.point).filter(isNum), 0.05);
@@ -1108,11 +1108,11 @@ function exploreBlock(sec: HTMLElement, v2: V2Data | null, renders: (() => void)
   const o = v2?.final?.secondary?.overfitting_check;
   const nW = v2?.final?.pools?.W?.n_slots;
   if (o && isNum(o.winner_search_score) && isNum(o.W_heldout_score))
-    lead.push(`The pre-registered overfitting check is a different comparison: the search score, ${fmt(o.winner_search_score, 4)}${n ? ` (${n} bots)` : ''}, against the full ${isNum(nW) ? `${nW}-bot ` : ''}pool’s held-out score, ${fmt(o.W_heldout_score, 4)} (final.secondary, run ${esc(v2?.final?.run_id ?? RUN_FINAL)}). It is not the first-${firstCut(ex, 'W')?.n ?? '16'} cut drawn here, and because this score falls as a pool grows, part of that drop is pool size.`);
+    lead.push(`The pre-registered overfitting check is a different comparison: the search score, ${fmt(o.winner_search_score, 4)}${n ? ` (${n} bots)` : ''}, against the full ${isNum(nW) ? `${nW}-bot ` : ''}pool’s held-out score, ${fmt(o.W_heldout_score, 4)} (final.secondary, run ${rid(v2?.final?.run_id ?? RUN_FINAL)}). It is not the first-${firstCut(ex, 'W')?.n ?? '16'} cut drawn here, and because this score falls as a pool grows, part of that drop is pool size.`);
   const floor = isNum(ex.c_heldout_median_activity) ? ` Scored with the search formula; activity floor: the classic designs’ held-out median, ${fmt(ex.c_heldout_median_activity, 0)} steps.` : '';
   const wrap = document.createElement('div');
   wrap.className = 'result v2-explore';
-  wrap.innerHTML = `<div class="col"><h3 class="minor">The search score, re-checked on held-out tapes${tagEnd(true)}</h3>${lead.length ? `<p>${lead.join(' ')}</p>` : ''}</div><div class="chart"></div><p class="cap">Hollow dot: score S on the held-out tapes. Tick: the same bots’ score on the search tapes. For the classic designs the bar is the full range over the random subsets, not a confidence interval.${floor} From ${dataLink('v2.json')} (explore_search), run ${esc(ex.run_id ?? 'not recorded')}.</p>`;
+  wrap.innerHTML = `<div class="col"><h3 class="minor">The search score, re-checked on held-out tapes${tagEnd(true)}</h3>${lead.length ? `<p>${lead.join(' ')}</p>` : ''}</div><div class="chart"></div><p class="cap">Hollow dot: score S on the held-out tapes. Tick: the same bots’ score on the search tapes. For the classic designs the bar is the full range over the random subsets, not a confidence interval.${floor} From ${dataLink('v2.json')} (explore_search), run ${rid(ex.run_id ?? 'not recorded')}.</p>`;
   sec.appendChild(wrap);
   const host = wrap.querySelector<HTMLElement>('.chart')!;
   const max = Math.max(...rows.flatMap((x) => [x.point, x.ref, x.ci?.[1]]).filter(isNum), 0.1);
@@ -1166,7 +1166,7 @@ function closedLoop(sec: HTMLElement, f: Final, ctx: V2Context): void {
     const aW = b.aggregate?.W?.max_dev_mean;
     const aC = b.aggregate?.C?.max_dev_mean;
     const read = where === 'spans' ? 'The interval includes zero: no difference detected.' : where === 'below' ? 'W’s markets stayed closer to value than C’s.' : where === 'above' ? 'W’s markets moved further from value than C’s.' : '';
-    paras.push(`<p>On the ${esc(b.label ?? 'locked engine')} (run ${esc(b.run_id ?? locked[0])})${isNum(aW) && isNum(aC) ? `, W’s mean largest gap after the shock was ${pct(aW, 1)} against ${pct(aC, 1)} for C` : ''}: ${diffTxt(b)}. ${read}</p>`);
+    paras.push(`<p>On the ${esc(b.label ?? 'locked engine')} (run ${rid(b.run_id ?? locked[0])})${isNum(aW) && isNum(aC) ? `, W’s mean largest gap after the shock was ${pct(aW, 1)} against ${pct(aC, 1)} for C` : ''}: ${diffTxt(b)}. ${read}</p>`);
     const ex = excess(b);
     const x = extra(b, false);
     const s: string[] = [];
@@ -1178,7 +1178,7 @@ function closedLoop(sec: HTMLElement, f: Final, ctx: V2Context): void {
     const b = band[1]!;
     const ex = excess(b);
     const x = extra(b, !!locked);
-    paras.push(`<p>${tag()}. In the ${esc((b.label ?? 'band-only variant').replace(/\s*\(exploratory\)\s*/i, ''))}, with the market-maker anchor switched off (run ${esc(b.run_id ?? band[0])}): ${diffTxt(b)}${ex ? `; the shock’s own part ${ex.txt}` : ''}${x ? `; ${x}` : ''}.</p>`);
+    paras.push(`<p>${tag()}. In the ${esc((b.label ?? 'band-only variant').replace(/\s*\(exploratory\)\s*/i, ''))}, with the market-maker anchor switched off (run ${rid(b.run_id ?? band[0])}): ${diffTxt(b)}${ex ? `; the shock’s own part ${ex.txt}` : ''}${x ? `; ${x}` : ''}.</p>`);
   }
   const wW = locked?.[1]?.aggregate?.W?.shock_filled_mean;
   const wC = locked?.[1]?.aggregate?.C?.shock_filled_mean;
@@ -1199,7 +1199,7 @@ function closedLoop(sec: HTMLElement, f: Final, ctx: V2Context): void {
       const ex = keys.filter(isX);
       const rowsH = keys.filter((p) => !isX(p)).map((p) => row(p)).join('') + (ex.length ? `<tr class="cl-explo-head"><th scope="rowgroup" colspan="6">Exploratory addition</th></tr>${ex.map((p) => row(p, 'cl-explo')).join('')}` : '');
       const id = `cl-${k}`;
-      return `<p class="v2-table-title" id="${esc(id)}">${esc(cap1(b!.label ?? k))}, run ${esc(b!.run_id ?? k)}</p><div class="table-scroll"><table class="sens-table v2-table v2-cl-table" aria-labelledby="${esc(id)}"><thead><tr><th scope="col">Pool</th><th scope="col">Largest gap</th><th scope="col">Minus C, points (95% CI)</th><th scope="col">Shock’s own part</th><th scope="col">Shares filled</th><th scope="col">Recovery steps</th></tr></thead><tbody>${rowsH}</tbody></table></div>`;
+      return `<p class="v2-table-title" id="${esc(id)}">${esc(cap1(b!.label ?? k))}, run ${rid(b!.run_id ?? k)}</p><div class="table-scroll"><table class="sens-table v2-table v2-cl-table" aria-labelledby="${esc(id)}"><thead><tr><th scope="col">Pool</th><th scope="col">Largest gap</th><th scope="col">Minus C, points (95% CI)</th><th scope="col">Shock’s own part</th><th scope="col">Shares filled</th><th scope="col">Recovery steps</th></tr></thead><tbody>${rowsH}</tbody></table></div>`;
     })
     .join('');
   const ne = (b: CLBlock | undefined): string => {

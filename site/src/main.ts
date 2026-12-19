@@ -26,19 +26,18 @@ async function main(): Promise<void> {
   }
 
   // Replays, bots.json, explorer.json and mixer.json load lazily (critique round 2, SHOULD-11).
-  const [meta, personas, e1, e2, e3] = await Promise.all([
-    load<Meta>('meta'),
-    load<Personas>('personas'),
-    load<E1>('e1'),
-    load<E2>('e2'),
-    load<E3>('e3'),
-  ]);
+  // The hero reads meta, personas, e1 and e2 (preloaded in index.html); it is written before e3 is awaited, so the
+  // headline and dek do not wait on data the first screen does not show (sprint r2, Lighthouse LCP).
+  const e3p = load<E3>('e3');
+  const [meta, personas, e1, e2] = await Promise.all([load<Meta>('meta'), load<Personas>('personas'), load<E1>('e1'), load<E2>('e2')]);
+  setPrimaryCount(nPrimary(e1, e2));
+  initHero(personas, e1, e2, meta);
+  const e3 = await e3p;
   if (import.meta.env.DEV && meta && !meta.fix_comparison) {
     // Dev only (?mock=fix_comparison): lay out the before/after note before the aggregate writes it.
     const fc = await load<FixComparison>('fix_comparison');
     if (fc) meta.fix_comparison = fc;
   }
-  setPrimaryCount(nPrimary(e1, e2));
   const list = personas?.personas ?? [];
 
   const plainIds = (e1?.points ?? [])
@@ -46,7 +45,6 @@ async function main(): Promise<void> {
     .map((p) => p.id.replace(/^N\//, ''))
     .sort();
   initMade(personas, e3, meta, plainIds, e1, looShare(e2)?.bot ?? null);
-  initHero(personas, e1, e2, meta);
   initCrash((k) => load<Replay>(`replay_${k}`), e2, list);
   initResults(e1, e2, e3, list);
   whenNear(document.getElementById('results')!, () => {

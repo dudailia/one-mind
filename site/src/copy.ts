@@ -66,6 +66,11 @@ export function dateOnly(iso?: string): string | null {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
+/** A run ID that never breaks at its hyphens ("e1-" / "fix"), escaped. */
+export function rid(id: unknown): string {
+  return `<span class="nowrap">${esc(id)}</span>`;
+}
+
 /** Link to a data file as deployed next to the page (dist/data/<file>), so every caption can be checked. */
 export function dataLink(file: string): string {
   const m = /^([a-z0-9_]+\.json)(.*)$/i.exec(file);
@@ -77,7 +82,7 @@ export function dataLink(file: string): string {
  *  linked to the data file shipped with the page. */
 export function source(file: string, stamp: { run_id?: string; generated_at?: string } | null): string {
   if (!stamp) return `Source: site/data/${esc(file)} (not available yet).`;
-  const run = stamp.run_id ? `run ${esc(stamp.run_id)}` : 'run id missing';
+  const run = stamp.run_id ? `run ${rid(stamp.run_id)}` : 'run id missing';
   return `From ${dataLink(file)}, ${run}.`;
 }
 
@@ -256,15 +261,25 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
     // and the N pool's passive (maker) share is above one half; re-check it after the regeneration.
     const passive = e1.activity?.N?.passive_share;
     const most = isNum(big) && isNum(nN) && big > nN / 2 && isNum(passive) && passive > 0.5;
-    const run1 = e1.run_id ? `, run ${esc(e1.run_id)}` : '';
+    const run1 = e1.run_id ? `, run ${rid(e1.run_id)}` : '';
     const ciT = isCI(ci) ? `${ciText(ci, 2)}; ` : '';
     const closed = isNum(cl?.neff)
-      ? `, and ${fmt(cl!.neff!, 1)} when they trade with each other in one market${e2?.run_id ? ` (run ${esc(e2.run_id)})` : ''}`
+      ? `, and ${fmt(cl!.neff!, 1)} when they trade with each other in one market${e2?.run_id ? ` (run ${rid(e2.run_id)})` : ''}`
       : '';
     const pile = isNum(big) && big > 1
-      ? `${cap1(words(big))} of the ${nW} plain-prompt bots fall into one cluster that trades alike${cut ? ` (correlation ${cut} or more)` : ''}${most ? ', and most of the pool wrote the same passive market maker' : ''}. `
+      ? `${cap1(words(big))} of the ${nW} plain-prompt bots stand in one stack of bots that trade alike${most ? ', and most of the pool wrote the same passive market maker' : ''}. `
       : '';
-    const more = [`${pile}On fixed test tapes they count as ${fmt(neffN, 1)} independent minds of ${nN} (${ciT}pre-registered${run1})${closed}.`];
+    // Sprint r2 (critique item 3): the picture shows k stacks under a headline that says "about four". Say why the two
+    // counts differ: the stacks are one cut of an average-linkage tree (cut and linkage read from e1.embedding_method),
+    // N_eff is the participation ratio over every correlation.
+    const nStacks = new Set((e1.points ?? []).filter((p) => p.pool === 'N' && isNum(p.cluster)).map((p) => p.cluster)).size;
+    const linkage = /(\w+) linkage/.exec(e1.embedding_method ?? '')?.[1];
+    const how = linkage ? `${esc(linkage)}-linkage clustering` : 'clustering';
+    const why =
+      nStacks > 1 && cut
+        ? ` The figure’s ${words(nStacks)} stacks come from one cut: ${how} that merges bots while their average behavior correlation is ${esc(cut)} or more. The ${fmt(neffN, 1)} instead counts all the correlations at once (the participation ratio of the correlation matrix’s eigenvalues), so it need not equal the number of stacks.`
+        : '';
+    const more = [`${pile}On fixed test tapes they count as ${fmt(neffN, 1)} independent minds of ${nN} (${ciT}pre-registered${run1})${closed}.${why}`];
 
     // The persona caveat (owner's item 1): most persona bots barely trade. Kept in words under the figure now that
     // the figure no longer sorts persona badges by activity.
@@ -283,7 +298,7 @@ export function heroHeadline(nPersonas: number | null, e1: E1 | null, meta: Meta
     const w = e1.activity_robustness?.weighted;
     if (isNum(w?.P?.neff_w) && isNum(w?.N?.neff_w)) {
       const wc = isNum(w?.C?.neff_w) ? ` and ${fmt(w!.C!.neff_w!, 1)} for the classic hand-written designs` : '';
-      const runs = [e1.subsets?.run_id, e1.activity_robustness?.run_id].filter(Boolean).map((x) => esc(x)).join(' and ');
+      const runs = [e1.subsets?.run_id, e1.activity_robustness?.run_id].filter(Boolean).map((x) => rid(x)).join(' and ');
       cav += ` Counted by how often each bot trades, the persona bots are worth only ${fmt(w!.P!.neff_w!, 1)} minds, against ${fmt(w!.N!.neff_w!, 1)} for the plain-prompt bots${wc} (exploratory${runs ? `, runs ${runs}` : ''}).`;
     }
     more.push(cav);
@@ -528,7 +543,7 @@ export function h3PairCopy(e2: E2 | null, badgeOf: (id: string) => string): { se
     `Mean largest gap between price and fundamental value after the shock: persona-bot markets ${pct(P?.max_dev_mean, 2)}, classic-design markets ${pct(C?.max_dev_mean, 2)}. ` +
     `Persona minus classic: ${diffText(pc?.max_dev, 100, ' points')} on the largest gap (H3, ${ciScaled(v3?.ci95 ?? pc?.max_dev?.ci95, 100)}) and ${diffText(pc?.excess_max_dev, 100, ' points')} on the excess over the same seed without the shock (H3b, ${ciScaled(v3b?.ci95 ?? pc?.excess_max_dev?.ci95, 100)}).${surv}` +
     (oneBot && driver
-      ? ` Exploratory: once the shock emptied the bid side, ${esc(driver.badge)}’s deep bids became the best bid, and the quoted midpoint fell halfway to that one order; this simulator has no price band or reference price to stop it. ${esc(driver.badge)} owned the best bid at the peak in ${driver.seeds} of ${driver.n} persona markets${driver.run ? ` (run ${esc(driver.run)})` : ''}, and without it the difference disappears.`
+      ? ` Exploratory: once the shock emptied the bid side, ${esc(driver.badge)}’s deep bids became the best bid, and the quoted midpoint fell halfway to that one order; this simulator has no price band or reference price to stop it. ${esc(driver.badge)} owned the best bid at the peak in ${driver.seeds} of ${driver.n} persona markets${driver.run ? ` (run ${rid(driver.run)})` : ''}, and without it the difference disappears.`
       : '');
   return { sentence, lede, status: STATUS[v3?.outcome ?? ''] ?? 'supported' };
 }

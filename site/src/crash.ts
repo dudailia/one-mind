@@ -5,7 +5,7 @@
 
 import { scaleLinear } from 'd3-scale';
 import { botHref } from './badge';
-import { esc, fmt, missing, pct, source, words } from './copy';
+import { esc, fmt, missing, pct, source, words, rid } from './copy';
 import { isNum, whenNear, type E2, type Persona, type Pool, type Replay } from './data';
 
 type Market = Pool | 'none';
@@ -122,7 +122,7 @@ function buildCrash(
   const r0 = any?.r;
   const typical = r0?.selection && /median/i.test(r0.selection) && r0.pool === 'P';
   const which = r0 && isNum(r0.seed)
-    ? ` The replay shows seed ${r0.seed}${typical ? ', picked as the persona market with the median largest gap' : ''}${r0.replay_run_id ? ` (an exploratory replay, run ${esc(r0.replay_run_id)})` : ''}.`
+    ? ` The replay shows seed ${r0.seed}${typical ? ', picked as the persona market with the median largest gap' : ''}${r0.replay_run_id ? ` (an exploratory replay, run ${rid(r0.replay_run_id)})` : ''}.`
     : '';
   const seeds = isNum(e2?.n_seeds) ? ` The tests in Results use all ${words(e2!.n_seeds!)} seeds.` : '';
   intro.innerHTML = `<p>Every simulated market starts calm, with the same background liquidity. ${shockText} Only the active traders differ.${which}${seeds}</p>`;
@@ -723,7 +723,7 @@ function buildCrash(
       here = isNum(mine) ? `; ${who(hereOwner)}, as in this seed, in ${mine}` : '';
     }
     const sameSeed = hereOwner === topId ? ', as in this seed' : '';
-    const run = po!.run_id ? ` (exploratory, post-hoc, run ${esc(po!.run_id)})` : ' (exploratory, post-hoc)';
+    const run = po!.run_id ? ` (exploratory, post-hoc, run ${rid(po!.run_id)})` : ' (exploratory, post-hoc)';
     return `Across all ${words(n)} persona seeds, the best bid at the largest gap was ${who(topId)}’s in ${top.seeds}${sameSeed}${share}${here}${run}.`;
   }
 
@@ -740,7 +740,7 @@ function buildCrash(
         ? 'Badges are the active bots, each a link to its page: ringed, holding the best bid; underlined, selling (red inside the shock window).'
         : 'Under the order book: the bot holding the best bid (ringed) and the bots selling now; tap one to open its page.'
       : 'This market has no active bots, only the background liquidity.';
-    const run = r.replay_run_id ? `From replay_${esc(cur.pool)}.json, run ${esc(r.replay_run_id)} (exploratory replay of ${esc(r.run_id ?? 'the primary run')}).` : source(`replay_${esc(cur.pool)}.json`, r);
+    const run = r.replay_run_id ? `From replay_${esc(cur.pool)}.json, run ${rid(r.replay_run_id)} (exploratory replay of ${esc(r.run_id ?? 'the primary run')}).` : source(`replay_${esc(cur.pool)}.json`, r);
     const g = ghost();
     const ghostCap = g ? ` The thin blue line, drawn up to the playhead, is the classic-design market on the same seed (${source(`replay_C.json`, g.r).replace(/^From /, 'from ').replace(/\.$/, '')}).` : '';
     out('cap').innerHTML = `${MARKET_LABEL[cur.pool]} market${isNum(r.seed) ? `, seed ${r.seed}` : ''}. ${strip} In the book, “maker” is the background market maker; unlabelled levels belong to the background traders.${ghostCap} ${run}`;

@@ -401,7 +401,9 @@ export function load<T>(name: string): Promise<T | null> {
   if (!cache.has(name)) {
     cache.set(
       name,
-      fetch(url(name), { cache: 'no-cache' })
+      // Production uses the default cache mode so the <link rel="preload"> responses in index.html are reused
+      // (the host already revalidates the data files); the dev server always refetches.
+      fetch(url(name), import.meta.env.DEV ? { cache: 'no-cache' } : undefined)
         .then((r) => {
           if (!r.ok) return null;
           const type = r.headers.get('content-type') ?? '';

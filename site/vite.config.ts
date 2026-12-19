@@ -51,9 +51,30 @@ function absoluteOg(): Plugin {
   };
 }
 
+// Preloads the data files the hero reads, so they download in parallel with the script (sprint r2, Lighthouse LCP).
+// Injected after Vite's HTML processing, so the hrefs stay data/<file>.json, the exact URLs src/data.ts fetches
+// (written in index.html, Vite would bundle them as hashed assets and the preloads would go unused).
+// Numbers are still written by the script at load time; nothing from the data is put into the HTML here.
+const HERO_DATA = ['e1', 'personas', 'meta', 'e2'];
+function preloadHeroData(): Plugin {
+  return {
+    name: 'one-mind-preload-hero-data',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: () =>
+        HERO_DATA.map((f) => ({
+          tag: 'link',
+          attrs: { rel: 'preload', href: `./data/${f}.json`, as: 'fetch', crossorigin: '' },
+          injectTo: 'head' as const,
+        })),
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
   publicDir: 'public',
   build: { outDir: 'dist', emptyOutDir: true, target: 'es2020' },
-  plugins: [copyData(), absoluteOg()],
+  plugins: [copyData(), absoluteOg(), preloadHeroData()],
 });

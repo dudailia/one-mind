@@ -4,7 +4,7 @@
 // sell-shock result did not). Every number and every model name comes from site/data/stretch.json.
 // Twenty-bot pools are drawn in their own group: they compare only with the twenty-bot reference rows.
 
-import { dataLink, esc, fmt, signed, tagEnd, words } from './copy';
+import { dataLink, esc, fmt, signed, tagEnd, words, rid } from './copy';
 import { isCI, isNum, type CI } from './data';
 import { intervalChart, type Row } from './results';
 
@@ -138,10 +138,10 @@ export function renderStretch(host: HTMLElement, st: Stretch | null): void {
     .map((k) => `${zv[k]!.excluded_zero_variance}${isNum(zv[k]!.n_bots) ? ` of ${zv[k]!.n_bots}` : ''} ${zName[k] ?? esc(k)}`);
   const zNone = shown.filter((k) => zv[k] && zv[k]!.excluded_zero_variance === 0).length;
   const zeroNote = zParts.length ? ` Bots that never changed position are left out of each pool, as in the main persona pool: ${zParts.join(', ')}${zNone ? '; none in the other pools' : ''}.` : '';
-  const runs = st.source_runs ? Object.values(st.source_runs).filter(Boolean).map(esc).join(' and ') : '';
+  const runs = st.source_runs ? Object.values(st.source_runs).filter(Boolean).map(rid).join(' and ') : '';
   wrap.innerHTML = `<div class="col"><h3 class="minor">Does it replicate?${tagEnd(false).replace('exploratory', 'exploratory, not pre-registered')}</h3><p class="lede">${sents.join(' ')}</p></div>
     <div class="chart"></div><details class="g20-d" hidden><summary>Show the twenty-bot pools</summary><div class="chart g20-chart"></div></details>
-    <p class="cap">${introText} Hollow: new pools (exploratory). Tick: the pre-registered bots, for reference. Twenty-bot pools use persona cards 1 to 20 and compare only with the twenty-bot rows: minds per bot rise as a pool shrinks.${zeroNote}${quoted ? ` “Be original” rows add the sentence “${esc(quoted)}” to the prompt.` : ''}${repro} These pools do not replace the pre-registered results above. From ${dataLink('stretch.json')}${st.run_id ? `, run ${esc(st.run_id)}` : ''}${runs ? ` (source runs ${runs})` : ''}.</p>`;
+    <p class="cap">${introText} Hollow: new pools (exploratory). Tick: the pre-registered bots, for reference. Twenty-bot pools use persona cards 1 to 20 and compare only with the twenty-bot rows: minds per bot rise as a pool shrinks.${zeroNote}${quoted ? ` “Be original” rows add the sentence “${esc(quoted)}” to the prompt.` : ''}${repro} These pools do not replace the pre-registered results above. From ${dataLink('stretch.json')}${st.run_id ? `, run ${rid(st.run_id)}` : ''}${runs ? ` (source runs ${runs})` : ''}.</p>`;
   host.appendChild(wrap);
 
   const row = (label: string, p?: SPool): Row => ({

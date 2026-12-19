@@ -1,4 +1,46 @@
 /* ONE MIND. Tokens: see site/DESIGN_NOTES.md. */
+
+/* Self-hosted fonts (sprint r2), both SIL OFL 1.1 (licences in public/fonts). Latin subsets from Fontsource 5.3.1;
+   Newsreader is instanced at its default optical size (18) with fontTools to cut it from 132 KB to 37 KB. */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-o18-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-o18-italic.woff2') format('woff2');
+}
+/* Fallback faces with the web fonts' metrics (average advance and ascent measured with fontTools against Arial and
+   Georgia), so the swap barely moves a line. */
+@font-face {
+  font-family: 'Schibsted Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica');
+  size-adjust: 103.4%;
+  ascent-override: 94.5%;
+  descent-override: 24.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia');
+  size-adjust: 91.3%;
+  ascent-override: 80.5%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
 :root {
   --ground: #e4e8eb;
   --ink: #1b2733;
@@ -23,8 +65,8 @@
   --line-b: #3555a3; /* second bot in the compare view (cobalt jacket, 6.0:1 on Fog) */
   --diff: rgba(138, 150, 161, 0.22); /* lines found in only one of two compared bots */
 
-  --sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, system-ui, sans-serif;
-  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Schibsted Grotesk', 'Schibsted Fallback', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --serif: 'Newsreader', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --pad: clamp(20px, 5vw, 64px);
@@ -305,9 +347,19 @@ select option {
 
 /* ---------- hero ---------- */
 /* Sprint r1: a short two-sentence headline, a one-number dek, then one figure in one encoding: equal badges,
-   vertical stacks, one floor line under both pools. */
+   vertical stacks, one floor line under both pools. Sprint r2: the source line sits under the floor, the readout in the
+   plain side's empty corner (or under the figure, or per side on phones). */
 .hero {
   padding-top: clamp(28px, 4.2vw, 60px);
+}
+/* Until the data has written the hero, its contents are hidden and it holds a full screen, so nothing that is on
+   screen moves when the headline, dek and figure arrive (Lighthouse CLS was 0.63). Without JS the static text shows. */
+.js .hero:not(.ready) {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.js .hero:not(.ready) > * {
+  visibility: hidden;
 }
 
 .headline {
@@ -335,12 +387,13 @@ select option {
   line-height: 1.5;
   max-width: 58ch;
   margin: 0;
-  text-wrap: pretty;
+  text-wrap: balance; /* three short lines, no one-word last line */
 }
 @media (max-width: 640px) {
   .dek {
     font-size: 1.0625rem;
     line-height: 1.48;
+    text-wrap: pretty;
   }
 }
 
@@ -348,16 +401,18 @@ select option {
   max-width: none; /* the headline sets its own measure; the dek keeps 58ch */
 }
 
-/* The figure. Desktop: plain-prompt side left, persona side right, titles on one row, figures on the next, the
-   readout under both. Phones: plain-prompt side first (it is the headline), persona side under it. */
+/* The figure. Side by side: plain-prompt side left, persona side right, titles on one row, figures on the next, the
+   source line under both; the readout in the plain side's corner (.ro-inset) or under everything (.ro-below).
+   Phones: plain-prompt side, its source line and readout, then the persona side and its own readout. */
 .stacks {
   --fig-gap: clamp(36px, 5vw, 80px);
   margin: clamp(26px, 3.4vw, 44px) 0 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: 'hn hp' 'fn fp' 'ro ro';
+  grid-template-areas: 'hn hp' 'fn fp' 'src src' 'ro ro';
   column-gap: var(--fig-gap);
   row-gap: 10px;
+  position: relative;
 }
 #head-N {
   grid-area: hn;
@@ -371,24 +426,63 @@ select option {
 #fig-P {
   grid-area: fp;
 }
-.stacks .readout {
+.fig-src {
+  grid-area: src;
+  font: 400 0.875rem/1.45 var(--sans);
+  color: var(--ink-2);
+  margin: 2px 0 0;
+}
+.stacks #readout {
   grid-area: ro;
+}
+.stacks #readout-p {
+  display: none;
+}
+/* In the plain side's empty corner: right of the tallest stack, above the second one (position and size from JS,
+   which checks that the longest bot text fits). */
+.stacks.ro-inset #readout {
+  grid-area: fn;
+  align-self: start;
+  justify-self: start;
+  width: var(--ro-w);
+  margin: var(--ro-y) 0 0 var(--ro-x);
+  font-size: var(--ro-fs);
+  min-height: 0;
+  max-width: none;
+  z-index: 1;
+  transition: opacity 300ms ease-out;
+}
+/* While the forty separate badges stand where the corner readout goes, it waits; it arrives with the stacks. */
+.stacks.ro-inset.pre #readout {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
 }
 @media (max-width: 760px) {
   .stacks {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'hn' 'fn' 'hp' 'fp' 'ro';
+    grid-template-areas: 'hn' 'fn' 'src' 'ro' 'hp' 'fp' 'rp';
+  }
+  .stacks #readout-p {
+    display: block;
+    grid-area: rp;
   }
   #head-P {
-    margin-top: 14px;
+    margin-top: 18px;
   }
+}
+.readout.probe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
 }
 
 .side-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
   min-width: 0;
 }
 .side-title {
@@ -401,17 +495,34 @@ select option {
     font-size: 0.9375rem;
   }
 }
-.side-actions {
-  flex: none;
+/* Replay: a text button set on the title's baseline, right after the title (sprint r2). */
+.replay {
+  font: 500 0.9375rem/1.3 var(--sans);
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  padding: 3px 4px;
+  margin: -3px 0 -3px 0.35em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  white-space: nowrap;
+  vertical-align: baseline;
 }
-.btn.small {
-  min-height: 36px;
-  padding: 0.45em 0.85em;
-  font-size: 0.875rem;
+.replay:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 640px) {
+  .replay {
+    font-size: 0.875rem;
+  }
 }
 @media (pointer: coarse) {
-  .btn.small {
-    min-height: 44px;
+  .replay {
+    padding: 10px 6px;
+    margin: -10px 0 -10px 0.25em;
   }
 }
 
@@ -474,29 +585,24 @@ select option {
   fill: var(--ink-2);
 }
 
-.stack-count {
-  font: 600 15px var(--sans);
-  fill: var(--ink);
-}
+/* One label style for the whole figure (sprint r2): "24 alike", "alone", "3 alike", "never traded". */
 .stack-note {
-  font: 400 13px var(--sans);
+  font: 500 14px var(--sans);
   fill: var(--ink-2);
 }
 @media (max-width: 640px) {
-  .stack-count {
-    font-size: 13.5px;
-  }
   .stack-note {
-    font-size: 11.5px;
+    font-size: 12.5px;
   }
 }
 
 .readout {
   font-size: 1rem;
-  line-height: 1.5;
-  margin: 14px 0 0;
+  line-height: 1.45;
+  margin: 6px 0 0;
+  scroll-margin-bottom: 16px;
   max-width: 72ch;
-  min-height: 4.5em;
+  min-height: 5.8em;
 }
 .readout b {
   font-family: var(--sans);
@@ -510,11 +616,16 @@ select option {
   display: block;
   color: var(--ink-2);
   font-family: var(--sans);
-  font-size: 0.9375rem;
+  font-size: 0.9375em;
   margin-top: 2px;
 }
+/* The link on its own line, clear of the line above, so its focus ring does not cover text (critique r1 item 8). */
+.readout .go {
+  display: block;
+  margin-top: 6px;
+}
 .readout .link {
-  font: 600 0.9375rem var(--sans);
+  font: 600 0.9375em var(--sans);
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 0.18em;
@@ -523,7 +634,7 @@ select option {
 
 /* Below the fold: the numbers that left the first screen, with run IDs, then the caption. */
 .hero-more {
-  margin-top: 18px;
+  margin-top: 28px;
 }
 .hero-more p {
   max-width: var(--measure);
@@ -582,7 +693,7 @@ select option {
 .persona-card .card-badge svg {
   display: block;
 }
-.persona-card h4 {
+.persona-card h3 {
   font-size: 1.25rem;
   line-height: 1.3;
   font-weight: 600;
@@ -625,7 +736,7 @@ select option {
   margin-top: 16px;
 }
 
-.code-pane h4 {
+.code-pane h3 {
   font-family: var(--sans);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -1196,7 +1307,7 @@ h3 .tag {
   text-decoration: none;
   border-radius: 3px;
 }
-.twin-pair a.one span {
+.twin-pair a.one > span {
   display: block;
   font-family: var(--sans);
   font-size: 0.875rem;
@@ -1204,7 +1315,7 @@ h3 .tag {
   color: var(--ink-2);
   margin: 6px 0 0;
 }
-.twin-pair a.one:hover span {
+.twin-pair a.one:hover > span {
   color: var(--ink);
   text-decoration: underline;
 }

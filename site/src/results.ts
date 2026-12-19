@@ -4,7 +4,7 @@
 
 import { scaleLinear } from 'd3-scale';
 import { botHref } from './badge';
-import { bonf, esc, fmt, h1Copy, h2Copy, h3PairCopy, looBots, looTiers, missing, pct, POOL_NAME, signed, source, stretches, tag, tagEnd, words, type ResultCopy } from './copy';
+import { bonf, esc, fmt, h1Copy, h2Copy, h3PairCopy, looBots, looTiers, missing, pct, POOL_NAME, signed, source, stretches, tag, tagEnd, words, type ResultCopy, rid } from './copy';
 import { isCI, isNum, type CI, type Diff, type E1, type E2, type E3, type Persona } from './data';
 
 export interface Row {
@@ -367,7 +367,7 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
     const tiers = looTiers(e2, (id) => esc(badgeOf(id)));
     const named = tiers ? `${tiers.charAt(0).toUpperCase()}${tiers.slice(1)} (badge rows in the chart below); ` : '';
     parts.push(
-      `We re-ran the ${nSeeds}persona markets ${words(vals.length)} times, each time without one persona bot${r?.run_id ? ` (run ${esc(r.run_id)})` : ''}. ${named}${rest}.${movers.length > 1 ? ' The effects are not additive.' : ''}`,
+      `We re-ran the ${nSeeds}persona markets ${words(vals.length)} times, each time without one persona bot${r?.run_id ? ` (run ${rid(r.run_id)})` : ''}. ${named}${rest}.${movers.length > 1 ? ' The effects are not additive.' : ''}`,
     );
   }
   // Steps above 5% (MUST-3): median and mean, both from the data.
@@ -407,7 +407,7 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
   const mnv = pv(rc?.mean);
   if (m5v !== null || mnv !== null)
     capParts.push(
-      `On spike-robust measures the difference is smaller: ${[m5v !== null ? `${signed(m5v * 100, 2)} points on the largest 5-step median gap` : '', mnv !== null ? `${signed(mnv * 100, 2)} averaged over the window` : ''].filter(Boolean).join(' and ')} (exploratory; e2.json robustness${r?.run_id ? `, run ${esc(r.run_id)}` : ''}).`,
+      `On spike-robust measures the difference is smaller: ${[m5v !== null ? `${signed(m5v * 100, 2)} points on the largest 5-step median gap` : '', mnv !== null ? `${signed(mnv * 100, 2)} averaged over the window` : ''].filter(Boolean).join(' and ')} (exploratory; e2.json robustness${r?.run_id ? `, run ${rid(r.run_id)}` : ''}).`,
     );
   const explo = parts.length ? `<p class="lede h3-explo">${tag()}. ${parts.join(' ')}</p>` : '';
   wrap.innerHTML = `<div class="col"><h3>${esc(pair.sentence)}</h3><p class="lede">${pair.lede}</p>${explo}</div>`;
@@ -416,7 +416,7 @@ function crashBlock(body: HTMLElement, e2: E2 | null, personas: Persona[], rende
   const diff = document.createElement('div');
   diff.className = 'chart';
   wrap.appendChild(diff);
-  const runs = [r?.run_id, e2!.diagnostics?.run_id].filter(Boolean).map((x) => esc(x)).join(' and ');
+  const runs = [r?.run_id, e2!.diagnostics?.run_id].filter(Boolean).map((x) => rid(x)).join(' and ');
   const nPer = e2!.closed_loop_neff?.pools?.P?.n_bots;
   wrap.insertAdjacentHTML(
     'beforeend',

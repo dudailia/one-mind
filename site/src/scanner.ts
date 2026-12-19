@@ -10,7 +10,7 @@
 
 import { scaleLinear } from 'd3-scale';
 import { badgeSvg, botHref } from './badge';
-import { cap1, dataLink, esc, fmt, footDate, signed, words } from './copy';
+import { cap1, dataLink, esc, fmt, footDate, signed, words, rid } from './copy';
 import { isNum, load, type Meta, type Persona } from './data';
 import type { V2Data } from './v2';
 
@@ -188,7 +188,7 @@ export async function renderScanner(el: HTMLElement, key: string | null, ctx: Sc
       </div>
     </div>
     <p class="cap scan-models">${modelsLine(bots, ctx.meta, v2)}</p>
-    <p class="cap">From ${dataLink('scanner.json')}, run ${esc(data.run_id ?? 'not recorded')}; scan tapes ${esc(rangeText(data.scan_tapes))}. A research prototype for this simulator: not a test, not pre-registered.</p>
+    <p class="cap">From ${dataLink('scanner.json')}, run ${rid(data.run_id ?? 'not recorded')}; scan tapes ${esc(rangeText(data.scan_tapes))}. A research prototype for this simulator: not a test, not pre-registered.</p>
   </div>`;
 
   const pick = el.querySelector<HTMLElement>('.scan-pick')!;
@@ -274,7 +274,7 @@ function archiveLine(d: Scanner, v2: V2Data | null): string {
   const when = d.built_at
     ? `built ${esc(d.built_at.slice(0, 10))}${d.git_head ? ` at commit ${esc(d.git_head)}` : ''}`
     : 'a provisional archive with no build date or commit recorded';
-  return `Archive run ${esc(d.run_id ?? 'not recorded')}, ${when}.${holds}${notYet}${finalNote}`;
+  return `Archive run ${rid(d.run_id ?? 'not recorded')}, ${when}.${holds}${notYet}${finalNote}`;
 }
 
 function modelsLine(bots: ScanBot[], meta: Meta | null, v2: V2Data | null): string {
