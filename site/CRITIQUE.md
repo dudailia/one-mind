@@ -4,6 +4,142 @@ Newest round on top. Standard: `/DESIGN.md`. Honesty standard: `/CLAUDE.md` and 
 
 ---
 
+## Sprint round 2, 19 December 2026: commit a5c08d5 (readout in the chart, run ID under the floor, five stacks explained, self-hosted fonts)
+
+Scope: the story page's first screen and the paragraphs and caption under the figure, the load sequence, the readout on hover and tap, failure and slow-network states, `public/og.png`, and a regression glance at `#v2` and `#scanner` (the `rid()` change touched every page). Build: `npm run build` (JS 90.3 KB gz, CSS 8.3 KB gz, check-dist passes), served with `vite preview` on port 4440, shot in Chromium and Firefox. I skipped WebKit (the lead covers it). Viewport shots are in `site/screenshots/critique-sprint-2/`:
+- `hero-{1440,1024,768,390,360}-{light,dark}-fold.png`, `hero-firefox-{1440,390}-*`
+- `load-{1440,390}-{0150..2600}ms.png`: frames by wall clock after navigation. The names are the real times (within 5 ms).
+- `readout-hover-1440x820-*`, `readout-tap-{plain,persona}-390x664-*`, `readout-longest-{1440x820,1280x720,1100x800,1024x768}.png`. For the last set I hovered all 80 badges and kept the tallest readout.
+- `focus-{1440,390}-tab{1..5}.png`, `replay-1440-{350,750}ms.png`, `reduced-1440-light-fold.png`
+- `slow3g-390-{1500,3000,4500}ms.png`, `nojs-script-fails-1440-{1500,4700}ms.png`, `data-fails-e1-1440-5000ms.png`
+- `below-*`, `below2-*`, `v2-*`, `scanner-*`, `og-550.png`
+
+Checks:
+- **Overflow:** none. scrollWidth equals the viewport width at every width, on the story page, `#v2` and `#scanner`, including 360.
+- **Console:** 0 errors or warnings in Chromium and Firefox. The only one is the request I aborted on purpose in the data-failure test.
+- **Layout shift:** CLS is 0 to 0.009 at all five widths, and 0.0016 or 0 under throttling.
+- **`rid()` regression:** none.
+  - No literal `<span` or `nowrap` text in innerText, aria-label, title or alt on any page.
+  - No `.nowrap` run ID pushes past the right edge at 360.
+  - "e1-subsets-fix" and "e1-activity" are whole at 1440 and 360 (`below2-360-dark.png`).
+- **Numbers:** unchanged and traceable.
+  - `e1.points`: N stacks 24/10/4/1/1. P has two 2+ stacks (3 and 2) plus the 3 zero-variance bots, drawn as "never traded".
+  - N neff 3.629, CI 3.537 to 3.727. P 27.85 of 37 included. e2-fix. The source line says e1-fix.
+- **Readout fit:** the longest of the 80 readouts clears the 10-stack by 17 to 26 px at 1024, 1100, 1280 and 1440. Nothing is clipped (scrollHeight equals clientHeight).
+- **Contrast (AA):** every text style passes.
+  - Light: ink on Fog 12.3:1; `--ink-2` (source line, Replay, readout stats, caption, dashed letters) 5.07:1.
+  - Dark: 12.6:1 and 5.15:1.
+- **Reduced motion:** crossfade, and `document.getAnimations()` is 0.
+- **OG:** `og:image` and `og:url` are absolute; `og:title` equals the headline. At 550 px wide, "24 alike" and the headline read (`og-550.png`).
+
+### The one memorable thing
+It is the same thing as round 1, and it is now cleaner: a tall grey tower of 24 badges standing on one floor line next to a field of colored badges that mostly stand alone.
+- **At 1440: lands in one glance** (`hero-1440-light-fold.png`).
+  - The 24-stack (y 374 to 693) is exactly as tall as the persona field, and both sides share one label style.
+  - The load sequence is the best part of the page now. It opens as two matching 8×5 grids, one grey and one colored (`load-1440-0150ms.png`). That says "same request, forty times" with no words. Then the grey grid falls into five stacks by about 1.9 s.
+  - Before, the grey grid looked like the result. Now it reads as a deliberate "before" that mirrors the persona side.
+- **At 390: still half-lands** (`hero-390-light-fold.png`).
+  - The plain side is a strong first screen.
+  - The persona side starts at y 752, below the source line and a pre-filled N01 readout. Only a single row of persona badges peeks above an 844 px fold, and its first badge wears a selection ring. The comparison is never on one phone screen.
+
+### What still looks generic
+1. **The selection ring is drawn on load, and it is the keyboard focus ring.**
+   - N01 is outlined at every width on load. At 390 both N01 and PZK are outlined (`hero-390-light-fold.png`). PZK sits at the fold edge, where it reads as a stray focus artefact.
+   - The ring is pixel-identical to the focus ring. Tabbing to N01 changes nothing on screen (`hero-1440-light-fold.png` against `focus-1440-tab3.png`).
+   - The lead's observation is confirmed. It is by design (the ring marks the bot the readout describes), but it reads as a bug and it costs the one focus stop its visible change.
+2. **The readout is a profile card with five type treatments in five lines** (`readout-hover-1440x820-light.png`, `readout-longest-1024x768.png`): bold sans ID, roman serif persona, italic serif quote, grey sans stats, underlined sans link.
+   - The plain-prompt version mixes a serif sentence and a grey sans sentence for two clauses that belong together ("Written from the same request…" / "It stands in a stack of 24…").
+3. **A persona bot's readout appears under the plain side's title.**
+   - Hover LTZ (x 790) and its biography appears at x 240 to 680, in the corner under "The same request, forty times" (`readout-hover-1440x820-light.png`).
+   - It is the only empty space on the figure, so I accept the placement, but the ring is the only thing tying them together. That is one more reason the ring must mean "selected by you", not "decoration on load".
+4. **Phones: the readout talks before the picture does.**
+   - On phones the pre-filled readout ("N01 … It stands in a stack of 24 bots that trade alike") is on screen while forty separate badges still stand in a grid (`load-390-0150ms.png` to `load-390-1000ms.png`). At 1440 the inset readout correctly waits for the stacks (`.ro-inset.pre`); the split layout does not.
+   - The two readouts also push the persona pool about 130 px further down the page.
+5. **The plain side is still a sorted bar chart** (`hero-1440-light-fold.png`, `hero-360-dark-fold.png`). The back badges show as a ladder of white strips every 13 px, a filing-cabinet texture, and only the front badge reads as a badge. The brief asks for this encoding, so I treat it as polish and do not demand it in the last round.
+6. **The paragraph under the figure got heavier** (`below-1440-light.png`, `below-360-light.png`).
+   - The honest five-stacks sentence is welded onto the first paragraph, which is now 9 lines at 1440 and 15 lines at 360, with "(the participation ratio of the correlation matrix's eigenvalues)" in parentheses.
+   - It is correct and it answers my round-1 question, but it is a memo again.
+7. **The caption has the focus-ring collision that the readout link had in round 1.** Tab to "e1.json" in the caption and its ring covers the descenders of "in this simulator" on the line above (`focus-1440-arrow.png`; 13 px text, tight leading).
+8. **Focus order runs against the visual order at 1440.** The order is Replay → N01 → PZK → "e1.json" in the source line (y 734) → back up to the readout's "Open PZK's page" (y 497). The DOM has `#fig-src` before `#readout`, but the inset readout is drawn 240 px above the source line.
+9. **The failure states are a blank screen, then a hollow shell or an untrue sentence.** The lead asked about this.
+   - **Normal connection:** the 100svh placeholder costs nothing visible. The hero is ready before 150 ms locally, and at about 1.3 s with a throttled 4G-like profile and 4× CPU, where the LCP lands at the same moment.
+   - **Slow 3G** (400 kbit/s, 400 ms RTT, 4× CPU): first paint at 1.8 s is an empty Fog screen. It stays empty until the data lands, about 4.5 s (`slow3g-390-1500ms.png`, `slow3g-390-3000ms.png`, `slow3g-390-4500ms.png`). That is about 3 s of nothing.
+   - **Script failure:** 4 s of blank, then the fallback reveals the static shell (`nojs-script-fails-1440-4700ms.png`): "One model, many personas.", two figure titles over empty space ("The same request, again and again"), and bare section heads.
+   - **Data failure** (e1.json does not load): the dek says the result "is not measured yet: experiment E1 has not written its results" (`data-fails-e1-1440-5000ms.png`). That is a false statement about the study whenever the file simply failed to download. This is an honesty item, not polish.
+   - Mild and accepted: with data arriving after the 4 s timer (2G), the stale "One model, many personas." would flash before the real headline replaces it.
+10. **Fonts:** self-hosting works; the italic and roman Newsreader both render in Chromium and Firefox. Pinning optical size 18 is fine at the 18 to 20 px body and dek. In the 14 px readout at 1024 it looks a little spindly but stays legible (`readout-longest-1024x768.png`). No action.
+11. **Smaller.**
+    - At 768 the readout sits under the source line, so the provenance line separates the readout from the figure it explains (`hero-768-light-fold.png`).
+    - The persona title wraps to two lines there.
+    - "claude-opus-5-5" breaks at its hyphen on `#v2` at 1440 ("claude-opus-" / "5-5", `v2-1440-light.png`), the same defect `rid()` fixed for run IDs.
+    - "simulator." is a one-word last line of the source line at 390 and 360.
+
+### What to remove
+1. **Remove the pre-filled readouts on phones** (the split layout, below about 760 px): N01 under the plain side and PZK under the persona floor, along with their two rings.
+   - On a phone, show a readout only after a tap.
+   - This lifts the persona field about 130 px toward the first screen and ends the "stands in a stack of 24" sentence that appears before any stack exists.
+   - Keep the pre-filled inset readout at 1024 and wider, where it fills an empty corner and waits for the stacks.
+2. **Remove the selection ring on load at every width.** The ring appears only on hover, focus or tap. The inset readout already names N01, the front badge of the tallest stack. A ring that nobody asked for is decoration, and it hides the focus change.
+3. **Remove the readout's grey sans stats style.** Set the persona line, the quote and the stats as one serif paragraph in ink, with the quote italic. Keep the bold ID and the link. That takes it from five type treatments to three.
+
+### Round 1 items
+Must fix:
+1. **Readout visible where the user looks: landed.**
+   - Inset at 1024 and wider (top y 374 at 1440×820, 309 at 1024×768).
+   - Under the figure at 768.
+   - Per side on phones, and a tap scrolls the readout into view (`readout-tap-plain-390x664-light.png`, `readout-tap-persona-390x664-light.png`).
+   - The cost is the spatial mismatch for persona readouts (generic 3).
+2. **Run ID within reach of the first-screen number: landed.** "From e1.json, run e1-fix (pre-registered). In this simulator." sits directly under the floor: y 743 at 1440, about 575 at 390, on the first screen in both.
+3. **Five stacks against "about four": landed.**
+   - The sentence is accurate: average linkage on 1 − corr cut at 0.5, matching `e1.embedding_method`; the participation ratio counts all correlations.
+   - It made paragraph 1 heavy (generic 6).
+4. **Collapse sooner: landed.** The static grid shows from first paint to about 0.7 s, the stacks settle by about 1.9 s, and the count labels fade in with the last badges (`load-1440-1400ms.png`). The mid-collapse frame is a brief pile of overlapping labels (`load-1440-1000ms.png`); that is acceptable for 0.4 s.
+5. **Replay at 768 and on the baseline: landed.** It is an underlined text button after the plain title, at 768 too, with a 26 px tall box at 1440.
+6. **Persona dead band and orphan row: landed.** Eight columns give four full rows of 8, with one even row gap. The floor row holds the 3-stack, the 2-stack and the three never-traded badges. `og.png` matches.
+7. **Run IDs whole: landed** on every page checked. It is not extended to the model name (generic 11).
+8. **Readout link focus ring: landed in the readout.** The same collision is back in the caption (generic 7).
+9. **One label style: landed.** Every figure label is the same style: "24 alike", "alone", "3 alike", "never traded".
+
+Removals:
+1. **Instruction line: landed.** The legend moved to the caption.
+2. **Dead band: landed.**
+3. **Replay's border box: landed.**
+
+### Must fix next round
+This is the last design round. There are no layout breaks at any width, so honesty comes first, then accessibility, then the phone screen, then polish.
+1. **Make the missing-data copy true.** When `e1.json` (or any results file) does not load, the dek must not say "is not measured yet: experiment E1 has not written its results" (`src/copy.ts`, the no-data dek and `missing()`). Say what is known: "The results file did not load. The study's numbers are in the paper and the repository," with those two links. Give the static `index.html` shell the same sentence in place of the bare figure titles, so the 4 s script-failure fallback shows something useful instead of "The same request, again and again" over empty space.
+2. **Separate selection from focus.** Draw no ring on load (remove 2). The ring follows hover, focus and tap, so tabbing to N01 visibly changes the screen. Check with `focus-1440-tab3`.
+3. **Phones: no pre-filled readouts** (remove 1). Re-shoot `hero-390-light-fold.png` and confirm at least three persona rows are above an 844 px fold.
+4. **Focus order matches the picture at 1440.** Put `#readout` before `#fig-src` in the DOM (the grid places them), so Tab goes from the persona badges to the readout's link and then to the source line.
+5. **Caption link focus ring:** give the caption line-height 1.6, or set `outline-offset: 1px` with a 2 px ring that clears the line above. Re-shoot the caption focus at 1440.
+6. **One serif paragraph in the readout** (remove 3).
+7. **Split the five-stacks explanation out of paragraph 1** into its own two-sentence paragraph directly after it. Cut the parenthesis to "(the participation ratio)". The method page can carry "of the correlation matrix's eigenvalues".
+8. **Polish, only if time remains:**
+   - wrap the model name the way `rid()` wraps run IDs;
+   - at 768, put the readout above the source line.
+
+### Quality floor (this round)
+| Item | Result |
+|---|---|
+| Responsive to 360 px, no horizontal overflow (story, `#v2`, `#scanner`) | pass |
+| Layout breaks at 1440 / 1024 / 768 / 390 / 360, light and dark, Chromium and Firefox | pass (none found) |
+| Visible keyboard focus | partial: the skip link, Replay, links and persona badges change visibly; N01 does not, because its ring is drawn on load (Must fix 2); the caption link ring collides (Must fix 5) |
+| Keyboard path skip → Replay → plain badges → persona badges → links | pass; order against the visual at 1440 (Must fix 4) |
+| `prefers-reduced-motion`: crossfade, 0 animations | pass |
+| One orchestrated motion, nothing ambient | pass |
+| Contrast AA, light and dark | pass (lowest 5.07:1) |
+| Light and dark | pass |
+| Console errors (Chromium, Firefox) | pass (0) |
+| CLS | pass (≤ 0.009) |
+| Every number from `site/data`, run ID on the first screen | pass |
+| Failure and slow states | fail: about 3 s blank on slow 3G is acceptable; the untrue "not measured yet" and the hollow 4 s fallback are not (Must fix 1) |
+| "In this simulator", model and date near the headline | pass |
+| No uppercase outside badges (only file names and the FLSH ticker), no eyebrows, no "→", no highlighted word | pass |
+| Signal red used decoratively | pass (none in the hero) |
+| OG image legible at 550 px, absolute URLs | pass |
+
+---
+
 ## Sprint round 1, 19 December 2026: commit c55f8c5 (hero rebuilt as one encoding)
 
 Scope: the story page's first screen (headline, dek, the two badge pools, readout, Replay), the two paragraphs and caption under the figure, and `public/og.png`. I built `dist/` (JS 89.3 KB gz, check-dist passes), served it with `vite preview` on port 4420, and shot it in Chromium with the Playwright MCP and small scripts. WebKit evidence is the lead's `screenshots/sprint-r1/webkit/`. My viewport shots are in `site/screenshots/critique-sprint-1/`:

@@ -36,7 +36,7 @@ for (const s of spec) {
         if (m.type() === 'error' || m.type() === 'warning') errors.push(`${m.type()}: ${m.text()}`);
       });
       page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-      await page.goto(base + s.path, { waitUntil: 'networkidle' });
+      await page.goto(base + s.path, { waitUntil: 'networkidle', timeout: 90000 });
       await page.waitForTimeout(s.wait ?? 600);
       if (s.scrollTo) {
         await page.locator(s.scrollTo).first().scrollIntoViewIfNeeded();
