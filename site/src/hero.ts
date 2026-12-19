@@ -95,6 +95,12 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
   const silentIds = new Set<string>(e1?.activity?.P?.zero_variance_bots ?? []);
   const activity = e1?.activity?.P?.frac_active_bins ?? null;
   const unit = stretches(e1?.bin_size);
+  // A lone bot is one that average linkage did not merge at the cut. That bounds its AVERAGE correlation with
+  // every stack, not each pairwise one (SPQ/P40 correlates 0.577 with P39 yet stands alone: critique sprint 3).
+  const cutCorr = /corr\s*([0-9.]+)/.exec(e1?.embedding_method ?? '')?.[1];
+  const loneText = cutCorr
+    ? `It joins no stack: its average correlation with each stack is below ${cutCorr}.`
+    : 'It joins no stack at the clustering cut used here.';
 
   const pItems: Item[] = (personas ?? []).map((p) => {
     const key = `P/${p.id}`;
@@ -463,7 +469,7 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
 
   function ariaFor(s: Side, d: Item): string {
     const n = s.stackOf.get(d.key) ?? 1;
-    const where = d.silent ? 'never traded' : n > 1 ? `one of ${n} that trade alike` : 'trades like no other bot in its pool';
+    const where = d.silent ? 'never traded' : n > 1 ? `one of ${n} that trade alike` : 'in no stack';
     return d.persona ? `${d.label}: ${d.persona.archetype ?? 'persona'}; ${where}` : `${d.label}: plain-prompt bot, no persona; ${where}`;
   }
 
@@ -504,7 +510,7 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
       : n && n > 1
         ? `It stands in a stack of ${n} bots that trade alike.`
         : n === 1
-          ? 'No other bot in its pool trades like it.'
+          ? loneText
           : '';
     const go = (name: string): string => `<span class="go"><a class="link" href="${botHref(it.key)}">Open ${esc(name)}’s page</a></span>`;
     if (it.persona) {
@@ -529,6 +535,15 @@ export function initHero(personasDoc: Personas | null, e1: E1 | null, e2: E2 | n
     } else if (!activeSide && s.pool === 'N') activeSide = s;
     s.active = i;
     s.badges?.attr('tabindex', (_, k) => (k === i ? 0 : -1));
+    // Phones: one readout open at a time. A reader's pick on one side closes the other side's readout
+    // (critique sprint 3, a11y 1: two readouts were open after tapping both sides).
+    if (!quiet && mode === 'split') {
+      for (const o of sides) {
+        if (o === s || !o.picked) continue;
+        o.picked = false;
+        (o.pool === 'P' ? roP : roN).innerHTML = '';
+      }
+    }
     for (const o of sides) o.badges?.classed('active', (_, k) => k === o.active && o.picked && (mode === 'split' || o === activeSide));
     const target = mode === 'split' && s.pool === 'P' ? roP : roN;
     target.innerHTML = readoutHtml(s, i);

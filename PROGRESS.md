@@ -1,6 +1,27 @@
 # ONE MIND — progress log
 
-## READ THIS FIRST (updated 2026-12-17; keep current)
+## READ THIS FIRST (updated 2026-12-19; keep current)
+**Latest (owner request 2026-12-19): design upgrade sprint of the live site, three designer → critic rounds, done.**
+The repository is on GitHub (private, `dudailia/one-mind`); the site is live at https://one-mind-lac.vercel.app and redeploys
+when the owner pushes main. No number changed (rendered number sets on /, #v2, #scanner, bot pages compared before/after:
+identical except the hero CI 3.54–3.73 now printed under the figure; `make numbers`, `check_v2_copy.py` pass).
+- Hero: one encoding (equal badges, one floor; plain pool as stacks 24/10/4/1/1, persona pool with its 3- and 2-stacks);
+  data-gated headline "Ask an AI for a trading bot forty times. You get about four." (printed only when N_eff and both CI
+  bounds round to the same integer); one number (3.6) on the first screen, source line with run e1-fix under the floor;
+  sentence explaining five stacks (one clustering cut) vs 3.6 (all correlations); collapse is the only motion
+  (reduced motion: crossfade); "bins" gone from copy; OG image redrawn as the same picture (absolute og:image/og:url).
+- Lone-bot readout now says what the cut guarantees ("its average correlation with each stack is below 0.5"): SPQ/P40
+  correlates 0.577 with P39 yet stands alone under average linkage (critique sprint 3).
+- Engineering: self-hosted fonts (OFL), per-route data loading, CLS 0 everywhere; axe WCAG 2.1 AA 0 violations
+  (5 routes × 2 widths × light/dark/reduced); keyboard reaches all controls with visible focus; Lighthouse behind gzip:
+  / 98/100/100/100 mobile, #v2 96, #scanner 91 (desktop 100 on all); no overflow or console errors at 1440/1024/768/390/360
+  in Chromium, Firefox and WebKit (WebKit only via the Playwright Docker image: native WebKit segfaults on macOS 26).
+- Records: `site/CRITIQUE.md` (Sprint rounds 1–3, final with open issues), `site/DESIGN_NOTES.md` (Sprint rounds 1–3,
+  Lighthouse table), screenshots `site/screenshots/sprint-before/` vs `site/screenshots/sprint-after/` (same names,
+  three engines), plus `sprint-r1..r3/`, `critique-sprint-1..3/`.
+- Open, owner's call (see CRITIQUE.md "Sprint round 3 (final)"): persona side reads as diverse on the first screen while
+  the activity caveat is below the fold; "Ask an AI" generalizes one model; data-fails state draws never-traded bots solid.
+- Owner actions left: `git push` (Vercel redeploys), make the repo public (repo/paper links 404 for strangers until then), post.
 **Latest (owner request 2026-12-17, exploratory, run `noise-baseline`, commit 2449fd1): how close is W to pure noise?**
 40 random traders that never read prices, each matched to one W bot's activity and trade sizes (`v2/scripts/noise_baseline.py`),
 replayed on the 30 held-out tapes and scored like W: N_eff_w **39.01** (ceiling 39.11). W 25.47 = **65%** of noise (W2 83%,

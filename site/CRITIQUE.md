@@ -4,6 +4,195 @@ Newest round on top. Standard: `/DESIGN.md`. Honesty standard: `/CLAUDE.md` and 
 
 ---
 
+## Sprint round 3 (final), 19 December 2026: commit e0e459a (true missing-data copy, selection apart from focus, per-route data)
+
+This is the last round of the time-box. No design round follows, so this entry records where the design stands and what the owner should know before publishing. Anything under "Open issues" is **not fixed in this sprint**.
+
+Scope: the story page's first screen and the paragraphs under it; load, Replay and the reduced-motion crossfade; readout on hover, focus and tap; the data-fails and script-fails states; `public/og.png`; and a regression pass over `#v2` and `#scanner`.
+
+Build and shots:
+- Build: `npm run build` (JS 91.1 KB gz, CSS 8.3 KB gz, check-dist passes). Served with `vite preview` on port 4450.
+- Shot in Chromium and Firefox with `scripts/shoot-hero.mjs` plus a scratch script. I skipped WebKit; the designer's WebKit shots are in `screenshots/sprint-r3/`.
+- Viewport PNGs are in `site/screenshots/critique-sprint-3/`:
+  - `hero-{1440,1024,768,390,360}-{light,dark}-fold.png` and `hero-firefox-{1440,390}-*`
+  - `load-{1440,390}-{0300..2400}ms.png` (real wall-clock times, within 6 ms), `replay-{1440,390}-{250,700}ms.png`
+  - `reduced-load-1440-*`, `reduced-replay-1440-200ms.png`, `reduced-1440-light-fold.png`
+  - `readout-hover-1440x820-*`, `readout-tap-{plain,persona}-390x664-*`
+  - `focus-1440-tab{1..6}.png`, `focus-caption-1440-light.png`
+  - `data-fails-e1-{1440,390}-light.png`, `script-fails-1440-light.png`
+  - `below-{1440,360}-{1,2}.png`, `v2-*`, `scanner-*`
+  - `og-550.png`, `og-300.png`: the share image scaled to LinkedIn feed and small-thumbnail widths
+
+Checks:
+- **Overflow:** none. scrollWidth equals the viewport width on the story page, `#v2` and `#scanner` at 1440, 1024, 768, 390 and 360.
+- **Console:** 0 errors or warnings in Chromium and Firefox on all three routes. The only failures are the requests I aborted on purpose.
+- **CLS:** 0 at all five widths, 0 under throttling (desktop and 4×-CPU mobile), and 0 on `/#v2`, `/#scanner` and `/#bot/P/P01`. Throttled first-screen readiness is about 1.25 s on desktop and 1.37 s on mobile.
+- **Per-route data:** `#v2` fetches e1, meta, personas, e2 and v2 only; bots.json, the replays, e3 and stretch are not requested. `#scanner` adds scanner.json. Bot pages add explorer.json and bots.json.
+- **Contrast (AA):**
+  - Light: ink on Fog 12.31:1; `--ink-2` (Replay, source line, caption, figure labels, dashed letters) 5.07:1.
+  - Dark: 12.61:1 and 5.15:1.
+  - Every text style on the first screen and the caption passes.
+- **Reduced motion:** a crossfade (`reduced-load-1440-0600ms.png`), and `document.getAnimations()` is 0, also after Replay.
+- **Keyboard:** every stop shows a ring. Tab order: skip link, Replay, N01, PZK, "Open PZK's page", e1.json, then the caption links.
+- **Copy rules:** "bins" is gone from the rendered text. There is no "→" on any button; the five arrows are in before → after prose in Method. There is no " · " string and no monospace outside code. Uppercase appears only in badges, FLSH and the file names PREREGISTRATION and DEVIATIONS. Signal red is not used in the hero.
+- **Numbers:**
+  - N stacks are 24/10/4/1/1. N neff is 3.629 (CI 3.537 to 3.727, shown as 3.54 to 3.73). P is 27.85 of 37 included. Activity-weighted: 5.354 / 3.566 / 6.750. e2-fix gives 6.4.
+  - The 3-stack (P16, P24, P39) and the 2-stack (P25, P33) match `e1.points`. Every pair inside them correlates at 0.509 or more.
+  - One readout sentence is not supported by the data; see Open issues, honesty 1.
+- **OG:** `og:image` and `og:url` are absolute (`https://one-mind-lac.vercel.app/og.png`), and `og:title` equals the headline. `dist/og.png` is byte-identical to `public/og.png`. At 300 px wide the headline still reads (`og-300.png`).
+- **Not re-run by me:** Lighthouse (the designer's table in `DESIGN_NOTES.md` reports 91 to 100 on every route and preset) and axe.
+
+### The one memorable thing
+**A tall grey tower of 24 identical badges, standing on the same floor line as a field of colored persona badges that mostly stand alone. At load, forty separate grey badges fall into that tower.** The pit badge is the one device, and the sprint finally made it carry the argument instead of decorating it.
+- **1440, 1024 and 768: lands in one glance** (`hero-1440-light-fold.png`, `hero-1024-dark-fold.png`, `hero-768-light-fold.png`).
+  - Both sides use one badge size (55×38 at 1440), one stack offset, one floor and one label style.
+  - The 24-tower is exactly as tall as the persona field, and it is on the left, read first.
+  - The opening frame is two matching 8×5 grids, one grey and one colored (`load-1440-0300ms.png`). That says "same request, forty times" before a word is read. By about 1.3 s the grey grid has fallen into five stacks (`load-1440-1300ms.png`).
+- **390 and 360: lands for the plain side, half-lands for the comparison** (`hero-390-light-fold.png`, `hero-360-dark-fold.png`).
+  - The tower is the first screen, with no readout in the way.
+  - Three persona rows stand above an 844 px fold (measured), up from one row in round 2.
+  - The persona floor row (its two stacks and the three never-traded badges) is still below the fold, so a phone never shows both floors at once. That is the cost of stacking the sides, and I accept it.
+
+### What still looks generic
+1. **The persona field is an even 8×4 grid of keycaps with wide gaps between rows** (`hero-1440-light-fold.png`: 38 px badges on a 70 px row pitch).
+   - The gap is solved so that the field matches the tower's height. That is clever, but the result reads as a keyboard or an emoji picker, not as forty traders.
+   - It also carries no information beyond "not stacked". The before version at least grouped the personas by how much they traded (`sprint-before/hero-chromium-1440-light-fold.png`). That signal is gone from the first screen, and it matters for honesty (Open issues, honesty 2).
+2. **The plain side's back badges still read as a filing-cabinet ladder.** White strips every 13 px, and only the front badge reads as a badge (`hero-1440-dark-fold.png`, `hero-360-dark-fold.png`). The brief asks for this encoding; it is polish, and it is unchanged.
+3. **Below the fold is still a memo** (`below-1440-1.png`, `below-360-1.png`).
+   - Three serif paragraphs with a parenthesis in almost every sentence.
+   - Then a 13 px grey caption that repeats the legend ("grey badges have no persona, dashed ones never traded") and the run IDs the paragraphs already carry.
+   - "How they were made" opens with one 9-line paragraph holding five statistics.
+4. **A persona's readout still appears under the plain side's title** at 1024 and wider. Hover LTZ (x 790) and its biography is printed at x 240 to 680 (`readout-hover-1440x820-light.png`, `focus-1440-tab4.png`). The ring now ties the two together, and only when the reader asked. It is acceptable, not good.
+5. **`#v2` opens with the opposite of the hero's discipline** (`v2-1440-light-fold.png`, `v2-390-dark-fold.png`).
+   - Two lead paragraphs hold about sixteen numbers (25.5, 6.8, 39.0, 65%, 34 of 40, 1 of 40, 49%, 2.00% against 1.99%, 2000, 1104 against 1478, 271 against 174) before any figure.
+   - The interval chart has a 25-line grey caption beside it (`v2-1440-light-scroll1.png`).
+   - Nothing changed here in the sprint; it is not a regression, but a stranger arriving from "Read part 2" meets a wall.
+6. **`#scanner` is a standard dashboard sidebar:** a select, a search input and two text tabs over a ranked list (`scanner-1440-light-fold.png`). It works and stays quiet. Only the badge next to the bot name keeps the identity.
+7. **Failure states are true now, but bare.**
+   - When e1.json fails, the left half is 300 px of empty Fog with a left-ruled callout box, the one blockquote-style "note" on the site (`data-fails-e1-1440-light.png`).
+   - When the script fails, the shell is a stale headline over four bare section heads (`script-fails-1440-light.png`).
+
+### What to remove
+These are recommendations for after the sprint; none was applied.
+1. **Remove the grey caption under the three paragraphs** ("Each badge is one bot in this simulator; grey badges have no persona, dashed ones never traded. Also from e1.json, runs e1-subsets-fix, e1-activity; e2.json, run e2-fix. Badges from personas.json. Every bot has its own page.").
+   - It is the second provenance line for one figure.
+   - Its legend repeats the side titles and the "never traded" label, and its run IDs are already inline in the paragraphs.
+   - Move its three file links (e2.json, personas.json, "Every bot has its own page") into the source line under the floor. That line would read: "From e1.json, run e1-fix (pre-registered); e2.json; personas.json. In this simulator."
+2. **Remove the second lead paragraph from `#v2`'s first screen** (the price-response and crash-test numbers). Put it under the crash-test figure it describes. That leaves the Part 2 first screen with one paragraph and one headline number, the same discipline the owner asked for on Part 1.
+3. **Remove the left-ruled callout box in the data-fails state.** Set "The plain-prompt bots did not load (site/data/e1.json)." as a plain line in `--ink-2` at the top of the empty side. The callout is the only boxed note on the site.
+
+### Round 2 items
+Must fix:
+1. **Missing-data copy is true: landed.**
+   - The dek reads "The results file did not load, so this page cannot show the measurement. The study's numbers are in the paper (PDF) and the repository." (`data-fails-e1-1440-light.png`).
+   - The source line says the file did not load.
+   - The script-fails shell says "The figure did not load" with the same two links (`script-fails-1440-light.png`).
+   - Residue: in the data-fails state the never-traded personas are drawn as traded (Open issues, honesty 4), and the shell headline is stale (layout 4).
+2. **Selection is not focus: landed.** 0 rings on load, 1 after the third Tab (`focus-1440-tab3.png`).
+3. **Phones: no pre-filled readouts: landed.** The readout is empty until a tap, and three persona rows stand above the 844 px fold (`hero-390-light-fold.png`).
+4. **Focus order matches the picture: landed.** Skip link, Replay, N01, PZK, "Open PZK's page", then e1.json in the source line (`focus-1440-tab1..6.png`).
+5. **Caption link ring: landed.** The ring clears the line above (`focus-caption-1440-light.png`).
+6. **One serif paragraph in the readout: landed.** Bold ID, one ink paragraph with the quote in italic, then the link (`readout-hover-1440x820-light.png`).
+7. **Five stacks split out: landed.** It is a two-sentence paragraph of its own, with "(the participation ratio)" (`below-1440-1.png`).
+8. **Polish: partly.**
+   - The model name no longer breaks at its hyphens (`v2-1440-light-fold.png`, line 5).
+   - At 768 the readout sits above the source line.
+   - But the 768 readout ends on a one-word line, "alike." (`hero-768-light-fold.png`).
+
+Removals:
+1. **Pre-filled readouts on phones: landed.**
+2. **Selection ring on load: landed** at every width.
+3. **The readout's grey sans stats style: landed.** Five type treatments became three.
+
+### Owner's seven items, before → after
+1. **One encoding: landed.**
+   - Before: persona badges in three activity groups with "bins" sub-labels, next to slanted grey shapes at a different scale (`sprint-before/hero-chromium-1440-light-fold.png`).
+   - After: one badge size, one stack offset and one floor for both sides (`critique-sprint-3/hero-1440-light-fold.png`).
+   - On phones the sides stack vertically, each with its own floor (`sprint-before/hero-chromium-390-light-fold.png` → `critique-sprint-3/hero-390-light-fold.png`).
+2. **Plain side as the punchline: landed.**
+   - Before: a slanted grey parallelogram about 110 px tall, on the right, with about 70 px of empty space above it and 100 px below (`sprint-before/hero-chromium-1440-light-fold.png`).
+   - After: a vertical, countable tower of 24 badges, 319 px tall and exactly the persona field's height, on the left and read first (`critique-sprint-3/hero-1440-light-fold.png`).
+3. **One motion, with a crossfade under reduced motion: landed.**
+   - Before: slanted piles and a "Show them unsorted" button (`sprint-before/hero-chromium-1440-light-fold.png`). There is no before motion capture.
+   - After: forty separate badges fall into five stacks by about 1.3 s (`critique-sprint-3/load-1440-0300ms.png` → `load-1440-1300ms.png`). Replay repeats it (`replay-1440-250ms.png`).
+   - Reduced motion gives a crossfade with 0 animations (`reduced-load-1440-0600ms.png`). There is no other ambient motion.
+4. **Short headline written from the data: landed.**
+   - Before: "Without a persona, forty AI-written trading bots behaved like four to six minds in this simulator." (three lines, `sprint-before/hero-chromium-1440-light-fold.png`).
+   - After: "Ask an AI for a trading bot forty times. You get about four." It is gated in code on the rounded CI. The model, "December 2026" and "In this simulator" are in the subhead (`critique-sprint-3/hero-1440-light-fold.png`). Wording caveat: Open issues, honesty 3.
+5. **One number on the first screen: landed.**
+   - Before: the dek carried 24, 0.5, 3.6, 40 and 6.4, plus "pre-registered" (`sprint-before/hero-chromium-1440-light-fold.png`).
+   - After: the dek carries only 3.6. The stack counts are figure labels, and 24, the CI, 6.4 and the run detail are below the fold (`critique-sprint-3/hero-1440-light-fold.png`, `below-1440-1.png`).
+6. **Bugs: landed.**
+   - The stray pill is not in the designer's WebKit shots (`sprint-r3/hero-webkit-1440-light-fold.png`) or in mine.
+   - The clipped panel is gone: the readout sits inside the chart and shows in full (`sprint-before/hero-webkit-1440-light-fold.png` → `critique-sprint-3/readout-hover-1440x820-light.png`).
+   - The floating outlined "Show them unsorted" button became an underlined "Replay" on the plain side's title line (`critique-sprint-3/hero-1440-light-fold.png`).
+   - "bins" ("Trade in half the bins or more") appears 0 times in the rendered text.
+7. **OG image legible as a LinkedIn thumbnail: landed.**
+   - Same picture, with the new headline.
+   - At 550 px, "24 alike" and the stacks read. At 300 px the headline still reads, and "In this simulator", the model and the date sit in the footer line (`critique-sprint-3/og-550.png`, `og-300.png`).
+   - There is no "before" OG in `sprint-before/`; the nearest earlier capture is `sprint-r1/og-550.png`.
+
+### Open issues for the owner (not fixed in this sprint)
+Honesty first:
+1. **One readout sentence is false by the site's own definition.**
+   - SPQ (P40) stands alone, and its readout says "No other bot in its pool trades like it." (aria-label: "trades like no other bot in its pool").
+   - In `e1.json` `corr_P`, SPQ correlates **0.577** with PNZ (P39), which is above the 0.5 that the page calls "trade alike". Average linkage left SPQ out of the VGQ stack because its mean correlation with P16, P24 and P39 is 0.45.
+   - The copy is in `src/hero.ts` lines 466 and 507. Say what the cut says, e.g. "It joins no stack at the 0.5 cut."
+   - I could not check N09 and N24 ("alone"), because e1.json has no N correlation matrix. The same wording applies to them.
+2. **The first screen shows the persona side as more diverse than the study's own follow-up finds.**
+   - Thirty-two colored badges standing alone read as thirty-two independent traders.
+   - The caveat sits two paragraphs below the fold: the median persona bot changed position in only 5% of ten-step stretches, and activity-weighted the personas are worth 5.4 minds against 3.6.
+   - The pre-registered result (P more diverse than N, H2 contradicted) does back the picture, so it is not false. But a LinkedIn reader will take away "personas fix it", and the exploratory analysis undercuts that.
+   - The before version encoded activity; this one does not. Cheapest fix: one data-written clause in the persona title, e.g. "…a different trader persona; most rarely trade."
+3. **"Ask an AI"** generalizes one model in one month to "an AI". The subhead, og:description and the OG footer all name claude-opus-5-5, December 2026 and the simulator, so it is defensible. It is the owner's own wording; publish it knowingly.
+4. **Data-fails state: GVQ, RTQ and TBZ (P10, P28, P29, never traded) are drawn as solid persona badges standing alone**, because "never traded" comes from e1.json. In that state the figure implies they traded (`data-fails-e1-1440-light.png`). Draw persona bots with a null cluster as dashed, or drop the persona stacks when e1.json fails.
+5. **Near-duplicate numbers across pages.**
+   - The story page says "5.4 minds, against 3.6" (e1 test tapes).
+   - `#v2`'s chart says "P, persona bots (part 1) 5.3 of 8.8" and "N 3.5 of 39.5" (v2 held-out tapes).
+   - Both are sourced, and the difference is explained only in the caption. Expect the question in an interview.
+
+Accessibility:
+1. **Phones show two readouts at once:** tapping a persona badge after a plain one leaves the plain readout open (`readout-tap-persona-390x664-dark.png`, top).
+2. **Not tested:** forced-colors / Windows High Contrast. The badge focus ring is drawn in SVG with CSS `outline: none`, so check that it survives forced colors.
+
+Layout:
+1. **Phones never show both floors on one screen** (`hero-390-light-fold.png`). Accepted.
+2. **A persona's readout appears under the plain side's title** at 1024+ (`readout-hover-1440x820-light.png`).
+3. **At 768:**
+   - the readout's last line is the single word "alike." (`hero-768-light-fold.png`);
+   - persona badges are 36×25 px, with letters about 9 px tall.
+4. **Script-fails shell:** the stale headline "One model, many personas." sits over bare section heads (`script-fails-1440-light.png`). The sentence is true; the page is hollow.
+5. **`#v2`'s number-packed first screen and 25-line caption:** see What still looks generic 5.
+
+Polish:
+1. **The ladder texture** on stacked back badges.
+2. **The scanner shows the VGQ badge for P16 written by Sonnet** ("VGQ P16 (persona, Sonnet)", `scanner-1440-light-fold.png`), while on the story page VGQ is the Opus bot. The badge belongs to the persona card, not the bot. One line of copy would prevent the confusion.
+3. **The mid-collapse frame at about 1.0 s** is a heap of overlapping labels (`load-1440-1000ms.png`). Acceptable for that half-second.
+
+### Quality floor (final)
+| Item | Result |
+|---|---|
+| Responsive to 360 px, no horizontal overflow (story, `#v2`, `#scanner`) | pass |
+| Layout breaks at 1440 / 1024 / 768 / 390 / 360, light and dark, Chromium and Firefox | pass (none) |
+| Visible keyboard focus on every stop, ring only when chosen | pass |
+| Keyboard order follows the picture | pass |
+| `prefers-reduced-motion`: crossfade, 0 animations | pass |
+| One orchestrated motion, nothing ambient | pass |
+| Contrast AA, light and dark | pass (lowest 5.07:1) |
+| Light and dark via `prefers-color-scheme` | pass |
+| Console errors (Chromium, Firefox) | pass (0) |
+| CLS (story and sub-pages, throttled and not) | pass (0) |
+| Every number from `site/data`, run ID on the first screen | pass |
+| Every sentence true to the data | **fail**: the SPQ readout (Open issues, honesty 1) |
+| Failure states say only true things | pass, apart from the never-traded badges drawn solid (honesty 4) |
+| "In this simulator", model and date near the headline | pass (in the subhead) |
+| No uppercase outside badges, no eyebrows, no "→" on buttons, no highlighted word, no monospace labels | pass |
+| Signal red used decoratively | pass (none) |
+| OG image legible at 550 and 300 px, absolute URLs | pass |
+| Initial JS ≤ 200 KB gz | pass (91.1 KB) |
+
+---
+
 ## Sprint round 2, 19 December 2026: commit a5c08d5 (readout in the chart, run ID under the floor, five stacks explained, self-hosted fonts)
 
 Scope: the story page's first screen and the paragraphs and caption under the figure, the load sequence, the readout on hover and tap, failure and slow-network states, `public/og.png`, and a regression glance at `#v2` and `#scanner` (the `rid()` change touched every page). Build: `npm run build` (JS 90.3 KB gz, CSS 8.3 KB gz, check-dist passes), served with `vite preview` on port 4440, shot in Chromium and Firefox. I skipped WebKit (the lead covers it). Viewport shots are in `site/screenshots/critique-sprint-2/`:
