@@ -10,6 +10,7 @@ import { footDate, looShare, nPrimary, setPrimaryCount } from './copy';
 import type { ExplorerContext, Route } from './explorer';
 import { storyOutcome } from './outcome';
 import type { V2Data } from './v2';
+import type { V3Data } from './v3';
 
 async function main(): Promise<void> {
   // The script has started: the inline 4 s fallback in index.html no longer reveals the static shell; the hero shows once
@@ -99,19 +100,33 @@ async function initStory(ctx: ExplorerContext, personas: Personas | null): Promi
       });
     });
   }
+  // Part 3 entry: one line generated from v3.json; the heading asks the question and the line answers it.
+  const part3 = document.getElementById('part-3');
+  if (part3) {
+    whenNear(part3, () => {
+      void Promise.all([load<V3Data>('v3'), import('./v3')]).then(([v3, mod]) => {
+        const el = document.getElementById('part3-status');
+        if (!el || !v3) return;
+        el.innerHTML = mod.v3Line(v3);
+        el.classList.add('v2-outcome');
+        el.hidden = false;
+      });
+    });
+  }
 }
 
 // ---------------------------------------------------------------- hash routes for the bot explorer
 // #bots, #bot/P/P07, #compare/P/P25/P/P33, #mixer (the exploratory market mixer, its own page since
 // iteration 6). Anything else is the story page (and may be a section anchor).
 
-type AnyRoute = Route | { kind: 'mixer' } | { kind: 'v2' } | { kind: 'scanner'; key: string | null };
+type AnyRoute = Route | { kind: 'mixer' } | { kind: 'v2' } | { kind: 'v3' } | { kind: 'scanner'; key: string | null };
 
 function parse(hash: string): AnyRoute | null {
   const h = decodeURIComponent(hash.replace(/^#/, ''));
   if (h === 'bots') return { kind: 'bots' };
   if (h === 'mixer') return { kind: 'mixer' };
   if (h === 'v2') return { kind: 'v2' };
+  if (h === 'v3') return { kind: 'v3' };
   if (h === 'scanner') return { kind: 'scanner', key: null };
   const sc = /^scanner\/([A-Za-z0-9_-]+\/[A-Za-z0-9_-]+)$/.exec(h);
   if (sc) return { kind: 'scanner', key: sc[1] };
@@ -134,6 +149,7 @@ function initRouter(ctx: ExplorerContext, story: () => Promise<void>): void {
   let explorerMod: Promise<typeof import('./explorer')> | null = null;
   let mixerMod: Promise<typeof import('./mixer')> | null = null;
   let v2Mod: Promise<typeof import('./v2')> | null = null;
+  let v3Mod: Promise<typeof import('./v3')> | null = null;
   let scanMod: Promise<typeof import('./scanner')> | null = null;
 
   const go = async (): Promise<void> => {
@@ -176,6 +192,11 @@ function initRouter(ctx: ExplorerContext, story: () => Promise<void>): void {
       const vm = await v2Mod;
       ex.innerHTML = '';
       await vm.renderV2Page(ex, { personas: ctx.personas, e1: ctx.e1, e2: ctx.e2, meta: ctx.meta });
+    } else if (r.kind === 'v3') {
+      if (!v3Mod) v3Mod = import('./v3');
+      const v3m = await v3Mod;
+      ex.innerHTML = '';
+      await v3m.renderV3Page(ex);
     } else if (r.kind === 'mixer') {
       if (!mixerMod) mixerMod = import('./mixer');
       const mm = await mixerMod;

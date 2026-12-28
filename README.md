@@ -105,6 +105,34 @@ Pre-registered in `v2/PREREGISTRATION_v2.md`; every number is in `v2/results/agg
 
 Details: `docs/paper_addendum_v2.md`, `v2/README.md`, `reviews/phase-21.md`, the site's Part 2 and scanner pages.
 
+## Part 3: a newer model, still one mind, and closer to it
+Does a newer model still write one trader? We sent part 1's requests, byte for byte, to `claude-opus-5-6` and scored its
+bots on the same market tapes with the same code. It is an **exploratory** replication: the design, the measures and the
+rule for the answer were committed in `v3/DECLARATION.md` before the first call. Every number is in
+`v3/results/aggregate/tables_v3.md` (runs `e1-opus56`, `opus56`).
+
+| effective number of minds | plain request, Opus 5.5 | plain request, Opus 5.6 | personas, Opus 5.5 | personas, Opus 5.6 | classic designs |
+|---|---|---|---|---|---|
+| by count | 3.6 of 40 | **2.1** [2.07, 2.17] of 40 | 27.9 of 37 | 30.8 of 39 | 14.6 of 40 |
+| weighted by how often each bot trades | 3.6 | **2.1** [2.06, 2.15] | 5.4 | 6.8 | 6.7 |
+| median correlation of trades with the previous price move (random traders: 0.007) | 0.174 | 0.347 | 0.053 | 0.070 | 0.182 |
+
+- **The plain request: still one mind.** By the declared rule (below the classic designs on both measures) the answer is
+  yes. Of the 40 new bots, 39 stand in one stack of bots that trade alike. The new pool is *less* diverse than Opus 5.5's
+  on both measures, and a random split of the same 80 bots almost never differs this much (relabeling p < 0.001).
+- **A related trader, written more uniformly.** A new bot correlates with Opus 5.5's bots at 0.48 on average, as Opus 5.5's
+  bots do with each other (0.49). The new bots are closer still to one another (0.67).
+- **Not random trading.** All 40 new bots' trades line up detectably with price moves, about twice as strongly as Opus 5.5's.
+  Part of that comes with being a market maker: 98.9% of their volume is passive, and price moves fill resting quotes. The
+  random traders send only market orders, so they do not measure that part.
+- **Personas: no clear change** from Opus 5.5 on either measure. By the declared rule the persona bots are not one mind: far
+  above the classic designs by count, about the same when weighted by trading (6.8 and 6.7).
+- Caveats: one draw of 40 bots per request; the Claude Code version that ran the sessions also changed (2.1.348 to
+  2.1.358; v1 did not log its version, it was read from the owner's session files), so the difference is between model plus harness; the crash test was not repeated; profit was not measured. Two
+  deviations are logged in `v3/DEVIATIONS_v3.md`.
+- 88 of at most 100 calls were used, and every output reported `claude-opus-5-6`. Eight were automatic second attempts after
+  a bot broke a sandbox rule (7 plain, 1 persona); all 80 bots then passed.
+
 ## What is in the repository
 | Path | What |
 |---|---|
@@ -116,6 +144,7 @@ Details: `docs/paper_addendum_v2.md`, `v2/README.md`, `reviews/phase-21.md`, the
 | `bots/P`, `bots/N` | Validated generated bots, byte-identical to the code in the raw output (`scripts/verify_bots.py` proves it) |
 | `bots/P2`, `PS`, `PH`, `A1`–`A3` | Exploratory stretch pools: replication, other models, prompt ablations (`bots/PF`: 3 bots requested from Fable but served by Opus, retired) |
 | `bots/C` | 40 classic-design bots, 8 literature designs × 5 parameter settings, coded by the author (`scripts/make_pool_c.py`) |
+| `v3/` | Part 3: declaration, generator, raw outputs, bots, scores for `claude-opus-5-6` |
 | `onemind/` | Simulator: order book, market, sandbox, open-loop tapes, metrics |
 | `experiments/*.yaml` | Experiment configurations |
 | `scripts/` | Generation, experiments, analysis, aggregation |

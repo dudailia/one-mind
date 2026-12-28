@@ -61,6 +61,7 @@ const startData = `(function () {
   if (!window.fetch) return;
   var h = decodeURIComponent(location.hash), f = ['e1', 'personas', 'meta', 'e2'];
   if (h === '#v2') f.push('v2');
+  else if (h === '#v3') f.push('v3');
   else if (/^#scanner(\\/|$)/.test(h)) f.push('scanner', 'v2');
   else if (/^#(bots$|bot\\/|compare(\\/|$))/.test(h)) f.push('explorer', 'bots');
   var p = (window.__omData = {});

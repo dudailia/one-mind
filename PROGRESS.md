@@ -9,12 +9,17 @@ repository's). The OG image carries the page's persona title ("most rarely trade
 word. Logged-out link check: every site and repository link opens; SSRN (2), IEEE and IMF citations refuse automated clients.
 **Owner action left for Part 1: post it.**
 
-**Part 3 in progress (exploratory): does claude-opus-5-6 still think as one mind?** Design and reading rules:
-`v3/DECLARATION.md`, committed before any call. Cap 100 calls. Pick up:
-1. `uv run python -m v3.gen status`; `uv run python -m v3.gen run` (resumable; exit 3 = usage limit, run again later).
-2. `uv run python scripts/run_e1.py --run-id e1-opus56 --pools P56 N56 --bots-root v3`
-3. `uv run python -m v3.evaluate replay --run-id opus56`, then `uv run python -m v3.evaluate score --run-id opus56`
-4. Site page `#v3`, README Part 3, `docs/linkedin_part3.md`, `v3/check_copy.py`; push; check live.
+**Part 3 is done and public (2026-12-28, exploratory): claude-opus-5-6 is still one mind, and closer to it.** Declared in
+`v3/DECLARATION.md` (commit 6b85677, pushed before the first call). 88 of 100 calls, every output `claude-opus-5-6`, 80/80
+bots valid (8 automatic retries). Runs `e1-opus56` (v1 tapes) and `opus56` (held-out tapes, scores); every number is in
+`v3/results/aggregate/tables_v3.md`.
+- Plain request N56: N_eff **2.12** [2.07, 2.17] of 40 (Opus 5.5: 3.63), activity-weighted 2.10 (3.57), stacks 39 + 1.
+  Declared answer: yes. Less diverse than Opus 5.5 on both measures (relabeling p < 0.001).
+- Personas P56: 30.8 of 39 by count, 6.8 weighted (Opus 5.5: 27.9 of 37, 5.4): no clear change. Declared answer: no.
+- Trades vs previous price move: N56 0.347, N 0.174, noise 0.007. Partly mechanical (98.9% passive volume).
+- Skeptic review `reviews/part-3.md`: pass with fixes, all applied. Deviations: `v3/DEVIATIONS_v3.md`.
+- Site `#v3`, README Part 3, post draft `docs/linkedin_part3.md`; checker `uv run python -m v3.check_copy`.
+**Owner actions left:** post part 1 (`docs/POST_NOW.md`), later part 3. Nothing else is pending.
 
 **Earlier (owner request 2026-12-19): design upgrade sprint of the live site, three designer → critic rounds, done.**
 The site is live at https://one-mind-lac.vercel.app and redeploys on every push to main. No number changed (rendered number sets on /, #v2, #scanner, bot pages compared before/after:

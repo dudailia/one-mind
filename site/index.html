@@ -33,9 +33,9 @@
     <script>
       // The hero stays hidden (its space reserved) until the data has written it, so nothing on screen shifts.
       document.documentElement.classList.add('js');
-      // A sub-page (#v2, #scanner, #bot/..., #bots, #compare, #mixer): hide the story before the first paint, so
+      // A sub-page (#v2, #v3, #scanner, #bot/..., #bots, #compare, #mixer): hide the story before the first paint, so
       // nothing above the sub-page moves when it arrives (sprint r3, Lighthouse CLS on /#v2).
-      if (/^#(bots|mixer|v2|scanner(\/.*)?|bot\/.+|compare(\/.*)?)$/.test(decodeURIComponent(location.hash))) {
+      if (/^#(bots|mixer|v2|v3|scanner(\/.*)?|bot\/.+|compare(\/.*)?)$/.test(decodeURIComponent(location.hash))) {
         document.documentElement.classList.add('sub');
       }
       // If the page's script has not started after 4 s, show the static shell (its dek says the figure did not load).
@@ -102,6 +102,15 @@
           <p class="v2-status" id="part2-status" hidden></p>
           <p>Part 2 lets an automated search try different ways of prompting the same model, looking for a recipe whose bots trade actively and do not move together. The selected recipe then writes a fresh pool, which is tested on market paths no recipe saw.</p>
           <p class="next-links"><a href="#v2">Read part 2</a><a href="#scanner">Pick a bot, see its crowd</a></p>
+        </div>
+      </section>
+
+      <section class="sec next-part" id="part-3" aria-labelledby="part3-h">
+        <div class="col">
+          <h2 id="part3-h">Part 3: does a newer model still think as one mind?</h2>
+          <p class="v2-status" id="part3-status" hidden></p>
+          <p>Part 3 sends part 1’s requests, unchanged, to the next version of the model and scores its bots on the same market paths.</p>
+          <p class="next-links"><a href="#v3">Read part 3</a></p>
         </div>
       </section>
 
