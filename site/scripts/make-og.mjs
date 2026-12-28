@@ -131,6 +131,12 @@ s += `<line x1="${M}" x2="${W - M}" y1="${floorY + 0.5}" y2="${floorY + 0.5}" st
 // one label style for the whole picture, as on the site
 const label = (x, text) => `<text x="${x.toFixed(1)}" y="${floorY + 27}" text-anchor="middle" font-size="20" font-weight="500" fill="${INK2}">${esc(text)}</text>`;
 
+// side titles: the persona side carries the site's title word for word (src/hero.ts), behind the same data gate
+const personaTitle = copy.rare
+  ? `Written for ${words(pItems.length)} different personas — most rarely trade`
+  : `${words(pItems.length).replace(/^./, (c) => c.toUpperCase())} requests, ${words(pItems.length)} trader personas`;
+const sideFs = copy.rare ? 18.5 : 20; // the longer title has to end inside the right margin
+
 // left: plain-prompt stacks
 const step = ng.length > 1 ? Math.min((sideW - bw) / (ng.length - 1), bw * 2.3) : 0;
 ng.forEach((g, k) => {
@@ -138,7 +144,7 @@ ng.forEach((g, k) => {
   for (let j = g.length - 1; j >= 0; j--) s += badge(x, floorY - bh - j * off, bw, bh, j === 0 ? g[0].label : '', null);
   s += label(x + bw / 2, g.length === 1 ? 'alone' : `${g.length} alike`);
 });
-s += `<text x="${M}" y="${floorY - bh - (mN - 1) * off - 16}" font-size="20" font-weight="600" fill="${INK}">The same request, ${words(nItems.length)} times</text>`;
+s += `<text x="${M}" y="${floorY - bh - (mN - 1) * off - 16}" font-size="${sideFs}" font-weight="600" fill="${INK}">The same request, ${words(nItems.length)} times</text>`;
 
 // right: persona badges; lone bots in whole rows, the stacks and the never-traded bots on the floor row
 const px0 = M + sideW + gapX;
@@ -169,7 +175,7 @@ if (floorCount || carry) {
   silent.forEach((g, j) => put(g, c0 + j, fr));
   if (silent.length) s += label((cx(c0) + cx(COLS - 1)) / 2 + bw / 2, 'never traded');
 }
-s += `<text x="${px0}" y="${rowTop(0) - 16}" font-size="20" font-weight="600" fill="${INK}">${words(pItems.length).replace(/^./, (c) => c.toUpperCase())} requests, ${words(pItems.length)} trader personas</text>`;
+s += `<text x="${px0}" y="${rowTop(0) - 16}" font-size="${sideFs}" font-weight="600" fill="${INK}">${esc(personaTitle)}</text>`;
 
 const runs = [e1?.run_id, e2?.run_id].filter(Boolean).join(', ');
 const by = copy.model ? `Bots written by ${copy.model}${copy.month ? `, ${copy.month}` : ''}. ` : '';

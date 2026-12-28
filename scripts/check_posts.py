@@ -1,6 +1,7 @@
-"""Character counts of the LinkedIn post variants in docs/linkedin_post.md (text between <!-- post X --> markers).
+"""Character counts of the LinkedIn post variants in docs/linkedin_post.md (text between <!-- post X --> markers), and a check
+that docs/POST_NOW.md is post A word for word.
 
-uv run python scripts/check_posts.py   # exit 1 if any post exceeds 1,300 characters
+uv run python scripts/check_posts.py   # exit 1 if a post exceeds 1,300 characters or POST_NOW.md differs
 """
 
 from __future__ import annotations
@@ -9,7 +10,8 @@ import re
 from pathlib import Path
 
 LIMIT = 1300
-TEXT = (Path(__file__).resolve().parents[1] / "docs" / "linkedin_post.md").read_text()
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+TEXT = (DOCS / "linkedin_post.md").read_text()
 
 
 def main() -> int:
@@ -17,6 +19,9 @@ def main() -> int:
     for name, body in re.findall(r"<!-- post (\w+) -->\n(.*?)\n<!-- /post -->", TEXT, re.S):
         n = len(body)
         bad += n > LIMIT
+        if name == "A" and (DOCS / "POST_NOW.md").read_text().strip() != body.strip():
+            bad += 1
+            print("docs/POST_NOW.md differs from post A")
         print(f"post {name}: {n} characters{'  OVER LIMIT' if n > LIMIT else ''}")
     return 1 if bad else 0
 

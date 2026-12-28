@@ -5,27 +5,32 @@ runs `e1-fix`, `e2-fix`; the activity-weighted counts are exploratory, run `e1-a
 checks this. Character counts of the text between each pair of markers are computed by
 `scripts/check_posts.py`.
 
-**Before posting:** push the repository and deploy the site first; every variant points readers to them. Put the
-repository link in the first comment or below the text.
+**Post A is the one to publish**; `docs/POST_NOW.md` holds the same text (`scripts/check_posts.py` checks they are
+identical). It carries both links. For B and C, add the site and repository links below the text or in the first comment.
 
 ## A. Finding first
 <!-- post A -->
-I asked Claude for a trading bot 40 times, in fresh sessions, with the same plain request. The 40 bots behaved like 3.6 independent traders.
+Ask Claude for a trading bot 40 times. You get about four.
 
-That is the clearest result of a pre-registered experiment I ran in a simulated market. claude-opus-5-5 (December 2026) wrote those 40 bots and 40 more for very different trader personas. As a benchmark I coded 40 classic strategy designs.
+I did exactly that: 40 fresh sessions, one plain request. In my simulated market the 40 bots behaved like 3.6 independent traders. Most were the same inventory-skewed market maker.
 
-1. The plain request gave near-copies: mostly the same inventory-skewed market maker.
-2. Personas made the bots unlike each other: 27.9 effective minds of 37 by count. But most persona bots barely trade. Weighted by how often each bot trades, they count as 5.4 minds: more than the plain request (3.6), fewer than the classic designs (6.7).
-3. Persona markets showed a bigger price gap after the same shock, as pre-registered. It was driven by one bot and a weakness of my simulator: that bot's deep bids became the best bid once the shock emptied the book, and the quoted price fell toward that single order. A second batch of persona bots didn't repeat it.
+Then 40 more sessions each got a different trader persona, and I coded 40 classic strategy designs as a benchmark. The plan was pre-registered; claude-opus-5-5 wrote the bots in December 2026.
 
-An automated test found a sandbox bug after I locked the plan. I fixed it, re-ran, and kept both runs.
+1. By count, personas look like a cure: 27.9 effective minds of 37.
+2. But most persona bots barely trade. Weighted by how often each bot trades, they count as 5.4 minds: more than the plain request (3.6), fewer than the classic designs (6.7).
+3. Persona markets showed a bigger price gap after the same shock, as pre-registered. It was driven by one bot and a weakness of my simulator, and a second batch of persona bots didn't repeat it.
 
-Simulation only, no real money or market data. Code and raw model outputs are in the repo.
+An automated test also found a sandbox bug after I locked the plan. I fixed it, re-ran, and kept both runs.
+
+Simulation only: no real money, no real market data. The generated bots are published exactly as the model wrote them.
+
+Play with it: https://one-mind-lac.vercel.app
+Code and raw outputs: https://github.com/dudailia/one-mind
 <!-- /post -->
 
 ## B. Story first
 <!-- post B -->
-Last night an AI coding agent ran a pre-registered experiment for me while I slept: are forty Claude-written trading bots forty different minds?
+An AI coding agent ran a pre-registered experiment for me while I slept: are forty Claude-written trading bots forty different minds?
 
 Not if they all get the same request. One model, 40 fresh sessions, one plain prompt: the bots behaved like 3.6 independent traders, mostly the same inventory-skewed market maker.
 

@@ -1,5 +1,7 @@
 # ONE MIND
 
+**Site:** https://one-mind-lac.vercel.app · **Paper:** [docs/paper.pdf](docs/paper.pdf)
+
 **Are forty AI-written trading bots forty minds?** We asked one Claude model, in 80 fresh, independent sessions, to write
 the trading strategy of 40 very different trader personas, and 40 more times with a plain prompt and no persona. Then we
 put every bot in a simulated limit-order-book market and measured how many *effectively independent* behaviors they
@@ -14,7 +16,7 @@ simulator; we do not read it as evidence that persona bots herd into crashes.
 > This is a simulation. Nothing was traded live, with real money or on real exchange data. Findings are about bots written
 > by `claude-opus-5-5` in December 2026, in this simulator, on the synthetic ticker FLSH.
 
-![The ONE MIND site: forty persona badges next to forty grey neutral-prompt badges that pile into a few stacks](site/screenshots/readme-hero.png)
+![The ONE MIND site: forty grey badges from one plain request standing in five stacks, next to forty persona badges, most of which rarely trade](site/screenshots/readme-hero.png)
 
 ## Findings
 All numbers come from saved results (primary runs `e1-fix`, `e2-fix`; exploratory runs named inline), collected in

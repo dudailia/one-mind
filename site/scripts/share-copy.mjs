@@ -25,6 +25,16 @@ export function modelOf(meta) {
   return one(meta?.models_by_pool?.N) ?? one(meta?.model);
 }
 
+// Same gate as the persona title in src/hero.ts: the median persona bot changed position in at most a tenth of the
+// stretches, and the subset analysis says rare traders carry the spread (rareTradersCarry in src/copy.ts).
+export function personasRarelyTrade(e1) {
+  const med = e1?.subsets?.median_activity?.P;
+  const th = e1?.subsets?.thresholds ?? {};
+  const keys = Object.keys(th).sort((a, b) => Number(a) - Number(b));
+  const frac = th[keys[keys.length - 1]]?.C_frac_subsets_at_or_above_P;
+  return Number.isFinite(med) && med <= 0.1 && Number.isFinite(frac) && frac >= 0.025;
+}
+
 export function shareCopy({ e1, e2, meta }) {
   const N = e1?.pools?.N;
   if (!Number.isFinite(N?.neff) || !Number.isFinite(N?.n_bots)) return null;
@@ -46,6 +56,7 @@ export function shareCopy({ e1, e2, meta }) {
   const sizes = new Map();
   for (const p of e1?.points ?? []) if (p.pool === 'N' && Number.isFinite(p.cluster)) sizes.set(p.cluster, (sizes.get(p.cluster) ?? 0) + 1);
   const st = [...sizes.values()].sort((a, b) => b - a);
-  const alt = `${headline} Left, ${words(N.n_bots)} grey badges for the bots written from one plain request, standing in ${words(st.length)} stacks of bots that trade alike (${st.join(', ')}); right, the persona badges, mostly standing alone.`;
-  return { headline, description, alt, tight, model, month };
+  const rare = personasRarelyTrade(e1);
+  const alt = `${headline} Left, ${words(N.n_bots)} grey badges for the bots written from one plain request, standing in ${words(st.length)} stacks of bots that trade alike (${st.join(', ')}); right, the persona badges, mostly standing alone${rare ? '; most persona bots rarely trade' : ''}.`;
+  return { headline, description, alt, tight, model, month, rare };
 }

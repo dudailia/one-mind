@@ -59,4 +59,5 @@ become the best quote in a thin book, and the market maker followed them. Both a
   findings, not things I could have argued myself into afterwards.
 
 Simulation only: nothing was traded live, with real money or on real exchange data. Bots written by claude-opus-5-5 in
-December 2026. Code, bots, raw model outputs, pre-registration, paper (PDF) and interactive site: [repository link].
+December 2026. Code, bots, raw model outputs, pre-registration, paper (PDF) and interactive
+site: https://github.com/dudailia/one-mind and https://one-mind-lac.vercel.app.
