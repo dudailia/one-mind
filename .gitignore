@@ -24,3 +24,7 @@ v2/results/search/*/positions.npz
 v2/results/search/reference_*.npz
 v2/results/*/positions_*.npz
 v2/results/*/cl_*.npz
+# Part 3: large replay arrays (regenerate with v3/evaluate.py replay; hashes in MANIFEST.sha256)
+v3/results/*/positions*.npz
+results/_*/
+v3/results/_*/

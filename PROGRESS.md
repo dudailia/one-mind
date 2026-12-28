@@ -1,9 +1,23 @@
 # ONE MIND — progress log
 
-## READ THIS FIRST (updated 2026-12-19; keep current)
-**Latest (owner request 2026-12-19): design upgrade sprint of the live site, three designer → critic rounds, done.**
-The repository is on GitHub (private, `dudailia/one-mind`); the site is live at https://one-mind-lac.vercel.app and redeploys
-when the owner pushes main. No number changed (rendered number sets on /, #v2, #scanner, bot pages compared before/after:
+## READ THIS FIRST (updated 2026-12-28; keep current)
+**Part 1 is public (2026-12-28).** `dudailia/one-mind` is public after a clean scan of the full history (gitleaks: no
+leaks in 164 commits; own scan of every blob and commit message: no tokens, IDs or phone numbers; the commit email was
+already public in the owner's other repositories). https://one-mind-lac.vercel.app is live; Vercel builds from `site/`
+with `npm run build` on every push to main (commit b2da82b: CI green, deployment ready, og.png identical to the
+repository's). The OG image carries the page's persona title ("most rarely trade"). `docs/POST_NOW.md` is post A word for
+word. Logged-out link check: every site and repository link opens; SSRN (2), IEEE and IMF citations refuse automated clients.
+**Owner action left for Part 1: post it.**
+
+**Part 3 in progress (exploratory): does claude-opus-5-6 still think as one mind?** Design and reading rules:
+`v3/DECLARATION.md`, committed before any call. Cap 100 calls. Pick up:
+1. `uv run python -m v3.gen status`; `uv run python -m v3.gen run` (resumable; exit 3 = usage limit, run again later).
+2. `uv run python scripts/run_e1.py --run-id e1-opus56 --pools P56 N56 --bots-root v3`
+3. `uv run python -m v3.evaluate replay --run-id opus56`, then `uv run python -m v3.evaluate score --run-id opus56`
+4. Site page `#v3`, README Part 3, `docs/linkedin_part3.md`, `v3/check_copy.py`; push; check live.
+
+**Earlier (owner request 2026-12-19): design upgrade sprint of the live site, three designer → critic rounds, done.**
+The site is live at https://one-mind-lac.vercel.app and redeploys on every push to main. No number changed (rendered number sets on /, #v2, #scanner, bot pages compared before/after:
 identical except the hero CI 3.54–3.73 now printed under the figure; `make numbers`, `check_v2_copy.py` pass).
 - Hero: one encoding (equal badges, one floor; plain pool as stacks 24/10/4/1/1, persona pool with its 3- and 2-stacks);
   data-gated headline "Ask an AI for a trading bot forty times. You get about four." (printed only when N_eff and both CI
@@ -21,7 +35,6 @@ identical except the hero CI 3.54–3.73 now printed under the figure; `make num
   three engines), plus `sprint-r1..r3/`, `critique-sprint-1..3/`.
 - Open, owner's call (see CRITIQUE.md "Sprint round 3 (final)"): persona side reads as diverse on the first screen while
   the activity caveat is below the fold; "Ask an AI" generalizes one model; data-fails state draws never-traded bots solid.
-- Owner actions left: `git push` (Vercel redeploys), make the repo public (repo/paper links 404 for strangers until then), post.
 **Latest (owner request 2026-12-17, exploratory, run `noise-baseline`, commit 2449fd1): how close is W to pure noise?**
 40 random traders that never read prices, each matched to one W bot's activity and trade sizes (`v2/scripts/noise_baseline.py`),
 replayed on the 30 held-out tapes and scored like W: N_eff_w **39.01** (ceiling 39.11). W 25.47 = **65%** of noise (W2 83%,
