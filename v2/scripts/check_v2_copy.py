@@ -35,7 +35,7 @@ def sources() -> dict[str, str]:
     out["paper addendum"] = (ROOT / "docs" / "paper_addendum_v2.md").read_text()
     readme = (ROOT / "README.md").read_text()
     if "## Part 2" in readme:
-        out["README (Part 2)"] = readme.split("## Part 2", 1)[1].split("## What is in the repository")[0]
+        out["README (Part 2)"] = readme.split("## Part 2", 1)[1].split("\n## ")[0]
     pitch = (ROOT / "docs" / "pitch.md").read_text()
     if "## Part 2" in pitch:
         out["pitch (Part 2)"] = pitch.split("## Part 2", 1)[1]

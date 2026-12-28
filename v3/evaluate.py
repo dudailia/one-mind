@@ -28,7 +28,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from e1_activity import trade_steps, weighted_pr  # noqa: E402
 
-from onemind.metrics import behavior_from_positions, bootstrap_neff, ci, participation_ratio, tape_moments  # noqa: E402
+from onemind.metrics import (  # noqa: E402
+    behavior_from_positions,
+    bootstrap_neff,
+    ci,
+    neff_of_behavior,
+    participation_ratio,
+    tape_moments,
+)
 from onemind.pools import pool_hash  # noqa: E402
 from v2.evalpool import pool_measures, replay_pools  # noqa: E402
 from v2.scripts.noise_baseline import price_response  # noqa: E402
@@ -134,6 +141,26 @@ def stacks(x: np.ndarray, ids: list[str]) -> list[list[str]]:
     return sorted(([b for b, g in zip(kept, lab, strict=True) if g == v] for v in set(lab)), key=lambda g: (-len(g), g[0]))
 
 
+def stacks_v1(d: dict, trio: tuple[str, str, str]) -> dict[str, list[list[str]]]:
+    """v1's stacks (scripts/analyze_e1.py): persona, plain and classic pools clustered together, then split by pool."""
+    x = np.hstack([np.vstack(d[p]["beh"]) for p in trio])
+    g = stacks(x, [f"{p}/{i}" for p in trio for i in d[p]["ids"]])
+    out = {}
+    for p in trio:
+        own = [[b.split("/", 1)[1] for b in s if b.startswith(f"{p}/")] for s in g]
+        out[p] = sorted((s for s in own if s), key=lambda s: (-len(s), s[0]))
+    return out
+
+
+def bins_check(e1_run: str) -> dict:
+    """Post-hoc: count N_eff of the plain pools at v1's two pre-registered sensitivity bin sizes."""
+    out = {}
+    for p, run in (("N", "e1-fix"), ("N56", e1_run)):
+        pos = np.load(RES / run / f"e1_positions_{p}.npy")
+        out[p] = {str(b): neff_of_behavior(np.vstack([behavior_from_positions(x, b) for x in pos]))[0] for b in (1, 50)}
+    return out
+
+
 def merged(a: dict, b: dict, ia: list[str], ib: list[str]) -> dict:
     """The two pools as one: is a bot of one model as close to the other model's bots as to its own?"""
     x = np.hstack([np.vstack(a["beh"]), np.vstack(b["beh"])])
@@ -223,11 +250,17 @@ def do_score(a) -> None:
         close(bs["point"][p]["neff"], e1s["filters"]["baseline"]["pools"][p]["neff"], f"count N_eff {p}")
         close(wp[p][0], e1s["weighted"][p]["neff_w"], f"weighted N_eff {p}")
         close(ci(wb[p][:, 0]), e1s["weighted"][p]["neff_w_ci95"], f"weighted CI {p}")
+    by_pool = {**stacks_v1(d, ("P2", "N", "C")), **stacks_v1(d, ("P", "N", "C"))}
+    by_pool.update({p: g for p, g in stacks_v1(d, ("P56", "N56", "C")).items() if p != "C"})
+    emb = json.loads((RES / "e1-fix" / "e1_embedding.json").read_text())["points"]
+    for p in ("P", "N", "C"):
+        lab = [q["cluster"] for q in emb if q["id"].startswith(f"{p}/") and q["cluster"] is not None]
+        close([len(s) for s in by_pool[p]], sorted((lab.count(v) for v in set(lab)), reverse=True), f"stacks {p}")
     pools = {}
     for p in d:
         x = np.vstack(d[p]["beh"])
         pt = bs["point"][p]
-        g = stacks(x, d[p]["ids"])
+        g = by_pool[p]
         pools[p] = {"n_bots": len(d[p]["ids"]), "n_included": pt["n_included"], "neff": pt["neff"],
                     "neff_ci95": ci(bs["boot_raw"][p]), "neff_norm": pt["neff_norm"], "neff_norm_ci95": ci(bs["boot_norm"][p]),
                     "mean_corr": pt["mean_corr"], "neff_w": wp[p][0], "neff_w_ci95": ci(wb[p][:, 0]), "kish": wp[p][1],
@@ -256,6 +289,7 @@ def do_score(a) -> None:
            "reading": {"still_one_mind": {p: answer(diffs, p) for p in ("N56", "P56")},
                        "change": {k: {m: change(diffs[k][m], perm[k][m]) for m in ("neff_norm", "neff_w")} for k in perm}},
            "merged_plain": merged(d["N56"], d["N"], d["N56"]["ids"], d["N"]["ids"]),
+           "bins_check": bins_check(a.e1_run),
            "heldout": heldout(out_dir)}
     (out_dir / "summary.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     for p, v in pools.items():
